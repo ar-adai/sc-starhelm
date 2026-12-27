@@ -3,6 +3,20 @@
 版本号规则：`MAJOR.MINOR.PATCH`。新增功能升 MINOR，问题修复、文案与数据刷新升 PATCH。
 详细的技术说明、验证记录与限制见 [README.md](README.md)；英文概览见 [README.en.md](README.en.md)。
 
+## [1.3.3] - 2026-12-27
+
+### 告警灯双排布局
+- 飞船页 10 个告警灯由单排 1 × 10 改为 **2 排 × 5 个**：第一排 PWR / WPN / THR / SHLD / COOL（动力 / 武器 / 推进 / 护盾 / 冷却），第二排 QDRV / RADR / PROX / HIT / MISL（量子 / 雷达 / 近距 / 受击 / 导弹）。
+- `_AlertRow` 最小高度 64 → 96，绘制按 5 列自动分行并计算灯块高度、行距和名称位置；名称标签统一 10.5 号，英文界面仍按翻译显示。
+- 未改动遥测字段、状态映射、颜色、闪烁（420 ms）与告警语音触发逻辑。
+
+### 验证
+- `python _verify_ui.py` 与 `python build\_verify_i18n.py` 均通过（v1.3.3）；1440×900 中文 / 英文整窗截图确认两排告警灯、底部高度与位置卡片完整显示、无裁切。
+- 打包并静默覆盖安装 v1.3.3：主程序 exe 3,962,545 B，SHA-256 `dfdcb4497b358310d61a5273add1b40598e7ae6953b7681b1ec90c8c90167c12`；dist 676 文件 / 393.7 MB；payload 676 文件 / 164.2 MB；安装向导文件夹 989 文件 / 189.3 MB。
+- 安装校验：注册表 `DisplayVersion=1.3.3`；安装副本 exe 哈希与 dist 一致；启动日志 `启动 v1.3.3 pid=27616`；冻结版英文标题 `StarHelm · Star Citizen · Live Telemetry Cockpit`；OCR 自检成功（约 6.7 秒）。
+- Release 资产：`StarHelm-v1.3.3-installer-win64.zip`（183,210,218 B / 174.7 MB，SHA-256 `601632fd90760b9f35c339e0c74f4e0e336047ccc2031e6d93d54df7fd725010`）。
+- 限制：只调整排布，未在游戏内逐项触发 10 个告警灯复测颜色 / 闪烁。
+
 ## [1.3.2] - 2026-12-27
 
 ### 体征字段修正（用户核对）

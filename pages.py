@@ -1003,15 +1003,16 @@ class _BarPanel(QWidget):
 
 
 class _AlertRow(QWidget):
-    """告警灯矩阵：10 个灯位小方块，正常=绿/暗、轻微=金、严重=红。"""
+    """告警灯矩阵：10 个灯位小方块，2 排 × 5 列；正常=绿/暗、轻微=金、严重=红。"""
 
     NAMES = ["动力", "武器", "推进", "护盾", "冷却", "量子", "雷达", "近距", "受击", "导弹"]
     SHORT = ["PWR", "WPN", "THR", "SHLD", "COOL", "QDRV", "RADR", "PROX", "HIT", "MISL"]
+    COLS = 5   # 2 排 × 5 列：单排太宽，用户要求改为两排
 
     def __init__(self, parent=None):
         super().__init__(parent)
         self._ann = None
-        self.setMinimumHeight(64)
+        self.setMinimumHeight(96)   # 两排 + 每块下方的名称
         self._blink = False
         from PySide6.QtCore import QTimer
         self._t = QTimer(self)
@@ -1038,13 +1039,19 @@ class _AlertRow(QWidget):
         p.setRenderHint(QPainter.Antialiasing, True)
         w, h = self.width(), self.height()
         n = len(self.NAMES)
-        cw = w / n
-        ch = min(30.0, h - 22)
-        y0 = (h - ch - 20) / 2
+        cols = self.COLS
+        rows = (n + cols - 1) // cols
+        cw = w / cols
+        gap, between, label_h = 4.0, 2.0, 16.0
+        ch = min(30.0, max(22.0, (h - gap * (rows - 1) - rows * (label_h + between)) / rows))
+        used = rows * (ch + between + label_h) + gap * (rows - 1)
+        y0 = max(0.0, (h - used) / 2.0)
         for i, name in enumerate(self.NAMES):
             st = (self._ann or {}).get(name)
-            x = i * cw + 2
-            r = QRectF(x, y0, cw - 4, ch)
+            row, col = divmod(i, cols)
+            x = col * cw + 2
+            y = y0 + row * (ch + between + label_h + gap)
+            r = QRectF(x, y, cw - 4, ch)
             if st is None:
                 bg, bd, fg = QColor("#0D202C"), alpha(LINE, 220), DIM
             elif st == "正常":
@@ -1059,7 +1066,7 @@ class _AlertRow(QWidget):
             p.setBrush(bg)
             p.setPen(QPen(bd, 1.2))
             p.drawRoundedRect(r, 6, 6)
-            draw_text(p, QRectF(r.x(), y0, r.width(), ch), self.SHORT[i], font(11.5, 700, digit=True), fg, Qt.AlignCenter)
-            draw_text(p, QRectF(r.x() - 2, y0 + ch + 2, r.width() + 4, 18), name,
-                      font(9.2 if i18n.get_language() == "en" else 10.5), MUTED, Qt.AlignCenter)
+            draw_text(p, QRectF(r.x(), y, r.width(), ch), self.SHORT[i], font(11.5, 700, digit=True), fg, Qt.AlignCenter)
+            draw_text(p, QRectF(r.x() - 2, y + ch + between, r.width() + 4, label_h), name,
+                      font(10.5), MUTED, Qt.AlignCenter)
         p.end()

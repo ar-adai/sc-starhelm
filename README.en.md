@@ -1,4 +1,4 @@
-# StarHelm (星寻者·星枢) v1.3.2
+# StarHelm (星寻者·星枢) v1.3.3
 
 An unofficial live telemetry cockpit for *Star Citizen* on Windows. It is a pure Qt
 desktop application that reads the client's local telemetry service on
@@ -6,9 +6,10 @@ desktop application that reads the client's local telemetry service on
 
 [简体中文](README.md) · [English](README.en.md)
 
-- **Current version:** v1.3.2 (2026-12-27)
+- **Current version:** v1.3.3 (2026-12-27)
 - **Repository:** <https://github.com/ar-adai/sc-starhelm>
 - **Downloads:** <https://github.com/ar-adai/sc-starhelm/releases>
+- **New in v1.3.3:** The Ship page annunciator lights now use **two rows of five** instead of one long row of ten (first row PWR / WPN / THR / SHLD / COOL; second row QDRV / RADR / PROX / HIT / MISL). Light states, colours, blinking and voice alerts are unchanged.
 - **New in v1.3.2:** Corrected the Character vitals mapping to **water / food / drug level** (top to bottom) and restored the blood-oxygen reading in the large O₂ ring.
 - **New in v1.3.1:** Removed duplicate fuel/boost rows from the Ship reserves card; renamed the top panel to **Boost Output** and documented that it shows telemetry `boost.output` (afterburner thrust, not general main thrust).
 - **New in v1.3.0:** Settings → Interface Language with **简体中文 / English**, switched offline and saved immediately.
@@ -26,7 +27,7 @@ upload data.
 | Page | Contents |
 | --- | --- |
 | Systems | Connection state, frame rate, client/network performance, server/shard information, official RSI Status summary, game session. First page after telemetry connects. |
-| Ship | Speed gauge, hydrogen/quantum fuel, afterburner boost output (`boost.output`), G-force, compass, system state, IFCS, ship identity, shield arcs, shield/hull reserves, weapons/countermeasures, annunciators, altitude, location and jurisdiction. |
+| Ship | Speed gauge, hydrogen/quantum fuel, afterburner boost output (`boost.output`), G-force, compass, system state, IFCS, ship identity, shield arcs, shield/hull reserves, weapons/countermeasures, two-row annunciator matrix, altitude, location and jurisdiction. |
 | Character | Tracked-contract summary, personnel events, vitals board (health, heart rate, temperature, water, food, drug level) and clothing/environment (O₂ blood oxygen, radiation, temperature, breathable atmosphere, pressure, gravity), crime statistics. |
 | Star Map | Interactive pan/zoom star map with three systems, search/filter, current location, and quantum destination/ETA. Automatically opens on quantum travel without locking you there. |
 | Scan | SCMDB offline ore/blueprint reference, mining/salvage/scan operation state, and local OCR to read the in-game scan panel. OCR results are editable and must be confirmed by the user. |
@@ -36,7 +37,7 @@ upload data.
 
 ## Installation
 
-1. Download `StarHelm-v1.3.2-installer-win64.zip` from Releases and extract it.
+1. Download `StarHelm-v1.3.3-installer-win64.zip` from Releases and extract it.
 2. Run `星寻者·星枢安装向导.exe` and follow the installer.
 3. The default install path is `%LOCALAPPDATA%\Programs\星寻者·星枢`.
 
@@ -76,6 +77,18 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 - Voice alerts: the default alert templates follow the UI language; your custom lines are preserved.
   SAPI auto-selection prefers a voice matching the UI language and reselects on the next utterance
   after switching.
+
+## v1.3.3 fixes
+
+- Re-laid out the Ship page annunciator matrix from **one row of 10** to **two rows of five**:
+  PWR / WPN / THR / SHLD / COOL on the first row and QDRV / RADR / PROX / HIT / MISL on the
+  second. The control's minimum height increased from 64 to 96 px; chip height and row spacing are
+  computed from the available height. All ten lamps, state colours, blink timing and voice-alert
+  logic are unchanged.
+- Verified with the Chinese and English 8-page UI regression plus the standby window. At 1440×900
+  both rows, their captions, the Altitude card and the Location/Jurisdiction card are visible without
+  clipping. The installed v1.3.3 build reported `DisplayVersion=1.3.3`, the expected executable
+  hash, the English window title and a successful OCR self-test.
 
 ## v1.3.2 fixes
 
@@ -136,7 +149,7 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
   general main-engine thrust percentage. The "Boost Output" panel is rounded and visually smoothed;
   exact in-vehicle comparison with the game HUD is still pending.
 - Windows only. Some custom-painted components still use theme-independent colors.
-- v1.3.2 ships only Simplified Chinese and English. More languages require a dictionary and
+- v1.3.3 ships only Simplified Chinese and English. More languages require a dictionary and
   language registration.
 
 ## Privacy and safety
