@@ -1,4 +1,4 @@
-# StarHelm (星寻者·星枢) v1.3.1
+# StarHelm (星寻者·星枢) v1.3.2
 
 An unofficial live telemetry cockpit for *Star Citizen* on Windows. It is a pure Qt
 desktop application that reads the client's local telemetry service on
@@ -6,9 +6,10 @@ desktop application that reads the client's local telemetry service on
 
 [简体中文](README.md) · [English](README.en.md)
 
-- **Current version:** v1.3.1 (2026-12-27)
+- **Current version:** v1.3.2 (2026-12-27)
 - **Repository:** <https://github.com/ar-adai/sc-starhelm>
 - **Downloads:** <https://github.com/ar-adai/sc-starhelm/releases>
+- **New in v1.3.2:** Corrected the Character vitals mapping to **water / food / drug level** (top to bottom) and restored the blood-oxygen reading in the large O₂ ring.
 - **New in v1.3.1:** Removed duplicate fuel/boost rows from the Ship reserves card; renamed the top panel to **Boost Output** and documented that it shows telemetry `boost.output` (afterburner thrust, not general main thrust).
 - **New in v1.3.0:** Settings → Interface Language with **简体中文 / English**, switched offline and saved immediately.
 
@@ -26,7 +27,7 @@ upload data.
 | --- | --- |
 | Systems | Connection state, frame rate, client/network performance, server/shard information, official RSI Status summary, game session. First page after telemetry connects. |
 | Ship | Speed gauge, hydrogen/quantum fuel, afterburner boost output (`boost.output`), G-force, compass, system state, IFCS, ship identity, shield arcs, shield/hull reserves, weapons/countermeasures, annunciators, altitude, location and jurisdiction. |
-| Character | Tracked-contract summary, personnel events, vitals board (health, heart rate, temperature, blood oxygen, food, water), clothing/environment, crime statistics. |
+| Character | Tracked-contract summary, personnel events, vitals board (health, heart rate, temperature, water, food, drug level) and clothing/environment (O₂ blood oxygen, radiation, temperature, breathable atmosphere, pressure, gravity), crime statistics. |
 | Star Map | Interactive pan/zoom star map with three systems, search/filter, current location, and quantum destination/ETA. Automatically opens on quantum travel without locking you there. |
 | Scan | SCMDB offline ore/blueprint reference, mining/salvage/scan operation state, and local OCR to read the in-game scan panel. OCR results are editable and must be confirmed by the user. |
 | Emotes | 34 emote actions triggered through the official telemetry action API. A greyed-out button means the game is not currently reporting that action. |
@@ -35,7 +36,7 @@ upload data.
 
 ## Installation
 
-1. Download `StarHelm-v1.3.1-installer-win64.zip` from Releases and extract it.
+1. Download `StarHelm-v1.3.2-installer-win64.zip` from Releases and extract it.
 2. Run `星寻者·星枢安装向导.exe` and follow the installer.
 3. The default install path is `%LOCALAPPDATA%\Programs\星寻者·星枢`.
 
@@ -76,6 +77,20 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
   SAPI auto-selection prefers a voice matching the UI language and reselects on the next utterance
   after switching.
 
+## v1.3.2 fixes
+
+- Corrected the Character vitals mapping after user confirmation: the three rings to the right of the
+  skeleton under Body Condition are, top to bottom, **water (`thirst`)**, **food (`hunger`)** and
+  **drug level (`intoxication_level`, 0–3)**. Previously they were drawn from oxygen / food / water.
+- The large O₂ ring under Clothing and Environmental Conditions is **blood oxygen
+  (`ActorVitals.oxygen`)**, not suit oxygen. It now shows the value again; v1.2.1–v1.3.1 displayed
+  "not reported". The official telemetry has no suit-oxygen field.
+- The drug ring is filled by `level/3` and captions the level as **Sober / Mild / Intoxicated /
+  Overdosed**. The telemetry provides only the 0–3 level, not a percentage; no percentage is invented.
+- Verified from a live character frame: `oxygen=100`, `hunger=98.8`, `thirst=78.2`, `intoxication=0`
+  renders as water 78% / food 99% / drug "Sober" / O₂ 100%. Chinese and English 8-page UI regression
+  passed; the character screenshots are updated.
+
 ## v1.3.1 fixes
 
 - The Ship page **Reserves** card now contains only shield and hull. The hydrogen/quantum fuel
@@ -110,8 +125,10 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
   reference and local OCR of the game screen; OCR can misread numbers or mineral names and must be
   confirmed/corrected by the user. OCR was tuned mainly against Chinese-language game panels;
   English-panel OCR is not yet verified.
-- There is no "suit oxygen" field in the telemetry protocol. The blood-oxygen value is not reused
-  as suit oxygen; that ring shows "not reported".
+- The large O₂ ring is blood oxygen (`ActorVitals.oxygen`); there is no suit-oxygen field in the
+  protocol. Drug concentration is available only as a 0–3 level, not a percentage; the UI shows the
+  level text and fills the ring by level/3. Reading the exact in-game drug percentage would require
+  OCR of the character panel.
 - Shield alerts require the game's hit annunciator. "Missile incoming" uses the missile annunciator;
   the protocol does not expose a separate lock-vs-incoming field. These semantics have not been fully
   re-verified in a live game session by the maintainer.
@@ -119,7 +136,7 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
   general main-engine thrust percentage. The "Boost Output" panel is rounded and visually smoothed;
   exact in-vehicle comparison with the game HUD is still pending.
 - Windows only. Some custom-painted components still use theme-independent colors.
-- v1.3.1 ships only Simplified Chinese and English. More languages require a dictionary and
+- v1.3.2 ships only Simplified Chinese and English. More languages require a dictionary and
   language registration.
 
 ## Privacy and safety

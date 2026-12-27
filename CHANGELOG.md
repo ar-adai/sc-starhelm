@@ -3,6 +3,21 @@
 版本号规则：`MAJOR.MINOR.PATCH`。新增功能升 MINOR，问题修复、文案与数据刷新升 PATCH。
 详细的技术说明、验证记录与限制见 [README.md](README.md)；英文概览见 [README.en.md](README.en.md)。
 
+## [1.3.2] - 2026-12-27
+
+### 体征字段修正（用户核对）
+- 人物页「身体状况」右侧三环从上到下改为：**水分（thirst）/ 食物（hunger）/ 药物浓度（intoxication_level 0–3）**；此前错误地用 oxygen/food/water 绘制。
+- 右侧大 O₂ 环显示 **血氧（ActorVitals.oxygen）**，不是服装氧气；恢复显示血氧数值（v1.2.1～v1.3.1 曾显示「未上报」）。
+- 药物浓度按 0–3 级显示等级文字：清醒 / 轻度 / 中毒 / 过量（英文 Sober / Mild / Intoxicated / Overdosed）；圆环按 等级/3 填充，不伪造百分比。
+- 更新 VitalsBoard Tooltip 与英文翻译；纠正对原始素材文件名的理解：oxygen_* 是水滴（水分），water_* 是胶囊（药物浓度），suit_o2_* 是 O₂（血氧）。
+
+### 验证
+- 实时角色帧（ARGO MOLE 内）：oxygen=100、hunger=98.8、thirst=78.2、intoxication=0 → 水分 78% / 食物 99% / 清醒 / O₂ 100%；英文对应 Sober。
+- 样例帧更新：character_zh.png（26% / 64% / 清醒 / 100%）、character_en.png（26% / 64% / Sober / 100%）；中英文 8 页 + 待机页 UI 回归通过；Tooltip 与等级翻译测试通过。
+- v1.3.2 安装：主程序 exe SHA-256 `d75d5ce5feb466d344da96f4de0bdeb2b2dae9abecd8cbb80d9bbee1a1051187`；注册表 DisplayVersion=1.3.2；日志 `启动 v1.3.2`；冻结版英文标题正常；OCR 自检约 5.1 秒。
+- Release 资产：`StarHelm-v1.3.2-installer-win64.zip`（174.7 MB，SHA-256 `aa3c36440ab169c5ac2a3dd51a21d9492b0fa2b01683d3514cfb064ce0f47289`）。
+- 未验证：游戏人物面板的精确药物浓度百分比（遥测只有 0–3 级，没有百分比）；开加力（engaged=True）与游戏 HUD 的实时对照。
+
 ## [1.3.1] - 2026-12-27
 
 ### 修正

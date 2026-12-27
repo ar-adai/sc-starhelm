@@ -272,10 +272,13 @@ class VitalsBoard(QWidget):
     """生命体征面板：按用户原版第 02 屏复刻。
 
     左「身体状况」：中央原版 X 光骨骼卡 + 六个图标环（生命 / 心率 / 体温 /
-    血氧 / 食物 / 水分）；右「服装与环境状况」：氧气 / 辐射 / 气温 / 呼吸 /
-    气压 / 重力六个卡。所有数值全部来自真实遥测；None 显示 —，不编造。
-    生命环按原版 drawLifeRing 的 60% 基准动态画亮弧/暗弧；血氧、食物、水分、
-    氧气四个完整弧环也按 arc_deg 真实占比动态截取（超出原版只画静态弧的能力）。
+    水分（thirst，水滴图形）/ 食物（hunger，食物图形）/ 药物浓度
+    （intoxication_level 0–3，胶囊图形））；右「服装与环境状况」：血氧
+    （ActorVitals.oxygen，大 O₂ 环）/ 辐射 / 气温 / 呼吸 / 气压 / 重力六个卡。
+    所有数值全部来自真实遥测；None 显示 —，不编造。
+
+    素材命名提醒：原始 SVG/PNG 的 oxygen_* 实际是水滴（水分），water_* 实际是
+    胶囊（药物浓度），suit_o2_* 是 O₂（血氧）；不要按素材文件名猜字段。
     """
 
     # 参考原图坐标（666×498 逻辑画布）
@@ -294,6 +297,8 @@ class VitalsBoard(QWidget):
         "suit_o2": (51.88 / 104.0, 49.75 / 145.0),
     }
     _RING_START, _RING_SPAN = 125.0, 292.0   # SVG 弧环覆盖的屏幕角度（°）
+    # 官方遥测只给出药物中毒等级 0–3（ActorVitals.intoxication_level），没有百分比。
+    _DRUG_LEVEL_TEXT = {0: "清醒", 1: "轻度", 2: "中毒", 3: "过量"}
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -309,10 +314,12 @@ class VitalsBoard(QWidget):
         self._beat_timer.start()
         self.setMinimumHeight(380)
         self.setToolTip(
-            "官方遥测 5.0 提供：血氧饱和度（ActorVitals.oxygen）、心率、体温、饥饿、口渴、"
-            "气压、重力、环境温度、辐射、可呼吸大气。\n"
-            "遥测没有「服装氧气」字段：血氧不等于服装氧气，因此右侧服装氧气环不显示数值（—），"
-            "不再用血氧冒充。")
+            "「身体状态」右侧三个环从上到下：水分（thirst）、食物（hunger）、"
+            "药物浓度（intoxication_level，0–3 级：清醒 / 轻度 / 中毒 / 过量）。\n"
+            "右侧大 O₂ 环：血氧饱和度（ActorVitals.oxygen），不是服装氧气。\n"
+            "药物浓度官方遥测只提供 0–3 等级，没有百分比；圆环按 等级/3 填充，"
+            "界面显示等级文字，不伪造百分比。\n"
+            "官方遥测没有「服装氧气」字段。")
         T.register_repaint(self)
 
     def set_data(self, vit, st, env):
@@ -503,7 +510,11 @@ class VitalsBoard(QWidget):
         VitalsBoard._pix(p, "health_glyph.png", rect)
 
     def _gradient_ring(self, p: QPainter, rect: QRectF, base: str, pct):
-        """渐变弧环（血氧/食物/水分/服装氧气）：亮弧按真实占比从低端顺时针填充。"""
+        """渐变弧环（水分/食物/药物浓度/血氧）：亮弧按真实占比从低端顺时针填充。
+
+        base 是历史素材名：oxygen_* = 水滴(水分)，water_* = 胶囊(药物浓度)，
+        food_* = 食物，suit_o2_* = O₂(血氧)。用途以本函数的调用点为语义依据。
+        """
         self._tile_bg(p, rect)
         ring_name, glyph_name = base + "_ring.png", base + "_glyph.png"
         p.save()
@@ -600,24 +611,31 @@ class VitalsBoard(QWidget):
         # 中央：原版 X 光骨骼卡
         self._pix(p, "skeleton.png", QRectF(96, 98, 173, 358))
 
-        # 右列：血氧 / 食物 / 水分
+        # 右列（用户核对）：上=水分(水滴素材 oxygen_*)、中=食物(food_*)、下=药物浓度(胶囊素材 water_*)
+        # 原始素材命名与游戏内语义不一致，按实际图标语义取字段，不按文件名猜。
+        drug = vit.get("intoxication")
+        try:
+            drug_level = None if drug is None else max(0, min(3, int(drug)))
+        except (TypeError, ValueError):
+            drug_level = None
+        drug_txt = self._DRUG_LEVEL_TEXT.get(drug_level, "—")
+        drug_pct = None if drug_level is None else drug_level * 100.0 / 3.0
         r = QRectF(self._SMALL_X[1], self._SMALL_Y[0], self._SMALL_W, self._SMALL_H)
-        self._gradient_ring(p, r, "oxygen", ox)
-        self._caption(p, r, ox_txt)
+        self._gradient_ring(p, r, "oxygen", thirst)
+        self._caption(p, r, th_txt)
         r = QRectF(self._SMALL_X[1], self._SMALL_Y[1], self._SMALL_W, self._SMALL_H)
         self._gradient_ring(p, r, "food", hunger)
         self._caption(p, r, hg_txt)
         r = QRectF(self._SMALL_X[1], self._SMALL_Y[2], self._SMALL_W, self._SMALL_H)
-        self._gradient_ring(p, r, "water", thirst)
-        self._caption(p, r, th_txt)
+        self._gradient_ring(p, r, "water", drug_pct)
+        self._caption(p, r, drug_txt)
 
         # ---- 右：服装与环境状况 ----
-        # 上排：服装氧气 / 辐射。注意：ActorVitals.oxygen 是「血氧饱和度」，
-        # 官方 SDK 5.0 没有「服装氧气」字段（游戏 HUD 上两者可以是不同值，例如血氧 98%、服装氧气 100%）。
-        # 这里不能再用血氧冒充服装氧气，只显示 — 并保留图标位置。
+        # 上排：血氧 / 辐射。用户已确认：右侧大 O₂ 环 = 血氧饱和度（ActorVitals.oxygen），
+        # 不是服装氧气；官方 SDK 5.0 没有「服装氧气」字段，不编造。
         r = QRectF(self._BIG_X[0], self._BIG_Y[0], self._BIG_W, self._BIG_H)
-        self._gradient_ring(p, r, "suit_o2", None)
-        self._caption(p, r, "未上报")
+        self._gradient_ring(p, r, "suit_o2", ox)
+        self._caption(p, r, ox_txt)
         r = QRectF(self._BIG_X[1], self._BIG_Y[0], self._BIG_W, self._BIG_H)
         self._pix(p, "radiation.png", r)
         rad = env.get("radiation")
