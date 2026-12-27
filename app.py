@@ -1,0 +1,831 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""星枢 · 星际公民实时遥测驾驶舱（纯 Qt 自绘桌面端）。
+
+数据源：星际公民客户端本机遥测服务 gRPC 127.0.0.1:2942（SDK 5.0，sc.game.telemetry.v1）。
+设计原则：未检测到真实遥测数据前保持待机窗口，不臆造任何数值；一旦收到含载具/角色数据的
+真实帧，立即切换到对应页面。
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+_BASE = Path(getattr(sys, "_MEIPASS", "")) if getattr(sys, "frozen", False) else Path(__file__).resolve().parent
+if getattr(sys, "frozen", False):
+    # 打包后 gen/ 位于 _internal/gen
+    pass
+
+from PySide6.QtCore import Qt, QObject, Signal, QTimer, QSize, QRectF, QPointF
+from PySide6.QtGui import (QIcon, QPixmap, QPainter, QColor, QPen, QBrush, QFont, QLinearGradient,
+                           QFontMetricsF)
+from PySide6.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
+                               QStackedWidget, QPushButton, QLabel, QSystemTrayIcon, QMenu)
+
+sys.path.insert(0, str(_BASE))
+import core  # noqa: E402
+import theme as T  # noqa: E402
+import i18n  # noqa: E402
+from theme import (BG0, BG0_D, BG1, BG2, BG3, LINE, LINE_HI, CYAN, CYAN_B, GOLD, ORANGE, RED,
+                   TEXT, MUTED, DIM, alpha, font)  # noqa: E402
+import log  # noqa: E402
+import voice  # noqa: E402
+import alert_engine  # noqa: E402
+from pages import ShipPage  # noqa: E402
+from pages2 import (CharacterPage, SystemsPage, StarmapPage, EmotesPage, SettingsPage,
+                    StandbyContent, ScanPage)  # noqa: E402
+from voice_page import VoicePage  # noqa: E402
+
+CONFIG_PATH = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "StarHelm" / "config.json"
+NO_DATA_TIMEOUT = 4.0        # 超过该秒数没有新帧 → 回到待机窗口
+MAX_CONN_LOST_ALERTS = 2     # 每次启动程序最多播报两次「遥测连接断开」（避免游戏启动期间反复刷语音）
+
+
+def load_config() -> dict:
+    try:
+        if CONFIG_PATH.is_file():
+            data = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                return data
+    except Exception:
+        pass
+    return {}
+
+
+def save_config(cfg: dict) -> None:
+    try:
+        CONFIG_PATH.parent.mkdir(parents=True, exist_ok=True)
+        CONFIG_PATH.write_text(json.dumps(cfg, ensure_ascii=False, indent=1), encoding="utf-8")
+    except Exception:
+        pass
+
+
+# ---------------------------------------------------------------------------
+# 舰影加载
+# ---------------------------------------------------------------------------
+class HoloLoader:
+    def __init__(self, base: Path):
+        self.base = base
+        self._cache = {}
+
+    def get(self, class_name: str):
+        if not class_name:
+            return None
+        # 延迟导入 core.ship_holo_image（依赖 ROOT/assets）
+        rel = core.ship_holo_image(class_name)
+        if not rel:
+            return None
+        if rel in self._cache:
+            return self._cache[rel]
+        path = self.base / "assets" / rel
+        pm = QPixmap(str(path)) if path.is_file() else None
+        if pm is not None and pm.isNull():
+            pm = None
+        self._cache[rel] = pm
+        return pm
+
+
+# ---------------------------------------------------------------------------
+# 左侧导航按钮
+# ---------------------------------------------------------------------------
+NAV_ITEMS = [
+    ("systems", "系统"),
+    ("ship", "飞船"),
+    ("character", "人物"),
+    ("starmap", "星图"),
+    ("scan", "扫描"),
+    ("emotes", "表情"),
+    ("voice", "语音"),
+    ("settings", "设置"),
+]
+
+
+class NavButton(QPushButton):
+    def __init__(self, label: str, parent=None):
+        super().__init__(label, parent)
+        self.setCheckable(True)
+        self.setCursor(Qt.PointingHandCursor)
+        self.setFixedHeight(46)
+        self.setFont(font(15.0, 500))
+        self.setStyleSheet(
+            "QPushButton{border:none;border-left:3px solid transparent;background:transparent;color:#7C99A8;text-align:left;padding-left:22px;}"
+            "QPushButton:hover{color:#DCEBF2;background:rgba(27,155,181,22);}"
+            "QPushButton:checked{color:#59DFFF;border-left:3px solid #59DFFF;background:rgba(27,155,181,40);}")
+
+
+class Sidebar(QWidget):
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setFixedWidth(176)
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(0, 0, 0, 12)
+        lay.setSpacing(2)
+        head = QWidget()
+        head.setFixedHeight(86)
+        hl = QHBoxLayout(head)
+        hl.setContentsMargins(16, 16, 10, 8)
+        hl.setSpacing(10)
+        logo = QLabel()
+        logo.setFixedSize(40, 40)
+        logo.setAlignment(Qt.AlignCenter)
+        icon_path = _BASE / "assets" / "app_icon.png"
+        if icon_path.is_file():
+            pm = QPixmap(str(icon_path)).scaled(40, 40, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+            logo.setPixmap(pm)
+        else:
+            logo.setText("枢")
+            logo.setStyleSheet("background:rgba(240,194,75,40);border:1.5px solid #F0C24B;border-radius:20px;"
+                               "color:#F0C24B;font-size:19px;font-weight:700;")
+        tl = QVBoxLayout()
+        tl.setSpacing(0)
+        nm = QLabel(T.APP_NAME)
+        nm.setStyleSheet("color:#DCEBF2;font-size:17px;font-weight:700;letter-spacing:1px;")
+        sb = QLabel("实时遥测驾驶舱")
+        sb.setWordWrap(True)
+        sb.setToolTip(T.APP_SUB)
+        sb.setStyleSheet("color:#7C99A8;font-size:11px;")
+        tl.addWidget(nm)
+        tl.addWidget(sb)
+        hl.addWidget(logo)
+        hl.addLayout(tl)
+        hl.addStretch(1)
+        lay.addWidget(head)
+        self.buttons = {}
+        for key, label in NAV_ITEMS:
+            b = NavButton(label)
+            self.buttons[key] = b
+            lay.addWidget(b)
+        lay.addStretch(1)
+        self.link = QLabel("")
+        self.link.setStyleSheet("color:#4D6B7A;font-size:11px;padding:0 16px;")
+        self.link.setWordWrap(True)
+        lay.addWidget(self.link)
+        ver = QLabel(f"v{T.VERSION} · 非官方社区工具")
+        ver.setWordWrap(True)
+        ver.setStyleSheet("color:#3D5A69;font-size:10.5px;padding:0 16px;")
+        lay.addWidget(ver)
+
+    def paintEvent(self, e):
+        p = QPainter(self)
+        p.fillRect(self.rect(), T.BG0_D)
+        p.setPen(QPen(LINE, 1))
+        p.drawLine(self.width() - 1, 0, self.width() - 1, self.height())
+        p.end()
+
+
+class TopBar(QWidget):
+    """顶栏：页面标题 + 连接状态 + 帧率 + 玩家/载具。"""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setFixedHeight(58)
+        self._title = "飞行仪表盘"
+        self._conn = False
+        self._err = ""
+        self._fps = 0.0
+        self._frame = None
+
+    def set_page(self, title: str):
+        self._title = title
+        self.update()
+
+    def set_status(self, connected: bool, err: str):
+        self._conn, self._err = connected, err
+        self.update()
+
+    def set_frame(self, d, fps: float):
+        self._frame, self._fps = d, fps
+        # 名称栏空间不足时会被省略；完整玩家名始终可在悬停提示里看到。
+        try:
+            self.setToolTip((((d or {}).get("actor") or {}).get("state") or {}).get("player_name") or "")
+        except Exception:
+            pass
+        self.update()
+
+    def paintEvent(self, e):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing, True)
+        w = self.width()
+        p.fillRect(self.rect(), T.BG0_D)
+        p.setPen(QPen(LINE, 1))
+        p.drawLine(0, self.height() - 1, w, self.height() - 1)
+        # 标题
+        draw_title = T.draw_text
+        draw_title(p, QRectF(24, 0, 300, self.height()), self._title, font(18.5, 700), TEXT)
+        left_limit = 24.0 + T.text_w(font(18.5, 700), self._title) + 24.0
+
+        # ---- 右侧信息：从右向左按实测宽度排版 ----
+        a = (self._frame or {}).get("actor") or {}
+        ast = a.get("state") or {}
+        pname = ast.get("player_name") or ""
+        uec = ast.get("uec")
+        f_status = font(12.5, 500)
+        money = f"{T.fmt_int(uec)} aUEC" if uec is not None else ""
+        fps_text = f"{self._fps:.0f} 帧/秒" if self._fps > 0 else ""
+        conn_text = "遥测已连接" if self._conn else ("等待遥测服务" if not self._err else "未连接")
+        conn_col = T.GREEN if self._conn else (T.ORANGE if self._err else T.CYAN_B)
+        conn_w = 18.0 + T.text_w(f_status, conn_text)
+        fps_w = T.text_w(f_status, fps_text) if fps_text else 0.0
+        status_w = conn_w + (24.0 + fps_w if fps_text else 0.0)
+
+        # 玩家名与 aUEC 是两个独立右对齐栏：中间固定留 16px + 竖线 + 16px。
+        # 金额栏预留在最右侧（按 999,999,999,999 aUEC 约 130px 固定槽位右对齐），
+        # 因此等待遥测服务/帧率/玩家名整体左移让出余量；超过槽位仍按实测字宽向左扩展，
+        # 永不截断或省略金额。空间不足时先收起帧率，再省略超长玩家名，最后才缩字号。
+        f_n, f_m = font(13.5, 600), font(13.5, 700, digit=True)
+        mw = T.text_w(f_m, money) if money else 0.0
+        reserve_text = "999,999,999,999 aUEC"
+        reserve_w = T.text_w(f_m, reserve_text)
+        slot_w = max(mw, reserve_w) if money else 0.0
+        nw = T.text_w(f_n, pname) if pname else 0.0
+        div_w = 32.0 if (pname and money) else 0.0
+
+        def _name_room(s_width):
+            room = w - 20.0 - s_width - div_w - left_limit - status_w
+            if fps_text:
+                room -= 28.0
+            return room
+
+        show_fps = bool(fps_text)
+        if pname and _name_room(slot_w) < min(nw, 72.0) and show_fps:
+            show_fps = False
+            status_w = conn_w
+        # 极端情况下（超长金额 + 最小窗口）缩小金额字号，始终保证完整显示和玩家名空间。
+        if money:
+            sz = 13.5
+            while pname and _name_room(slot_w) < 60.0 and sz > 10.5:
+                sz -= 0.5
+                f_m = font(sz, 700, digit=True)
+                mw = T.text_w(f_m, money)
+                slot_w = max(mw, T.text_w(f_m, reserve_text))
+            mw = max(mw, 0.0)
+
+        cur = w - 20.0
+        if money:
+            # 金额在预留槽内右对齐；槽位多出的宽度就是给未来大额 aUEC 的余量。
+            draw_title(p, QRectF(cur - mw, 0, mw + 2, self.height()), money, f_m, GOLD,
+                       elide=False)
+            cur -= slot_w
+        if pname and money:
+            cur -= 16.0
+            p.setPen(QPen(T.alpha(LINE_HI, 210), 1.0))
+            p.drawLine(QPointF(cur, self.height() / 2 - 10), QPointF(cur, self.height() / 2 + 10))
+            cur -= 16.0
+        if pname:
+            room = cur - left_limit - status_w - (28.0 if show_fps else 0.0)
+            text = pname
+            tw = nw
+            if tw > max(24.0, room):
+                text = QFontMetricsF(f_n).elidedText(pname, Qt.ElideRight, int(max(24.0, room)))
+                tw = T.text_w(f_n, text)
+            draw_title(p, QRectF(cur - tw, 0, tw + 2, self.height()), text, f_n, TEXT, elide=False)
+            cur -= tw
+        if show_fps:
+            cur -= 28.0
+            draw_title(p, QRectF(cur - fps_w, 0, fps_w, self.height()), fps_text, f_status, MUTED,
+                       elide=False)
+            cur -= fps_w
+        cur -= 24.0
+        conn_left = cur - conn_w
+        p.setPen(Qt.NoPen)
+        p.setBrush(conn_col)
+        p.drawEllipse(QRectF(conn_left, self.height() / 2 - 4.5, 9, 9))
+        draw_title(p, QRectF(conn_left + 18.0, 0, conn_w - 18.0 + 2, self.height()), conn_text,
+                   f_status, conn_col, elide=False)
+        p.end()
+
+
+# ---------------------------------------------------------------------------
+# 主事件中继
+# ---------------------------------------------------------------------------
+class FrameRelay(QObject):
+    frame = Signal(object)
+    status = Signal(object)
+    actions = Signal(object)
+    action_result = Signal(object)
+
+
+class Cockpit(QWidget):
+    """驾驶舱主界面（左侧导航 + 顶栏 + 页面栈）。"""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        root = QHBoxLayout(self)
+        root.setContentsMargins(0, 0, 0, 0)
+        root.setSpacing(0)
+        self.sidebar = Sidebar()
+        root.addWidget(self.sidebar)
+
+        right = QVBoxLayout()
+        right.setContentsMargins(0, 0, 0, 0)
+        right.setSpacing(0)
+        self.topbar = TopBar()
+        right.addWidget(self.topbar)
+        self.stack = QStackedWidget()
+        self.stack.setObjectName("starhelmStack")
+        self.stack.setStyleSheet("#starhelmStack{background:#07131D;}")
+        right.addWidget(self.stack, 1)
+        root.addLayout(right, 1)
+
+        self.holo = HoloLoader(_BASE)
+        self.pages = {}
+        self.pages["ship"] = ShipPage()
+        self.pages["systems"] = SystemsPage()
+        self.pages["character"] = CharacterPage()
+        self.pages["starmap"] = StarmapPage()
+        self.pages["scan"] = ScanPage()
+        self.pages["emotes"] = EmotesPage(core.EMOTE_ACTIONS, core.EMOTE_ZH)
+        self.pages["voice"] = VoicePage()
+        self.pages["settings"] = SettingsPage(T.VERSION)
+        for k, w in self.pages.items():
+            self.stack.addWidget(w)
+        for k, b in self.sidebar.buttons.items():
+            b.clicked.connect(lambda _=False, kk=k: self.show_page(kk))
+        self._current = None
+        self.show_page("systems")   # 连上遥测后的第一页＝系统
+        self._last_frame = None
+        self._last_fps = 0.0
+        self._last_status = {}
+        self._last_seq = None
+
+    def show_page(self, key: str):
+        if key not in self.pages:
+            return
+        for k, b in self.sidebar.buttons.items():
+            b.setChecked(k == key)
+        self.stack.setCurrentWidget(self.pages[key])
+        self.topbar.set_page(dict(NAV_ITEMS).get(key, ""))
+        self._current = key
+
+    def apply_frame(self, d: dict, fps: float, last_age: float = 0.0):
+        self._last_frame = d
+        self._last_fps = fps
+        self._last_seq = (d.get("header") or {}).get("seq")
+        self._last_age = last_age
+        v = d.get("vehicle") or {}
+        a = d.get("actor") or {}
+        if v:
+            self.pages["ship"].arcs.set_ship(self.holo.get(v.get("class_name") or ""))
+        else:
+            self.pages["ship"].arcs.set_ship(None)
+        self.pages["ship"].update_frame(d)
+        self.pages["character"].update_frame(d)
+        self.pages["starmap"].update_frame(d)
+        self.pages["scan"].update_frame(d)
+        self.pages["systems"].update_frame(d, self._last_status, fps, self._last_seq, last_age)
+        self.topbar.set_frame(d, fps)
+
+    def apply_status(self, st: dict, fps: float):
+        self._last_status = st
+        self.topbar.set_status(bool(st.get("connected")), st.get("error") or "")
+        d = self._last_frame or {}
+        self.pages["systems"].update_frame(d, st, fps, self._last_seq,
+                                           getattr(self, "_last_age", None))
+
+
+# ---------------------------------------------------------------------------
+# 主窗口
+# ---------------------------------------------------------------------------
+class MainWindow(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.cfg = load_config()
+        _lang = self.cfg.get("language") or i18n.system_default_language()
+        i18n.set_language(_lang if _lang in i18n.LANGUAGES else "zh")
+        self.setWindowTitle(f"{T.APP_NAME} · {T.APP_SUB}")
+        self.setWindowIcon(QIcon(str(_BASE / "assets" / "app_icon.png")))
+        self.setMinimumSize(1180, 720)
+        self.resize(1440, 900)
+        self.setStyleSheet("QMainWindow{background:#07131D;}")
+
+        self._alerts = alert_engine.AlertEngine(self.cfg.get("voice_texts") or {})
+        self._apply_prefs()
+        self._prev_conn = False
+        self._conn_lost_alerts = 0
+        self.telemetry = core.TelemetryCore(host="127.0.0.1", port=2942)
+        self._frame_times = []
+        self._last_frame = None
+        self._last_frame_ts = 0.0
+        self._last_status = {"connected": False, "error": "", "passphrase_source": ""}
+        self._has_data = False
+        self._data_live = False
+        self._scene_vehicle = None
+        self._qt_active = False
+        self._qt_return_page = None
+
+        # 页面栈：0 = 待机窗口（原有窗口），1 = 驾驶舱
+        self.root = QWidget()
+        self.root.setObjectName("starhelmRoot")
+        self.root.setStyleSheet("#starhelmRoot{background:#07131D;}")
+        rl = QVBoxLayout(self.root)
+        rl.setContentsMargins(0, 0, 0, 0)
+        rl.setSpacing(0)
+        self.stack = QStackedWidget()
+        self.standby = StandbyContent()
+        self.standby.reconnect.connect(self.force_reconnect)
+        self.cockpit = Cockpit()
+        self.stack.addWidget(self.standby)
+        self.stack.addWidget(self.cockpit)
+        rl.addWidget(self.stack)
+        self.setCentralWidget(self.root)
+        self.stack.setCurrentIndex(0)
+        self.setMinimumSize(560, 360)
+        self.setMaximumSize(560, 360)
+        self.setWindowTitle(f"{T.APP_NAME} · 等待遥测数据")
+
+        self.cockpit.pages["settings"].load(self.cfg)
+        self.cockpit.pages["settings"].reconnect.connect(self._on_reconnect)
+        self.cockpit.pages["settings"].appearance.connect(self._on_appearance_changed)
+        self.cockpit.pages["settings"].language.connect(self._on_language_changed)
+        self.cockpit.pages["voice"].load(self.cfg)
+        self.cockpit.pages["voice"].changed.connect(self._on_voice_changed)
+        self.cockpit.pages["emotes"].emote.connect(self._on_emote)
+        self._apply_prefs()
+        # 构造时直接传入文字的 QLabel/QPushButton/QCheckBox 不走 setText 钩子，这里补一次源文案登记与翻译。
+        i18n.apply_tree(self)
+
+        self._tick_timer = QTimer(self)
+        self._tick_timer.setInterval(250)
+        self._tick_timer.timeout.connect(self._on_tick)
+        self._tick_timer.start()
+
+        self._start_telemetry()
+
+        # 托盘
+        self._tray = QSystemTrayIcon(QIcon(str(_BASE / "assets" / "app_icon.png")), self)
+        self._tray.setToolTip(T.APP_NAME)
+        menu = QMenu()
+        self._tray_open_action = menu.addAction(i18n.tr("打开主窗口"), self._bring_front)
+        self._tray_quit_action = menu.addAction(i18n.tr("退出"), self.close)
+        self._tray.setContextMenu(menu)
+        self._tray.activated.connect(lambda r: self._bring_front() if r == QSystemTrayIcon.Trigger else None)
+        self._tray.show()
+
+    # -- 遥测线程 -----------------------------------------------------------
+    def _start_telemetry(self):
+        cfg = self.cfg or {}
+        self.telemetry.reconfigure(host=cfg.get("host") or "127.0.0.1",
+                                   port=int(cfg.get("port") or 2942),
+                                   passphrase=cfg.get("passphrase") or "",
+                                   attributes_path=cfg.get("attributes_path") or "")
+        self.relay = FrameRelay()
+        self.telemetry.on_frame = lambda d: self.relay.frame.emit(d)
+        self.telemetry.on_status = lambda s: self.relay.status.emit(s)
+        self.relay.frame.connect(self._on_frame)
+        self.relay.status.connect(self._on_status)
+        self.relay.actions.connect(self._on_actions)
+        self.relay.action_result.connect(self._on_emote_result)
+        self.telemetry.on_actions = lambda acts: self.relay.actions.emit(list(acts))
+        self.telemetry.start()
+
+    def force_reconnect(self):
+        self._has_data = False
+        self._data_live = False
+        self._last_frame = None
+        self._frame_times = []
+        self.cockpit.pages["ship"].update_frame(None)
+        self.cockpit.pages["character"].update_frame(None)
+        self.cockpit.pages["starmap"].update_frame(None)
+        self.cockpit.pages["scan"].update_frame(None)
+        self._show_standby()
+        if not self.telemetry.is_alive():
+            self.telemetry.start()
+
+    def _apply_prefs(self):
+        """按配置应用主题/强调色/语音，并刷新硬编码 QSS 的外壳与导航。"""
+        T.apply_theme(self.cfg.get("theme") or "深青", self.cfg.get("accent") or None)
+        self._apply_voice_prefs()
+        bg = T.BG0.name()
+        self.setStyleSheet(f"QMainWindow{{background:{bg};}}")
+        if hasattr(self, "root"):
+            self.root.setStyleSheet(f"#starhelmRoot{{background:{bg};}}")
+        if hasattr(self, "cockpit"):
+            self.cockpit.stack.setStyleSheet(f"#starhelmStack{{background:{bg};}}")
+            for b in self.cockpit.sidebar.buttons.values():
+                b.setStyleSheet(
+                    f"QPushButton{{border:none;border-left:3px solid transparent;"
+                    f"background:transparent;color:{T.DIM.name()};text-align:left;padding-left:22px;}}"
+                    f"QPushButton:hover{{color:{T.TEXT.name()};"
+                    f"background:rgba({T.CYAN.red()},{T.CYAN.green()},{T.CYAN.blue()},22);}}"
+                    f"QPushButton:checked{{color:{T.CYAN_B.name()};"
+                    f"border-left:3px solid {T.CYAN_B.name()};"
+                    f"background:rgba({T.CYAN.red()},{T.CYAN.green()},{T.CYAN.blue()},40);}}")
+
+    def _apply_voice_prefs(self):
+        self.cfg.setdefault("voice", True)
+        voice.set_enabled(bool(self.cfg.get("voice", True)))
+        voice.configure({
+            "backend": self.cfg.get("voice_backend") or "sapi",
+            "voice": self.cfg.get("voice_name") or "",
+            "rate": self.cfg.get("voice_rate", 1),
+            "volume": self.cfg.get("voice_volume", 100),
+            "command": self.cfg.get("voice_command") or "",
+        })
+        self._alerts.set_texts(self.cfg.get("voice_texts") or {})
+
+    def _on_voice_changed(self, cfg: dict):
+        self.cfg.update(cfg or {})
+        save_config(self.cfg)
+        voice.reset_debounce()
+        self._apply_voice_prefs()
+
+    def _on_appearance_changed(self, theme_name: str, accent: str):
+        self.cfg["theme"] = theme_name or "深青"
+        self.cfg["accent"] = accent or ""
+        save_config(self.cfg)
+        self._apply_prefs()
+
+    def _on_language_changed(self, lang: str):
+        self._apply_language(lang)
+
+    def _apply_language(self, lang: str, save: bool = True):
+        """切换界面语言（离线），立即重译已存在的窗口并保存配置。"""
+        if lang not in i18n.LANGUAGES:
+            lang = "zh"
+        if save:
+            self.cfg["language"] = lang
+            save_config(self.cfg)
+        if lang == i18n.get_language():
+            return
+        i18n.set_language(lang)
+        i18n.retranslate_all()
+        try:
+            # SAPI 常驻进程按启动时的语言选择了自动发音人；切语言后让下一句重新选择。
+            voice.reset_voice_choice()
+        except Exception:
+            pass
+        try:
+            self.cockpit.pages["voice"].retranslate_defaults()
+        except Exception:
+            pass
+        try:
+            self._tray_open_action.setText(i18n.tr("打开主窗口"))
+            self._tray_quit_action.setText(i18n.tr("退出"))
+            self._tray.setToolTip(i18n.tr(T.APP_NAME))
+        except Exception:
+            pass
+        self._refresh_window_title()
+        if getattr(self, "_last_frame", None) is not None:
+            try:
+                # 动态数据里的船名/武器名按当前语言重新取一次，不必等下一帧或重启。
+                self.cockpit.apply_frame(self._last_frame, self._fps(), 0.0)
+            except Exception:
+                pass
+        self.update()
+
+    def _refresh_window_title(self):
+        if self.stack.currentIndex() == 0:
+            self.setWindowTitle(f"{T.APP_NAME} · 等待遥测数据")
+        else:
+            self.setWindowTitle(f"{T.APP_NAME} · {T.APP_SUB}")
+
+    def _on_reconnect(self, cfg: dict):
+        self.cfg.update(cfg or {})
+        save_config(self.cfg)
+        new_lang = (cfg or {}).get("language")
+        if new_lang and new_lang != i18n.get_language():
+            self._apply_language(new_lang, save=False)
+        self._apply_prefs()
+        self._data_live = False
+        self._has_data = False
+        self._last_frame = None
+        self._frame_times = []
+        self._scene_vehicle = None
+        self._qt_active = False
+        self._qt_return_page = None
+        for key in ("ship", "character", "starmap", "scan"):
+            self.cockpit.pages[key].update_frame(None)
+        self._show_standby()
+        self.telemetry.reconfigure(host=self.cfg.get("host") or "127.0.0.1",
+                                   port=int(self.cfg.get("port") or 2942),
+                                   passphrase=self.cfg.get("passphrase") or "",
+                                   attributes_path=self.cfg.get("attributes_path") or "")
+        self.telemetry.restart()
+
+    def _on_actions(self, acts: list):
+        self.cockpit.pages["emotes"].set_actions(acts)
+
+    # -- 遥测回调（主线程）--------------------------------------------------
+    def _on_frame(self, d: dict):
+        now = time.time()
+        self._frame_times.append(now)
+        self._frame_times = [t for t in self._frame_times if now - t <= 1.0]
+        fps = float(len(self._frame_times))
+        prev = self._last_frame
+        self._last_frame, self._last_frame_ts = d, now
+        self._voice_alerts(prev, d)
+        has_data = bool(d.get("vehicle") or d.get("actor"))
+        has_vehicle = bool(d.get("vehicle"))
+        if has_data:
+            self._has_data = True
+            if not self._data_live:
+                self._data_live = True
+                self._scene_vehicle = has_vehicle
+                self._show_cockpit(d)
+            else:
+                # 只有在「进入/离开载具」的边沿自动切页；其余时间尊重用户手动选择。
+                if self._scene_vehicle is not None and has_vehicle != self._scene_vehicle:
+                    # 上/下船始终自动切飞行/人物；若此时量子状态机仍在工作，
+                    # 随后的 _sync_quantum_page 会依据最新帧把状态收尾。
+                    self.cockpit.show_page("ship" if has_vehicle else "character")
+                self._scene_vehicle = has_vehicle
+            self._sync_quantum_page(d)
+        elif self._data_live:
+            # 帧仍在但载具与角色数据均消失（如退回主菜单）→ 立即回待机，避免显示过期内容
+            self._data_live = False
+            self._show_standby()
+        self.cockpit.apply_frame(d, fps, 0.0)
+
+    def _voice_alerts(self, prev: dict | None, d: dict):
+        """真实遥测告警状态机：误报过滤 + 可自定义文案。关闭语音也更新状态，避免开启时突发播报。"""
+        try:
+            for key, text, cooldown in self._alerts.update(d):
+                voice.speak(text, key, cooldown=cooldown)
+        except Exception as ex:  # noqa: BLE001
+            log.get_logger().error("语音告警处理失败: %s", ex)
+
+    def _sync_quantum_page(self, d: dict):
+        """量子跃迁状态机：进入「跃迁中」时自动切一次星图；此后不再强制锁定页面。
+
+        玩家跃迁期间可以自由点开其他页面（例如飞行/人物/扫描）。只有进入跃迁的那个边沿
+        会自动跳到星图；如果结束时玩家仍停在星图，则回到进入前的页面，否则尊重玩家选择。
+        """
+        v = d.get("vehicle") or {}
+        qt = v.get("quantum_travel") or {}
+        code = qt.get("state_code")
+        if code is None:
+            code = {"关闭": 1, "待机": 2, "校准中": 3, "跃迁中": 4, "冷却中": 5}.get(qt.get("state"), 0)
+        active = bool(v) and code == 4
+        if active:
+            if not self._qt_active:
+                cur = self.cockpit._current
+                self._qt_return_page = cur if cur in self.cockpit.pages else ("ship" if v else "character")
+                self._qt_active = True
+                # 只在进入跃迁的瞬间自动显示星图；之后玩家切换页面不再拉回/锁定。
+                if cur != "starmap":
+                    self.cockpit.show_page("starmap")
+        elif self._qt_active:
+            self._qt_active = False
+            if self.cockpit._current == "starmap":
+                ret = self._qt_return_page
+                if not v:
+                    ret = "character"
+                if ret not in self.cockpit.pages:
+                    ret = "ship" if v else "character"
+                self.cockpit.show_page(ret)
+            self._qt_return_page = None
+
+    def _on_status(self, st: dict):
+        self._last_status = dict(st)
+        conn = bool(st.get("connected"))
+        if self._prev_conn and not conn and self._conn_lost_alerts < MAX_CONN_LOST_ALERTS:
+            # 玩家通常先开遥测再启动游戏，启动期间会反复连接/断开；每次启动最多提示两次。
+            if voice.is_enabled():
+                self._conn_lost_alerts += 1
+                voice.speak(self._alerts.text("connection_lost"), "conn_lost", cooldown=3.0)
+        self._prev_conn = conn
+        self.cockpit.apply_status(self._last_status, self._fps())
+        if self.stack.currentIndex() == 0:
+            self.standby.set_status(self._last_status, "starting")
+
+    def _fps(self) -> float:
+        now = time.time()
+        return float(sum(1 for t in self._frame_times if now - t <= 1.0))
+
+    # -- 切换 ---------------------------------------------------------------
+    def _show_standby(self):
+        self._scene_vehicle = None
+        self._qt_active = False
+        self._qt_return_page = None
+        self.stack.setCurrentIndex(0)
+        self.setWindowTitle(f"{T.APP_NAME} · 等待遥测数据")
+        self.setMinimumSize(560, 360)
+        self.setMaximumSize(560, 360)
+        self.resize(560, 360)
+        st = dict(self._last_status)
+        if st.get("connected"):
+            st["error"] = ""
+        self.standby.set_status(st, "starting")
+
+    def _show_cockpit(self, d: dict):
+        self.cockpit.apply_frame(d, self._fps(), 0.0)
+        # 用户要求：连接到遥测后第一页固定显示「系统」。
+        self.cockpit.show_page("systems")
+        self.stack.setCurrentIndex(1)
+        self.setMinimumSize(1180, 720)
+        self.setMaximumSize(16777215, 16777215)
+        self.resize(1440, 900)
+        self.setWindowTitle(f"{T.APP_NAME} · {T.APP_SUB}")
+        self.raise_()
+        self.activateWindow()
+
+    def _on_tick(self):
+        # 数据流中断超时 → 回到待机窗口（保持原有窗口，不显示过期数据）
+        if self._data_live and (time.time() - self._last_frame_ts) > NO_DATA_TIMEOUT:
+            self._data_live = False
+            self._show_standby()
+        fps = self._fps()
+        if self._last_frame is not None and self._data_live:
+            age = time.time() - self._last_frame_ts
+            self.cockpit.apply_frame(self._last_frame, fps, age)
+        elif self.stack.currentIndex() == 0:
+            self.standby.set_status(self._last_status, "starting")
+
+    # -- 表情 ---------------------------------------------------------------
+    def _on_emote(self, name: str):
+        import threading
+
+        def work():
+            try:
+                r = self.telemetry.trigger(name, 0)
+            except Exception as ex:  # noqa: BLE001
+                r = {"ok": False, "status": "ERROR", "message": str(ex)}
+            rec = core.emote_receipt(name, r.get("ok"), r.get("status", ""), r.get("message", ""))
+            self.relay.action_result.emit({"name": name, "text": rec["text"], "ok": rec["ok"]})
+
+        threading.Thread(target=work, daemon=True).start()
+
+    def _on_emote_result(self, res: dict):
+        self.cockpit.pages["emotes"].show_result(res.get("name", ""), res.get("text", ""),
+                                                 bool(res.get("ok")))
+
+    def _bring_front(self):
+        self.showNormal()
+        self.raise_()
+        self.activateWindow()
+
+    def closeEvent(self, e):
+        try:
+            self.telemetry.stop()
+            self._tray.hide()
+        except Exception:
+            pass
+        try:
+            voice.shutdown()
+        except Exception:
+            pass
+        super().closeEvent(e)
+
+
+def _ocr_selftest(argv):
+    """隐藏自检：app.exe --ocr-test 图片 --ocr-out 结果.json [--ocr-roi x0,y0,x1,y1]。"""
+    def _arg(name):
+        if name in argv:
+            i = argv.index(name)
+            if i + 1 < len(argv):
+                return argv[i + 1]
+        return None
+    image = _arg("--ocr-test")
+    out = _arg("--ocr-out")
+    roi = None
+    roi_s = _arg("--ocr-roi")
+    if roi_s:
+        try:
+            parts = [int(float(x)) for x in roi_s.split(",")]
+            if len(parts) == 4:
+                roi = tuple(parts)
+        except Exception:
+            roi = None
+    import scan_reader
+    try:
+        res = scan_reader.run_ocr(image, roi_px=roi, variants=True) if image else {
+            "ok": False, "error": "缺少 --ocr-test 图片路径"}
+    except Exception as ex:  # noqa: BLE001
+        res = {"ok": False, "error": f"selftest 异常：{type(ex).__name__}: {ex}"}
+    parsed = res.get("parsed") or {}
+    summary = {
+        "ok": bool(res.get("ok")), "engine": res.get("engine"), "error": res.get("error"),
+        "mass": parsed.get("mass"), "resistance_pct": parsed.get("resistance_pct"),
+        "instability": parsed.get("instability"), "composition_scu": parsed.get("composition_scu"),
+        "composition": parsed.get("composition"), "uncertain": parsed.get("uncertain"),
+        "raw_text": res.get("raw_text"), "elapsed_ms": res.get("elapsed_ms"),
+        "worker": str(scan_reader.find_worker() or ""),
+    }
+    if out:
+        try:
+            with open(out, "w", encoding="utf-8") as fh:
+                json.dump(summary, fh, ensure_ascii=False, indent=1)
+        except Exception:
+            pass
+    return 0 if summary["ok"] else 1
+
+
+def main():
+    if "--ocr-test" in sys.argv:
+        raise SystemExit(_ocr_selftest(sys.argv))
+    log.init(T.VERSION)
+    QApplication.setHighDpiScaleFactorRoundingPolicy(Qt.HighDpiScaleFactorRoundingPolicy.PassThrough)
+    app = QApplication(sys.argv)
+    app.setApplicationName(T.APP_NAME)
+    app.setStyle("Fusion")
+    w = MainWindow()
+    if "--minimized" not in sys.argv:
+        w.show()
+    sys.exit(app.exec())
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,486 @@
+{
+ "nyx": {
+  "name": "尼克斯",
+  "bodies": [
+   {
+    "name": "Delamar",
+    "kind": "other",
+    "r": 15.0,
+    "x": 14.99,
+    "y": 0.39
+   },
+   {
+    "name": "派罗星门",
+    "kind": "gateway",
+    "r": 24.0,
+    "x": -7.62,
+    "y": -22.76
+   },
+   {
+    "name": "斯坦顿星门",
+    "kind": "gateway",
+    "r": 27.0,
+    "x": 26.36,
+    "y": 5.84
+   },
+   {
+    "name": "People's Service Station Alpha",
+    "kind": "other",
+    "r": 48.0,
+    "x": 41.14,
+    "y": -24.72
+   },
+   {
+    "name": "People's Service Station Delta",
+    "kind": "other",
+    "r": 48.0,
+    "x": 39.56,
+    "y": 27.19
+   },
+   {
+    "name": "People's Service Station Lambda",
+    "kind": "other",
+    "r": 48.0,
+    "x": -44.5,
+    "y": 17.98
+   },
+   {
+    "name": "People's Service Station Theta",
+    "kind": "other",
+    "r": 48.0,
+    "x": -7.92,
+    "y": 47.34
+   }
+  ]
+ },
+ "pyro": {
+  "name": "派罗",
+  "bodies": [
+   {
+    "name": "派罗 I",
+    "kind": "planet",
+    "r": 8.0,
+    "x": 8.0,
+    "y": 0.21
+   },
+   {
+    "name": "莫诺克斯",
+    "kind": "planet",
+    "r": 11.0,
+    "x": -2.85,
+    "y": -10.63
+   },
+   {
+    "name": "布卢姆",
+    "kind": "planet",
+    "r": 18.0,
+    "x": 12.95,
+    "y": 12.5
+   },
+   {
+    "name": "派罗 IV",
+    "kind": "planet",
+    "r": 43.0,
+    "x": 17.15,
+    "y": -39.43
+   },
+   {
+    "name": "派罗 V",
+    "kind": "planet",
+    "r": 43.0,
+    "x": 17.49,
+    "y": -39.28
+   },
+   {
+    "name": "终点站",
+    "kind": "planet",
+    "r": 68.0,
+    "x": 29.81,
+    "y": 61.12
+   },
+   {
+    "name": "PYR3-L2",
+    "kind": "lagrange",
+    "r": 20.0,
+    "x": 14.39,
+    "y": 13.89
+   },
+   {
+    "name": "PYR3-L4",
+    "kind": "lagrange",
+    "r": 18.0,
+    "x": 17.26,
+    "y": -5.11
+   },
+   {
+    "name": "PYR3-L5",
+    "kind": "lagrange",
+    "r": 18.0,
+    "x": -16.25,
+    "y": 7.75
+   },
+   {
+    "name": "PYR5-L1",
+    "kind": "lagrange",
+    "r": 39.0,
+    "x": 15.86,
+    "y": -35.63
+   },
+   {
+    "name": "PYR5-L3",
+    "kind": "lagrange",
+    "r": 43.0,
+    "x": -29.6,
+    "y": 31.19
+   },
+   {
+    "name": "PYR6-L1",
+    "kind": "lagrange",
+    "r": 66.0,
+    "x": 29.96,
+    "y": 58.81
+   },
+   {
+    "name": "PYR6-L3",
+    "kind": "lagrange",
+    "r": 68.0,
+    "x": -35.53,
+    "y": -57.98
+   },
+   {
+    "name": "PYR6-L2",
+    "kind": "lagrange",
+    "r": 71.0,
+    "x": 31.12,
+    "y": 63.81
+   },
+   {
+    "name": "PYR2-L1",
+    "kind": "lagrange",
+    "r": 10.0,
+    "x": -3.09,
+    "y": -9.51
+   },
+   {
+    "name": "PYR2-L2",
+    "kind": "lagrange",
+    "r": 12.0,
+    "x": -3.41,
+    "y": -11.51
+   },
+   {
+    "name": "PYR2-L3",
+    "kind": "lagrange",
+    "r": 11.0,
+    "x": -0.67,
+    "y": 10.98
+   },
+   {
+    "name": "PYR2-L5",
+    "kind": "lagrange",
+    "r": 11.0,
+    "x": 8.84,
+    "y": -6.54
+   },
+   {
+    "name": "PYR1-L1",
+    "kind": "lagrange",
+    "r": 7.0,
+    "x": 7.0,
+    "y": 0.18
+   },
+   {
+    "name": "PYR1-L2",
+    "kind": "lagrange",
+    "r": 9.0,
+    "x": 8.99,
+    "y": 0.31
+   },
+   {
+    "name": "PYR1-L3",
+    "kind": "lagrange",
+    "r": 9.0,
+    "x": -8.98,
+    "y": -0.63
+   },
+   {
+    "name": "PYR1-L4",
+    "kind": "lagrange",
+    "r": 8.0,
+    "x": 4.0,
+    "y": -6.93
+   },
+   {
+    "name": "PYR1-L5",
+    "kind": "lagrange",
+    "r": 8.0,
+    "x": 3.69,
+    "y": 7.1
+   },
+   {
+    "name": "PYR6-L5",
+    "kind": "lagrange",
+    "r": 68.0,
+    "x": -47.24,
+    "y": 48.92
+   },
+   {
+    "name": "PYR3-L3",
+    "kind": "lagrange",
+    "r": 18.0,
+    "x": -10.58,
+    "y": -14.56
+   },
+   {
+    "name": "PYR5-L2",
+    "kind": "lagrange",
+    "r": 47.0,
+    "x": 18.74,
+    "y": -43.1
+   },
+   {
+    "name": "PYR5-L4",
+    "kind": "lagrange",
+    "r": 43.0,
+    "x": -35.86,
+    "y": -23.73
+   },
+   {
+    "name": "PYR5-L5",
+    "kind": "lagrange",
+    "r": 43.0,
+    "x": 42.47,
+    "y": 6.73
+   },
+   {
+    "name": "PYR6-L4",
+    "kind": "lagrange",
+    "r": 68.0,
+    "x": 67.63,
+    "y": -7.11
+   },
+   {
+    "name": "PYR2-L4",
+    "kind": "lagrange",
+    "r": 11.0,
+    "x": -9.97,
+    "y": -4.65
+   },
+   {
+    "name": "PYR3-L1",
+    "kind": "lagrange",
+    "r": 16.0,
+    "x": 11.61,
+    "y": 11.01
+   },
+   {
+    "name": "尼克斯星门",
+    "kind": "gateway",
+    "r": 50.0,
+    "x": 44.55,
+    "y": -22.7
+   },
+   {
+    "name": "斯坦顿星门",
+    "kind": "gateway",
+    "r": 53.0,
+    "x": -45.43,
+    "y": 27.3
+   }
+  ]
+ },
+ "stanton": {
+  "name": "斯坦顿",
+  "bodies": [
+   {
+    "name": "弧光星",
+    "kind": "planet",
+    "r": 29.0,
+    "x": 18.64,
+    "y": -22.22
+   },
+   {
+    "name": "十字军",
+    "kind": "planet",
+    "r": 19.0,
+    "x": -18.79,
+    "y": -2.81
+   },
+   {
+    "name": "赫斯顿",
+    "kind": "planet",
+    "r": 13.0,
+    "x": 13.0,
+    "y": -0.0
+   },
+   {
+    "name": "微科星",
+    "kind": "planet",
+    "r": 43.0,
+    "x": 21.82,
+    "y": 37.05
+   },
+   {
+    "name": "弧 L1",
+    "kind": "lagrange",
+    "r": 26.0,
+    "x": 16.71,
+    "y": -19.92
+   },
+   {
+    "name": "弧 L2",
+    "kind": "lagrange",
+    "r": 32.0,
+    "x": 20.78,
+    "y": -24.33
+   },
+   {
+    "name": "弧 L3",
+    "kind": "lagrange",
+    "r": 29.0,
+    "x": -25.11,
+    "y": 14.5
+   },
+   {
+    "name": "弧 L4",
+    "kind": "lagrange",
+    "r": 29.0,
+    "x": 28.56,
+    "y": 5.04
+   },
+   {
+    "name": "弧 L5",
+    "kind": "lagrange",
+    "r": 29.0,
+    "x": -9.68,
+    "y": -27.34
+   },
+   {
+    "name": "十 L1",
+    "kind": "lagrange",
+    "r": 17.0,
+    "x": -16.79,
+    "y": -2.66
+   },
+   {
+    "name": "十 L4",
+    "kind": "lagrange",
+    "r": 19.0,
+    "x": -6.96,
+    "y": -17.68
+   },
+   {
+    "name": "十 L5",
+    "kind": "lagrange",
+    "r": 19.0,
+    "x": -11.96,
+    "y": 14.77
+   },
+   {
+    "name": "赫 L1",
+    "kind": "lagrange",
+    "r": 12.0,
+    "x": 12.0,
+    "y": -0.1
+   },
+   {
+    "name": "赫 L2",
+    "kind": "lagrange",
+    "r": 14.0,
+    "x": 14.0,
+    "y": -0.0
+   },
+   {
+    "name": "赫 L3",
+    "kind": "lagrange",
+    "r": 13.0,
+    "x": -13.0,
+    "y": -0.23
+   },
+   {
+    "name": "赫 L4",
+    "kind": "lagrange",
+    "r": 13.0,
+    "x": 6.5,
+    "y": 11.26
+   },
+   {
+    "name": "赫 L5",
+    "kind": "lagrange",
+    "r": 13.0,
+    "x": 6.6,
+    "y": -11.2
+   },
+   {
+    "name": "微 L1",
+    "kind": "lagrange",
+    "r": 39.0,
+    "x": 19.79,
+    "y": 33.6
+   },
+   {
+    "name": "微 L2",
+    "kind": "lagrange",
+    "r": 48.0,
+    "x": 24.72,
+    "y": 41.14
+   },
+   {
+    "name": "微 L3",
+    "kind": "lagrange",
+    "r": 43.0,
+    "x": -22.15,
+    "y": -36.86
+   },
+   {
+    "name": "微 L4",
+    "kind": "lagrange",
+    "r": 43.0,
+    "x": -20.52,
+    "y": 37.79
+   },
+   {
+    "name": "微 L5",
+    "kind": "lagrange",
+    "r": 43.0,
+    "x": 43.0,
+    "y": -0.38
+   },
+   {
+    "name": "派罗星门",
+    "kind": "gateway",
+    "r": 28.0,
+    "x": 3.17,
+    "y": -27.82
+   },
+   {
+    "name": "泰拉星门",
+    "kind": "gateway",
+    "r": 51.0,
+    "x": 50.77,
+    "y": -4.89
+   },
+   {
+    "name": "十 L2",
+    "kind": "lagrange",
+    "r": 21.0,
+    "x": -20.77,
+    "y": -3.1
+   },
+   {
+    "name": "十 L3",
+    "kind": "lagrange",
+    "r": 19.0,
+    "x": 18.79,
+    "y": 2.81
+   },
+   {
+    "name": "尼克斯星门",
+    "kind": "gateway",
+    "r": 69.0,
+    "x": -64.84,
+    "y": 23.6
+   }
+  ]
+ }
+}

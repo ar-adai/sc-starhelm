@@ -1,0 +1,1528 @@
+{
+ "source": "StarCitizenWiki/scunpacked-data · ships/*.json (Systems.HydrogenFuelTanks / Systems.QuantumFuelTanks Summary.Capacity)",
+ "version": "4.10.3-LIVE.13165946",
+ "commit": "997c6a2e221c",
+ "fetched": "2026-12-26",
+ "note": "Capacities converted from game centi-SCU values by /1000 to SCU; only ships with capacity > 0 are listed. Missing = not collected, never guessed.",
+ "counts": {
+  "ships": 317,
+  "hydrogen": 296,
+  "quantum": 267
+ },
+ "ships": {
+  "aegs_eclipse": {
+   "name": "Aegis Eclipse",
+   "hydrogen_capacity": 1.2,
+   "quantum_capacity": 0.9
+  },
+  "aegs_avenger_titan": {
+   "name": "Aegis Avenger Titan",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 0.6
+  },
+  "aegs_avenger_warlock": {
+   "name": "Aegis Avenger Warlock",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 0.6
+  },
+  "aegs_gladius": {
+   "name": "Aegis Gladius",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 0.6
+  },
+  "aegs_avenger_stalker": {
+   "name": "Aegis Avenger Stalker",
+   "hydrogen_capacity": 1.2,
+   "quantum_capacity": 0.6
+  },
+  "aegs_gladius_valiant": {
+   "name": "Aegis Gladius Valiant",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 0.6
+  },
+  "aegs_avenger_titan_renegade": {
+   "name": "Aegis Avenger Titan Renegade",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 0.6
+  },
+  "aegs_gladius_pir": {
+   "name": "Aegis Gladius Pirate",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 0.6
+  },
+  "aegs_eclipse_bis2950": {
+   "name": "Aegis Eclipse",
+   "hydrogen_capacity": 1.2,
+   "quantum_capacity": 0.9
+  },
+  "aegs_gladius_dunlevy": {
+   "name": "Aegis Gladius Dunlevy",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 0.6
+  },
+  "aegs_hammerhead_gs": {
+   "name": "Aegis Hammerhead",
+   "hydrogen_capacity": 37.0,
+   "quantum_capacity": 19.0
+  },
+  "aegs_idris_m": {
+   "name": "Aegis Idris-M",
+   "hydrogen_capacity": 59.8,
+   "quantum_capacity": 31.5
+  },
+  "aegs_reclaimer": {
+   "name": "Aegis Reclaimer",
+   "hydrogen_capacity": 57.6,
+   "quantum_capacity": 21.8
+  },
+  "aegs_javelin": {
+   "name": "Aegis Javelin",
+   "hydrogen_capacity": 20000.0,
+   "quantum_capacity": 62.5
+  },
+  "aegs_idris_p_fw_25": {
+   "name": "Aegis Idris-P",
+   "hydrogen_capacity": 59.8,
+   "quantum_capacity": 31.5
+  },
+  "aegs_idris_p_collector_military": {
+   "name": "Aegis Idris-P Wikelo War Special",
+   "hydrogen_capacity": 59.8,
+   "quantum_capacity": 31.5
+  },
+  "aegs_idris_p": {
+   "name": "Aegis Idris-P",
+   "hydrogen_capacity": 59.8,
+   "quantum_capacity": 31.5
+  },
+  "aegs_reclaimer_showdown": {
+   "name": "Aegis Reclaimer 2949 Best In Show Edition",
+   "hydrogen_capacity": 57.6,
+   "quantum_capacity": 21.8
+  },
+  "aegs_reclaimer_teach": {
+   "name": "Aegis Reclaimer Teach's Special",
+   "hydrogen_capacity": 57.6,
+   "quantum_capacity": 21.8
+  },
+  "aegs_redeemer": {
+   "name": "Aegis Redeemer",
+   "hydrogen_capacity": 15.6,
+   "quantum_capacity": 6.3
+  },
+  "aegs_idris_p_tsg": {
+   "name": "Aegis Idris-P",
+   "hydrogen_capacity": 59.8,
+   "quantum_capacity": 31.5
+  },
+  "aegs_retaliator": {
+   "name": "Aegis Retaliator",
+   "hydrogen_capacity": 17.2,
+   "quantum_capacity": 7.0
+  },
+  "aegs_sabre": {
+   "name": "Aegis Sabre",
+   "hydrogen_capacity": 2.6,
+   "quantum_capacity": 0.9
+  },
+  "aegs_sabre_comet": {
+   "name": "Aegis Sabre Comet",
+   "hydrogen_capacity": 2.6,
+   "quantum_capacity": 0.9
+  },
+  "aegs_sabre_peregrine_collector_competition": {
+   "name": "Aegis Sabre Peregrine Wikelo Speedy Special",
+   "hydrogen_capacity": 4.2,
+   "quantum_capacity": 0.9
+  },
+  "aegs_sabre_peregrine": {
+   "name": "Aegis Sabre Peregrine",
+   "hydrogen_capacity": 4.2,
+   "quantum_capacity": 0.9
+  },
+  "aegs_sabre_firebird_collector_milt": {
+   "name": "Aegis Sabre Firebird Wikelo War Special",
+   "hydrogen_capacity": 3.8,
+   "quantum_capacity": 0.9
+  },
+  "aegs_sabre_firebird": {
+   "name": "Aegis Sabre Firebird",
+   "hydrogen_capacity": 3.8,
+   "quantum_capacity": 0.9
+  },
+  "aegs_sabre_raven_ex": {
+   "name": "Aegis Sabre Raven EX",
+   "hydrogen_capacity": 2.6,
+   "quantum_capacity": 0.9
+  },
+  "aegs_tiburon": {
+   "name": "Aegis Tiburon",
+   "hydrogen_capacity": 37.0,
+   "quantum_capacity": 19.0
+  },
+  "aegs_vanguard": {
+   "name": "Aegis Vanguard Warden",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 5.5
+  },
+  "aegs_vanguard_harbinger": {
+   "name": "Aegis Vanguard Harbinger",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 5.5
+  },
+  "aegs_vanguard_hoplite": {
+   "name": "Aegis Vanguard Hoplite",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 5.1
+  },
+  "aegs_vanguard_sentinel": {
+   "name": "Aegis Vanguard Sentinel",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 5.5
+  },
+  "anvl_arrow": {
+   "name": "Anvil Arrow",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 0.6
+  },
+  "aegs_sabre_raven": {
+   "name": "Aegis Sabre Raven",
+   "hydrogen_capacity": 2.6,
+   "quantum_capacity": 0.9
+  },
+  "anvl_ballista_dunestalker": {
+   "name": "Anvil HM6 Ballista Dunestalker"
+  },
+  "anvl_ballista_snowblind": {
+   "name": "Anvil HM6 Ballista Snowblind"
+  },
+  "anvl_ballista": {
+   "name": "Anvil HM6 Ballista"
+  },
+  "anvl_asgard": {
+   "name": "Anvil Asgard",
+   "hydrogen_capacity": 15.6,
+   "quantum_capacity": 7.7
+  },
+  "anvl_asgard_collector_military": {
+   "name": "Anvil Asgard Wikelo War Special",
+   "hydrogen_capacity": 15.6,
+   "quantum_capacity": 7.7
+  },
+  "anvl_c8_pisces": {
+   "name": "Anvil C8 Pisces",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 0.9
+  },
+  "anvl_c8r_pisces": {
+   "name": "Anvil C8R Pisces Rescue",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 0.9
+  },
+  "anvl_c8x_pisces_expedition": {
+   "name": "Anvil C8X Pisces Expedition",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 0.9
+  },
+  "anvl_centurion": {
+   "name": "Anvil HM6 Centurion"
+  },
+  "anvl_carrack_expedition": {
+   "name": "Anvil Carrack Expedition",
+   "hydrogen_capacity": 40.6,
+   "quantum_capacity": 20.9
+  },
+  "anvl_hawk": {
+   "name": "Anvil Hawk",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 0.6
+  },
+  "anvl_carrack_bis2950": {
+   "name": "Anvil Carrack",
+   "hydrogen_capacity": 40.6,
+   "quantum_capacity": 20.9
+  },
+  "anvl_gladiator": {
+   "name": "Anvil Gladiator",
+   "hydrogen_capacity": 3.8,
+   "quantum_capacity": 1.1
+  },
+  "anvl_hornet_f7a_mk1": {
+   "name": "Anvil F7A Hornet Mk I",
+   "hydrogen_capacity": 3.8,
+   "quantum_capacity": 0.9
+  },
+  "anvl_hornet_f7_mk2_collector_mod": {
+   "name": "Anvil F7 Hornet Mk Wikelo",
+   "hydrogen_capacity": 3.8,
+   "quantum_capacity": 0.9
+  },
+  "anvl_hornet_f7a_mk2": {
+   "name": "Anvil F7A Hornet Mk II",
+   "hydrogen_capacity": 3.8,
+   "quantum_capacity": 0.9
+  },
+  "anvl_carrack": {
+   "name": "Anvil Carrack",
+   "hydrogen_capacity": 40.6,
+   "quantum_capacity": 20.9
+  },
+  "anvl_hornet_f7a_mk2_exec_military": {
+   "name": "Hornet F7A Mk II PYAM Exec",
+   "hydrogen_capacity": 3.8,
+   "quantum_capacity": 0.9
+  },
+  "anvl_hornet_f7a_mk2_exec_stealth": {
+   "name": "Hornet F7A Mk II PYAM Exec",
+   "hydrogen_capacity": 3.8,
+   "quantum_capacity": 0.9
+  },
+  "anvl_hornet_f7c_wildfire": {
+   "name": "Anvil F7C Hornet Wildfire Mk I",
+   "hydrogen_capacity": 3.8,
+   "quantum_capacity": 0.9
+  },
+  "anvl_hornet_f7c": {
+   "name": "Anvil F7C Hornet Mk I",
+   "hydrogen_capacity": 3.8,
+   "quantum_capacity": 0.9
+  },
+  "anvl_hornet_f7c_mk2": {
+   "name": "Anvil F7C Hornet Mk II",
+   "hydrogen_capacity": 3.8,
+   "quantum_capacity": 0.9
+  },
+  "anvl_hornet_f7cm_mk2_heartseeker": {
+   "name": "Anvil F7C-M Hornet Heartseeker Mk II",
+   "hydrogen_capacity": 3.8,
+   "quantum_capacity": 0.9
+  },
+  "anvl_hornet_f7cm_heartseeker": {
+   "name": "Anvil F7C-M Hornet Heartseeker Mk I",
+   "hydrogen_capacity": 3.8,
+   "quantum_capacity": 0.9
+  },
+  "anvl_hornet_f7cr": {
+   "name": "Anvil F7C-R Hornet Tracker Mk I",
+   "hydrogen_capacity": 2.6,
+   "quantum_capacity": 0.9
+  },
+  "anvl_hornet_f7cm_mk2": {
+   "name": "Anvil F7C-M Super Hornet Mk II",
+   "hydrogen_capacity": 3.8,
+   "quantum_capacity": 0.9
+  },
+  "anvl_hornet_f7cr_mk2": {
+   "name": "Anvil F7C-R Hornet Tracker Mk II",
+   "hydrogen_capacity": 2.6,
+   "quantum_capacity": 0.9
+  },
+  "anvl_hornet_f7cs_mk2": {
+   "name": "Anvil F7C-S Hornet Ghost Mk II",
+   "hydrogen_capacity": 3.8,
+   "quantum_capacity": 0.9
+  },
+  "anvl_hornet_f7cs": {
+   "name": "Anvil F7C-S Hornet Ghost Mk I",
+   "hydrogen_capacity": 3.8,
+   "quantum_capacity": 0.9
+  },
+  "anvl_hornet_f7cm": {
+   "name": "Anvil F7C-M Super Hornet Mk I",
+   "hydrogen_capacity": 3.8,
+   "quantum_capacity": 0.9
+  },
+  "anvl_hurricane": {
+   "name": "Anvil Hurricane",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 0.9
+  },
+  "anvl_lightning_f8c_collector_stealth": {
+   "name": "Anvil F8C Lightning Wikelo Sneak Special",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 0.9
+  },
+  "anvl_liberator": {
+   "name": "Anvil Liberator",
+   "hydrogen_capacity": 53.2,
+   "quantum_capacity": 17.3
+  },
+  "anvl_lightning_f8c": {
+   "name": "Anvil F8C Lightning",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 0.9
+  },
+  "anvl_lightning_f8": {
+   "name": "Anvil F8A Lightning",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 0.9
+  },
+  "anvl_lightning_f8c_exec": {
+   "name": "Anvil F8C Lightning Executive Edition",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 0.9
+  },
+  "anvl_lightning_f8c_collector_military": {
+   "name": "Anvil F8C Lightning Wikelo War Special",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 0.9
+  },
+  "anvl_lightning_f8c_exec_military": {
+   "name": "F8C Lightning PYAM Exec",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 0.9
+  },
+  "anvl_spartan": {
+   "name": "Anvil HM6 Spartan"
+  },
+  "anvl_lightning_f8c_exec_stealth": {
+   "name": "F8C Lightning PYAM Exec",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 0.9
+  },
+  "anvl_lightning_f8c_plat": {
+   "name": "Anvil F8C Lightning",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 0.9
+  },
+  "anvl_paladin": {
+   "name": "Anvil Paladin",
+   "hydrogen_capacity": 17.1,
+   "quantum_capacity": 7.0
+  },
+  "anvl_terrapin": {
+   "name": "Anvil Terrapin",
+   "hydrogen_capacity": 8.0,
+   "quantum_capacity": 1.6
+  },
+  "anvl_terrapin_medic_collector_medic": {
+   "name": "Anvil Terrapin Medic Wikelo Savior Special",
+   "hydrogen_capacity": 6.6,
+   "quantum_capacity": 1.4
+  },
+  "anvl_terrapin_medic": {
+   "name": "Anvil Terrapin Medic",
+   "hydrogen_capacity": 6.6,
+   "quantum_capacity": 1.4
+  },
+  "anvl_valkyrie": {
+   "name": "Anvil Valkyrie",
+   "hydrogen_capacity": 15.6,
+   "quantum_capacity": 7.7
+  },
+  "anvl_valkyrie_bis2950": {
+   "name": "Anvil Valkyrie",
+   "hydrogen_capacity": 15.6,
+   "quantum_capacity": 7.7
+  },
+  "argo_csv_cargo": {
+   "name": "Argo CSV-SM"
+  },
+  "argo_mole_teach": {
+   "name": "Argo MOLE Teach's Special",
+   "hydrogen_capacity": 11.0,
+   "quantum_capacity": 6.4
+  },
+  "argo_mole": {
+   "name": "Argo MOLE",
+   "hydrogen_capacity": 11.0,
+   "quantum_capacity": 6.4
+  },
+  "argo_mole_btala": {
+   "name": "ARGO MOLE Alliance",
+   "hydrogen_capacity": 11.0,
+   "quantum_capacity": 6.4
+  },
+  "argo_mpuv_1t": {
+   "name": "Argo MPUV Tractor",
+   "hydrogen_capacity": 0.6
+  },
+  "argo_mpuv_transport": {
+   "name": "Argo MPUV Personnel",
+   "hydrogen_capacity": 0.6
+  },
+  "argo_moth": {
+   "name": "Argo MOTH",
+   "hydrogen_capacity": 10.9,
+   "quantum_capacity": 6.4
+  },
+  "argo_mpuv": {
+   "name": "Argo MPUV Cargo",
+   "hydrogen_capacity": 0.6
+  },
+  "argo_srv": {
+   "name": "Argo SRV",
+   "hydrogen_capacity": 2.3,
+   "quantum_capacity": 6.4
+  },
+  "argo_raft": {
+   "name": "Argo RAFT",
+   "hydrogen_capacity": 8.0,
+   "quantum_capacity": 7.2
+  },
+  "cnou_hoverquad": {
+   "name": "C.O. HoverQuad",
+   "hydrogen_capacity": 1.6
+  },
+  "argo_raft_collector_indust": {
+   "name": "Argo RAFT Wikelo Work Special",
+   "hydrogen_capacity": 8.0,
+   "quantum_capacity": 7.2
+  },
+  "banu_defender": {
+   "name": "Banu Defender",
+   "hydrogen_capacity": 4.0,
+   "quantum_capacity": 1.1
+  },
+  "cnou_mustang_alpha": {
+   "name": "C.O. Mustang Alpha",
+   "hydrogen_capacity": 1.4,
+   "quantum_capacity": 0.6
+  },
+  "cnou_mustang_gamma": {
+   "name": "C.O. Mustang Gamma",
+   "hydrogen_capacity": 1.4,
+   "quantum_capacity": 0.6
+  },
+  "cnou_mustang_delta": {
+   "name": "C.O. Mustang Delta",
+   "hydrogen_capacity": 1.4,
+   "quantum_capacity": 0.6
+  },
+  "cnou_mustang_omega": {
+   "name": "C.O. Mustang Omega",
+   "hydrogen_capacity": 1.4,
+   "quantum_capacity": 0.6
+  },
+  "cnou_nomad": {
+   "name": "C.O. Nomad",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 1.0
+  },
+  "cnou_nomad_teach": {
+   "name": "C.O. Nomad Teach's Special",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 1.0
+  },
+  "crus_intrepid": {
+   "name": "Crusader Intrepid",
+   "hydrogen_capacity": 1.5,
+   "quantum_capacity": 0.9
+  },
+  "crus_intrepid_collector_indust": {
+   "name": "Crusader Intrepid Wikelo Work Special",
+   "hydrogen_capacity": 1.5,
+   "quantum_capacity": 0.9
+  },
+  "cnou_mustang_beta": {
+   "name": "C.O. Mustang Beta",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 0.7
+  },
+  "cnou_mustang_alpha_citizencon2018": {
+   "name": "C.O. Mustang CitizenCon 2948 Edition",
+   "hydrogen_capacity": 1.4,
+   "quantum_capacity": 0.6
+  },
+  "crus_spirit_c1": {
+   "name": "Crusader C1 Spirit",
+   "hydrogen_capacity": 7.3,
+   "quantum_capacity": 5.9
+  },
+  "crus_spirit_a1": {
+   "name": "Crusader A1 Spirit",
+   "hydrogen_capacity": 7.3,
+   "quantum_capacity": 5.9
+  },
+  "crus_starfighter_inferno_collector_military": {
+   "name": "Crusader Ares Star Fighter Inferno Wikelo War Special",
+   "hydrogen_capacity": 8.6,
+   "quantum_capacity": 5.9
+  },
+  "crus_starfighter_inferno": {
+   "name": "Crusader Ares Star Fighter Inferno",
+   "hydrogen_capacity": 8.6,
+   "quantum_capacity": 5.9
+  },
+  "crus_star_runner": {
+   "name": "Crusader Mercury Star Runner",
+   "hydrogen_capacity": 16.0,
+   "quantum_capacity": 8.1
+  },
+  "crus_starfighter_ion_collector_stealth": {
+   "name": "Crusader Ares Star Fighter Ion Wikelo Sneak Special",
+   "hydrogen_capacity": 8.6,
+   "quantum_capacity": 5.9
+  },
+  "crus_starfighter_ion": {
+   "name": "Crusader Ares Star Fighter Ion",
+   "hydrogen_capacity": 8.6,
+   "quantum_capacity": 5.9
+  },
+  "crus_starlifter_a2": {
+   "name": "Crusader A2 Hercules Starlifter",
+   "hydrogen_capacity": 45.0,
+   "quantum_capacity": 20.9
+  },
+  "crus_starlifter_c2": {
+   "name": "Crusader C2 Hercules Starlifter",
+   "hydrogen_capacity": 45.0,
+   "quantum_capacity": 20.9
+  },
+  "crus_starlifter_a2_collector_military": {
+   "name": "Crusader A2 Hercules Starlifter Wikelo War Special",
+   "hydrogen_capacity": 45.0,
+   "quantum_capacity": 20.9
+  },
+  "drak_caterpillar_boarded": {
+   "name": "Drake Caterpillar",
+   "hydrogen_capacity": 43.2,
+   "quantum_capacity": 18.8
+  },
+  "drak_buccaneer": {
+   "name": "Drake Buccaneer",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 0.7
+  },
+  "crus_starlifter_m2": {
+   "name": "Crusader M2 Hercules Starlifter",
+   "hydrogen_capacity": 45.0,
+   "quantum_capacity": 20.9
+  },
+  "drak_caterpillar": {
+   "name": "Drake Caterpillar",
+   "hydrogen_capacity": 43.2,
+   "quantum_capacity": 18.8
+  },
+  "drak_caterpillar_boarded_shatteredblade": {
+   "name": "Drake Caterpillar",
+   "hydrogen_capacity": 43.2,
+   "quantum_capacity": 18.8
+  },
+  "drak_command_module": {
+   "name": "Drake Command Module",
+   "hydrogen_capacity": 2.1,
+   "quantum_capacity": 1.0
+  },
+  "drak_clipper": {
+   "name": "Drake Clipper",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 1.0
+  },
+  "drak_clipper_collector_military": {
+   "name": "Drake Clipper Wikelo War Special",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 1.0
+  },
+  "drak_command_module_boarded": {
+   "name": "Drake Command Module",
+   "hydrogen_capacity": 2.1,
+   "quantum_capacity": 1.0
+  },
+  "crus_spirit_c1_civilian": {
+   "name": "Crusader C1 Spirit Wikelo Special",
+   "hydrogen_capacity": 7.3,
+   "quantum_capacity": 5.9
+  },
+  "drak_caterpillar_pirate": {
+   "name": "Drake Caterpillar Pirate",
+   "hydrogen_capacity": 43.2,
+   "quantum_capacity": 18.8
+  },
+  "drak_corsair": {
+   "name": "Drake Corsair",
+   "hydrogen_capacity": 20.6,
+   "quantum_capacity": 8.1
+  },
+  "drak_corsair_exec_military": {
+   "name": "Corsair PYAM Exec",
+   "hydrogen_capacity": 20.6,
+   "quantum_capacity": 8.1
+  },
+  "drak_corsair_exec_stealthindustrial": {
+   "name": "Corsair PYAM Exec",
+   "hydrogen_capacity": 20.6,
+   "quantum_capacity": 8.1
+  },
+  "drak_cutlass_black_bis2950": {
+   "name": "Drake Cutlass Black",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 4.6
+  },
+  "drak_cutlass_blue": {
+   "name": "Drake Cutlass Blue",
+   "hydrogen_capacity": 6.6,
+   "quantum_capacity": 4.6
+  },
+  "drak_cutlass_black": {
+   "name": "Drake Cutlass Black",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 4.6
+  },
+  "drak_cutlass_black_exec_stealth": {
+   "name": "Cutlass Black PYAM Exec",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 4.6
+  },
+  "drak_cutlass_red": {
+   "name": "Drake Cutlass Red",
+   "hydrogen_capacity": 6.6,
+   "quantum_capacity": 4.6
+  },
+  "drak_cutlass_red_bis2950": {
+   "name": "Drake Cutlass Red",
+   "hydrogen_capacity": 6.6,
+   "quantum_capacity": 4.6
+  },
+  "drak_cutlass_black_exec_military": {
+   "name": "Cutlass Black PYAM Exec",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 4.6
+  },
+  "drak_cutter_rambler": {
+   "name": "Drake Cutter Rambler",
+   "hydrogen_capacity": 2.5,
+   "quantum_capacity": 1.7
+  },
+  "drak_cutter": {
+   "name": "Drake Cutter",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 0.8
+  },
+  "drak_cutlass_blue_bis2950": {
+   "name": "Drake Cutlass Blue",
+   "hydrogen_capacity": 6.6,
+   "quantum_capacity": 4.6
+  },
+  "drak_cutter_scout": {
+   "name": "Drake Cutter Scout",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 0.8
+  },
+  "drak_dragonfly_pink": {
+   "name": "Drake Dragonfly Star Kitten",
+   "hydrogen_capacity": 1.5
+  },
+  "drak_dragonfly": {
+   "name": "Drake Dragonfly",
+   "hydrogen_capacity": 1.5
+  },
+  "drak_dragonfly_yellow": {
+   "name": "Drake Dragonfly Yellowjacket",
+   "hydrogen_capacity": 1.5
+  },
+  "drak_golem_btala": {
+   "name": "Drake Golem Alliance",
+   "hydrogen_capacity": 4.3,
+   "quantum_capacity": 1.0
+  },
+  "drak_golem": {
+   "name": "Drake Golem",
+   "hydrogen_capacity": 4.3,
+   "quantum_capacity": 1.0
+  },
+  "drak_cutlass_steel": {
+   "name": "Drake Cutlass Steel",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 7.2
+  },
+  "drak_golem_collector_indust": {
+   "name": "Drake Golem Wikelo Work Special",
+   "hydrogen_capacity": 4.3,
+   "quantum_capacity": 1.0
+  },
+  "drak_golem_ox": {
+   "name": "Drake Golem OX",
+   "hydrogen_capacity": 4.3,
+   "quantum_capacity": 1.1
+  },
+  "drak_herald": {
+   "name": "Drake Herald",
+   "hydrogen_capacity": 4.4,
+   "quantum_capacity": 1.0
+  },
+  "drak_pitbull": {
+   "name": "Drake Pitbull",
+   "hydrogen_capacity": 0.5
+  },
+  "drak_marauder": {
+   "name": "Drake Marauder",
+   "hydrogen_capacity": 3.2,
+   "quantum_capacity": 0.9
+  },
+  "drak_golem_teach": {
+   "name": "Drake Golem Teach's Special",
+   "hydrogen_capacity": 4.3,
+   "quantum_capacity": 1.0
+  },
+  "drak_vulture": {
+   "name": "Drake Vulture",
+   "hydrogen_capacity": 4.8,
+   "quantum_capacity": 0.9
+  },
+  "drak_ironclad_assault": {
+   "name": "Drake Ironclad Assault",
+   "hydrogen_capacity": 37.6,
+   "quantum_capacity": 20.9
+  },
+  "drak_ironclad": {
+   "name": "Drake Ironclad",
+   "hydrogen_capacity": 43.2,
+   "quantum_capacity": 20.9
+  },
+  "drak_mule": {
+   "name": "Drake Mule"
+  },
+  "espr_talon_shrike": {
+   "name": "Esperia Talon Shrike",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 0.6
+  },
+  "drak_vulture_teach": {
+   "name": "Drake Vulture Teach's Special",
+   "hydrogen_capacity": 4.8,
+   "quantum_capacity": 0.9
+  },
+  "espr_prowler_utility": {
+   "name": "Esperia Prowler Utility",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 7.5
+  },
+  "espr_prowler": {
+   "name": "Esperia Prowler",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 7.2
+  },
+  "gama_hyun": {
+   "name": "Gatac Hyun",
+   "hydrogen_capacity": 10.7,
+   "quantum_capacity": 5.9
+  },
+  "espr_prowler_utility_collector_indust": {
+   "name": "Esperia Prowler Utility Wikelo Work Special",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 7.5
+  },
+  "gama_railen": {
+   "name": "Gatac Railen",
+   "hydrogen_capacity": 18.5,
+   "quantum_capacity": 8.8
+  },
+  "espr_talon": {
+   "name": "Esperia Talon",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 0.6
+  },
+  "gama_syulen": {
+   "name": "Gatac Syulen",
+   "hydrogen_capacity": 2.0,
+   "quantum_capacity": 0.9
+  },
+  "glsn_basher": {
+   "name": "Grey's Basher",
+   "hydrogen_capacity": 1.4,
+   "quantum_capacity": 0.6
+  },
+  "glsn_shiv_temp_cosa": {
+   "name": "Grey's Shiv",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 4.1
+  },
+  "gama_syulen_exec_military": {
+   "name": "Syulen PYAM Exec",
+   "hydrogen_capacity": 2.0,
+   "quantum_capacity": 0.9
+  },
+  "gama_syulen_exec_stealth": {
+   "name": "Syulen PYAM Exec",
+   "hydrogen_capacity": 2.0,
+   "quantum_capacity": 0.9
+  },
+  "glsn_shiv_temp_cosb": {
+   "name": "Grey's Shiv",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 4.1
+  },
+  "gama_tyilui": {
+   "name": "Gatac Tyilui",
+   "hydrogen_capacity": 21.3,
+   "quantum_capacity": 9.2
+  },
+  "glsn_shiv_temp_cosc": {
+   "name": "Grey's Shiv",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 4.1
+  },
+  "grin_mtc": {
+   "name": "Greycat MTC",
+   "hydrogen_capacity": 23.625
+  },
+  "grin_roc": {
+   "name": "Greycat ROC"
+  },
+  "grin_ptv": {
+   "name": "Greycat PTV",
+   "hydrogen_capacity": 1.0
+  },
+  "grin_stv": {
+   "name": "Greycat STV"
+  },
+  "grin_utv": {
+   "name": "Greycat UTV",
+   "hydrogen_capacity": 23.625
+  },
+  "grin_roc_ds": {
+   "name": "Greycat ROC-DS"
+  },
+  "grin_mdc": {
+   "name": "Greycat MDC",
+   "hydrogen_capacity": 23.625
+  },
+  "krig_l21_wolf": {
+   "name": "Kruger L-21 Wolf",
+   "hydrogen_capacity": 1.5,
+   "quantum_capacity": 0.6
+  },
+  "glsn_shiv": {
+   "name": "Grey's Shiv",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 4.1
+  },
+  "krig_l21_wolf_collector_stealth": {
+   "name": "Kruger L-21 Wolf Wikelo Sneak Special",
+   "hydrogen_capacity": 1.5,
+   "quantum_capacity": 0.6
+  },
+  "krig_l22_alphawolf": {
+   "name": "Kruger L-22 Alpha Wolf",
+   "hydrogen_capacity": 1.5,
+   "quantum_capacity": 0.6
+  },
+  "krig_p52_merlin": {
+   "name": "Kruger P-52 Merlin",
+   "hydrogen_capacity": 0.6
+  },
+  "krig_l21_wolf_collector_military": {
+   "name": "Kruger L-21 Wolf Wikelo War Special",
+   "hydrogen_capacity": 1.5,
+   "quantum_capacity": 0.6
+  },
+  "krig_p72_archimedes_emerald": {
+   "name": "Kruger P-72 Archimedes Emerald",
+   "hydrogen_capacity": 0.6
+  },
+  "krig_l22_alphawolf_collector_military": {
+   "name": "Kruger L-22 Alpha Wolf Wikelo War Special",
+   "hydrogen_capacity": 1.5,
+   "quantum_capacity": 0.6
+  },
+  "krig_s65_stingray": {
+   "name": "Kruger S-65 Stingray",
+   "hydrogen_capacity": 3.6,
+   "quantum_capacity": 0.9
+  },
+  "misc_fortune": {
+   "name": "MISC Fortune",
+   "hydrogen_capacity": 2.3,
+   "quantum_capacity": 0.9
+  },
+  "misc_fortune_collector_industrial": {
+   "name": "MISC Fortune Wikelo Special",
+   "hydrogen_capacity": 2.3,
+   "quantum_capacity": 0.9
+  },
+  "misc_fortune_teach": {
+   "name": "MISC Fortune Teach's Special",
+   "hydrogen_capacity": 2.3,
+   "quantum_capacity": 0.9
+  },
+  "misc_freelancer_dur": {
+   "name": "MISC Freelancer DUR",
+   "hydrogen_capacity": 8.8,
+   "quantum_capacity": 6.7
+  },
+  "krig_s65_stingray_ballistic": {
+   "name": "Kruger S-65 Stingray",
+   "hydrogen_capacity": 3.6,
+   "quantum_capacity": 0.9
+  },
+  "krig_p72_archimedes": {
+   "name": "Kruger P-72 Archimedes",
+   "hydrogen_capacity": 0.6
+  },
+  "misc_freelancer": {
+   "name": "MISC Freelancer",
+   "hydrogen_capacity": 8.8,
+   "quantum_capacity": 5.9
+  },
+  "misc_freelancer_max": {
+   "name": "MISC Freelancer MAX",
+   "hydrogen_capacity": 8.0,
+   "quantum_capacity": 6.4
+  },
+  "misc_freelancer_mis": {
+   "name": "MISC Freelancer MIS",
+   "hydrogen_capacity": 8.6,
+   "quantum_capacity": 5.9
+  },
+  "misc_fury_lx": {
+   "name": "Mirai Fury LX",
+   "hydrogen_capacity": 0.6
+  },
+  "misc_fury": {
+   "name": "Mirai Fury",
+   "hydrogen_capacity": 0.5
+  },
+  "misc_fury_miru": {
+   "name": "Mirai Fury MX",
+   "hydrogen_capacity": 0.5
+  },
+  "misc_prospector": {
+   "name": "MISC Prospector",
+   "hydrogen_capacity": 5.3,
+   "quantum_capacity": 0.9
+  },
+  "misc_hull_a": {
+   "name": "MISC Hull A",
+   "hydrogen_capacity": 3.9,
+   "quantum_capacity": 1.2
+  },
+  "misc_hull_c": {
+   "name": "MISC Hull C",
+   "hydrogen_capacity": 35.4,
+   "quantum_capacity": 21.9
+  },
+  "misc_hull_b": {
+   "name": "MISC Hull B",
+   "hydrogen_capacity": 8.0,
+   "quantum_capacity": 8.4
+  },
+  "misc_prospector_collector_indust": {
+   "name": "MISC Prospector Wikelo Work Special",
+   "hydrogen_capacity": 5.3,
+   "quantum_capacity": 0.9
+  },
+  "misc_razor": {
+   "name": "Mirai Razor",
+   "hydrogen_capacity": 0.5,
+   "quantum_capacity": 0.6
+  },
+  "misc_prospector_btala": {
+   "name": "MISC Prospector Alliance",
+   "hydrogen_capacity": 5.3,
+   "quantum_capacity": 0.9
+  },
+  "misc_razor_ex": {
+   "name": "Mirai Razor EX",
+   "hydrogen_capacity": 0.5,
+   "quantum_capacity": 0.6
+  },
+  "misc_razor_lx": {
+   "name": "Mirai Razor LX",
+   "hydrogen_capacity": 0.5,
+   "quantum_capacity": 0.6
+  },
+  "misc_reliant": {
+   "name": "MISC Reliant Kore",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 0.7
+  },
+  "misc_reliant_mako": {
+   "name": "MISC Reliant Mako",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 0.7
+  },
+  "misc_reliant_tana": {
+   "name": "MISC Reliant Tana",
+   "hydrogen_capacity": 1.8,
+   "quantum_capacity": 0.7
+  },
+  "misc_reliant_sen": {
+   "name": "MISC Reliant Sen",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 0.8
+  },
+  "misc_starfarer": {
+   "name": "MISC Starfarer",
+   "hydrogen_capacity": 32.1,
+   "quantum_capacity": 19.0
+  },
+  "misc_starlancer_max": {
+   "name": "MISC Starlancer MAX",
+   "hydrogen_capacity": 32.1,
+   "quantum_capacity": 8.6
+  },
+  "misc_starfarer_gemini": {
+   "name": "MISC Starfarer Gemini",
+   "hydrogen_capacity": 37.8,
+   "quantum_capacity": 19.0
+  },
+  "misc_starfarer_teach": {
+   "name": "MISC Starfarer Teach's Special",
+   "hydrogen_capacity": 32.1,
+   "quantum_capacity": 19.0
+  },
+  "misc_starlancer_max_collector_indust": {
+   "name": "MISC Starlancer MAX Wikelo Work Special",
+   "hydrogen_capacity": 32.1,
+   "quantum_capacity": 8.6
+  },
+  "mrai_guardian": {
+   "name": "Mirai Guardian",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 4.6
+  },
+  "misc_starlancer_tac": {
+   "name": "MISC Starlancer TAC",
+   "hydrogen_capacity": 37.8,
+   "quantum_capacity": 8.6
+  },
+  "misc_starlancer_tac_collector_military": {
+   "name": "MISC Starlancer TAC Wikelo War Special",
+   "hydrogen_capacity": 37.8,
+   "quantum_capacity": 8.6
+  },
+  "mrai_guardian_military": {
+   "name": "Mirai Guardian Wikelo War Special",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 4.6
+  },
+  "mrai_guardian_mx": {
+   "name": "Mirai Guardian MX",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 4.6
+  },
+  "mrai_pulse": {
+   "name": "Mirai Pulse",
+   "hydrogen_capacity": 0.65
+  },
+  "mrai_guardian_qi_collector_indust": {
+   "name": "Mirai Guardian QI Wikelo Special",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 4.6
+  },
+  "mrai_guardian_mx_collector_military": {
+   "name": "Mirai Guardian MX Wikelo War Special",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 4.6
+  },
+  "mrai_guardian_qi": {
+   "name": "Mirai Guardian QI",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 4.6
+  },
+  "mrai_pulse_lx": {
+   "name": "Mirai Pulse LX",
+   "hydrogen_capacity": 0.65
+  },
+  "misc_starlite": {
+   "name": "MISC Starlite",
+   "hydrogen_capacity": 2.3,
+   "quantum_capacity": 1.0
+  },
+  "orig_125a": {
+   "name": "Origin 125a",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 0.9
+  },
+  "orig_100i": {
+   "name": "Origin 100i",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 0.9
+  },
+  "orig_300i": {
+   "name": "Origin 300i",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 0.7
+  },
+  "orig_350r": {
+   "name": "Origin 350r",
+   "hydrogen_capacity": 1.5,
+   "quantum_capacity": 0.6
+  },
+  "orig_315p": {
+   "name": "Origin 315p",
+   "hydrogen_capacity": 1.8,
+   "quantum_capacity": 0.9
+  },
+  "orig_135c": {
+   "name": "Origin 135c",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 0.9
+  },
+  "orig_325a": {
+   "name": "Origin 325a",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 0.7
+  },
+  "orig_400i": {
+   "name": "Origin 400i",
+   "hydrogen_capacity": 19.0,
+   "quantum_capacity": 8.1
+  },
+  "orig_600i": {
+   "name": "Origin 600i",
+   "hydrogen_capacity": 41.0,
+   "quantum_capacity": 9.9
+  },
+  "orig_600i_bis2951": {
+   "name": "Origin 600i 2951 BIS",
+   "hydrogen_capacity": 41.0,
+   "quantum_capacity": 9.9
+  },
+  "orig_600i_touring": {
+   "name": "Origin 600i Touring",
+   "hydrogen_capacity": 41.0,
+   "quantum_capacity": 9.9
+  },
+  "orig_m50": {
+   "name": "Origin M50 Interceptor",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 0.6
+  },
+  "orig_85x": {
+   "name": "Origin 85X Limited",
+   "hydrogen_capacity": 1.4,
+   "quantum_capacity": 0.6
+  },
+  "orig_x1": {
+   "name": "Origin X1",
+   "hydrogen_capacity": 0.9
+  },
+  "orig_x1_force": {
+   "name": "Origin X1 Force",
+   "hydrogen_capacity": 0.9
+  },
+  "orig_600i_executive_edition": {
+   "name": "Origin 600i Executive Edition",
+   "hydrogen_capacity": 41.0,
+   "quantum_capacity": 9.9
+  },
+  "orig_m80": {
+   "name": "Origin M80",
+   "hydrogen_capacity": 7.2,
+   "quantum_capacity": 4.6
+  },
+  "orig_890jump": {
+   "name": "Origin 890 Jump",
+   "hydrogen_capacity": 58.8,
+   "quantum_capacity": 33.1
+  },
+  "rsi_apollo_medivac": {
+   "name": "RSI Apollo Medivac",
+   "hydrogen_capacity": 18.9,
+   "quantum_capacity": 9.4
+  },
+  "rsi_apollo_triage_tier_2": {
+   "name": "RSI Apollo Triage",
+   "hydrogen_capacity": 18.9,
+   "quantum_capacity": 9.4
+  },
+  "rsi_apollo_medivac_tier_2": {
+   "name": "RSI Apollo Medivac",
+   "hydrogen_capacity": 18.9,
+   "quantum_capacity": 9.4
+  },
+  "orig_x1_velocity": {
+   "name": "Origin X1 Velocity",
+   "hydrogen_capacity": 0.9
+  },
+  "rsi_apollo_medivac_tier_1": {
+   "name": "RSI Apollo Medivac",
+   "hydrogen_capacity": 18.9,
+   "quantum_capacity": 9.4
+  },
+  "rsi_apollo_medivac_tier_3": {
+   "name": "RSI Apollo Medivac",
+   "hydrogen_capacity": 18.9,
+   "quantum_capacity": 9.4
+  },
+  "rsi_apollo_triage_tier_1": {
+   "name": "RSI Apollo Triage",
+   "hydrogen_capacity": 18.9,
+   "quantum_capacity": 9.4
+  },
+  "rsi_apollo_triage_tier_3": {
+   "name": "RSI Apollo Triage",
+   "hydrogen_capacity": 18.9,
+   "quantum_capacity": 9.4
+  },
+  "rsi_apollo_triage": {
+   "name": "RSI Apollo Triage",
+   "hydrogen_capacity": 18.9,
+   "quantum_capacity": 9.4
+  },
+  "rsi_aurora_gs_es": {
+   "name": "RSI Aurora Mk I ES",
+   "hydrogen_capacity": 1.5,
+   "quantum_capacity": 0.9
+  },
+  "rsi_aurora_gs_lx": {
+   "name": "RSI Aurora Mk I  LX",
+   "hydrogen_capacity": 1.8,
+   "quantum_capacity": 1.0
+  },
+  "rsi_aurora_gs_se": {
+   "name": "RSI Aurora Mk I SE",
+   "hydrogen_capacity": 1.5,
+   "quantum_capacity": 0.9
+  },
+  "rsi_aurora_gs_ln": {
+   "name": "RSI Aurora Mk I LN",
+   "hydrogen_capacity": 1.5,
+   "quantum_capacity": 0.9
+  },
+  "rsi_aurora_gs_mr": {
+   "name": "RSI Aurora Mk I MR",
+   "hydrogen_capacity": 1.5,
+   "quantum_capacity": 0.9
+  },
+  "rsi_constellation_andromeda_gs": {
+   "name": "RSI Constellation Mk IV Andromeda",
+   "hydrogen_capacity": 19.0,
+   "quantum_capacity": 7.0
+  },
+  "rsi_constellation_phoenix": {
+   "name": "RSI Constellation Mk IV Phoenix",
+   "hydrogen_capacity": 19.0,
+   "quantum_capacity": 7.0
+  },
+  "rsi_aurora_mk2": {
+   "name": "RSI Aurora Mk II",
+   "hydrogen_capacity": 1.5,
+   "quantum_capacity": 0.9
+  },
+  "rsi_aurora_gs_cl": {
+   "name": "RSI Aurora Mk I CL",
+   "hydrogen_capacity": 1.5,
+   "quantum_capacity": 0.9
+  },
+  "rsi_constellation_phoenix_gs": {
+   "name": "RSI Constellation Mk IV Phoenix",
+   "hydrogen_capacity": 19.0,
+   "quantum_capacity": 7.0
+  },
+  "rsi_galaxy_temp_cargo": {
+   "name": "RSI Galaxy",
+   "hydrogen_capacity": 56.4,
+   "quantum_capacity": 20.9
+  },
+  "rsi_constellation_aquila_gs": {
+   "name": "RSI Constellation Mk IV Aquila",
+   "hydrogen_capacity": 22.6,
+   "quantum_capacity": 8.1
+  },
+  "rsi_constellation_taurus": {
+   "name": "RSI Constellation Mk IV Taurus",
+   "hydrogen_capacity": 19.0,
+   "quantum_capacity": 7.7
+  },
+  "rsi_galaxy": {
+   "name": "RSI Galaxy",
+   "hydrogen_capacity": 56.4,
+   "quantum_capacity": 20.9
+  },
+  "rsi_galaxy_temp_medical": {
+   "name": "RSI Galaxy",
+   "hydrogen_capacity": 56.4,
+   "quantum_capacity": 20.9
+  },
+  "rsi_constellation_mk5_centaurus": {
+   "name": "RSI Constellation Mk V Centaurus",
+   "hydrogen_capacity": 32.0,
+   "quantum_capacity": 8.6
+  },
+  "rsi_hermes": {
+   "name": "RSI Hermes",
+   "hydrogen_capacity": 18.9,
+   "quantum_capacity": 9.4
+  },
+  "rsi_meteor": {
+   "name": "RSI Meteor",
+   "hydrogen_capacity": 4.2,
+   "quantum_capacity": 0.9
+  },
+  "rsi_constellation_taurus_gs_military": {
+   "name": "RSI Constellation Mk IV Taurus Wikelo War Special",
+   "hydrogen_capacity": 33.0,
+   "quantum_capacity": 7.7
+  },
+  "rsi_constellation_taurus_gs": {
+   "name": "RSI Constellation Mk IV Taurus",
+   "hydrogen_capacity": 33.0,
+   "quantum_capacity": 7.7
+  },
+  "rsi_lynx": {
+   "name": "RSI Lynx"
+  },
+  "rsi_apollo_triage_collector_stealth": {
+   "name": "RSI Apollo Triage Wikelo Sneak Special",
+   "hydrogen_capacity": 18.9,
+   "quantum_capacity": 9.4
+  },
+  "rsi_mantis": {
+   "name": "RSI Mantis",
+   "hydrogen_capacity": 4.2,
+   "quantum_capacity": 0.9
+  },
+  "rsi_scorpius_antares": {
+   "name": "RSI Scorpius Antares",
+   "hydrogen_capacity": 8.6,
+   "quantum_capacity": 0.9
+  },
+  "rsi_salvation": {
+   "name": "RSI Salvation",
+   "hydrogen_capacity": 2.1,
+   "quantum_capacity": 0.8
+  },
+  "rsi_perseus": {
+   "name": "RSI Perseus",
+   "hydrogen_capacity": 54.6,
+   "quantum_capacity": 19.8
+  },
+  "rsi_meteor_collector_stealth": {
+   "name": "RSI Meteor Wikelo Sneak Special",
+   "hydrogen_capacity": 4.2,
+   "quantum_capacity": 0.9
+  },
+  "rsi_polaris_collector_military": {
+   "name": "RSI Polaris",
+   "hydrogen_capacity": 58.8,
+   "quantum_capacity": 21.6
+  },
+  "rsi_meteor_temp_laserrepeater": {
+   "name": "RSI Meteor",
+   "hydrogen_capacity": 4.2,
+   "quantum_capacity": 0.9
+  },
+  "rsi_polaris": {
+   "name": "RSI Polaris",
+   "hydrogen_capacity": 58.8,
+   "quantum_capacity": 21.6
+  },
+  "rsi_scorpius_stealth": {
+   "name": "RSI Scorpius Wikelo Sneak Special",
+   "hydrogen_capacity": 8.6,
+   "quantum_capacity": 0.9
+  },
+  "rsi_ursa_rover_emerald": {
+   "name": "RSI Ursa Fortuna"
+  },
+  "rsi_meteor_collector_military": {
+   "name": "RSI Meteor PYAM Exec",
+   "hydrogen_capacity": 4.2,
+   "quantum_capacity": 0.9
+  },
+  "rsi_skylark": {
+   "name": "RSI Skylark",
+   "hydrogen_capacity": 0.8
+  },
+  "rsi_ursa_rover": {
+   "name": "RSI Ursa"
+  },
+  "rsi_ursa_medivac_stealth": {
+   "name": "RSI Ursa Medivac Wikelo Special"
+  },
+  "rsi_scorpius": {
+   "name": "RSI Scorpius",
+   "hydrogen_capacity": 8.6,
+   "quantum_capacity": 0.9
+  },
+  "rsi_ursa_medivac": {
+   "name": "RSI Ursa Medivac"
+  },
+  "rsi_zeus_cl": {
+   "name": "RSI Zeus Mk II CL",
+   "hydrogen_capacity": 7.3,
+   "quantum_capacity": 6.4
+  },
+  "rsi_zeus_es_collector_indust": {
+   "name": "RSI Zeus Mk II ES Wikelo Work Special",
+   "hydrogen_capacity": 8.8,
+   "quantum_capacity": 6.7
+  },
+  "tmbl_cyclone_aa": {
+   "name": "Tumbril Cyclone AA"
+  },
+  "tmbl_cyclone_rc": {
+   "name": "Tumbril Cyclone RC"
+  },
+  "rsi_zeus_es": {
+   "name": "RSI Zeus Mk II ES",
+   "hydrogen_capacity": 8.8,
+   "quantum_capacity": 6.7
+  },
+  "rsi_zeus_cl_collector_indust": {
+   "name": "RSI Zeus Mk II CL",
+   "hydrogen_capacity": 7.3,
+   "quantum_capacity": 6.4
+  },
+  "tmbl_cyclone_mt": {
+   "name": "Tumbril Cyclone MT"
+  },
+  "tmbl_cyclone": {
+   "name": "Tumbril Cyclone"
+  },
+  "tmbl_cyclone_rn": {
+   "name": "Tumbril Cyclone RN"
+  },
+  "tmbl_nova": {
+   "name": "Tumbril Nova"
+  },
+  "vncl_blade": {
+   "name": "Esperia Blade",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 0.6
+  },
+  "xian_nox_kue": {
+   "name": "Aopoa Nox Kue",
+   "hydrogen_capacity": 1.5
+  },
+  "tmbl_storm_aa": {
+   "name": "Tumbril Storm AA",
+   "hydrogen_capacity": 5.0
+  },
+  "vncl_glaive": {
+   "name": "Esperia Glaive",
+   "hydrogen_capacity": 3.8,
+   "quantum_capacity": 0.9
+  },
+  "xian_nox": {
+   "name": "Aopoa Nox",
+   "hydrogen_capacity": 1.5
+  },
+  "vncl_scythe": {
+   "name": "Vanduul Scythe",
+   "hydrogen_capacity": 3.8,
+   "quantum_capacity": 0.9
+  },
+  "xian_nox_collector_mod": {
+   "name": "Aopoa Nox Wikelo Special",
+   "hydrogen_capacity": 1.5
+  },
+  "vncl_mauler": {
+   "name": "Vanduul Mauler Destroyer",
+   "hydrogen_capacity": 7300.0,
+   "quantum_capacity": 60.0
+  },
+  "xnaa_santokyai": {
+   "name": "Aopoa San'tok.yāi",
+   "hydrogen_capacity": 3.8,
+   "quantum_capacity": 0.9
+  },
+  "tmbl_storm": {
+   "name": "Tumbril Storm",
+   "hydrogen_capacity": 5.0
+  },
+  "xian_scout": {
+   "name": "Aopoa Khartu-al",
+   "hydrogen_capacity": 1.6,
+   "quantum_capacity": 0.6
+  },
+  "vncl_stinger": {
+   "name": "Esperia Stinger",
+   "hydrogen_capacity": 7.8,
+   "quantum_capacity": 4.6
+  }
+ }
+}

@@ -1,0 +1,158 @@
+# StarHelm (星寻者·星枢) v1.3.0
+
+An unofficial live telemetry cockpit for *Star Citizen* on Windows. It is a pure Qt
+desktop application that reads the client's local telemetry service on
+`127.0.0.1:2942` (gRPC, SDK 5.0, `sc.game.telemetry.v1`).
+
+[简体中文](README.md) · [English](README.en.md)
+
+- **Current version:** v1.3.0 (2026-12-27)
+- **Repository:** <https://github.com/ar-adai/sc-starhelm>
+- **Downloads:** <https://github.com/ar-adai/sc-starhelm/releases>
+- **New in v1.3.0:** Settings → Interface Language with **简体中文 / English**, switched offline and saved immediately.
+
+Before real telemetry arrives, the app only shows a waiting window: it does not invent or
+simulate any readings. It does not read game memory, inject code, modify game files, or
+upload data.
+
+| Ship page (Chinese) | Ship page (English) |
+| --- | --- |
+| ![Ship page Chinese](docs/screenshots/ship_zh.png) | ![Ship page English](docs/screenshots/ship_en.png) |
+
+## What it does
+
+| Page | Contents |
+| --- | --- |
+| Systems | Connection state, frame rate, client/network performance, server/shard information, official RSI Status summary, game session. First page after telemetry connects. |
+| Ship | Speed gauge, hydrogen/quantum fuel, thrust, G-force, compass, system state, IFCS, ship identity, shield arcs, reserves, weapons/countermeasures, annunciators, altitude, location and jurisdiction. |
+| Character | Tracked-contract summary, personnel events, vitals board (health, heart rate, temperature, blood oxygen, food, water), clothing/environment, crime statistics. |
+| Star Map | Interactive pan/zoom star map with three systems, search/filter, current location, and quantum destination/ETA. Automatically opens on quantum travel without locking you there. |
+| Scan | SCMDB offline ore/blueprint reference, mining/salvage/scan operation state, and local OCR to read the in-game scan panel. OCR results are editable and must be confirmed by the user. |
+| Emotes | 34 emote actions triggered through the official telemetry action API. A greyed-out button means the game is not currently reporting that action. |
+| Voice | 16 configurable voice alerts, SAPI or custom local TTS command, rate/volume, per-line test. |
+| Settings | Telemetry connection, themes/accent color, **interface language**, logs and diagnostics export. |
+
+## Installation
+
+1. Download `StarHelm-v1.3.0-installer-win64.zip` from Releases and extract it.
+2. Run `星寻者·星枢安装向导.exe` and follow the installer.
+3. The default install path is `%LOCALAPPDATA%\Programs\星寻者·星枢`.
+
+Requirements: Windows 10/11 x64, *Star Citizen* LIVE, and Game Telemetry enabled.
+The installer contains the prebuilt OCR helper and the English language catalog.
+
+There is currently no automatic updater. To upgrade, download the latest installer and install
+over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
+
+## Enable telemetry in the game
+
+1. Options → Comms, FOIP, VR & Head Tracking → scroll to the bottom.
+2. Set **Game Telemetry** to Yes. Optionally enable **Game Telemetry Actions** (emotes) and
+   **Game Telemetry Debug Info** (performance/network statistics).
+3. The app finds the passphrase automatically from the game's `attributes.xml` when possible.
+4. Alternatively add these lines to `StarCitizen/LIVE/user.cfg` (the app never edits game files):
+
+   ```
+   server.game.telemetry.enabled = 1
+   server.game.telemetry.stream.interval.ms = 50
+   server.game.telemetry.debug.displayinfo = 1
+   server.game.telemetry.trigger.actions.enabled = 1
+   ```
+
+## Language
+
+- Open **Settings → Interface Language → Display Language** and choose **简体中文** or **English**.
+- The change is applied to all open windows immediately and saved to
+  `%LOCALAPPDATA%\StarHelm\config.json` (`language`). No restart or telemetry reconnect is needed.
+- On first launch, with no saved language, the UI follows the Windows display language.
+- English text is shipped offline in `assets/i18n/en.json`; the app never downloads translations.
+  Key UI and alert terms are reviewed overrides. The remaining base text is machine-translated at
+  build time and some long sentences may read awkwardly — corrections are welcome.
+- Ship/weapon/manufacturer/ore/blueprint/star-map names use the official English data when available;
+  missing English place names are backfilled from the official `global.ini` bilingual entries.
+  Some player-supplied text or Chinese-only community data may remain Chinese.
+- Voice alerts: the default alert templates follow the UI language; your custom lines are preserved.
+  SAPI auto-selection prefers a voice matching the UI language and reselects on the next utterance
+  after switching.
+
+## v1.3.0 highlights
+
+- **Offline i18n layer** (`i18n.py`): exact dictionary + regex templates, runtime hooks for Qt
+  widgets, retranslation of open windows, window/tray/dialog titles and custom-painted text.
+- **Language picker** in Settings, with theme selection kept language-independent via `userData`.
+- **Voice page** defaults switch with the language; custom alert text is kept; only edited lines are saved.
+- **Data-name localisation**: `display_name`, `weapon_name`, `manufacturer`, `category`,
+  star-map nodes, ore names and blueprint names switch between official Chinese and English.
+- **Layout fixes for English**: gauge title bubbles and reserve columns are measured from the
+  translated text; annunciator captions use a smaller font; button text avoids Qt `&` mnemonics.
+- Tested en → zh → en live switching, config persistence, theme/language data integrity, and
+  8 + 1 page screenshots in both languages. Only the native language names in the language picker
+  remain untranslated by design. See [CHANGELOG.md](CHANGELOG.md) for the detailed version history.
+
+### Known limitations
+
+- The official telemetry API has no scan result fields. The scan page uses an offline SCMDB
+  reference and local OCR of the game screen; OCR can misread numbers or mineral names and must be
+  confirmed/corrected by the user. OCR was tuned mainly against Chinese-language game panels;
+  English-panel OCR is not yet verified.
+- There is no "suit oxygen" field in the telemetry protocol. The blood-oxygen value is not reused
+  as suit oxygen; that ring shows "not reported".
+- Shield alerts require the game's hit annunciator. "Missile incoming" uses the missile annunciator;
+  the protocol does not expose a separate lock-vs-incoming field. These semantics have not been fully
+  re-verified in a live game session by the maintainer.
+- Windows only. Some custom-painted components still use theme-independent colors.
+- v1.3.0 ships only Simplified Chinese and English. More languages require a dictionary and
+  language registration.
+
+## Privacy and safety
+
+- Reads only the local loopback telemetry service; no game memory reading, no injection, no game-file edits.
+- The optional OCR helper runs locally and never uploads screenshots.
+- Network access is used only for the optional official RSI status panel (public status page).
+  The app does not upload player data or telemetry.
+- Diagnostics exported from Settings contain logs, a sanitized configuration and environment
+  information suitable for attaching to a GitHub Issue. Never post your telemetry passphrase or
+  account tokens.
+
+## Roadmap and update policy
+
+- **v1.3.x** maintenance: English wording/layout fixes, live English voice confirmation,
+  English-panel OCR tuning and bug fixes.
+- **v1.4**: more language packs after English stabilizes; broader localization of community data;
+  OCR accuracy and correction workflow improvements.
+- Follows *Star Citizen* updates: refresh offline snapshots when CIG updates telemetry, star maps,
+  ships or mining data. Missing protocol fields are shown as "not reported", never fabricated.
+- No fixed release dates. Each release is built, installed, smoke-tested and published with version,
+  changes, known limitations and SHA-256. No automatic update check is performed.
+
+## Run/build from source
+
+- Windows 10/11 x64, Python 3.13, dependencies in `requirements.txt`.
+- `pip install -r requirements.txt`, then `python app.py`.
+- Release build: `python -m PyInstaller starhelm.spec`. Build the OCR helper separately
+  (`requirements-ocr.txt`, `ocr_worker.spec`); the release installer contains the prebuilt helper.
+- Installer build: zip `dist\星寻者·星枢` into `installer\payload.zip`, then build
+  `installer\星寻者星枢安装向导.spec` with PyInstaller.
+- Language catalog: edit `assets/i18n/en.json`, or apply the reviewed terminology overrides with
+  `python tools/i18n/merge_overrides.py` (offline). A full rebuild with machine translation is in
+  `tools/i18n/build_catalog.py` and needs network access at build time.
+
+## Data sources and credits
+
+- SCMDB (<https://scmdb.net>) for mining/ore data and blueprints (with the author's written permission,
+  as stated by the project author).
+- The StarBridge (星桥) public star-map export for the interactive map.
+- Community data for ship speeds, fuel capacities and mining equipment/UEX purchase caches.
+- The official game `global.ini` localization file for bilingual names.
+- Special thanks to the Star Citizen community tools that inspired this project.
+
+## License and third-party content
+
+This is an unofficial community tool, not affiliated with or endorsed by Cloud Imperium Games.
+Game names, ship images/icons and the game localization file are the property of CIG and its
+affiliates. SCMDB and other community data remain subject to their respective terms.
+The project's own source code and documentation are released under the MIT License (see `LICENSE`).
+Third-party game assets, localization files and community data are not covered by MIT and remain
+with their respective rights holders; see `THIRD_PARTY_NOTICES.md`.
+
+See the [Chinese README](README.md) for the full technical details and the complete version history.

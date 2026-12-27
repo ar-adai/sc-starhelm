@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Build output and (large) release artifacts
+build/
+dist/
+release/
+installer/payload.zip
+installer/build_setup/
+installer/dist_setup/
+
+# Local logs, temporary configs, OCR caches and sample frames
+*.log
+*.tmp
+*.bak
+_i18n_review.txt
+current_real_frame.json
+ocr_settings.json
+StarHelm_ocr/
+ocr_cache/
+
+# Internal development notes and local verification scripts
+NOTES_*.md
+NOTES_v11.md
+_verify_ui.py
+_live_test.py
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

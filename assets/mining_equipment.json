@@ -1,0 +1,5913 @@
+{
+ "source": "StarCitizenWiki API v2 (mining laser / mining-modifiers) + UEX purchase snapshots via uex_prices; properties from scunpacked-derived API data",
+ "fetched": "2026-12-27",
+ "game_version": "4.10.3-LIVE.13165946 (attributes/UEX snapshot; not a 5.0 purchase guarantee)",
+ "disclaimer": "购买地点/价格来自 UEX 缓存，date_updated 见每条；矿头/模块属性用于社区碎裂模型估算，不是 CIG 官方保证。",
+ "items": [
+  {
+   "kind": "laser",
+   "id": "Mining_Laser_GRIN_Arbor_S1",
+   "name": "Arbor MH1 Mining Laser",
+   "size": 1,
+   "manufacturer": "Musashi Industrial and Starflight Concern",
+   "power": 2340,
+   "power_min": 117,
+   "module_slots": 1,
+   "optimal_range": 60,
+   "max_range": 180,
+   "extraction": 1850,
+   "resistance": 25,
+   "instability": -35,
+   "window": 40,
+   "inert": -30,
+   "charge_rate": 30,
+   "purchases": [
+    {
+     "price": 10795,
+     "terminal": "Tammany and Sons",
+     "location": "Lorville",
+     "parent": "Hurston",
+     "system": "Stanton",
+     "updated": "2026-09-12"
+    },
+    {
+     "price": 11363,
+     "terminal": "Dumper's Area 18",
+     "location": "Area18",
+     "parent": "ArcCorp",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 11363,
+     "terminal": "Refinery CRU-L1",
+     "location": "CRU-L1 Ambitious Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 11363,
+     "terminal": "Dumper's GrimHEX",
+     "location": "Grim HEX",
+     "parent": "Yela",
+     "system": "Stanton",
+     "updated": "2026-09-03"
+    },
+    {
+     "price": 11363,
+     "terminal": "Refinery MIC-L1",
+     "location": "MIC-L1 Shallow Frontier Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-21"
+    },
+    {
+     "price": 11363,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "kind": "laser",
+   "id": "Mining_Laser_MPUV_Arm",
+   "name": "Arbor MH1 Mining Laser",
+   "size": 1,
+   "manufacturer": "Musashi Industrial and Starflight Concern",
+   "power": 1850,
+   "power_min": 1.85,
+   "module_slots": 1,
+   "optimal_range": 30,
+   "max_range": 150,
+   "extraction": 1000,
+   "resistance": 0,
+   "instability": 0,
+   "window": 0,
+   "inert": 0,
+   "charge_rate": 0,
+   "purchases": [
+    {
+     "price": 10795,
+     "terminal": "Tammany and Sons - Metro Center - Lorville",
+     "location": "Lorville",
+     "parent": "Hurston",
+     "system": "Stanton",
+     "updated": "2026-09-12"
+    },
+    {
+     "price": 11363,
+     "terminal": "Dumper's Depot - Area 18",
+     "location": "Area18",
+     "parent": "ArcCorp",
+     "system": "Stanton",
+     "updated": "2026-08-29"
+    },
+    {
+     "price": 11363,
+     "terminal": "Refinery Shop - CRU-L1",
+     "location": "CRU-L1 Ambitious Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-11"
+    },
+    {
+     "price": 11363,
+     "terminal": "Dumper's Depot - GrimHEX",
+     "location": "Grim HEX",
+     "parent": "Yela",
+     "system": "Stanton",
+     "updated": "2026-09-03"
+    },
+    {
+     "price": 11363,
+     "terminal": "Refinery Shop - MIC-L1",
+     "location": "MIC-L1 Shallow Frontier Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-10"
+    },
+    {
+     "price": 11363,
+     "terminal": "Shubin Interstellar - Commons - New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-11-09"
+    }
+   ]
+  },
+  {
+   "kind": "laser",
+   "id": "Mining_Laser_GRIN_Arbor_S2",
+   "name": "Arbor MH2 Mining Laser",
+   "size": 2,
+   "manufacturer": "Musashi Industrial and Starflight Concern",
+   "power": 2900,
+   "power_min": 145,
+   "module_slots": 2,
+   "optimal_range": 90,
+   "max_range": 270,
+   "extraction": 2590,
+   "resistance": 25,
+   "instability": -35,
+   "window": 40,
+   "inert": -40,
+   "charge_rate": 40,
+   "purchases": [
+    {
+     "price": 20378,
+     "terminal": "Tammany and Sons",
+     "location": "Lorville",
+     "parent": "Hurston",
+     "system": "Stanton",
+     "updated": "2026-09-12"
+    },
+    {
+     "price": 21450,
+     "terminal": "Refinery ARC-L4",
+     "location": "ARC-L4 Faint Glen Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 21450,
+     "terminal": "Dumper's GrimHEX",
+     "location": "Grim HEX",
+     "parent": "Yela",
+     "system": "Stanton",
+     "updated": "2026-09-03"
+    },
+    {
+     "price": 21450,
+     "terminal": "Refinery MIC-L5",
+     "location": "MIC-L5 Modern Icarus Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-20"
+    },
+    {
+     "price": 21450,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "kind": "laser",
+   "id": "Mining_Laser_GRIN_Arbor_S0",
+   "name": "Arbor MHV Mining Laser",
+   "size": 0,
+   "manufacturer": "Greycat Industrial",
+   "power": 0.8,
+   "power_min": 0.16,
+   "module_slots": null,
+   "optimal_range": 5,
+   "max_range": 15,
+   "extraction": 3,
+   "resistance": 0,
+   "instability": -40,
+   "window": 0,
+   "inert": 0,
+   "charge_rate": 0,
+   "purchases": [
+    {
+     "price": 4893,
+     "terminal": "Tammany and Sons",
+     "location": "Lorville",
+     "parent": "Hurston",
+     "system": "Stanton",
+     "updated": "2026-09-12"
+    },
+    {
+     "price": 4893,
+     "terminal": "Refinery Pyro Gtwy (Stanton)",
+     "location": "Pyro Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 5150,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 5150,
+     "terminal": "Refinery Pyro Gateway (Nyx)",
+     "location": "Pyro Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-02"
+    },
+    {
+     "price": 5150,
+     "terminal": "Refinery Stanton Gateway (Nyx)",
+     "location": "Stanton Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-26"
+    },
+    {
+     "price": 5150,
+     "terminal": "Refinery Checkmate",
+     "location": "Checkmate",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-09-03"
+    },
+    {
+     "price": 5150,
+     "terminal": "Refinery Nyx Gateway (Pyro)",
+     "location": "Nyx Gateway",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-12-25"
+    },
+    {
+     "price": 5150,
+     "terminal": "Refinery Orbituary",
+     "location": "Orbituary",
+     "parent": "Bloom",
+     "system": "Pyro",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 5150,
+     "terminal": "Refinery Ruin",
+     "location": "Ruin Station",
+     "parent": "Terminus",
+     "system": "Pyro",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 5150,
+     "terminal": "Refinery Stanton Gtwy (Pyro)",
+     "location": "Stanton Gateway",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-12-26"
+    },
+    {
+     "price": 5150,
+     "terminal": "Refinery ARC-L1",
+     "location": "ARC-L1 Wide Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-07"
+    },
+    {
+     "price": 5150,
+     "terminal": "Refinery ARC-L2",
+     "location": "ARC-L2 Lively Pathway Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 5150,
+     "terminal": "Refinery ARC-L4",
+     "location": "ARC-L4 Faint Glen Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 5150,
+     "terminal": "Dumper's Area 18",
+     "location": "Area18",
+     "parent": "ArcCorp",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 5150,
+     "terminal": "Refinery CRU-L1",
+     "location": "CRU-L1 Ambitious Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 5150,
+     "terminal": "Dumper's GrimHEX",
+     "location": "Grim HEX",
+     "parent": "Yela",
+     "system": "Stanton",
+     "updated": "2026-09-03"
+    },
+    {
+     "price": 5150,
+     "terminal": "Refinery HUR-L1",
+     "location": "HUR-L1 Green Glade Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-30"
+    },
+    {
+     "price": 5150,
+     "terminal": "Refinery HUR-L2",
+     "location": "HUR-L2 Faithful Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-19"
+    },
+    {
+     "price": 5150,
+     "terminal": "Refinery MIC-L1",
+     "location": "MIC-L1 Shallow Frontier Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-21"
+    },
+    {
+     "price": 5150,
+     "terminal": "Refinery MIC-L2",
+     "location": "MIC-L2 Long Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-18"
+    },
+    {
+     "price": 5150,
+     "terminal": "Refinery MIC-L5",
+     "location": "MIC-L5 Modern Icarus Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-20"
+    },
+    {
+     "price": 5150,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 5150,
+     "terminal": "Refinery Nyx Gtwy (Stanton)",
+     "location": "Nyx Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 5150,
+     "terminal": "Refinery Terra Gtwy (Stanton)",
+     "location": "Terra Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "kind": "laser",
+   "id": "Mining_Laser_THCN_Helix_S2",
+   "name": "Helix II Mining Laser",
+   "size": 2,
+   "manufacturer": "Thermyte Concern",
+   "power": 4930,
+   "power_min": 1232.5,
+   "module_slots": 3,
+   "optimal_range": 30,
+   "max_range": 90,
+   "extraction": 2590,
+   "resistance": -30,
+   "instability": 0,
+   "window": -40,
+   "inert": -40,
+   "charge_rate": 40,
+   "purchases": [
+    {
+     "price": 102600,
+     "terminal": "Tammany and Sons",
+     "location": "Lorville",
+     "parent": "Hurston",
+     "system": "Stanton",
+     "updated": "2026-09-12"
+    },
+    {
+     "price": 108000,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 108000,
+     "terminal": "Refinery Stanton Gateway (Nyx)",
+     "location": "Stanton Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-26"
+    },
+    {
+     "price": 108000,
+     "terminal": "Refinery Nyx Gateway (Pyro)",
+     "location": "Nyx Gateway",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-12-25"
+    },
+    {
+     "price": 108000,
+     "terminal": "Refinery Orbituary",
+     "location": "Orbituary",
+     "parent": "Bloom",
+     "system": "Pyro",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 108000,
+     "terminal": "Refinery Stanton Gtwy (Pyro)",
+     "location": "Stanton Gateway",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-12-26"
+    },
+    {
+     "price": 108000,
+     "terminal": "Dumper's Area 18",
+     "location": "Area18",
+     "parent": "ArcCorp",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 108000,
+     "terminal": "Refinery CRU-L1",
+     "location": "CRU-L1 Ambitious Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 108000,
+     "terminal": "Refinery HUR-L1",
+     "location": "HUR-L1 Green Glade Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-30"
+    },
+    {
+     "price": 108000,
+     "terminal": "Refinery MIC-L1",
+     "location": "MIC-L1 Shallow Frontier Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-21"
+    },
+    {
+     "price": 108000,
+     "terminal": "Refinery MIC-L2",
+     "location": "MIC-L2 Long Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-18"
+    },
+    {
+     "price": 108000,
+     "terminal": "Refinery MIC-L5",
+     "location": "MIC-L5 Modern Icarus Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-20"
+    },
+    {
+     "price": 108000,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "kind": "laser",
+   "id": "Mining_Laser_THCN_Helix_S1",
+   "name": "Helix I Mining Laser",
+   "size": 1,
+   "manufacturer": "Thermyte Concern",
+   "power": 3900,
+   "power_min": 780,
+   "module_slots": 2,
+   "optimal_range": 15,
+   "max_range": 45,
+   "extraction": 1850,
+   "resistance": -30,
+   "instability": 0,
+   "window": -40,
+   "inert": -30,
+   "charge_rate": 30,
+   "purchases": [
+    {
+     "price": 55100,
+     "terminal": "Tammany and Sons",
+     "location": "Lorville",
+     "parent": "Hurston",
+     "system": "Stanton",
+     "updated": "2026-09-12"
+    },
+    {
+     "price": 55100,
+     "terminal": "Refinery Pyro Gtwy (Stanton)",
+     "location": "Pyro Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 58000,
+     "terminal": "Refinery Pyro Gateway (Nyx)",
+     "location": "Pyro Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-02"
+    },
+    {
+     "price": 58000,
+     "terminal": "Refinery Ruin",
+     "location": "Ruin Station",
+     "parent": "Terminus",
+     "system": "Pyro",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 58000,
+     "terminal": "Refinery ARC-L2",
+     "location": "ARC-L2 Lively Pathway Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 58000,
+     "terminal": "Dumper's Area 18",
+     "location": "Area18",
+     "parent": "ArcCorp",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 58000,
+     "terminal": "Refinery CRU-L1",
+     "location": "CRU-L1 Ambitious Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 58000,
+     "terminal": "Dumper's GrimHEX",
+     "location": "Grim HEX",
+     "parent": "Yela",
+     "system": "Stanton",
+     "updated": "2026-09-03"
+    },
+    {
+     "price": 58000,
+     "terminal": "Refinery HUR-L2",
+     "location": "HUR-L2 Faithful Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-19"
+    },
+    {
+     "price": 58000,
+     "terminal": "Refinery MIC-L1",
+     "location": "MIC-L1 Shallow Frontier Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-21"
+    },
+    {
+     "price": 58000,
+     "terminal": "Refinery MIC-L2",
+     "location": "MIC-L2 Long Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-18"
+    },
+    {
+     "price": 58000,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 58000,
+     "terminal": "Refinery Nyx Gtwy (Stanton)",
+     "location": "Nyx Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 58000,
+     "terminal": "Refinery Terra Gtwy (Stanton)",
+     "location": "Terra Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "kind": "laser",
+   "id": "Mining_Laser_SHIN_Hofstede_S1",
+   "name": "Hofstede-S1 Mining Laser",
+   "size": 1,
+   "manufacturer": "Shubin Interstellar",
+   "power": 2600,
+   "power_min": 130,
+   "module_slots": 1,
+   "optimal_range": 45,
+   "max_range": 135,
+   "extraction": 1295,
+   "resistance": -30,
+   "instability": 10,
+   "window": 60,
+   "inert": -30,
+   "charge_rate": 30,
+   "purchases": [
+    {
+     "price": 12113,
+     "terminal": "Tammany and Sons",
+     "location": "Lorville",
+     "parent": "Hurston",
+     "system": "Stanton",
+     "updated": "2026-09-12"
+    },
+    {
+     "price": 12750,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 12750,
+     "terminal": "Refinery Stanton Gateway (Nyx)",
+     "location": "Stanton Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-26"
+    },
+    {
+     "price": 12750,
+     "terminal": "Refinery Checkmate",
+     "location": "Checkmate",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-12-09"
+    },
+    {
+     "price": 12750,
+     "terminal": "Dumper's Area 18",
+     "location": "Area18",
+     "parent": "ArcCorp",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 12750,
+     "terminal": "Refinery CRU-L1",
+     "location": "CRU-L1 Ambitious Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 12750,
+     "terminal": "Refinery HUR-L1",
+     "location": "HUR-L1 Green Glade Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-30"
+    },
+    {
+     "price": 12750,
+     "terminal": "Refinery MIC-L5",
+     "location": "MIC-L5 Modern Icarus Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-20"
+    },
+    {
+     "price": 12750,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "kind": "laser",
+   "id": "Mining_Laser_SHIN_Hofstede_S2",
+   "name": "Hofstede-S2 Mining Laser",
+   "size": 2,
+   "manufacturer": "Shubin Interstellar",
+   "power": 4060,
+   "power_min": 406,
+   "module_slots": 2,
+   "optimal_range": 60,
+   "max_range": 180,
+   "extraction": 1295,
+   "resistance": -30,
+   "instability": 10,
+   "window": 60,
+   "inert": -40,
+   "charge_rate": 40,
+   "purchases": [
+    {
+     "price": 21613,
+     "terminal": "Tammany and Sons",
+     "location": "Lorville",
+     "parent": "Hurston",
+     "system": "Stanton",
+     "updated": "2026-09-12"
+    },
+    {
+     "price": 21613,
+     "terminal": "Refinery Pyro Gtwy (Stanton)",
+     "location": "Pyro Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 22750,
+     "terminal": "Refinery Pyro Gateway (Nyx)",
+     "location": "Pyro Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-02"
+    },
+    {
+     "price": 22750,
+     "terminal": "Refinery Ruin",
+     "location": "Ruin Station",
+     "parent": "Terminus",
+     "system": "Pyro",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 22750,
+     "terminal": "Refinery ARC-L1",
+     "location": "ARC-L1 Wide Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-07"
+    },
+    {
+     "price": 22750,
+     "terminal": "Refinery ARC-L2",
+     "location": "ARC-L2 Lively Pathway Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 22750,
+     "terminal": "Refinery ARC-L4",
+     "location": "ARC-L4 Faint Glen Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 22750,
+     "terminal": "Dumper's GrimHEX",
+     "location": "Grim HEX",
+     "parent": "Yela",
+     "system": "Stanton",
+     "updated": "2026-09-03"
+    },
+    {
+     "price": 22750,
+     "terminal": "Refinery HUR-L2",
+     "location": "HUR-L2 Faithful Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-19"
+    },
+    {
+     "price": 22750,
+     "terminal": "Refinery MIC-L1",
+     "location": "MIC-L1 Shallow Frontier Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-21"
+    },
+    {
+     "price": 22750,
+     "terminal": "Refinery MIC-L2",
+     "location": "MIC-L2 Long Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-18"
+    },
+    {
+     "price": 22750,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 22750,
+     "terminal": "Refinery Nyx Gtwy (Stanton)",
+     "location": "Nyx Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 22750,
+     "terminal": "Refinery Terra Gtwy (Stanton)",
+     "location": "Terra Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "kind": "laser",
+   "id": "Mining_Laser_THCN_Impact_S2",
+   "name": "Impact II Mining Laser",
+   "size": 2,
+   "manufacturer": "Thermyte Concern",
+   "power": 4060,
+   "power_min": 1015,
+   "module_slots": 3,
+   "optimal_range": 60,
+   "max_range": 180,
+   "extraction": 3145,
+   "resistance": 10,
+   "instability": -10,
+   "window": 20,
+   "inert": -40,
+   "charge_rate": 40,
+   "purchases": [
+    {
+     "price": 54863,
+     "terminal": "Tammany and Sons",
+     "location": "Lorville",
+     "parent": "Hurston",
+     "system": "Stanton",
+     "updated": "2026-09-12"
+    },
+    {
+     "price": 54863,
+     "terminal": "Refinery Pyro Gtwy (Stanton)",
+     "location": "Pyro Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 57750,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 57750,
+     "terminal": "Refinery Pyro Gateway (Nyx)",
+     "location": "Pyro Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-02"
+    },
+    {
+     "price": 57750,
+     "terminal": "Refinery Stanton Gateway (Nyx)",
+     "location": "Stanton Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-26"
+    },
+    {
+     "price": 57750,
+     "terminal": "Refinery Checkmate",
+     "location": "Checkmate",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-12-09"
+    },
+    {
+     "price": 57750,
+     "terminal": "Refinery ARC-L2",
+     "location": "ARC-L2 Lively Pathway Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 57750,
+     "terminal": "Refinery ARC-L4",
+     "location": "ARC-L4 Faint Glen Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 57750,
+     "terminal": "Dumper's Area 18",
+     "location": "Area18",
+     "parent": "ArcCorp",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 57750,
+     "terminal": "Refinery CRU-L1",
+     "location": "CRU-L1 Ambitious Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 57750,
+     "terminal": "Refinery HUR-L1",
+     "location": "HUR-L1 Green Glade Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-30"
+    },
+    {
+     "price": 57750,
+     "terminal": "Refinery HUR-L2",
+     "location": "HUR-L2 Faithful Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-19"
+    },
+    {
+     "price": 57750,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 57750,
+     "terminal": "Refinery Nyx Gtwy (Stanton)",
+     "location": "Nyx Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 57750,
+     "terminal": "Refinery Terra Gtwy (Stanton)",
+     "location": "Terra Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "kind": "laser",
+   "id": "Mining_Laser_THCN_Impact_S1",
+   "name": "Impact I Mining Laser",
+   "size": 1,
+   "manufacturer": "Thermyte Concern",
+   "power": 2600,
+   "power_min": 520,
+   "module_slots": 2,
+   "optimal_range": 45,
+   "max_range": 135,
+   "extraction": 2775,
+   "resistance": 10,
+   "instability": -10,
+   "window": 20,
+   "inert": -30,
+   "charge_rate": 30,
+   "purchases": [
+    {
+     "price": 54863,
+     "terminal": "Tammany and Sons",
+     "location": "Lorville",
+     "parent": "Hurston",
+     "system": "Stanton",
+     "updated": "2026-09-12"
+    },
+    {
+     "price": 57750,
+     "terminal": "Refinery Ruin",
+     "location": "Ruin Station",
+     "parent": "Terminus",
+     "system": "Pyro",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 57750,
+     "terminal": "Refinery ARC-L1",
+     "location": "ARC-L1 Wide Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-07"
+    },
+    {
+     "price": 57750,
+     "terminal": "Dumper's Area 18",
+     "location": "Area18",
+     "parent": "ArcCorp",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 57750,
+     "terminal": "Dumper's GrimHEX",
+     "location": "Grim HEX",
+     "parent": "Yela",
+     "system": "Stanton",
+     "updated": "2026-09-03"
+    },
+    {
+     "price": 57750,
+     "terminal": "Refinery MIC-L5",
+     "location": "MIC-L5 Modern Icarus Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-20"
+    },
+    {
+     "price": 57750,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "kind": "laser",
+   "id": "Mining_Laser_SHIN_Klein_S1",
+   "name": "Klein-S1 Mining Laser",
+   "size": 1,
+   "manufacturer": "Shubin Interstellar",
+   "power": 3120,
+   "power_min": 468,
+   "module_slots": null,
+   "optimal_range": 45,
+   "max_range": 135,
+   "extraction": 2220,
+   "resistance": -45,
+   "instability": 35,
+   "window": 20,
+   "inert": -30,
+   "charge_rate": 30,
+   "purchases": [
+    {
+     "price": 10150,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 10150,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "kind": "laser",
+   "id": "Mining_Laser_SHIN_Klein_S2",
+   "name": "Klein-S2 Mining Laser",
+   "size": 2,
+   "manufacturer": "Shubin Interstellar",
+   "power": 4350,
+   "power_min": 870,
+   "module_slots": 1,
+   "optimal_range": 60,
+   "max_range": 180,
+   "extraction": 2775,
+   "resistance": -45,
+   "instability": 35,
+   "window": 20,
+   "inert": -40,
+   "charge_rate": 40,
+   "purchases": [
+    {
+     "price": 20150,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 20150,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "kind": "laser",
+   "id": "Mining_Laser_GRIN_Lancet_S1",
+   "name": "Lancet MH1 Mining Laser",
+   "size": 1,
+   "manufacturer": "Greycat Industrial",
+   "power": 3120,
+   "power_min": 624,
+   "module_slots": 1,
+   "optimal_range": 30,
+   "max_range": 90,
+   "extraction": 1850,
+   "resistance": 0,
+   "instability": -10,
+   "window": -60,
+   "inert": -30,
+   "charge_rate": 30,
+   "purchases": [
+    {
+     "price": 22325,
+     "terminal": "Tammany and Sons",
+     "location": "Lorville",
+     "parent": "Hurston",
+     "system": "Stanton",
+     "updated": "2026-09-12"
+    },
+    {
+     "price": 22325,
+     "terminal": "Refinery Pyro Gtwy (Stanton)",
+     "location": "Pyro Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 23500,
+     "terminal": "Refinery Pyro Gateway (Nyx)",
+     "location": "Pyro Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-02"
+    },
+    {
+     "price": 23500,
+     "terminal": "Refinery Nyx Gateway (Pyro)",
+     "location": "Nyx Gateway",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-12-25"
+    },
+    {
+     "price": 23500,
+     "terminal": "Refinery Orbituary",
+     "location": "Orbituary",
+     "parent": "Bloom",
+     "system": "Pyro",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 23500,
+     "terminal": "Refinery Ruin",
+     "location": "Ruin Station",
+     "parent": "Terminus",
+     "system": "Pyro",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 23500,
+     "terminal": "Refinery Stanton Gtwy (Pyro)",
+     "location": "Stanton Gateway",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-12-26"
+    },
+    {
+     "price": 23500,
+     "terminal": "Refinery ARC-L1",
+     "location": "ARC-L1 Wide Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-07"
+    },
+    {
+     "price": 23500,
+     "terminal": "Refinery ARC-L2",
+     "location": "ARC-L2 Lively Pathway Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 23500,
+     "terminal": "Refinery ARC-L4",
+     "location": "ARC-L4 Faint Glen Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 23500,
+     "terminal": "Refinery CRU-L1",
+     "location": "CRU-L1 Ambitious Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 23500,
+     "terminal": "Refinery HUR-L2",
+     "location": "HUR-L2 Faithful Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-19"
+    },
+    {
+     "price": 23500,
+     "terminal": "Refinery MIC-L1",
+     "location": "MIC-L1 Shallow Frontier Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-21"
+    },
+    {
+     "price": 23500,
+     "terminal": "Refinery MIC-L2",
+     "location": "MIC-L2 Long Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-18"
+    },
+    {
+     "price": 23500,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 23500,
+     "terminal": "Refinery Nyx Gtwy (Stanton)",
+     "location": "Nyx Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 23500,
+     "terminal": "Refinery Terra Gtwy (Stanton)",
+     "location": "Terra Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "kind": "laser",
+   "id": "Mining_Laser_GRIN_Lancet_S2",
+   "name": "Lancet MH2 Mining Laser",
+   "size": 2,
+   "manufacturer": "Greycat Industrial",
+   "power": 4350,
+   "power_min": 1087.5,
+   "module_slots": 2,
+   "optimal_range": 45,
+   "max_range": 135,
+   "extraction": 2590,
+   "resistance": 0,
+   "instability": -10,
+   "window": -60,
+   "inert": -40,
+   "charge_rate": 40,
+   "purchases": [
+    {
+     "price": 89300,
+     "terminal": "Tammany and Sons",
+     "location": "Lorville",
+     "parent": "Hurston",
+     "system": "Stanton",
+     "updated": "2026-09-12"
+    },
+    {
+     "price": 94000,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 94000,
+     "terminal": "Refinery Stanton Gateway (Nyx)",
+     "location": "Stanton Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-26"
+    },
+    {
+     "price": 94000,
+     "terminal": "Refinery Nyx Gateway (Pyro)",
+     "location": "Nyx Gateway",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-12-25"
+    },
+    {
+     "price": 94000,
+     "terminal": "Refinery Orbituary",
+     "location": "Orbituary",
+     "parent": "Bloom",
+     "system": "Pyro",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 94000,
+     "terminal": "Refinery Stanton Gtwy (Pyro)",
+     "location": "Stanton Gateway",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-12-26"
+    },
+    {
+     "price": 94000,
+     "terminal": "Dumper's Area 18",
+     "location": "Area18",
+     "parent": "ArcCorp",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 94000,
+     "terminal": "Dumper's GrimHEX",
+     "location": "Grim HEX",
+     "parent": "Yela",
+     "system": "Stanton",
+     "updated": "2026-09-03"
+    },
+    {
+     "price": 94000,
+     "terminal": "Refinery HUR-L1",
+     "location": "HUR-L1 Green Glade Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-30"
+    },
+    {
+     "price": 94000,
+     "terminal": "Refinery MIC-L1",
+     "location": "MIC-L1 Shallow Frontier Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-21"
+    },
+    {
+     "price": 94000,
+     "terminal": "Refinery MIC-L5",
+     "location": "MIC-L5 Modern Icarus Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-20"
+    },
+    {
+     "price": 94000,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "kind": "laser",
+   "id": "Mining_Laser_SHIN_Klein_S0",
+   "name": "Lawson Mining Laser",
+   "size": 0,
+   "manufacturer": "Shubin Interstellar",
+   "power": 0.8,
+   "power_min": 0.16,
+   "module_slots": null,
+   "optimal_range": 5,
+   "max_range": 15,
+   "extraction": 4,
+   "resistance": -40,
+   "instability": 30,
+   "window": 40,
+   "inert": 0,
+   "charge_rate": 0,
+   "purchases": [
+    {
+     "price": 4950,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 4950,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "kind": "laser",
+   "id": "Mining_Laser_GAMA_Hyun_S1",
+   "name": "mining_laser_gama_hyun_s1",
+   "size": 1,
+   "manufacturer": "Gatac Manufacture",
+   "power": 3150,
+   "power_min": 630,
+   "module_slots": 2,
+   "optimal_range": 40,
+   "max_range": 45,
+   "extraction": 1295,
+   "resistance": 25,
+   "instability": 35,
+   "window": 40,
+   "inert": -40,
+   "charge_rate": 40,
+   "purchases": []
+  },
+  {
+   "kind": "laser",
+   "id": "Mining_Laser_DRAK_Golem_S1",
+   "name": "Pitman Mining Laser",
+   "size": 1,
+   "manufacturer": "Drake Interplanetary",
+   "power": 3900,
+   "power_min": 780,
+   "module_slots": 2,
+   "optimal_range": 40,
+   "max_range": 45,
+   "extraction": 1295,
+   "resistance": 25,
+   "instability": 35,
+   "window": 40,
+   "inert": -40,
+   "charge_rate": 40,
+   "purchases": []
+  },
+  {
+   "kind": "laser",
+   "id": "Mining_Laser_SHIN_Hofstede_S0",
+   "name": "S00 Hofstede",
+   "size": 0,
+   "manufacturer": "Shubin Interstellar",
+   "power": 0.8,
+   "power_min": 0.16,
+   "module_slots": null,
+   "optimal_range": 8,
+   "max_range": 18,
+   "extraction": 4,
+   "resistance": -40,
+   "instability": 30,
+   "window": 40,
+   "inert": 0,
+   "charge_rate": 0,
+   "purchases": [
+    {
+     "price": 5463,
+     "terminal": "Tammany and Sons",
+     "location": "Lorville",
+     "parent": "Hurston",
+     "system": "Stanton",
+     "updated": "2026-09-12"
+    },
+    {
+     "price": 5463,
+     "terminal": "Refinery Pyro Gtwy (Stanton)",
+     "location": "Pyro Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 5750,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 5750,
+     "terminal": "Refinery Pyro Gateway (Nyx)",
+     "location": "Pyro Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-02"
+    },
+    {
+     "price": 5750,
+     "terminal": "Refinery Stanton Gateway (Nyx)",
+     "location": "Stanton Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-26"
+    },
+    {
+     "price": 5750,
+     "terminal": "Refinery Checkmate",
+     "location": "Checkmate",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-09-03"
+    },
+    {
+     "price": 5750,
+     "terminal": "Refinery Nyx Gateway (Pyro)",
+     "location": "Nyx Gateway",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-12-25"
+    },
+    {
+     "price": 5750,
+     "terminal": "Refinery Orbituary",
+     "location": "Orbituary",
+     "parent": "Bloom",
+     "system": "Pyro",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 5750,
+     "terminal": "Refinery Ruin",
+     "location": "Ruin Station",
+     "parent": "Terminus",
+     "system": "Pyro",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 5750,
+     "terminal": "Refinery Stanton Gtwy (Pyro)",
+     "location": "Stanton Gateway",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-12-26"
+    },
+    {
+     "price": 5750,
+     "terminal": "Refinery ARC-L1",
+     "location": "ARC-L1 Wide Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-07"
+    },
+    {
+     "price": 5750,
+     "terminal": "Refinery ARC-L2",
+     "location": "ARC-L2 Lively Pathway Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 5750,
+     "terminal": "Refinery ARC-L4",
+     "location": "ARC-L4 Faint Glen Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 5750,
+     "terminal": "Dumper's Area 18",
+     "location": "Area18",
+     "parent": "ArcCorp",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 5750,
+     "terminal": "Refinery CRU-L1",
+     "location": "CRU-L1 Ambitious Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 5750,
+     "terminal": "Dumper's GrimHEX",
+     "location": "Grim HEX",
+     "parent": "Yela",
+     "system": "Stanton",
+     "updated": "2026-09-03"
+    },
+    {
+     "price": 5750,
+     "terminal": "Refinery HUR-L1",
+     "location": "HUR-L1 Green Glade Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-28"
+    },
+    {
+     "price": 5750,
+     "terminal": "Refinery HUR-L2",
+     "location": "HUR-L2 Faithful Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-19"
+    },
+    {
+     "price": 5750,
+     "terminal": "Refinery MIC-L1",
+     "location": "MIC-L1 Shallow Frontier Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-10"
+    },
+    {
+     "price": 5750,
+     "terminal": "Refinery MIC-L2",
+     "location": "MIC-L2 Long Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-08-28"
+    },
+    {
+     "price": 5750,
+     "terminal": "Refinery MIC-L5",
+     "location": "MIC-L5 Modern Icarus Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-20"
+    },
+    {
+     "price": 5750,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 5750,
+     "terminal": "Refinery Nyx Gtwy (Stanton)",
+     "location": "Nyx Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 5750,
+     "terminal": "Refinery Terra Gtwy (Stanton)",
+     "location": "Terra Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "kind": "laser",
+   "id": "Mining_Laser_THCN_Helix_S0",
+   "name": "S0 Helix",
+   "size": 0,
+   "manufacturer": "Thermyte Concern",
+   "power": 1,
+   "power_min": 0.15,
+   "module_slots": null,
+   "optimal_range": 8,
+   "max_range": 18,
+   "extraction": 5,
+   "resistance": 0,
+   "instability": 0,
+   "window": -40,
+   "inert": 0,
+   "charge_rate": 0,
+   "purchases": [
+    {
+     "price": 8075,
+     "terminal": "Tammany and Sons",
+     "location": "Lorville",
+     "parent": "Hurston",
+     "system": "Stanton",
+     "updated": "2026-09-12"
+    },
+    {
+     "price": 8075,
+     "terminal": "Refinery Pyro Gtwy (Stanton)",
+     "location": "Pyro Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 8500,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 8500,
+     "terminal": "Refinery Pyro Gateway (Nyx)",
+     "location": "Pyro Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-02"
+    },
+    {
+     "price": 8500,
+     "terminal": "Refinery Stanton Gateway (Nyx)",
+     "location": "Stanton Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-26"
+    },
+    {
+     "price": 8500,
+     "terminal": "Refinery Checkmate",
+     "location": "Checkmate",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-09-03"
+    },
+    {
+     "price": 8500,
+     "terminal": "Refinery Nyx Gateway (Pyro)",
+     "location": "Nyx Gateway",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-12-25"
+    },
+    {
+     "price": 8500,
+     "terminal": "Refinery Orbituary",
+     "location": "Orbituary",
+     "parent": "Bloom",
+     "system": "Pyro",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 8500,
+     "terminal": "Refinery Ruin",
+     "location": "Ruin Station",
+     "parent": "Terminus",
+     "system": "Pyro",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 8500,
+     "terminal": "Refinery Stanton Gtwy (Pyro)",
+     "location": "Stanton Gateway",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-12-26"
+    },
+    {
+     "price": 8500,
+     "terminal": "Refinery ARC-L1",
+     "location": "ARC-L1 Wide Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-07"
+    },
+    {
+     "price": 8500,
+     "terminal": "Refinery ARC-L2",
+     "location": "ARC-L2 Lively Pathway Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 8500,
+     "terminal": "Refinery ARC-L4",
+     "location": "ARC-L4 Faint Glen Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 8500,
+     "terminal": "Dumper's Area 18",
+     "location": "Area18",
+     "parent": "ArcCorp",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 8500,
+     "terminal": "Refinery CRU-L1",
+     "location": "CRU-L1 Ambitious Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 8500,
+     "terminal": "Dumper's GrimHEX",
+     "location": "Grim HEX",
+     "parent": "Yela",
+     "system": "Stanton",
+     "updated": "2026-09-03"
+    },
+    {
+     "price": 8500,
+     "terminal": "Refinery HUR-L1",
+     "location": "HUR-L1 Green Glade Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-28"
+    },
+    {
+     "price": 8500,
+     "terminal": "Refinery HUR-L2",
+     "location": "HUR-L2 Faithful Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-19"
+    },
+    {
+     "price": 8500,
+     "terminal": "Refinery MIC-L1",
+     "location": "MIC-L1 Shallow Frontier Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-10"
+    },
+    {
+     "price": 8500,
+     "terminal": "Refinery MIC-L2",
+     "location": "MIC-L2 Long Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-18"
+    },
+    {
+     "price": 8500,
+     "terminal": "Refinery MIC-L5",
+     "location": "MIC-L5 Modern Icarus Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-20"
+    },
+    {
+     "price": 8500,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 8500,
+     "terminal": "Refinery Nyx Gtwy (Stanton)",
+     "location": "Nyx Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 8500,
+     "terminal": "Refinery Terra Gtwy (Stanton)",
+     "location": "Terra Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "kind": "gadget",
+   "id": "Mining_Gadget_THCN_BoreMax",
+   "name": "BoreMax",
+   "size": 2,
+   "manufacturer": "Thermyte Concern",
+   "type": "Passive",
+   "charges": null,
+   "duration": null,
+   "power_mult": null,
+   "resistance": 10,
+   "instability": -70,
+   "window": 0,
+   "inert": 0,
+   "charge_rate": 0,
+   "shatter": 0,
+   "cluster": 30,
+   "purchases": [
+    {
+     "price": 12750,
+     "terminal": "Tools & Supplies Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 12750,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 12750,
+     "terminal": "Tools & Supplies PSSA",
+     "location": "People's Service Station Alpha",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-20"
+    },
+    {
+     "price": 12750,
+     "terminal": "Tools & Supplies PSSD",
+     "location": "People's Service Station Delta",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-20"
+    },
+    {
+     "price": 12750,
+     "terminal": "Tools & Supplies PSSL",
+     "location": "People's Service Station Lambda",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 12750,
+     "terminal": "Tools & Supplies PSST",
+     "location": "People's Service Station Theta",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "kind": "module",
+   "id": "Mining_Modules_Active_Brandt",
+   "name": "Brandt Module",
+   "size": 1,
+   "manufacturer": "Musashi Industrial and Starflight Concern",
+   "type": "Active",
+   "charges": 5,
+   "duration": 60,
+   "power_mult": 1.35,
+   "resistance": 15.5,
+   "instability": 0,
+   "window": 0,
+   "inert": 0,
+   "charge_rate": 0,
+   "shatter": -30,
+   "cluster": 0,
+   "purchases": [
+    {
+     "price": 2138,
+     "terminal": "Tammany and Sons",
+     "location": "Lorville",
+     "parent": "Hurston",
+     "system": "Stanton",
+     "updated": "2026-09-12"
+    },
+    {
+     "price": 2250,
+     "terminal": "Refinery Checkmate",
+     "location": "Checkmate",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-12-09"
+    },
+    {
+     "price": 2250,
+     "terminal": "Refinery Nyx Gateway (Pyro)",
+     "location": "Nyx Gateway",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-12-25"
+    },
+    {
+     "price": 2250,
+     "terminal": "Refinery Orbituary",
+     "location": "Orbituary",
+     "parent": "Bloom",
+     "system": "Pyro",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 2250,
+     "terminal": "Refinery Ruin",
+     "location": "Ruin Station",
+     "parent": "Terminus",
+     "system": "Pyro",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 2250,
+     "terminal": "Refinery Stanton Gtwy (Pyro)",
+     "location": "Stanton Gateway",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-09-06"
+    },
+    {
+     "price": 2250,
+     "terminal": "Refinery ARC-L1",
+     "location": "ARC-L1 Wide Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-07"
+    },
+    {
+     "price": 2250,
+     "terminal": "Refinery CRU-L1",
+     "location": "CRU-L1 Ambitious Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 2250,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "kind": "module",
+   "id": "Mining_Modules_Active_Clearcut",
+   "name": "Clearcut Module",
+   "size": 1,
+   "manufacturer": "Musashi Industrial and Starflight Concern",
+   "type": "Active",
+   "charges": 6,
+   "duration": 30,
+   "power_mult": null,
+   "resistance": 0,
+   "instability": 0,
+   "window": 30,
+   "inert": 0,
+   "charge_rate": 0,
+   "shatter": 0,
+   "cluster": 0,
+   "purchases": []
+  },
+  {
+   "kind": "module",
+   "id": "Mining_Modules_Passive_Deluge",
+   "name": "Deluge Module",
+   "size": 1,
+   "manufacturer": "Musashi Industrial and Starflight Concern",
+   "type": "Passive",
+   "charges": 1,
+   "duration": null,
+   "power_mult": null,
+   "resistance": -15.5,
+   "instability": 0,
+   "window": 0,
+   "inert": 0,
+   "charge_rate": 0,
+   "shatter": 0,
+   "cluster": 0,
+   "purchases": []
+  },
+  {
+   "kind": "module",
+   "id": "Mining_Modules_Passive_FLTR_MK2",
+   "name": "FLTR-L Module",
+   "size": 1,
+   "manufacturer": "Greycat Industrial",
+   "type": "Passive",
+   "charges": 1,
+   "duration": null,
+   "power_mult": 0.9,
+   "resistance": 0,
+   "instability": 0,
+   "window": 0,
+   "inert": 23,
+   "charge_rate": 23,
+   "shatter": 0,
+   "cluster": 0,
+   "purchases": [
+    {
+     "price": 17100,
+     "terminal": "Refinery Pyro Gtwy (Stanton)",
+     "location": "Pyro Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 18000,
+     "terminal": "Refinery Pyro Gateway (Nyx)",
+     "location": "Pyro Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-02"
+    },
+    {
+     "price": 18000,
+     "terminal": "Refinery Nyx Gateway (Pyro)",
+     "location": "Nyx Gateway",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-12-25"
+    },
+    {
+     "price": 18000,
+     "terminal": "Refinery Orbituary",
+     "location": "Orbituary",
+     "parent": "Bloom",
+     "system": "Pyro",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 18000,
+     "terminal": "Refinery Stanton Gtwy (Pyro)",
+     "location": "Stanton Gateway",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-09-06"
+    },
+    {
+     "price": 18000,
+     "terminal": "Refinery ARC-L2",
+     "location": "ARC-L2 Lively Pathway Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 18000,
+     "terminal": "Refinery CRU-L1",
+     "location": "CRU-L1 Ambitious Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 18000,
+     "terminal": "Refinery HUR-L2",
+     "location": "HUR-L2 Faithful Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-19"
+    },
+    {
+     "price": 18000,
+     "terminal": "Refinery MIC-L5",
+     "location": "MIC-L5 Modern Icarus Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-20"
+    },
+    {
+     "price": 18000,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 18000,
+     "terminal": "Refinery Nyx Gtwy (Stanton)",
+     "location": "Nyx Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 18000,
+     "terminal": "Refinery Terra Gtwy (Stanton)",
+     "location": "Terra Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "kind": "module",
+   "id": "Mining_Modules_Passive_FLTR_MK1",
+   "name": "FLTR Module",
+   "size": 1,
+   "manufacturer": "Greycat Industrial",
+   "type": "Passive",
+   "charges": 1,
+   "duration": null,
+   "power_mult": 0.85,
+   "resistance": 0,
+   "instability": 0,
+   "window": 0,
+   "inert": 20,
+   "charge_rate": 20,
+   "shatter": 0,
+   "cluster": 0,
+   "purchases": [
+    {
+     "price": 5700,
+     "terminal": "Refinery Pyro Gtwy (Stanton)",
+     "location": "Pyro Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery Pyro Gateway (Nyx)",
+     "location": "Pyro Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-02"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery Checkmate",
+     "location": "Checkmate",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-12-09"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery Ruin",
+     "location": "Ruin Station",
+     "parent": "Terminus",
+     "system": "Pyro",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery ARC-L1",
+     "location": "ARC-L1 Wide Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-07"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery ARC-L2",
+     "location": "ARC-L2 Lively Pathway Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery ARC-L4",
+     "location": "ARC-L4 Faint Glen Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery CRU-L1",
+     "location": "CRU-L1 Ambitious Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery MIC-L1",
+     "location": "MIC-L1 Shallow Frontier Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-21"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery MIC-L2",
+     "location": "MIC-L2 Long Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-18"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery MIC-L5",
+     "location": "MIC-L5 Modern Icarus Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-20"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery Nyx Gtwy (Stanton)",
+     "location": "Nyx Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery Terra Gtwy (Stanton)",
+     "location": "Terra Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "kind": "module",
+   "id": "Mining_Modules_Passive_FLTR_MK3",
+   "name": "FLTR-XL Module",
+   "size": 1,
+   "manufacturer": "Greycat Industrial",
+   "type": "Passive",
+   "charges": 1,
+   "duration": null,
+   "power_mult": 0.95,
+   "resistance": 0,
+   "instability": 0,
+   "window": 0,
+   "inert": 24,
+   "charge_rate": 24,
+   "shatter": 0,
+   "cluster": 0,
+   "purchases": [
+    {
+     "price": 57000,
+     "terminal": "Refinery Pyro Gtwy (Stanton)",
+     "location": "Pyro Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 60000,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 60000,
+     "terminal": "Refinery Pyro Gateway (Nyx)",
+     "location": "Pyro Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-02"
+    },
+    {
+     "price": 60000,
+     "terminal": "Refinery Stanton Gateway (Nyx)",
+     "location": "Stanton Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-11-28"
+    },
+    {
+     "price": 60000,
+     "terminal": "Refinery Ruin",
+     "location": "Ruin Station",
+     "parent": "Terminus",
+     "system": "Pyro",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 60000,
+     "terminal": "Refinery ARC-L1",
+     "location": "ARC-L1 Wide Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-07"
+    },
+    {
+     "price": 60000,
+     "terminal": "Refinery ARC-L2",
+     "location": "ARC-L2 Lively Pathway Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 60000,
+     "terminal": "Refinery ARC-L4",
+     "location": "ARC-L4 Faint Glen Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 60000,
+     "terminal": "Refinery HUR-L1",
+     "location": "HUR-L1 Green Glade Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-30"
+    },
+    {
+     "price": 60000,
+     "terminal": "Refinery MIC-L1",
+     "location": "MIC-L1 Shallow Frontier Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-21"
+    },
+    {
+     "price": 60000,
+     "terminal": "Refinery MIC-L2",
+     "location": "MIC-L2 Long Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-18"
+    },
+    {
+     "price": 60000,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 60000,
+     "terminal": "Refinery Nyx Gtwy (Stanton)",
+     "location": "Nyx Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 60000,
+     "terminal": "Refinery Terra Gtwy (Stanton)",
+     "location": "Terra Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "kind": "module",
+   "id": "Mining_Modules_Passive_Focus_MK3",
+   "name": "Focus III Module",
+   "size": 1,
+   "manufacturer": "Thermyte Concern",
+   "type": "Passive",
+   "charges": 1,
+   "duration": null,
+   "power_mult": 0.95,
+   "resistance": 0,
+   "instability": 0,
+   "window": 40,
+   "inert": 0,
+   "charge_rate": 0,
+   "shatter": 0,
+   "cluster": 0,
+   "purchases": [
+    {
+     "price": 40000,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 40000,
+     "terminal": "Refinery Stanton Gateway (Nyx)",
+     "location": "Stanton Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-11-28"
+    },
+    {
+     "price": 40000,
+     "terminal": "Refinery ARC-L4",
+     "location": "ARC-L4 Faint Glen Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 40000,
+     "terminal": "Refinery CRU-L1",
+     "location": "CRU-L1 Ambitious Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 40000,
+     "terminal": "Refinery HUR-L1",
+     "location": "HUR-L1 Green Glade Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-30"
+    },
+    {
+     "price": 40000,
+     "terminal": "Refinery HUR-L2",
+     "location": "HUR-L2 Faithful Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-19"
+    },
+    {
+     "price": 40000,
+     "terminal": "Refinery MIC-L1",
+     "location": "MIC-L1 Shallow Frontier Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-21"
+    },
+    {
+     "price": 40000,
+     "terminal": "Refinery MIC-L2",
+     "location": "MIC-L2 Long Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-18"
+    },
+    {
+     "price": 40000,
+     "terminal": "Refinery MIC-L5",
+     "location": "MIC-L5 Modern Icarus Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-20"
+    },
+    {
+     "price": 40000,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "kind": "module",
+   "id": "Mining_Modules_Passive_Focus_MK2",
+   "name": "Focus II Module",
+   "size": 1,
+   "manufacturer": "Thermyte Concern",
+   "type": "Passive",
+   "charges": 1,
+   "duration": null,
+   "power_mult": 0.9,
+   "resistance": 0,
+   "instability": 0,
+   "window": 37,
+   "inert": 0,
+   "charge_rate": 0,
+   "shatter": 0,
+   "cluster": 0,
+   "purchases": [
+    {
+     "price": 11400,
+     "terminal": "Refinery Pyro Gtwy (Stanton)",
+     "location": "Pyro Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 12000,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 12000,
+     "terminal": "Refinery Pyro Gateway (Nyx)",
+     "location": "Pyro Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-02"
+    },
+    {
+     "price": 12000,
+     "terminal": "Refinery Stanton Gateway (Nyx)",
+     "location": "Stanton Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-11-28"
+    },
+    {
+     "price": 12000,
+     "terminal": "Refinery ARC-L1",
+     "location": "ARC-L1 Wide Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-07"
+    },
+    {
+     "price": 12000,
+     "terminal": "Refinery ARC-L2",
+     "location": "ARC-L2 Lively Pathway Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 12000,
+     "terminal": "Refinery ARC-L4",
+     "location": "ARC-L4 Faint Glen Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 12000,
+     "terminal": "Refinery CRU-L1",
+     "location": "CRU-L1 Ambitious Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 12000,
+     "terminal": "Refinery HUR-L1",
+     "location": "HUR-L1 Green Glade Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-30"
+    },
+    {
+     "price": 12000,
+     "terminal": "Refinery HUR-L2",
+     "location": "HUR-L2 Faithful Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-19"
+    },
+    {
+     "price": 12000,
+     "terminal": "Refinery MIC-L2",
+     "location": "MIC-L2 Long Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-18"
+    },
+    {
+     "price": 12000,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 12000,
+     "terminal": "Refinery Nyx Gtwy (Stanton)",
+     "location": "Nyx Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 12000,
+     "terminal": "Refinery Terra Gtwy (Stanton)",
+     "location": "Terra Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "kind": "module",
+   "id": "Mining_Modules_Passive_Focus_MK1",
+   "name": "Focus Module",
+   "size": 1,
+   "manufacturer": "Thermyte Concern",
+   "type": "Passive",
+   "charges": 1,
+   "duration": null,
+   "power_mult": 0.85,
+   "resistance": 0,
+   "instability": 0,
+   "window": 30,
+   "inert": 0,
+   "charge_rate": 0,
+   "shatter": 0,
+   "cluster": 0,
+   "purchases": [
+    {
+     "price": 3800,
+     "terminal": "Refinery Pyro Gtwy (Stanton)",
+     "location": "Pyro Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 4000,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 4000,
+     "terminal": "Refinery Pyro Gateway (Nyx)",
+     "location": "Pyro Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-02"
+    },
+    {
+     "price": 4000,
+     "terminal": "Refinery Stanton Gateway (Nyx)",
+     "location": "Stanton Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-11-28"
+    },
+    {
+     "price": 4000,
+     "terminal": "Refinery Nyx Gateway (Pyro)",
+     "location": "Nyx Gateway",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-12-25"
+    },
+    {
+     "price": 4000,
+     "terminal": "Refinery Orbituary",
+     "location": "Orbituary",
+     "parent": "Bloom",
+     "system": "Pyro",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 4000,
+     "terminal": "Refinery Stanton Gtwy (Pyro)",
+     "location": "Stanton Gateway",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-09-06"
+    },
+    {
+     "price": 4000,
+     "terminal": "Refinery ARC-L1",
+     "location": "ARC-L1 Wide Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-07"
+    },
+    {
+     "price": 4000,
+     "terminal": "Refinery ARC-L2",
+     "location": "ARC-L2 Lively Pathway Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 4000,
+     "terminal": "Refinery ARC-L4",
+     "location": "ARC-L4 Faint Glen Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 4000,
+     "terminal": "Dumper's Area 18",
+     "location": "Area18",
+     "parent": "ArcCorp",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 4000,
+     "terminal": "Refinery CRU-L1",
+     "location": "CRU-L1 Ambitious Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 4000,
+     "terminal": "Dumper's GrimHEX",
+     "location": "Grim HEX",
+     "parent": "Yela",
+     "system": "Stanton",
+     "updated": "2026-09-03"
+    },
+    {
+     "price": 4000,
+     "terminal": "Refinery HUR-L1",
+     "location": "HUR-L1 Green Glade Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-30"
+    },
+    {
+     "price": 4000,
+     "terminal": "Refinery HUR-L2",
+     "location": "HUR-L2 Faithful Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-19"
+    },
+    {
+     "price": 4000,
+     "terminal": "Refinery MIC-L1",
+     "location": "MIC-L1 Shallow Frontier Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-21"
+    },
+    {
+     "price": 4000,
+     "terminal": "Refinery MIC-L5",
+     "location": "MIC-L5 Modern Icarus Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-20"
+    },
+    {
+     "price": 4000,
+     "terminal": "Refinery Nyx Gtwy (Stanton)",
+     "location": "Nyx Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 4000,
+     "terminal": "Refinery Terra Gtwy (Stanton)",
+     "location": "Terra Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "kind": "module",
+   "id": "Mining_Modules_Active_Forel",
+   "name": "Forel Module",
+   "size": 1,
+   "manufacturer": "Shubin Interstellar",
+   "type": "Active",
+   "charges": 6,
+   "duration": 60,
+   "power_mult": 1.5,
+   "resistance": 15.5,
+   "instability": 0,
+   "window": 0,
+   "inert": 0,
+   "charge_rate": 0,
+   "shatter": 0,
+   "cluster": 0,
+   "purchases": [
+    {
+     "price": 1853,
+     "terminal": "Refinery Pyro Gtwy (Stanton)",
+     "location": "Pyro Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 1950,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 1950,
+     "terminal": "Refinery Pyro Gateway (Nyx)",
+     "location": "Pyro Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-02"
+    },
+    {
+     "price": 1950,
+     "terminal": "Refinery Stanton Gateway (Nyx)",
+     "location": "Stanton Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-11-28"
+    },
+    {
+     "price": 1950,
+     "terminal": "Refinery ARC-L1",
+     "location": "ARC-L1 Wide Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-07"
+    },
+    {
+     "price": 1950,
+     "terminal": "Refinery ARC-L2",
+     "location": "ARC-L2 Lively Pathway Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 1950,
+     "terminal": "Refinery ARC-L4",
+     "location": "ARC-L4 Faint Glen Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 1950,
+     "terminal": "Refinery CRU-L1",
+     "location": "CRU-L1 Ambitious Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 1950,
+     "terminal": "Refinery HUR-L1",
+     "location": "HUR-L1 Green Glade Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-30"
+    },
+    {
+     "price": 1950,
+     "terminal": "Refinery HUR-L2",
+     "location": "HUR-L2 Faithful Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-19"
+    },
+    {
+     "price": 1950,
+     "terminal": "Refinery MIC-L1",
+     "location": "MIC-L1 Shallow Frontier Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-21"
+    },
+    {
+     "price": 1950,
+     "terminal": "Refinery MIC-L2",
+     "location": "MIC-L2 Long Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-18"
+    },
+    {
+     "price": 1950,
+     "terminal": "Refinery MIC-L5",
+     "location": "MIC-L5 Modern Icarus Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-20"
+    },
+    {
+     "price": 1950,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 1950,
+     "terminal": "Refinery Nyx Gtwy (Stanton)",
+     "location": "Nyx Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 1950,
+     "terminal": "Refinery Terra Gtwy (Stanton)",
+     "location": "Terra Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "kind": "module",
+   "id": "Mining_Modules_Active_Lifeline",
+   "name": "Lifeline Module",
+   "size": 1,
+   "manufacturer": "Greycat Industrial",
+   "type": "Active",
+   "charges": 3,
+   "duration": 15,
+   "power_mult": null,
+   "resistance": -15.5,
+   "instability": -20,
+   "window": 0,
+   "inert": 0,
+   "charge_rate": 0,
+   "shatter": 0,
+   "cluster": 0,
+   "purchases": [
+    {
+     "price": 760,
+     "terminal": "Tammany and Sons",
+     "location": "Lorville",
+     "parent": "Hurston",
+     "system": "Stanton",
+     "updated": "2026-09-12"
+    },
+    {
+     "price": 760,
+     "terminal": "Refinery Pyro Gtwy (Stanton)",
+     "location": "Pyro Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 800,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 800,
+     "terminal": "Refinery Pyro Gateway (Nyx)",
+     "location": "Pyro Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-02"
+    },
+    {
+     "price": 800,
+     "terminal": "Refinery Stanton Gateway (Nyx)",
+     "location": "Stanton Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-11-28"
+    },
+    {
+     "price": 800,
+     "terminal": "Refinery Nyx Gateway (Pyro)",
+     "location": "Nyx Gateway",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-12-25"
+    },
+    {
+     "price": 800,
+     "terminal": "Refinery Orbituary",
+     "location": "Orbituary",
+     "parent": "Bloom",
+     "system": "Pyro",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 800,
+     "terminal": "Refinery Stanton Gtwy (Pyro)",
+     "location": "Stanton Gateway",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-09-06"
+    },
+    {
+     "price": 800,
+     "terminal": "Refinery ARC-L1",
+     "location": "ARC-L1 Wide Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-07"
+    },
+    {
+     "price": 800,
+     "terminal": "Refinery ARC-L2",
+     "location": "ARC-L2 Lively Pathway Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 800,
+     "terminal": "Refinery ARC-L4",
+     "location": "ARC-L4 Faint Glen Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 800,
+     "terminal": "Refinery CRU-L1",
+     "location": "CRU-L1 Ambitious Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 800,
+     "terminal": "Refinery HUR-L1",
+     "location": "HUR-L1 Green Glade Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-30"
+    },
+    {
+     "price": 800,
+     "terminal": "Refinery HUR-L2",
+     "location": "HUR-L2 Faithful Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-19"
+    },
+    {
+     "price": 800,
+     "terminal": "Refinery MIC-L1",
+     "location": "MIC-L1 Shallow Frontier Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-21"
+    },
+    {
+     "price": 800,
+     "terminal": "Refinery MIC-L2",
+     "location": "MIC-L2 Long Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-18"
+    },
+    {
+     "price": 800,
+     "terminal": "Refinery MIC-L5",
+     "location": "MIC-L5 Modern Icarus Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-20"
+    },
+    {
+     "price": 800,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 800,
+     "terminal": "Refinery Nyx Gtwy (Stanton)",
+     "location": "Nyx Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 800,
+     "terminal": "Refinery Terra Gtwy (Stanton)",
+     "location": "Terra Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "kind": "module",
+   "id": "Mining_Modules",
+   "name": "Mining Modules",
+   "size": 1,
+   "manufacturer": "Musashi Industrial and Starflight Concern",
+   "type": "Passive",
+   "charges": 3,
+   "duration": null,
+   "power_mult": null,
+   "resistance": 0,
+   "instability": 0,
+   "window": 0,
+   "inert": 0,
+   "charge_rate": 0,
+   "shatter": 0,
+   "cluster": 0,
+   "purchases": []
+  },
+  {
+   "kind": "gadget",
+   "id": "Mining_Gadget_SHIN_Okunis",
+   "name": "Okunis",
+   "size": 2,
+   "manufacturer": "Shubin Interstellar",
+   "type": "Passive",
+   "charges": null,
+   "duration": null,
+   "power_mult": null,
+   "resistance": 0,
+   "instability": 0,
+   "window": 50,
+   "inert": 0,
+   "charge_rate": 0,
+   "shatter": 0,
+   "cluster": -20,
+   "purchases": [
+    {
+     "price": 22088,
+     "terminal": "Refinery Pyro Gtwy (Stanton)",
+     "location": "Pyro Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 23250,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 23250,
+     "terminal": "Refinery Pyro Gateway (Nyx)",
+     "location": "Pyro Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-02"
+    },
+    {
+     "price": 23250,
+     "terminal": "Refinery Stanton Gateway (Nyx)",
+     "location": "Stanton Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-11-28"
+    },
+    {
+     "price": 23250,
+     "terminal": "Refinery Nyx Gateway (Pyro)",
+     "location": "Nyx Gateway",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-12-25"
+    },
+    {
+     "price": 23250,
+     "terminal": "Refinery Orbituary",
+     "location": "Orbituary",
+     "parent": "Bloom",
+     "system": "Pyro",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 23250,
+     "terminal": "Refinery Stanton Gtwy (Pyro)",
+     "location": "Stanton Gateway",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-09-06"
+    },
+    {
+     "price": 23250,
+     "terminal": "Refinery ARC-L1",
+     "location": "ARC-L1 Wide Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-07"
+    },
+    {
+     "price": 23250,
+     "terminal": "Refinery ARC-L2",
+     "location": "ARC-L2 Lively Pathway Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 23250,
+     "terminal": "Refinery HUR-L1",
+     "location": "HUR-L1 Green Glade Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-30"
+    },
+    {
+     "price": 23250,
+     "terminal": "Refinery MIC-L1",
+     "location": "MIC-L1 Shallow Frontier Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-21"
+    },
+    {
+     "price": 23250,
+     "terminal": "Refinery MIC-L2",
+     "location": "MIC-L2 Long Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-18"
+    },
+    {
+     "price": 23250,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 23250,
+     "terminal": "Refinery Nyx Gtwy (Stanton)",
+     "location": "Nyx Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 23250,
+     "terminal": "Refinery Terra Gtwy (Stanton)",
+     "location": "Terra Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "kind": "gadget",
+   "id": "Mining_Gadget_GRIN_OptiMax",
+   "name": "OptiMax",
+   "size": 2,
+   "manufacturer": "Greycat Industrial",
+   "type": "Passive",
+   "charges": null,
+   "duration": null,
+   "power_mult": null,
+   "resistance": -25,
+   "instability": 0,
+   "window": -30,
+   "inert": 0,
+   "charge_rate": 0,
+   "shatter": 0,
+   "cluster": 60,
+   "purchases": [
+    {
+     "price": 26244,
+     "terminal": "Refinery Pyro Gtwy (Stanton)",
+     "location": "Pyro Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 27625,
+     "terminal": "Tools & Supplies Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 27625,
+     "terminal": "Tools & Supplies PSSA",
+     "location": "People's Service Station Alpha",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-20"
+    },
+    {
+     "price": 27625,
+     "terminal": "Tools & Supplies PSSD",
+     "location": "People's Service Station Delta",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-20"
+    },
+    {
+     "price": 27625,
+     "terminal": "Tools & Supplies PSSL",
+     "location": "People's Service Station Lambda",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 27625,
+     "terminal": "Tools & Supplies PSST",
+     "location": "People's Service Station Theta",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 27625,
+     "terminal": "Refinery Pyro Gateway (Nyx)",
+     "location": "Pyro Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-02"
+    },
+    {
+     "price": 27625,
+     "terminal": "Refinery Checkmate",
+     "location": "Checkmate",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-09-03"
+    },
+    {
+     "price": 27625,
+     "terminal": "Refinery Ruin",
+     "location": "Ruin Station",
+     "parent": "Terminus",
+     "system": "Pyro",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 27625,
+     "terminal": "Refinery ARC-L2",
+     "location": "ARC-L2 Lively Pathway Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 27625,
+     "terminal": "Refinery ARC-L4",
+     "location": "ARC-L4 Faint Glen Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 27625,
+     "terminal": "Refinery CRU-L1",
+     "location": "CRU-L1 Ambitious Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 27625,
+     "terminal": "Refinery HUR-L2",
+     "location": "HUR-L2 Faithful Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-19"
+    },
+    {
+     "price": 27625,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 27625,
+     "terminal": "Refinery Nyx Gtwy (Stanton)",
+     "location": "Nyx Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 27625,
+     "terminal": "Refinery Terra Gtwy (Stanton)",
+     "location": "Terra Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "kind": "module",
+   "id": "Mining_Modules_Active_Optimum",
+   "name": "Optimum Module",
+   "size": 1,
+   "manufacturer": "Greycat Industrial",
+   "type": "Active",
+   "charges": 5,
+   "duration": 60,
+   "power_mult": 0.85,
+   "resistance": 0,
+   "instability": -10,
+   "window": 0,
+   "inert": 0,
+   "charge_rate": 0,
+   "shatter": 0,
+   "cluster": 0,
+   "purchases": [
+    {
+     "price": 3000,
+     "terminal": "Refinery Checkmate",
+     "location": "Checkmate",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-09-03"
+    },
+    {
+     "price": 3000,
+     "terminal": "Refinery Ruin",
+     "location": "Ruin Station",
+     "parent": "Terminus",
+     "system": "Pyro",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 3000,
+     "terminal": "Refinery ARC-L1",
+     "location": "ARC-L1 Wide Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-07"
+    },
+    {
+     "price": 3000,
+     "terminal": "Refinery ARC-L4",
+     "location": "ARC-L4 Faint Glen Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 3000,
+     "terminal": "Refinery HUR-L2",
+     "location": "HUR-L2 Faithful Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-19"
+    },
+    {
+     "price": 3000,
+     "terminal": "Refinery MIC-L1",
+     "location": "MIC-L1 Shallow Frontier Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-21"
+    },
+    {
+     "price": 3000,
+     "terminal": "Refinery MIC-L5",
+     "location": "MIC-L5 Modern Icarus Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-20"
+    },
+    {
+     "price": 3000,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "kind": "module",
+   "id": "Mining_Modules_Passive_Overrun",
+   "name": "Overrun Module",
+   "size": 1,
+   "manufacturer": "Musashi Industrial and Starflight Concern",
+   "type": "Passive",
+   "charges": 1,
+   "duration": null,
+   "power_mult": null,
+   "resistance": -24.8,
+   "instability": 0,
+   "window": 0,
+   "inert": 0,
+   "charge_rate": 0,
+   "shatter": 0,
+   "cluster": 0,
+   "purchases": []
+  },
+  {
+   "kind": "module",
+   "id": "Mining_Modules_Passive_Rieger_MK2",
+   "name": "Rieger-C2 Module",
+   "size": 1,
+   "manufacturer": "Shubin Interstellar",
+   "type": "Passive",
+   "charges": 1,
+   "duration": null,
+   "power_mult": 1.2,
+   "resistance": 0,
+   "instability": 0,
+   "window": -3,
+   "inert": 0,
+   "charge_rate": 0,
+   "shatter": 0,
+   "cluster": 0,
+   "purchases": [
+    {
+     "price": 17100,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "kind": "module",
+   "id": "Mining_Modules_Passive_Rieger_MK3",
+   "name": "Rieger-C3 Module",
+   "size": 1,
+   "manufacturer": "Shubin Interstellar",
+   "type": "Passive",
+   "charges": 1,
+   "duration": null,
+   "power_mult": 1.25,
+   "resistance": 0,
+   "instability": 0,
+   "window": -1,
+   "inert": 0,
+   "charge_rate": 0,
+   "shatter": 0,
+   "cluster": 0,
+   "purchases": [
+    {
+     "price": 57000,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "kind": "module",
+   "id": "Mining_Modules_Passive_Rieger_MK1",
+   "name": "Rieger Module",
+   "size": 1,
+   "manufacturer": "Shubin Interstellar",
+   "type": "Passive",
+   "charges": 1,
+   "duration": null,
+   "power_mult": 1.15,
+   "resistance": 0,
+   "instability": 0,
+   "window": -10,
+   "inert": 0,
+   "charge_rate": 0,
+   "shatter": 0,
+   "cluster": 0,
+   "purchases": [
+    {
+     "price": 5700,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "kind": "module",
+   "id": "Mining_Modules_Active_Rime",
+   "name": "Rime Module",
+   "size": 1,
+   "manufacturer": "Greycat Industrial",
+   "type": "Active",
+   "charges": 10,
+   "duration": 20,
+   "power_mult": 0.85,
+   "resistance": -24.8,
+   "instability": 0,
+   "window": 0,
+   "inert": 0,
+   "charge_rate": 0,
+   "shatter": -10,
+   "cluster": 0,
+   "purchases": [
+    {
+     "price": 1045,
+     "terminal": "Refinery Pyro Gtwy (Stanton)",
+     "location": "Pyro Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 1100,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 1100,
+     "terminal": "Refinery Pyro Gateway (Nyx)",
+     "location": "Pyro Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-02"
+    },
+    {
+     "price": 1100,
+     "terminal": "Refinery Stanton Gateway (Nyx)",
+     "location": "Stanton Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-11-28"
+    },
+    {
+     "price": 1100,
+     "terminal": "Refinery Nyx Gateway (Pyro)",
+     "location": "Nyx Gateway",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-12-25"
+    },
+    {
+     "price": 1100,
+     "terminal": "Refinery Orbituary",
+     "location": "Orbituary",
+     "parent": "Bloom",
+     "system": "Pyro",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 1100,
+     "terminal": "Refinery Ruin",
+     "location": "Ruin Station",
+     "parent": "Terminus",
+     "system": "Pyro",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 1100,
+     "terminal": "Refinery Stanton Gtwy (Pyro)",
+     "location": "Stanton Gateway",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-09-06"
+    },
+    {
+     "price": 1100,
+     "terminal": "Refinery ARC-L1",
+     "location": "ARC-L1 Wide Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-07"
+    },
+    {
+     "price": 1100,
+     "terminal": "Refinery ARC-L2",
+     "location": "ARC-L2 Lively Pathway Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 1100,
+     "terminal": "Refinery ARC-L4",
+     "location": "ARC-L4 Faint Glen Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 1100,
+     "terminal": "Refinery CRU-L1",
+     "location": "CRU-L1 Ambitious Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 1100,
+     "terminal": "Refinery HUR-L1",
+     "location": "HUR-L1 Green Glade Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-30"
+    },
+    {
+     "price": 1100,
+     "terminal": "Refinery HUR-L2",
+     "location": "HUR-L2 Faithful Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-19"
+    },
+    {
+     "price": 1100,
+     "terminal": "Refinery MIC-L1",
+     "location": "MIC-L1 Shallow Frontier Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-10"
+    },
+    {
+     "price": 1100,
+     "terminal": "Refinery MIC-L2",
+     "location": "MIC-L2 Long Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-18"
+    },
+    {
+     "price": 1100,
+     "terminal": "Refinery MIC-L5",
+     "location": "MIC-L5 Modern Icarus Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-20"
+    },
+    {
+     "price": 1100,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 1100,
+     "terminal": "Refinery Nyx Gtwy (Stanton)",
+     "location": "Nyx Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 1100,
+     "terminal": "Refinery Terra Gtwy (Stanton)",
+     "location": "Terra Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "kind": "module",
+   "id": "Mining_Modules_VehicleMod_ROCds",
+   "name": "ROC Module",
+   "size": 1,
+   "manufacturer": "Thermyte Concern",
+   "type": "Passive",
+   "charges": 0,
+   "duration": null,
+   "power_mult": 1.0,
+   "resistance": 0,
+   "instability": 0,
+   "window": 0,
+   "inert": 0,
+   "charge_rate": 0,
+   "shatter": 0,
+   "cluster": 0,
+   "purchases": []
+  },
+  {
+   "kind": "gadget",
+   "id": "Mining_Gadget_SHIN_Sabir",
+   "name": "Sabir",
+   "size": 2,
+   "manufacturer": "Shubin Interstellar",
+   "type": "Passive",
+   "charges": null,
+   "duration": null,
+   "power_mult": null,
+   "resistance": -50,
+   "instability": 15,
+   "window": 50,
+   "inert": 0,
+   "charge_rate": 0,
+   "shatter": 0,
+   "cluster": 0,
+   "purchases": [
+    {
+     "price": 13125,
+     "terminal": "Tammany and Sons",
+     "location": "Lorville",
+     "parent": "Hurston",
+     "system": "Stanton",
+     "updated": "2026-09-12"
+    },
+    {
+     "price": 13125,
+     "terminal": "Refinery Pyro Gtwy (Stanton)",
+     "location": "Pyro Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 13815,
+     "terminal": "Tools & Supplies Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 13815,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 13815,
+     "terminal": "Tools & Supplies PSSA",
+     "location": "People's Service Station Alpha",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-20"
+    },
+    {
+     "price": 13815,
+     "terminal": "Tools & Supplies PSSD",
+     "location": "People's Service Station Delta",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-20"
+    },
+    {
+     "price": 13815,
+     "terminal": "Tools & Supplies PSSL",
+     "location": "People's Service Station Lambda",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 13815,
+     "terminal": "Tools & Supplies PSST",
+     "location": "People's Service Station Theta",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 13815,
+     "terminal": "Refinery Pyro Gateway (Nyx)",
+     "location": "Pyro Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-02"
+    },
+    {
+     "price": 13815,
+     "terminal": "Refinery Stanton Gateway (Nyx)",
+     "location": "Stanton Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-08-30"
+    },
+    {
+     "price": 13815,
+     "terminal": "Shop Bueno Ravine",
+     "location": "Bueno Ravine",
+     "parent": "Bloom",
+     "system": "Pyro",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 13815,
+     "terminal": "Shop Carver's Ridge",
+     "location": "Carver's Ridge",
+     "parent": "Bloom",
+     "system": "Pyro",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 13815,
+     "terminal": "Refinery Nyx Gateway (Pyro)",
+     "location": "Nyx Gateway",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-12-25"
+    },
+    {
+     "price": 13815,
+     "terminal": "Refinery Orbituary",
+     "location": "Orbituary",
+     "parent": "Bloom",
+     "system": "Pyro",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 13815,
+     "terminal": "Shop Ostler's Claim",
+     "location": "Ostler's Claim",
+     "parent": "Monox",
+     "system": "Pyro",
+     "updated": "2026-09-05"
+    },
+    {
+     "price": 13815,
+     "terminal": "Refinery Ruin",
+     "location": "Ruin Station",
+     "parent": "Terminus",
+     "system": "Pyro",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 13815,
+     "terminal": "Shop Stag's Rut",
+     "location": "Stag's Rut",
+     "parent": "Pyro I",
+     "system": "Pyro",
+     "updated": "2026-09-02"
+    },
+    {
+     "price": 13815,
+     "terminal": "Refinery Stanton Gtwy (Pyro)",
+     "location": "Stanton Gateway",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-09-06"
+    },
+    {
+     "price": 13815,
+     "terminal": "Shop Yang's Place",
+     "location": "Yang's Place",
+     "parent": "Monox",
+     "system": "Pyro",
+     "updated": "2026-09-05"
+    },
+    {
+     "price": 13815,
+     "terminal": "Refinery ARC-L1",
+     "location": "ARC-L1 Wide Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-07"
+    },
+    {
+     "price": 13815,
+     "terminal": "Refinery ARC-L2",
+     "location": "ARC-L2 Lively Pathway Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 13815,
+     "terminal": "Refinery ARC-L4",
+     "location": "ARC-L4 Faint Glen Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 13815,
+     "terminal": "Dumper's Area 18",
+     "location": "Area18",
+     "parent": "ArcCorp",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 13815,
+     "terminal": "Refinery CRU-L1",
+     "location": "CRU-L1 Ambitious Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 13815,
+     "terminal": "Dumper's GrimHEX",
+     "location": "Grim HEX",
+     "parent": "Yela",
+     "system": "Stanton",
+     "updated": "2026-09-03"
+    },
+    {
+     "price": 13815,
+     "terminal": "Refinery HUR-L1",
+     "location": "HUR-L1 Green Glade Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-27"
+    },
+    {
+     "price": 13815,
+     "terminal": "Refinery HUR-L2",
+     "location": "HUR-L2 Faithful Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-19"
+    },
+    {
+     "price": 13815,
+     "terminal": "Refinery MIC-L1",
+     "location": "MIC-L1 Shallow Frontier Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-10"
+    },
+    {
+     "price": 13815,
+     "terminal": "Refinery MIC-L2",
+     "location": "MIC-L2 Long Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-18"
+    },
+    {
+     "price": 13815,
+     "terminal": "Refinery MIC-L5",
+     "location": "MIC-L5 Modern Icarus Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-20"
+    },
+    {
+     "price": 13815,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 13815,
+     "terminal": "Refinery Nyx Gtwy (Stanton)",
+     "location": "Nyx Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 13815,
+     "terminal": "Refinery Terra Gtwy (Stanton)",
+     "location": "Terra Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "kind": "gadget",
+   "id": "Mining_Gadget_THCN_Stalwart",
+   "name": "Stalwart",
+   "size": 2,
+   "manufacturer": "Thermyte Concern",
+   "type": "Passive",
+   "charges": null,
+   "duration": null,
+   "power_mult": null,
+   "resistance": 0,
+   "instability": -35,
+   "window": -30,
+   "inert": 0,
+   "charge_rate": 0,
+   "shatter": 0,
+   "cluster": 30,
+   "purchases": [
+    {
+     "price": 20190,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "kind": "module",
+   "id": "Mining_Modules_Active_Stampede",
+   "name": "Stampede Module",
+   "size": 1,
+   "manufacturer": "Thermyte Concern",
+   "type": "Active",
+   "charges": 6,
+   "duration": 30,
+   "power_mult": 1.35,
+   "resistance": 0,
+   "instability": -10,
+   "window": 0,
+   "inert": 0,
+   "charge_rate": 0,
+   "shatter": -10,
+   "cluster": 0,
+   "purchases": [
+    {
+     "price": 1330,
+     "terminal": "Refinery Pyro Gtwy (Stanton)",
+     "location": "Pyro Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 1400,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 1400,
+     "terminal": "Refinery Pyro Gateway (Nyx)",
+     "location": "Pyro Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-02"
+    },
+    {
+     "price": 1400,
+     "terminal": "Refinery Stanton Gateway (Nyx)",
+     "location": "Stanton Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-08-30"
+    },
+    {
+     "price": 1400,
+     "terminal": "Refinery Ruin",
+     "location": "Ruin Station",
+     "parent": "Terminus",
+     "system": "Pyro",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 1400,
+     "terminal": "Refinery ARC-L1",
+     "location": "ARC-L1 Wide Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-07"
+    },
+    {
+     "price": 1400,
+     "terminal": "Refinery ARC-L2",
+     "location": "ARC-L2 Lively Pathway Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 1400,
+     "terminal": "Refinery ARC-L4",
+     "location": "ARC-L4 Faint Glen Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 1400,
+     "terminal": "Refinery CRU-L1",
+     "location": "CRU-L1 Ambitious Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 1400,
+     "terminal": "Refinery HUR-L1",
+     "location": "HUR-L1 Green Glade Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-28"
+    },
+    {
+     "price": 1400,
+     "terminal": "Refinery HUR-L2",
+     "location": "HUR-L2 Faithful Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-19"
+    },
+    {
+     "price": 1400,
+     "terminal": "Refinery MIC-L1",
+     "location": "MIC-L1 Shallow Frontier Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-10"
+    },
+    {
+     "price": 1400,
+     "terminal": "Refinery MIC-L2",
+     "location": "MIC-L2 Long Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-18"
+    },
+    {
+     "price": 1400,
+     "terminal": "Refinery MIC-L5",
+     "location": "MIC-L5 Modern Icarus Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-20"
+    },
+    {
+     "price": 1400,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 1400,
+     "terminal": "Refinery Nyx Gtwy (Stanton)",
+     "location": "Nyx Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 1400,
+     "terminal": "Refinery Terra Gtwy (Stanton)",
+     "location": "Terra Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "kind": "module",
+   "id": "Mining_Modules_Active_Surge",
+   "name": "Surge Module",
+   "size": 1,
+   "manufacturer": "Thermyte Concern",
+   "type": "Active",
+   "charges": 7,
+   "duration": 15,
+   "power_mult": 1.5,
+   "resistance": -15.5,
+   "instability": 10,
+   "window": 0,
+   "inert": 0,
+   "charge_rate": 0,
+   "shatter": 0,
+   "cluster": 0,
+   "purchases": [
+    {
+     "price": 1400,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "kind": "module",
+   "id": "Mining_Modules_Active_Torpid",
+   "name": "Torpid Module",
+   "size": 1,
+   "manufacturer": "Greycat Industrial",
+   "type": "Active",
+   "charges": 5,
+   "duration": 60,
+   "power_mult": null,
+   "resistance": 0,
+   "instability": 0,
+   "window": 0,
+   "inert": 0,
+   "charge_rate": 0,
+   "shatter": 40,
+   "cluster": 0,
+   "purchases": [
+    {
+     "price": 1853,
+     "terminal": "Refinery Pyro Gtwy (Stanton)",
+     "location": "Pyro Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 1950,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 1950,
+     "terminal": "Refinery Pyro Gateway (Nyx)",
+     "location": "Pyro Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-09-10"
+    },
+    {
+     "price": 1950,
+     "terminal": "Refinery Stanton Gateway (Nyx)",
+     "location": "Stanton Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-08-30"
+    },
+    {
+     "price": 1950,
+     "terminal": "Refinery Nyx Gateway (Pyro)",
+     "location": "Nyx Gateway",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-12-25"
+    },
+    {
+     "price": 1950,
+     "terminal": "Refinery Orbituary",
+     "location": "Orbituary",
+     "parent": "Bloom",
+     "system": "Pyro",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 1950,
+     "terminal": "Refinery Stanton Gtwy (Pyro)",
+     "location": "Stanton Gateway",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-09-06"
+    },
+    {
+     "price": 1950,
+     "terminal": "Refinery ARC-L1",
+     "location": "ARC-L1 Wide Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-07"
+    },
+    {
+     "price": 1950,
+     "terminal": "Refinery ARC-L2",
+     "location": "ARC-L2 Lively Pathway Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 1950,
+     "terminal": "Refinery ARC-L4",
+     "location": "ARC-L4 Faint Glen Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 1950,
+     "terminal": "Refinery CRU-L1",
+     "location": "CRU-L1 Ambitious Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 1950,
+     "terminal": "Refinery HUR-L1",
+     "location": "HUR-L1 Green Glade Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-28"
+    },
+    {
+     "price": 1950,
+     "terminal": "Refinery HUR-L2",
+     "location": "HUR-L2 Faithful Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-26"
+    },
+    {
+     "price": 1950,
+     "terminal": "Refinery MIC-L1",
+     "location": "MIC-L1 Shallow Frontier Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-10"
+    },
+    {
+     "price": 1950,
+     "terminal": "Refinery MIC-L2",
+     "location": "MIC-L2 Long Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-18"
+    },
+    {
+     "price": 1950,
+     "terminal": "Refinery MIC-L5",
+     "location": "MIC-L5 Modern Icarus Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-20"
+    },
+    {
+     "price": 1950,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 1950,
+     "terminal": "Refinery Nyx Gtwy (Stanton)",
+     "location": "Nyx Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 1950,
+     "terminal": "Refinery Terra Gtwy (Stanton)",
+     "location": "Terra Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-31"
+    }
+   ]
+  },
+  {
+   "kind": "module",
+   "id": "Mining_Modules_Passive_Torrent_MK3",
+   "name": "Torrent III Module",
+   "size": 1,
+   "manufacturer": "Thermyte Concern",
+   "type": "Passive",
+   "charges": 1,
+   "duration": null,
+   "power_mult": null,
+   "resistance": 0,
+   "instability": 0,
+   "window": -1,
+   "inert": 0,
+   "charge_rate": 0,
+   "shatter": 0,
+   "cluster": 0,
+   "purchases": [
+    {
+     "price": 38000,
+     "terminal": "Refinery Pyro Gtwy (Stanton)",
+     "location": "Pyro Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 40000,
+     "terminal": "Refinery Pyro Gateway (Nyx)",
+     "location": "Pyro Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-09-10"
+    },
+    {
+     "price": 40000,
+     "terminal": "Refinery Checkmate",
+     "location": "Checkmate",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-09-03"
+    },
+    {
+     "price": 40000,
+     "terminal": "Refinery ARC-L1",
+     "location": "ARC-L1 Wide Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-07"
+    },
+    {
+     "price": 40000,
+     "terminal": "Refinery ARC-L2",
+     "location": "ARC-L2 Lively Pathway Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 40000,
+     "terminal": "Refinery ARC-L4",
+     "location": "ARC-L4 Faint Glen Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 40000,
+     "terminal": "Refinery CRU-L1",
+     "location": "CRU-L1 Ambitious Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 40000,
+     "terminal": "Refinery HUR-L2",
+     "location": "HUR-L2 Faithful Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-26"
+    },
+    {
+     "price": 40000,
+     "terminal": "Refinery MIC-L1",
+     "location": "MIC-L1 Shallow Frontier Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-10"
+    },
+    {
+     "price": 40000,
+     "terminal": "Refinery MIC-L5",
+     "location": "MIC-L5 Modern Icarus Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-20"
+    },
+    {
+     "price": 40000,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 40000,
+     "terminal": "Refinery Nyx Gtwy (Stanton)",
+     "location": "Nyx Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 40000,
+     "terminal": "Refinery Terra Gtwy (Stanton)",
+     "location": "Terra Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-31"
+    }
+   ]
+  },
+  {
+   "kind": "module",
+   "id": "Mining_Modules_Passive_Torrent_MK2",
+   "name": "Torrent II Module",
+   "size": 1,
+   "manufacturer": "Thermyte Concern",
+   "type": "Passive",
+   "charges": 1,
+   "duration": null,
+   "power_mult": null,
+   "resistance": 0,
+   "instability": 0,
+   "window": -3,
+   "inert": 0,
+   "charge_rate": 0,
+   "shatter": 0,
+   "cluster": 0,
+   "purchases": [
+    {
+     "price": 11400,
+     "terminal": "Refinery Pyro Gtwy (Stanton)",
+     "location": "Pyro Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 12000,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 12000,
+     "terminal": "Refinery Pyro Gateway (Nyx)",
+     "location": "Pyro Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-09-10"
+    },
+    {
+     "price": 12000,
+     "terminal": "Refinery Stanton Gateway (Nyx)",
+     "location": "Stanton Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-08-30"
+    },
+    {
+     "price": 12000,
+     "terminal": "Refinery ARC-L1",
+     "location": "ARC-L1 Wide Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-07"
+    },
+    {
+     "price": 12000,
+     "terminal": "Refinery ARC-L2",
+     "location": "ARC-L2 Lively Pathway Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 12000,
+     "terminal": "Refinery CRU-L1",
+     "location": "CRU-L1 Ambitious Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 12000,
+     "terminal": "Refinery HUR-L1",
+     "location": "HUR-L1 Green Glade Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-28"
+    },
+    {
+     "price": 12000,
+     "terminal": "Refinery MIC-L1",
+     "location": "MIC-L1 Shallow Frontier Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-10"
+    },
+    {
+     "price": 12000,
+     "terminal": "Refinery MIC-L2",
+     "location": "MIC-L2 Long Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-18"
+    },
+    {
+     "price": 12000,
+     "terminal": "Refinery MIC-L5",
+     "location": "MIC-L5 Modern Icarus Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-20"
+    },
+    {
+     "price": 12000,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 12000,
+     "terminal": "Refinery Nyx Gtwy (Stanton)",
+     "location": "Nyx Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 12000,
+     "terminal": "Refinery Terra Gtwy (Stanton)",
+     "location": "Terra Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-31"
+    }
+   ]
+  },
+  {
+   "kind": "module",
+   "id": "Mining_Modules_Passive_Torrent_MK1",
+   "name": "Torrent Module",
+   "size": 1,
+   "manufacturer": "Thermyte Concern",
+   "type": "Passive",
+   "charges": 1,
+   "duration": null,
+   "power_mult": null,
+   "resistance": 0,
+   "instability": 0,
+   "window": -10,
+   "inert": 0,
+   "charge_rate": 0,
+   "shatter": 0,
+   "cluster": 0,
+   "purchases": [
+    {
+     "price": 4000,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 4000,
+     "terminal": "Refinery Stanton Gateway (Nyx)",
+     "location": "Stanton Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-08-30"
+    },
+    {
+     "price": 4000,
+     "terminal": "Refinery Checkmate",
+     "location": "Checkmate",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-09-03"
+    },
+    {
+     "price": 4000,
+     "terminal": "Refinery ARC-L1",
+     "location": "ARC-L1 Wide Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-07"
+    },
+    {
+     "price": 4000,
+     "terminal": "Refinery ARC-L4",
+     "location": "ARC-L4 Faint Glen Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 4000,
+     "terminal": "Dumper's Area 18",
+     "location": "Area18",
+     "parent": "ArcCorp",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 4000,
+     "terminal": "Refinery HUR-L1",
+     "location": "HUR-L1 Green Glade Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-28"
+    },
+    {
+     "price": 4000,
+     "terminal": "Refinery HUR-L2",
+     "location": "HUR-L2 Faithful Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-26"
+    },
+    {
+     "price": 4000,
+     "terminal": "Refinery MIC-L1",
+     "location": "MIC-L1 Shallow Frontier Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-10"
+    },
+    {
+     "price": 4000,
+     "terminal": "Refinery MIC-L2",
+     "location": "MIC-L2 Long Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-11-18"
+    }
+   ]
+  },
+  {
+   "kind": "module",
+   "id": "Mining_Modules_Passive_Vaux_MK2",
+   "name": "Vaux-C2 Module",
+   "size": 1,
+   "manufacturer": "Shubin Interstellar",
+   "type": "Passive",
+   "charges": 1,
+   "duration": null,
+   "power_mult": 1.2,
+   "resistance": 0,
+   "instability": 0,
+   "window": 0,
+   "inert": 0,
+   "charge_rate": 0,
+   "shatter": 0,
+   "cluster": 0,
+   "purchases": [
+    {
+     "price": 5700,
+     "terminal": "Refinery Pyro Gtwy (Stanton)",
+     "location": "Pyro Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery Pyro Gateway (Nyx)",
+     "location": "Pyro Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-09-10"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery Stanton Gateway (Nyx)",
+     "location": "Stanton Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-08-30"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery Checkmate",
+     "location": "Checkmate",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-09-03"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery ARC-L1",
+     "location": "ARC-L1 Wide Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-07"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery ARC-L2",
+     "location": "ARC-L2 Lively Pathway Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery ARC-L4",
+     "location": "ARC-L4 Faint Glen Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 6000,
+     "terminal": "Dumper's Area 18",
+     "location": "Area18",
+     "parent": "ArcCorp",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery CRU-L1",
+     "location": "CRU-L1 Ambitious Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 6000,
+     "terminal": "Dumper's GrimHEX",
+     "location": "Grim HEX",
+     "parent": "Yela",
+     "system": "Stanton",
+     "updated": "2026-09-03"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery HUR-L1",
+     "location": "HUR-L1 Green Glade Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-28"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery MIC-L1",
+     "location": "MIC-L1 Shallow Frontier Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-10"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery MIC-L5",
+     "location": "MIC-L5 Modern Icarus Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-20"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery Nyx Gtwy (Stanton)",
+     "location": "Nyx Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery Terra Gtwy (Stanton)",
+     "location": "Terra Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-31"
+    }
+   ]
+  },
+  {
+   "kind": "module",
+   "id": "Mining_Modules_Passive_Vaux_MK3",
+   "name": "Vaux-C3 Module",
+   "size": 1,
+   "manufacturer": "Shubin Interstellar",
+   "type": "Passive",
+   "charges": 1,
+   "duration": null,
+   "power_mult": 1.25,
+   "resistance": 0,
+   "instability": 0,
+   "window": 0,
+   "inert": 0,
+   "charge_rate": 0,
+   "shatter": 0,
+   "cluster": 0,
+   "purchases": [
+    {
+     "price": 20000,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 20000,
+     "terminal": "Refinery Stanton Gateway (Nyx)",
+     "location": "Stanton Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-11-09"
+    },
+    {
+     "price": 20000,
+     "terminal": "Refinery ARC-L1",
+     "location": "ARC-L1 Wide Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-07"
+    },
+    {
+     "price": 20000,
+     "terminal": "Dumper's Area 18",
+     "location": "Area18",
+     "parent": "ArcCorp",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 20000,
+     "terminal": "Refinery HUR-L1",
+     "location": "HUR-L1 Green Glade Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-28"
+    },
+    {
+     "price": 20000,
+     "terminal": "Refinery HUR-L2",
+     "location": "HUR-L2 Faithful Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-26"
+    },
+    {
+     "price": 20000,
+     "terminal": "Refinery MIC-L1",
+     "location": "MIC-L1 Shallow Frontier Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-10"
+    },
+    {
+     "price": 20000,
+     "terminal": "Refinery MIC-L2",
+     "location": "MIC-L2 Long Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-08-28"
+    },
+    {
+     "price": 20000,
+     "terminal": "Refinery MIC-L5",
+     "location": "MIC-L5 Modern Icarus Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "kind": "module",
+   "id": "Mining_Modules_Passive_Vaux_MK1",
+   "name": "Vaux Module",
+   "size": 1,
+   "manufacturer": "Shubin Interstellar",
+   "type": "Passive",
+   "charges": 1,
+   "duration": null,
+   "power_mult": 1.15,
+   "resistance": 0,
+   "instability": 0,
+   "window": 0,
+   "inert": 0,
+   "charge_rate": 0,
+   "shatter": 0,
+   "cluster": 0,
+   "purchases": [
+    {
+     "price": 1900,
+     "terminal": "Refinery Pyro Gtwy (Stanton)",
+     "location": "Pyro Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 2000,
+     "terminal": "Refinery Pyro Gateway (Nyx)",
+     "location": "Pyro Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-09-10"
+    },
+    {
+     "price": 2000,
+     "terminal": "Refinery Nyx Gateway (Pyro)",
+     "location": "Nyx Gateway",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-12-25"
+    },
+    {
+     "price": 2000,
+     "terminal": "Refinery Orbituary",
+     "location": "Orbituary",
+     "parent": "Bloom",
+     "system": "Pyro",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 2000,
+     "terminal": "Refinery Ruin",
+     "location": "Ruin Station",
+     "parent": "Terminus",
+     "system": "Pyro",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 2000,
+     "terminal": "Refinery Stanton Gtwy (Pyro)",
+     "location": "Stanton Gateway",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-09-06"
+    },
+    {
+     "price": 2000,
+     "terminal": "Refinery ARC-L1",
+     "location": "ARC-L1 Wide Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-07"
+    },
+    {
+     "price": 2000,
+     "terminal": "Refinery ARC-L2",
+     "location": "ARC-L2 Lively Pathway Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 2000,
+     "terminal": "Refinery ARC-L4",
+     "location": "ARC-L4 Faint Glen Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 2000,
+     "terminal": "Dumper's Area 18",
+     "location": "Area18",
+     "parent": "ArcCorp",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 2000,
+     "terminal": "Refinery CRU-L1",
+     "location": "CRU-L1 Ambitious Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 2000,
+     "terminal": "Dumper's GrimHEX",
+     "location": "Grim HEX",
+     "parent": "Yela",
+     "system": "Stanton",
+     "updated": "2026-09-03"
+    },
+    {
+     "price": 2000,
+     "terminal": "Refinery HUR-L2",
+     "location": "HUR-L2 Faithful Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-26"
+    },
+    {
+     "price": 2000,
+     "terminal": "Refinery MIC-L1",
+     "location": "MIC-L1 Shallow Frontier Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-10"
+    },
+    {
+     "price": 2000,
+     "terminal": "Refinery MIC-L2",
+     "location": "MIC-L2 Long Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-08-28"
+    },
+    {
+     "price": 2000,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 2000,
+     "terminal": "Refinery Nyx Gtwy (Stanton)",
+     "location": "Nyx Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 2000,
+     "terminal": "Refinery Terra Gtwy (Stanton)",
+     "location": "Terra Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-31"
+    }
+   ]
+  },
+  {
+   "kind": "gadget",
+   "id": "Mining_Gadget_GRIN_WaveShift",
+   "name": "Waveshift",
+   "size": 2,
+   "manufacturer": "Greycat Industrial",
+   "type": "Passive",
+   "charges": null,
+   "duration": null,
+   "power_mult": null,
+   "resistance": 0,
+   "instability": -35,
+   "window": 100,
+   "inert": 0,
+   "charge_rate": 0,
+   "shatter": 0,
+   "cluster": 0,
+   "purchases": [
+    {
+     "price": 18169,
+     "terminal": "Tammany and Sons",
+     "location": "Lorville",
+     "parent": "Hurston",
+     "system": "Stanton",
+     "updated": "2026-09-12"
+    },
+    {
+     "price": 19125,
+     "terminal": "Shop Bueno Ravine",
+     "location": "Bueno Ravine",
+     "parent": "Bloom",
+     "system": "Pyro",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 19125,
+     "terminal": "Shop Carver's Ridge",
+     "location": "Carver's Ridge",
+     "parent": "Bloom",
+     "system": "Pyro",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 19125,
+     "terminal": "Refinery Checkmate",
+     "location": "Checkmate",
+     "parent": "Pyro",
+     "system": "Pyro",
+     "updated": "2026-09-03"
+    },
+    {
+     "price": 19125,
+     "terminal": "Shop Ostler's Claim",
+     "location": "Ostler's Claim",
+     "parent": "Monox",
+     "system": "Pyro",
+     "updated": "2026-09-05"
+    },
+    {
+     "price": 19125,
+     "terminal": "Refinery Ruin",
+     "location": "Ruin Station",
+     "parent": "Terminus",
+     "system": "Pyro",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 19125,
+     "terminal": "Shop Stag's Rut",
+     "location": "Stag's Rut",
+     "parent": "Pyro I",
+     "system": "Pyro",
+     "updated": "2026-09-02"
+    },
+    {
+     "price": 19125,
+     "terminal": "Shop Yang's Place",
+     "location": "Yang's Place",
+     "parent": "Monox",
+     "system": "Pyro",
+     "updated": "2026-09-05"
+    },
+    {
+     "price": 19125,
+     "terminal": "Dumper's Area 18",
+     "location": "Area18",
+     "parent": "ArcCorp",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 19125,
+     "terminal": "Refinery CRU-L1",
+     "location": "CRU-L1 Ambitious Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 19125,
+     "terminal": "Dumper's GrimHEX",
+     "location": "Grim HEX",
+     "parent": "Yela",
+     "system": "Stanton",
+     "updated": "2026-09-03"
+    },
+    {
+     "price": 19125,
+     "terminal": "Refinery HUR-L2",
+     "location": "HUR-L2 Faithful Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-26"
+    },
+    {
+     "price": 19125,
+     "terminal": "Refinery MIC-L2",
+     "location": "MIC-L2 Long Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-08-28"
+    },
+    {
+     "price": 19125,
+     "terminal": "Refinery MIC-L5",
+     "location": "MIC-L5 Modern Icarus Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "kind": "module",
+   "id": "Mining_Modules_Passive_XTR_MK2",
+   "name": "XTR-L Module",
+   "size": 1,
+   "manufacturer": "Greycat Industrial",
+   "type": "Passive",
+   "charges": 1,
+   "duration": null,
+   "power_mult": 0.9,
+   "resistance": 0,
+   "instability": 0,
+   "window": 22,
+   "inert": 5.75,
+   "charge_rate": 5.75,
+   "shatter": 0,
+   "cluster": 0,
+   "purchases": [
+    {
+     "price": 5700,
+     "terminal": "Refinery Pyro Gtwy (Stanton)",
+     "location": "Pyro Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery Pyro Gateway (Nyx)",
+     "location": "Pyro Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-09-10"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery Stanton Gateway (Nyx)",
+     "location": "Stanton Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-08-30"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery Ruin",
+     "location": "Ruin Station",
+     "parent": "Terminus",
+     "system": "Pyro",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery ARC-L1",
+     "location": "ARC-L1 Wide Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-07"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery ARC-L2",
+     "location": "ARC-L2 Lively Pathway Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery ARC-L4",
+     "location": "ARC-L4 Faint Glen Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 6000,
+     "terminal": "Dumper's Area 18",
+     "location": "Area18",
+     "parent": "ArcCorp",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery CRU-L1",
+     "location": "CRU-L1 Ambitious Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 6000,
+     "terminal": "Dumper's GrimHEX",
+     "location": "Grim HEX",
+     "parent": "Yela",
+     "system": "Stanton",
+     "updated": "2026-09-03"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery HUR-L1",
+     "location": "HUR-L1 Green Glade Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-28"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery HUR-L2",
+     "location": "HUR-L2 Faithful Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-26"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery MIC-L5",
+     "location": "MIC-L5 Modern Icarus Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-20"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery Nyx Gtwy (Stanton)",
+     "location": "Nyx Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 6000,
+     "terminal": "Refinery Terra Gtwy (Stanton)",
+     "location": "Terra Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-31"
+    }
+   ]
+  },
+  {
+   "kind": "module",
+   "id": "Mining_Modules_Passive_XTR_MK1",
+   "name": "XTR Module",
+   "size": 1,
+   "manufacturer": "Greycat Industrial",
+   "type": "Passive",
+   "charges": 1,
+   "duration": null,
+   "power_mult": 0.85,
+   "resistance": 0,
+   "instability": 0,
+   "window": 15,
+   "inert": 5,
+   "charge_rate": 5,
+   "shatter": 0,
+   "cluster": 0,
+   "purchases": [
+    {
+     "price": 1900,
+     "terminal": "Refinery Pyro Gtwy (Stanton)",
+     "location": "Pyro Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-23"
+    },
+    {
+     "price": 2000,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 2000,
+     "terminal": "Refinery Pyro Gateway (Nyx)",
+     "location": "Pyro Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-09-10"
+    },
+    {
+     "price": 2000,
+     "terminal": "Refinery Stanton Gateway (Nyx)",
+     "location": "Stanton Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-08-30"
+    },
+    {
+     "price": 2000,
+     "terminal": "Refinery ARC-L2",
+     "location": "ARC-L2 Lively Pathway Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 2000,
+     "terminal": "Dumper's Area 18",
+     "location": "Area18",
+     "parent": "ArcCorp",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 2000,
+     "terminal": "Refinery CRU-L1",
+     "location": "CRU-L1 Ambitious Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 2000,
+     "terminal": "Dumper's GrimHEX",
+     "location": "Grim HEX",
+     "parent": "Yela",
+     "system": "Stanton",
+     "updated": "2026-09-03"
+    },
+    {
+     "price": 2000,
+     "terminal": "Refinery HUR-L1",
+     "location": "HUR-L1 Green Glade Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-28"
+    },
+    {
+     "price": 2000,
+     "terminal": "Refinery HUR-L2",
+     "location": "HUR-L2 Faithful Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-26"
+    },
+    {
+     "price": 2000,
+     "terminal": "Refinery MIC-L1",
+     "location": "MIC-L1 Shallow Frontier Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-10"
+    },
+    {
+     "price": 2000,
+     "terminal": "Refinery MIC-L5",
+     "location": "MIC-L5 Modern Icarus Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-20"
+    },
+    {
+     "price": 2000,
+     "terminal": "Shubin New Babbage",
+     "location": "New Babbage",
+     "parent": "microTech",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 2000,
+     "terminal": "Refinery Nyx Gtwy (Stanton)",
+     "location": "Nyx Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 2000,
+     "terminal": "Refinery Terra Gtwy (Stanton)",
+     "location": "Terra Gateway",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-31"
+    }
+   ]
+  },
+  {
+   "kind": "module",
+   "id": "Mining_Modules_Passive_XTR_MK3",
+   "name": "XTR-XL Module",
+   "size": 1,
+   "manufacturer": "Greycat Industrial",
+   "type": "Passive",
+   "charges": 1,
+   "duration": null,
+   "power_mult": 0.95,
+   "resistance": 0,
+   "instability": 0,
+   "window": 25,
+   "inert": 6,
+   "charge_rate": 6,
+   "shatter": 0,
+   "cluster": 0,
+   "purchases": [
+    {
+     "price": 20000,
+     "terminal": "Refinery Levski",
+     "location": "Levski",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 20000,
+     "terminal": "Refinery Stanton Gateway (Nyx)",
+     "location": "Stanton Gateway",
+     "parent": "Nyx",
+     "system": "Nyx",
+     "updated": "2026-08-30"
+    },
+    {
+     "price": 20000,
+     "terminal": "Refinery Ruin",
+     "location": "Ruin Station",
+     "parent": "Terminus",
+     "system": "Pyro",
+     "updated": "2026-12-21"
+    },
+    {
+     "price": 20000,
+     "terminal": "Refinery ARC-L1",
+     "location": "ARC-L1 Wide Forest Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-10-07"
+    },
+    {
+     "price": 20000,
+     "terminal": "Refinery ARC-L4",
+     "location": "ARC-L4 Faint Glen Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-08"
+    },
+    {
+     "price": 20000,
+     "terminal": "Dumper's Area 18",
+     "location": "Area18",
+     "parent": "ArcCorp",
+     "system": "Stanton",
+     "updated": "2026-12-19"
+    },
+    {
+     "price": 20000,
+     "terminal": "Refinery CRU-L1",
+     "location": "CRU-L1 Ambitious Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-24"
+    },
+    {
+     "price": 20000,
+     "terminal": "Dumper's GrimHEX",
+     "location": "Grim HEX",
+     "parent": "Yela",
+     "system": "Stanton",
+     "updated": "2026-09-03"
+    },
+    {
+     "price": 20000,
+     "terminal": "Refinery HUR-L1",
+     "location": "HUR-L1 Green Glade Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-28"
+    },
+    {
+     "price": 20000,
+     "terminal": "Refinery HUR-L2",
+     "location": "HUR-L2 Faithful Dream Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-26"
+    },
+    {
+     "price": 20000,
+     "terminal": "Refinery MIC-L1",
+     "location": "MIC-L1 Shallow Frontier Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-09-10"
+    },
+    {
+     "price": 20000,
+     "terminal": "Refinery MIC-L5",
+     "location": "MIC-L5 Modern Icarus Station",
+     "parent": "Stanton",
+     "system": "Stanton",
+     "updated": "2026-12-20"
+    }
+   ]
+  }
+ ]
+}

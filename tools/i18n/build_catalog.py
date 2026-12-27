@@ -1,0 +1,378 @@
+# -*- coding: utf-8 -*-
+"""Build assets/i18n/en.json from UI string literals.
+
+Uses the public Google Translate web endpoint only at build time to get a base
+English translation, then applies project terminology overrides. Runtime is
+fully offline; the generated JSON is committed/shipped.
+"""
+from __future__ import annotations
+
+import ast
+import json
+import re
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+FILES = ["app.py", "theme.py", "widgets.py", "pages.py", "pages2.py", "scan_page.py",
+         "starmap_view.py", "voice_page.py", "voice.py", "mining_assist.py", "scan_reader.py",
+         "alert_engine.py", "localization.py", "ore_blueprints.py", "core.py", "log.py"]
+CJK = re.compile(r"[\u4e00-\u9fff]")
+
+
+def _docstring_ids(tree):
+    ids = set()
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+            if node.body and isinstance(node.body[0], ast.Expr) and isinstance(node.body[0].value, ast.Constant) \
+                    and isinstance(node.body[0].value.value, str):
+                ids.add(id(node.body[0].value))
+    return ids
+
+
+def collect():
+    exact = {}
+    templates = {}
+    for fn in FILES:
+        tree = ast.parse((ROOT / fn).read_text(encoding="utf-8"), filename=fn)
+        docs = _docstring_ids(tree)
+
+        class V(ast.NodeVisitor):
+            def visit_Constant(self, node):
+                if id(node) in docs:
+                    return
+                v = node.value
+                if isinstance(v, str) and CJK.search(v) and len(v) <= 900:
+                    exact.setdefault(v, set()).add(fn)
+
+            def visit_JoinedStr(self, node):
+                parts = []
+                idx = 0
+                for x in node.values:
+                    if isinstance(x, ast.Constant) and isinstance(x.value, str):
+                        parts.append(x.value)
+                    elif isinstance(x, ast.FormattedValue):
+                        parts.append("{" + str(idx) + "}")
+                        idx += 1
+                        self.visit(x.value)
+                        if x.format_spec is not None:
+                            self.visit(x.format_spec)
+                tpl = "".join(parts)
+                if idx > 0 and CJK.search(tpl) and len(tpl) <= 900:
+                    templates.setdefault(tpl, set()).add(fn)
+
+        V().visit(tree)
+    return exact, templates
+
+
+def _request(text):
+    url = ("https://translate.googleapis.com/translate_a/single?client=gtx&sl=zh-CN&tl=en&dt=t&q="
+           + urllib.parse.quote(text))
+    req = urllib.request.Request(url, headers={"User-Agent": "StarHelm-i18n-builder/1.0"})
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=40) as r:
+                d = json.load(r)
+            return "".join(x[0] for x in d[0]) if d and d[0] else ""
+        except Exception:
+            time.sleep(1.5 * (attempt + 1))
+    return ""
+
+
+def translate_many(items, batch=24):
+    out = {}
+    items = list(items)
+    for start in range(0, len(items), batch):
+        chunk = items[start:start + batch]
+        delim = "\n@@@\n"
+        txt = _request(delim.join(chunk))
+        parts = re.split(r"\n?@@@\n?", txt) if txt else []
+        parts = [p.strip() for p in parts]
+        ok = len(parts) == len(chunk) and all(parts)
+        if not ok:
+            parts = [_request(s).strip() for s in chunk]
+        for src, dst in zip(chunk, parts):
+            if dst and CJK.search(dst):
+                # unresolved placeholder / engine refusal; keep source as fallback
+                dst = dst
+            out[src] = dst or src
+        print(f"translated {min(start + batch, len(items))}/{len(items)}", flush=True)
+        time.sleep(0.2)
+    return out
+
+
+OVERRIDES = {
+    "星寻者·星枢": "StarHelm",
+    "实时遥测驾驶舱": "Telemetry Cockpit",
+    "星寻者·星枢 · 实时遥测驾驶舱": "StarHelm · Live Telemetry Cockpit",
+    "星寻者·星枢 · 等待遥测数据": "StarHelm · Waiting for Telemetry",
+    "系统": "Systems",
+    "飞船": "Ship",
+    "人物": "Character",
+    "星图": "Star Map",
+    "扫描": "Scan",
+    "表情": "Emotes",
+    "语音": "Voice",
+    "设置": "Settings",
+    "深青": "Deep Teal",
+    "玄夜": "Midnight",
+    "琥珀": "Amber",
+    "极光": "Aurora",
+    "遥测已连接": "Telemetry connected",
+    "等待遥测服务": "Waiting for telemetry",
+    "未连接": "Disconnected",
+    "已连接": "Connected",
+    "关闭": "Off",
+    "待机": "Standby",
+    "校准中": "Calibrating",
+    "跃迁中": "Jumping",
+    "冷却中": "Cooldown",
+    "未指定": "Unspecified",
+    "未知": "Unknown",
+    "战斗 SCM": "Combat SCM",
+    "导航 NAV": "Navigation NAV",
+    "隐身 STEALTH": "Stealth STEALTH",
+    "简体中文": "Simplified Chinese",
+    "英语": "English",
+    "刷新": "Refresh",
+    "保存并重连": "Save and Reconnect",
+    "恢复默认": "Reset Defaults",
+    "打开日志目录": "Open Log Folder",
+    "导出诊断包": "Export Diagnostics",
+    "界面主题": "Interface Theme",
+    "自定义强调色": "Custom Accent Color",
+    "外观与主题": "Appearance & Theme",
+    "遥测连接设置": "Telemetry Connection",
+    "遥测服务地址": "Telemetry address",
+    "端口": "Port",
+    "遥测口令": "Telemetry passphrase",
+    "应用": "Apply",
+    "取消": "Cancel",
+    "确定": "OK",
+    "刷新发音人": "Refresh voices",
+    "试听": "Test",
+    "启用语音提示": "Enable voice prompts",
+    "界面语言": "Interface Language",
+    "显示语言": "Display Language",
+    "语言已切换并保存": "Language switched and saved",
+    "切换后立即生效并保存，无需重启。英文界面由程序内置的离线翻译提供，"
+    "不会联网；部分游戏专有名词、玩家名或社区数据名可能仍保留中文。":
+        "Switches immediately and is saved; no restart is needed. English text comes from an "
+        "offline translation built into the app and never uses the network. Some in-game "
+        "proper nouns, player names and community data names may remain in Chinese.",
+    "自动（优先当前界面语言的发音人）": "Auto (prefer a voice matching the UI language)",
+    "语音提示测试。星寻者·星枢，实时遥测驾驶舱。":
+        "Voice prompt test. StarHelm, live telemetry cockpit.",
+    "ZIP 压缩包 (*.zip)": "ZIP archive (*.zip)",
+    # 常用界面术语与告警文案（游戏术语按 Star Citizen 英文习惯）
+    "语音提示": "Voice Prompts",
+    "发声引擎": "Speech Engine",
+    "提示文字自定义": "Custom Prompt Text",
+    "告警事件": "Alert Events",
+    "语音后端": "Speech Backend",
+    "系统发音人": "System Voice",
+    "自定义命令模板": "Custom Command Template",
+    "试听当前音色": "Preview Current Voice",
+    "保存并应用语音设置": "Save and Apply Voice Settings",
+    "恢复默认文字": "Restore Default Text",
+    "告警": "Alerts",
+    "护盾受击": "Shield hit",
+    "护盾不足": "Shield low",
+    "护盾塌陷": "Shield collapsed",
+    "护盾回复": "Shield regenerating",
+    "护盾恢复": "Shield restored",
+    "导弹来袭": "Missile incoming",
+    "量子跃迁开始": "Quantum jump started",
+    "量子跃迁结束": "Quantum jump complete",
+    "量子跃迁异常退出": "Quantum jump aborted",
+    "氢燃料不足": "Hydrogen fuel low",
+    "量子燃料不足": "Quantum fuel low",
+    "生命体征危急": "Critical vitals",
+    "角色倒地": "Character downed",
+    "角色死亡": "Character died",
+    "角色重生": "Character respawned",
+    "遥测连接断开": "Telemetry connection lost",
+    "导弹": "Missile",
+    "护盾": "Shield",
+    "护盾受击，{face}护盾剩余{face_pct}%": "Shield hit, {face} shield at {face_pct}%",
+    "护盾不足，剩余{shield_pct}%": "Shield low, {shield_pct}% remaining",
+    "护盾塌陷，等待护盾回复": "Shield collapse, waiting for regeneration",
+    "护盾正在回复": "Shield regenerating",
+    "护盾已恢复": "Shield restored",
+    "量子跃迁开始，目标{destination}": "Quantum jump started, destination {destination}",
+    "量子跃迁结束，已抵达{destination}": "Quantum jump complete, arrived at {destination}",
+    "量子跃迁异常退出，剩余{distance}": "Quantum jump aborted, {distance} remaining",
+    "氢燃料不足，剩余{pct}%": "Hydrogen fuel low, {pct}% remaining",
+    "量子燃料不足，剩余{pct}%": "Quantum fuel low, {pct}% remaining",
+    "生命体征危急，生命值{health}%": "Critical vitals, health at {health}%",
+    "前": "Fore", "后": "Aft", "左": "Left", "右": "Right",
+    "全向": "All sides",
+    "是": "Yes", "否": "No", "有": "Yes", "无": "None",
+    "航速": "Speed", "氢燃料": "Hydrogen", "量子燃料": "Quantum",
+    "量子跃迁": "Quantum Jump", "船体": "Hull", "总护盾": "Total Shield",
+    "在游戏里开启遥测": "Enable Telemetry in Game",
+    "关于": "About", "程序日志": "Application Logs",
+    "本地": "Local",
+    "非官方社区工具": "Unofficial community tool",
+    "等待遥测数据": "Waiting for telemetry",
+    # 表情动作名（与游戏 emote_* 动作对应）
+    "稍息": "At ease", "立正": "Attention", "唠叨": "Blah", "无聊": "Bored",
+    "鞠躬": "Bow", "打嗝": "Burp", "欢呼": "Cheer", "胆小鬼": "Chicken",
+    "鼓掌": "Clap", "过来": "Come here", "哭": "Cry", "跳舞": "Dance",
+    "反对": "Disagree", "失败": "Failure", "秀肌肉": "Flex", "调情": "Flirt",
+    "惊讶": "Gasp", "得意": "Gloat", "打招呼": "Greet", "大笑": "Laugh",
+    "发射": "Launch", "指向": "Point", "无礼": "Rude", "敬礼": "Salute",
+    "坐下": "Sit", "睡觉": "Sleep", "闻味": "Smell", "嘲讽": "Taunt",
+    "威胁": "Threaten", "等待": "Wait", "挥手": "Wave", "吹口哨": "Whistle",
+    "生气": "Angry", "同意": "Agree",
+    # ---- 面板标题 / 页面标签 ----
+    "余量": "Reserves", "武备与干扰": "Weapons and Countermeasures",
+    "告警灯": "Annunciators", "位置与司法管辖": "Location and Jurisdiction",
+    "舰船识别": "Ship Identification", "系统状态": "System Status",
+    "角色表情": "Character Emotes", "动力与系统": "Power and Systems",
+    "连接": "Connection", "客户端性能": "Client Performance", "数据流": "Data Flow",
+    "官方服务器状态": "Official Server Status", "服务器与网络": "Servers and Networks",
+    "游戏会话": "Game Session", "分片": "Shard", "分片名称": "Shard Name",
+    "分片区域（由 ID 推断）": "Shard Region (inferred from ID)",
+    "人员记录": "Personnel Records", "身体状况": "Physical Condition",
+    "服装与环境状况": "Clothing and Environmental Conditions",
+    "犯罪统计": "Crime Statistics", "医疗情况": "Medical Condition",
+    "辐射暴露": "Radiation Exposure", "可呼吸大气": "Breathable Atmosphere",
+    "操作模式": "Operating Mode", "当前状态": "Current Status",
+    "机组角色": "Crew Role", "站点": "Site", "司法管辖": "Jurisdiction",
+    "扫描结果": "Scan Results", "组成": "Composition", "不稳定性": "Instability",
+    "抗性": "Resistance", "已选矿石": "Selected Ore",
+    "制造商": "Manufacturer", "需求量": "Required",
+    "蓝图名称": "Blueprint Name", "尺寸": "Size", "类别": "Category",
+    # ---- 语音页 ----
+    "语速": "Rate", "选中后可逐条试听": "Select a line to preview it",
+    "启用语音提示（按下方告警规则实时播报）":
+        "Enable voice prompts (alerts follow the rules below)",
+    "只在真实遥测事件发生时播报：护盾必须受击掉盾才提示，玩家自己关盾或进入量子导致护盾关闭不会误报。":
+        "Announces only real telemetry events. Shield alerts require an actual hit; disabling "
+        "shields manually or entering quantum travel does not trigger false alarms.",
+    "播报文字（花括号内为实时遥测值，可自行改写；保留占位符才会念出数值）":
+        "Spoken text (braces hold live telemetry values; keep placeholders to speak the values)",
+    # ---- 系统 / 动力 / IFCS / 告警灯术语 ----
+    "电力": "Power", "武器": "Weapons", "推进器": "Thruster", "冷却": "Cooling",
+    "量子引擎": "Quantum Drive", "雷达": "Radar", "反应堆": "Reactor",
+    "主引擎": "Engines", "生命维持": "Life Support", "重力发生器": "Gravity Generator",
+    "传感器": "Sensors", "护盾发生器": "Shield Generator", "护盾发射器": "Shield Emitter",
+    "动力": "Power", "推进": "Thrust", "量子": "Quantum", "近距": "Prox",
+    "受击": "Hit", "加力余量": "Afterburner", "加力": "Afterburner",
+    "热焰诱饵": "Flares", "箔条干扰": "Chaff", "干扰弹": "Countermeasures",
+    "在线": "Online", "离线": "Offline", "未上报": "Not reported",
+    "启用中": "Active", "待命": "Standby", "就绪": "Ready", "未激活": "Inactive",
+    "正常": "Normal", "关机": "Off", "开启": "Open", "已关闭": "Closed",
+    "未锁": "Unlocked", "已锁": "Locked", "已收起": "Retracted", "展开中": "Deploying",
+    "已展开": "Deployed", "收起中": "Retracting", "着陆": "Landed",
+    "飞行中": "In flight", "良好": "Good", "受伤": "Injured", "危重": "Critical",
+    "低剂量": "Low dose", "注意": "Caution", "超标": "Over limit",
+    "驾驶员": "Pilot", "炮手": "Gunner", "机组": "Crew", "步行": "On foot",
+    "就座": "Seated", "战斗": "Combat", "飞行": "Flight", "炮塔": "Turret",
+    "采矿": "Mining", "打捞": "Salvage", "加油": "Refuel", "量子导航": "Quantum Nav",
+    "耦合模式": "Coupled", "ESP 瞄准辅助": "ESP Assist", "重力补偿": "Gravity",
+    "巡航控制": "Cruise Control", "限速器": "Speed Limiter", "近距辅助": "Prox. Assist",
+    "着陆近距辅助": "Landing Assist", "稳定辅助": "Stability", "IFCS 核心": "IFCS Core",
+    "风阻补偿": "Wind Comp", "指令姿态": "Cmd Attitude",
+    # IFCS 面板使用的中文短标签（IFCS_SHORT）
+    "耦合": "Coupled", "巡航": "Cruise", "限速": "Speed Lim.", "近距辅助": "Prox.",
+    "着陆近距": "Landing", "稳定": "Stability", "核心": "Core",
+    "风阻": "Wind", "指令姿态": "Attitude",
+    "推力输出": "Thrust", "过载 G": "G-Force", "无推力数据": "No thrust data",
+    "加力未启用": "Afterburner off", "加力启用": "Afterburner on",
+    "加力临界": "Afterburner critical", "仅近行星上报": "Near planets only",
+    "GPU 耗时": "GPU Time", "主菜单": "Main Menu", "加载中": "Loading",
+    "游戏中": "In Game", "暂停菜单": "Pause Menu", "游戏状态": "Game State",
+    "游戏模式": "Game Mode", "玩家": "Player",
+    "未追踪合约": "Untracked Contract", "未命名合约": "Unnamed Contract",
+    "RSI Status · 外部官网": "RSI Status · External site",
+    "等待游戏上报可触发动作": "Waiting for triggerable actions",
+    "高度": "Altitude", "武器就绪": "Weapons Ready", "安全": "Safe",
+    "限速": "Limiter", "天体": "Celestial body", "空间站": "Space station",
+    "拉格朗日点": "Lagrange point", "跃迁点": "Jump point", "区域": "Area",
+    "就绪 {0}/{1} · 已通电 {2}/{3}": "Ready {0}/{1} · Powered {2}/{3}",
+    "次/分钟": "bpm", "摄氏度": "°C", "帧/秒": "fps",
+    # ---- f-string 模板单位/文案（正则模式替换）----
+    "{0} 帧/秒": "{0} fps",
+    "{0} 次/分钟": "{0} bpm",
+    "{0} 摄氏度": "{0} °C",
+    "在线 {0}%": "Online {0}%",
+    "可触发 {0} / {1} 个表情动作": "Can trigger {0} / {1} emotes",
+    "{0} · {1} 个地点 · 当前位置：{2}": "{0} · {1} locations · Current: {2}",
+    "ETA {0} 秒": "ETA {0} s",
+}
+
+
+# 由 f-string 拼出的完整窗口标题不会作为常量出现在源码里，这里显式补入词典，
+# 保证 setWindowTitle 存下的中文源串能在英文界面被完整替换。
+EXTRA_EXACT = {
+    "星寻者·星枢": "StarHelm",
+    "星寻者·星枢 · 实时遥测驾驶舱": "StarHelm · Live Telemetry Cockpit",
+    "星寻者·星枢 · 星际公民 · 实时遥测驾驶舱": "StarHelm · Star Citizen · Live Telemetry Cockpit",
+    "星寻者·星枢 · 等待遥测数据": "StarHelm · Waiting for Telemetry",
+}
+
+
+def main():
+    exact, templates = collect()
+    print("exact", len(exact), "templates", len(templates))
+    # strip fragments that are just pieces of f-strings? Keep all; some are labels.
+    keys = sorted(exact.keys())
+    tkeys = sorted(templates.keys())
+    tr_exact = translate_many(keys)
+    tr_tpl = translate_many(tkeys)
+    for k, v in OVERRIDES.items():
+        # 术语覆盖即使没有出现在本轮扫描结果里也保留（界面/告警会动态拼接）。
+        tr_exact[k] = v
+        if k in tr_tpl:
+            tr_tpl[k] = v
+    tr_exact.update(EXTRA_EXACT)
+    # For f-string templates: build regex and replacement. Put into patterns list.
+    patterns = []
+    for tpl, dst in tr_tpl.items():
+        if not dst or dst == tpl:
+            continue
+        # literal parts vs {n}
+        pieces = re.split(r"(\{\d+\})", tpl)
+        rx = []
+        cap = 0
+        for p in pieces:
+            m = re.fullmatch(r"\{(\d+)\}", p)
+            if m:
+                rx.append("(.+?)")
+                cap += 1
+            else:
+                rx.append(re.escape(p))
+        if cap == 0:
+            continue
+        # Ensure replacement placeholders exist and are in range
+        idxs = {int(x) for x in re.findall(r"\{(\d+)\}", dst)}
+        if not idxs or max(idxs) >= cap:
+            # machine translation lost placeholder; fall back to source-literal translation map
+            continue
+        patterns.append({"regex": "^" + "".join(rx) + "$", "replace": dst, "src": tpl})
+    # Sort by literal length desc so specific patterns win
+    patterns.sort(key=lambda p: -sum(len(x) for x in re.split(r"\{\d+\}", p["src"])))
+    out = {
+        "meta": {
+            "language": "en",
+            "generated_by": "tools/i18n/build_catalog.py (build-time machine translation + project overrides)",
+            "note": "Runtime is offline. Translations may contain machine-translated wording; review welcome.",
+        },
+        "strings": tr_exact,
+        "patterns": patterns,
+    }
+    dest = ROOT / "assets" / "i18n" / "en.json"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("wrote", dest, "strings", len(tr_exact), "patterns", len(patterns))
+    # Save a review text for quick sampling
+    Path(__file__).with_name("_i18n_review.txt").write_text(
+        "\n".join(f"{k}\t{v}" for k, v in tr_exact.items()), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

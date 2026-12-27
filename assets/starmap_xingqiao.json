@@ -1,0 +1,3700 @@
+{
+ "stanton": [
+  {
+   "id": "stanton4",
+   "kind": "body",
+   "zh": "微科",
+   "en": "microTech",
+   "xyz": [
+    22462085252,
+    37185744965,
+    0
+   ],
+   "code": "",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_mic-leo1",
+   "kind": "station",
+   "zh": "特雷斯勒港",
+   "en": "Port Tressler",
+   "xyz": [
+    22461523781,
+    37185199112,
+    808832
+   ],
+   "code": "mic-leo1",
+   "parent": "stanton4"
+  },
+  {
+   "id": "stanton4c",
+   "kind": "body",
+   "zh": "欧忒耳佩",
+   "en": "Euterpe",
+   "xyz": [
+    22488109736,
+    37081123565,
+    0
+   ],
+   "code": "",
+   "parent": "stanton4"
+  },
+  {
+   "id": "stanton4a",
+   "kind": "body",
+   "zh": "卡利俄佩",
+   "en": "Calliope",
+   "xyz": [
+    22398369308,
+    37168840679,
+    0
+   ],
+   "code": "",
+   "parent": "stanton4"
+  },
+  {
+   "id": "stanton4b",
+   "kind": "body",
+   "zh": "克利俄",
+   "en": "Clio",
+   "xyz": [
+    22476728221,
+    37091020074,
+    0
+   ],
+   "code": "",
+   "parent": "stanton4"
+  },
+  {
+   "id": "stanton3",
+   "kind": "body",
+   "zh": "弧科",
+   "en": "ArcCorp",
+   "xyz": [
+    18587664740,
+    -22151916920,
+    0
+   ],
+   "code": "",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_arc-leo1",
+   "kind": "station",
+   "zh": "拜基尼角",
+   "en": "Baijini Point",
+   "xyz": [
+    18586892779,
+    -22152238268,
+    -359509
+   ],
+   "code": "arc-leo1",
+   "parent": "stanton3"
+  },
+  {
+   "id": "stanton3b",
+   "kind": "body",
+   "zh": "瓦拉",
+   "en": "Wala",
+   "xyz": [
+    18379649310,
+    -22000466768,
+    0
+   ],
+   "code": "",
+   "parent": "stanton3"
+  },
+  {
+   "id": "stanton3a",
+   "kind": "body",
+   "zh": "莉瑞雅",
+   "en": "Lyria",
+   "xyz": [
+    18703607172,
+    -22121650134,
+    0
+   ],
+   "code": "",
+   "parent": "stanton3"
+  },
+  {
+   "id": "stanton2",
+   "kind": "body",
+   "zh": "十字军星",
+   "en": "Crusader",
+   "xyz": [
+    -18962176000,
+    -2664960000,
+    0
+   ],
+   "code": "",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_cru-leo1",
+   "kind": "station",
+   "zh": "炽天使空间站",
+   "en": "Seraphim Station",
+   "xyz": [
+    -18956299902,
+    -2666344207,
+    5565883
+   ],
+   "code": "cru-leo1",
+   "parent": "stanton2"
+  },
+  {
+   "id": "stanton2a",
+   "kind": "body",
+   "zh": "赛琳",
+   "en": "Cellin",
+   "xyz": [
+    -18987611119,
+    -2709009661,
+    0
+   ],
+   "code": "",
+   "parent": "stanton2"
+  },
+  {
+   "id": "stanton2b",
+   "kind": "body",
+   "zh": "戴玛尔",
+   "en": "Daymar",
+   "xyz": [
+    -18930539540,
+    -2610158765,
+    0
+   ],
+   "code": "",
+   "parent": "stanton2"
+  },
+  {
+   "id": "stanton2c",
+   "kind": "body",
+   "zh": "耶拉",
+   "en": "Yela",
+   "xyz": [
+    -19022916799,
+    -2613996152,
+    0
+   ],
+   "code": "",
+   "parent": "stanton2"
+  },
+  {
+   "id": "stanton1",
+   "kind": "body",
+   "zh": "赫斯顿星",
+   "en": "Hurston",
+   "xyz": [
+    12850457093,
+    0,
+    0
+   ],
+   "code": "",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_hur-leo1",
+   "kind": "station",
+   "zh": "埃弗鲁斯港",
+   "en": "Everus Harbor",
+   "xyz": [
+    12849949351,
+    -903464,
+    496489
+   ],
+   "code": "hur-leo1",
+   "parent": "stanton1"
+  },
+  {
+   "id": "stanton1a",
+   "kind": "body",
+   "zh": "阿里尔",
+   "en": "Arial",
+   "xyz": [
+    12892673309,
+    -31476129,
+    0
+   ],
+   "code": "",
+   "parent": "stanton1"
+  },
+  {
+   "id": "stanton1b",
+   "kind": "body",
+   "zh": "阿伯丁",
+   "en": "Aberdeen",
+   "xyz": [
+    12905757636,
+    40955551,
+    0
+   ],
+   "code": "",
+   "parent": "stanton1"
+  },
+  {
+   "id": "stanton1c",
+   "kind": "body",
+   "zh": "玛格达",
+   "en": "Magda",
+   "xyz": [
+    12792686359,
+    -74464581,
+    0
+   ],
+   "code": "",
+   "parent": "stanton1"
+  },
+  {
+   "id": "stanton1d",
+   "kind": "body",
+   "zh": "伊塔",
+   "en": "Ita",
+   "xyz": [
+    12830194716,
+    114913609,
+    0
+   ],
+   "code": "",
+   "parent": "stanton1"
+  },
+  {
+   "id": "jumppoint_stanton_terra",
+   "kind": "jump",
+   "zh": "斯坦顿—泰拉跃迁点",
+   "en": "Stanton - Terra Jump Point",
+   "xyz": [
+    51118221617,
+    -5269981303,
+    -4339551619
+   ],
+   "code": "stan-terra_jp1",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_stan-terra_jp1",
+   "kind": "station",
+   "zh": "泰拉星门",
+   "en": "Terra Gateway",
+   "xyz": [
+    51118173666,
+    -5269993092,
+    -4339547546
+   ],
+   "code": "stan-terra_jp1",
+   "parent": ""
+  },
+  {
+   "id": "stanton2_l4",
+   "kind": "lagrange",
+   "zh": "CRU-L4",
+   "en": "CRU L4",
+   "xyz": [
+    -7173168640,
+    -17754204160,
+    0
+   ],
+   "code": "cru-l4",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_cru-l4",
+   "kind": "station",
+   "zh": "CRU-L4浅滩田野站",
+   "en": "CRU-L4 Shallow Fields Station",
+   "xyz": [
+    -7173768307,
+    -17750056492,
+    -2174784
+   ],
+   "code": "cru-l4",
+   "parent": ""
+  },
+  {
+   "id": "jumppoint_stanton_pyro",
+   "kind": "jump",
+   "zh": "斯坦顿—派罗跃迁点",
+   "en": "Stanton-Pyro Jump Point",
+   "xyz": [
+    3310491640,
+    -27979408221,
+    -2676285679
+   ],
+   "code": "stan-pyro_jp1",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_stan-pyro_jp1",
+   "kind": "station",
+   "zh": "派罗星门",
+   "en": "Pyro Gateway",
+   "xyz": [
+    3310458973,
+    -27979388887,
+    -2676295323
+   ],
+   "code": "stan-pyro_jp1",
+   "parent": ""
+  },
+  {
+   "id": "jumppoint_stanton_magnus",
+   "kind": "jump",
+   "zh": "斯坦顿—尼克斯跃迁点",
+   "en": "Stanton - Nyx Jump Point",
+   "xyz": [
+    -62284282868,
+    23467602587,
+    20198396608
+   ],
+   "code": "stan-magnus_jp1",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_stan-magnus_jp1",
+   "kind": "station",
+   "zh": "尼克斯星门",
+   "en": "Nyx Gateway",
+   "xyz": [
+    -62284231027,
+    23467599567,
+    20198394728
+   ],
+   "code": "stan-magnus_jp1",
+   "parent": ""
+  },
+  {
+   "id": "stanton3_l5",
+   "kind": "lagrange",
+   "zh": "ARC-L5",
+   "en": "ARC L5",
+   "xyz": [
+    -9890422516,
+    -27173732225,
+    8077
+   ],
+   "code": "arc-l5",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_arc-l5",
+   "kind": "station",
+   "zh": "ARC-L5黄色核心站",
+   "en": "ARC-L5 Yellow Core Station",
+   "xyz": [
+    -9895751577,
+    -27175156672,
+    882465
+   ],
+   "code": "arc-l5",
+   "parent": ""
+  },
+  {
+   "id": "stanton3_l2",
+   "kind": "lagrange",
+   "zh": "ARC-L2",
+   "en": "ARC L2",
+   "xyz": [
+    20446718503,
+    -24367450991,
+    8077
+   ],
+   "code": "arc-l2",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_arc-l2",
+   "kind": "station",
+   "zh": "ARC-L2活力小径站",
+   "en": "ARC-L2 Lively Pathway Station",
+   "xyz": [
+    20451005908,
+    -24368053521,
+    -293845
+   ],
+   "code": "arc-l2",
+   "parent": ""
+  },
+  {
+   "id": "stanton1_l4",
+   "kind": "lagrange",
+   "zh": "HUR-L4",
+   "en": "HUR L4",
+   "xyz": [
+    6425228288,
+    11128823808,
+    0
+   ],
+   "code": "hur-l4",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_hur-l4",
+   "kind": "station",
+   "zh": "HUR-L4韵律田野站",
+   "en": "HUR-L4 Melodic Fields Station",
+   "xyz": [
+    6427627577,
+    11124766832,
+    666284
+   ],
+   "code": "hur-l4",
+   "parent": ""
+  },
+  {
+   "id": "stanton1_l1",
+   "kind": "lagrange",
+   "zh": "HUR-L1",
+   "en": "HUR L1",
+   "xyz": [
+    11565411328,
+    0,
+    0
+   ],
+   "code": "hur-l1",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_hur-l1",
+   "kind": "station",
+   "zh": "HUR-L1绿荫站",
+   "en": "HUR-L1 Green Glade Station",
+   "xyz": [
+    11561412556,
+    -262923,
+    -484614
+   ],
+   "code": "hur-l1",
+   "parent": ""
+  },
+  {
+   "id": "stanton4_l2",
+   "kind": "lagrange",
+   "zh": "MIC-L2",
+   "en": "MIC L2",
+   "xyz": [
+    24708827153,
+    40905202459,
+    0
+   ],
+   "code": "mic-l2",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_mic-l2",
+   "kind": "station",
+   "zh": "MIC-L2漫长森林站",
+   "en": "MIC-L2 Long Forest Station",
+   "xyz": [
+    24713774898,
+    40912934444,
+    -10634827
+   ],
+   "code": "mic-l2",
+   "parent": ""
+  },
+  {
+   "id": "stanton2_l3",
+   "kind": "lagrange",
+   "zh": "CRU-L3",
+   "en": "CRU L3",
+   "xyz": [
+    18962164826,
+    2664965041,
+    0
+   ],
+   "code": "",
+   "parent": ""
+  },
+  {
+   "id": "stanton1_l5",
+   "kind": "lagrange",
+   "zh": "HUR-L5",
+   "en": "HUR L5",
+   "xyz": [
+    6425227776,
+    -11128823808,
+    0
+   ],
+   "code": "hur-l5",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_hur-l5",
+   "kind": "station",
+   "zh": "HUR-L5高速航线站",
+   "en": "HUR-L5 High Course Station",
+   "xyz": [
+    6425723013,
+    -11128362131,
+    -842035
+   ],
+   "code": "hur-l5",
+   "parent": ""
+  },
+  {
+   "id": "stanton4_l1",
+   "kind": "lagrange",
+   "zh": "MIC-L1",
+   "en": "MIC L1",
+   "xyz": [
+    20215824238,
+    33467065008,
+    0
+   ],
+   "code": "mic-l1",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_mic-l1",
+   "kind": "station",
+   "zh": "MIC-L1浅境站",
+   "en": "MIC-L1 Shallow Frontier Station",
+   "xyz": [
+    20215827269,
+    33467069518,
+    -943
+   ],
+   "code": "mic-l1",
+   "parent": ""
+  },
+  {
+   "id": "stanton2_l2",
+   "kind": "lagrange",
+   "zh": "CRU-L2",
+   "en": "CRU L2",
+   "xyz": [
+    -20858376485,
+    -2931474402,
+    0
+   ],
+   "code": "",
+   "parent": ""
+  },
+  {
+   "id": "stanton2_l5",
+   "kind": "lagrange",
+   "zh": "CRU-L5",
+   "en": "CRU L5",
+   "xyz": [
+    -11789008988,
+    15089246107,
+    0
+   ],
+   "code": "cru-l5",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_cru-l5",
+   "kind": "station",
+   "zh": "CRU-L5魅力峡谷站",
+   "en": "CRU-L5 Beautiful Glen Station",
+   "xyz": [
+    -11785012209,
+    15091235756,
+    -2796441
+   ],
+   "code": "cru-l5",
+   "parent": ""
+  },
+  {
+   "id": "stanton2_l1",
+   "kind": "lagrange",
+   "zh": "CRU-L1",
+   "en": "CRU L1",
+   "xyz": [
+    -17065957376,
+    -2398464000,
+    0
+   ],
+   "code": "cru-l1",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_cru-l1",
+   "kind": "station",
+   "zh": "CRU-L1宏图美梦站",
+   "en": "CRU-L1 Ambitious Dream Station",
+   "xyz": [
+    -17068753721,
+    -2399482273,
+    -20044
+   ],
+   "code": "cru-l1",
+   "parent": ""
+  },
+  {
+   "id": "stanton4_l5",
+   "kind": "lagrange",
+   "zh": "MIC-L5",
+   "en": "MIC L5",
+   "xyz": [
+    43435204288,
+    -851406956,
+    0
+   ],
+   "code": "mic-l5",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_mic-l5",
+   "kind": "station",
+   "zh": "MIC-L5现代伊卡洛斯站",
+   "en": "MIC-L5 Modern Icarus Station",
+   "xyz": [
+    43448559857,
+    -857708037,
+    -7824371
+   ],
+   "code": "mic-l5",
+   "parent": ""
+  },
+  {
+   "id": "stanton4_l4",
+   "kind": "lagrange",
+   "zh": "MIC-L4",
+   "en": "MIC L4",
+   "xyz": [
+    -20971933230,
+    38045504032,
+    0
+   ],
+   "code": "mic-l4",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_mic-l4",
+   "kind": "station",
+   "zh": "MIC-L4红十字站",
+   "en": "MIC-L4 Red Crossroads Station",
+   "xyz": [
+    -20968720663,
+    38056058357,
+    -11799275
+   ],
+   "code": "mic-l4",
+   "parent": ""
+  },
+  {
+   "id": "stanton4_l3",
+   "kind": "lagrange",
+   "zh": "MIC-L3",
+   "en": "MIC L3",
+   "xyz": [
+    -22457170266,
+    -37187612396,
+    0
+   ],
+   "code": "mic-l3",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_mic-l3",
+   "kind": "station",
+   "zh": "MIC-L3漫旅站",
+   "en": "MIC-L3 Endless Odyssey Station",
+   "xyz": [
+    -22452218252,
+    -37179923023,
+    -10590411
+   ],
+   "code": "mic-l3",
+   "parent": ""
+  },
+  {
+   "id": "stanton1_l2",
+   "kind": "lagrange",
+   "zh": "HUR-L2",
+   "en": "HUR L2",
+   "xyz": [
+    14135502848,
+    0,
+    0
+   ],
+   "code": "hur-l2",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_hur-l2",
+   "kind": "station",
+   "zh": "HUR-L2忠诚梦想站",
+   "en": "HUR-L2 Faithful Dream Station",
+   "xyz": [
+    14139635583,
+    -1967278,
+    -527794
+   ],
+   "code": "hur-l2",
+   "parent": ""
+  },
+  {
+   "id": "stanton1_l3",
+   "kind": "lagrange",
+   "zh": "HUR-L3",
+   "en": "HUR L3",
+   "xyz": [
+    -12850457600,
+    -1123,
+    0
+   ],
+   "code": "hur-l3",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_hur-l3",
+   "kind": "station",
+   "zh": "HUR-L3霹雳快车站",
+   "en": "HUR-L3 Thundering Express Station",
+   "xyz": [
+    -12844743551,
+    -1554387,
+    1335043
+   ],
+   "code": "hur-l3",
+   "parent": ""
+  },
+  {
+   "id": "stanton3_l1",
+   "kind": "lagrange",
+   "zh": "ARC-L1",
+   "en": "ARC L1",
+   "xyz": [
+    16729134637,
+    -19937006925,
+    8077
+   ],
+   "code": "arc-l1",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_arc-l1",
+   "kind": "station",
+   "zh": "ARC-L1广袤森林站",
+   "en": "ARC-L1 Wide Forest Station",
+   "xyz": [
+    16729220035,
+    -19942048186,
+    2239765
+   ],
+   "code": "arc-l1",
+   "parent": ""
+  },
+  {
+   "id": "stanton3_l4",
+   "kind": "lagrange",
+   "zh": "ARC-L4",
+   "en": "ARC L4",
+   "xyz": [
+    28478354916,
+    5021502483,
+    8077
+   ],
+   "code": "arc-l4",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_arc-l4",
+   "kind": "station",
+   "zh": "ARC-L4昏暗峡谷站",
+   "en": "ARC-L4 Faint Glen Station",
+   "xyz": [
+    28476140156,
+    5018904179,
+    959732
+   ],
+   "code": "arc-l4",
+   "parent": ""
+  },
+  {
+   "id": "stanton3_l3",
+   "kind": "lagrange",
+   "zh": "ARC-L3",
+   "en": "ARC L3",
+   "xyz": [
+    -25043446884,
+    14458841788,
+    8077
+   ],
+   "code": "arc-l3",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_arc-l3",
+   "kind": "station",
+   "zh": "ARC-L3摩登快车站",
+   "en": "ARC-L3 Modern Express Station",
+   "xyz": [
+    -25045525487,
+    14463255233,
+    -1892763
+   ],
+   "code": "arc-l3",
+   "parent": ""
+  }
+ ],
+ "pyro": [
+  {
+   "id": "pyro6_l4",
+   "kind": "lagrange",
+   "zh": "PYR6-L4",
+   "en": "PYR6 L4",
+   "xyz": [
+    -62036440655,
+    -28625942466,
+    0
+   ],
+   "code": "pyro6_l4",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_pyro6_l4",
+   "kind": "station",
+   "zh": "达德利父女空间站",
+   "en": "Dudley & Daughters",
+   "xyz": [
+    -62062405937,
+    -28602580159,
+    -10765064
+   ],
+   "code": "pyro6_l4",
+   "parent": ""
+  },
+  {
+   "id": "pyro6_l2",
+   "kind": "lagrange",
+   "zh": "PYR6-L2",
+   "en": "PYR6 L2",
+   "xyz": [
+    -49918483217,
+    50320251220,
+    0
+   ],
+   "code": "",
+   "parent": ""
+  },
+  {
+   "id": "pyro5",
+   "kind": "body",
+   "zh": "派罗 V",
+   "en": "Pyro V",
+   "xyz": [
+    -3912426180,
+    -42758732341,
+    0
+   ],
+   "code": "",
+   "parent": ""
+  },
+  {
+   "id": "pyro5b",
+   "kind": "body",
+   "zh": "瓦特拉",
+   "en": "Vatra",
+   "xyz": [
+    -3889836641,
+    -42688068156,
+    0
+   ],
+   "code": "",
+   "parent": "pyro5"
+  },
+  {
+   "id": "pyro5f",
+   "kind": "body",
+   "zh": "乌尔",
+   "en": "Vuur",
+   "xyz": [
+    -4049991709,
+    -42648947048,
+    0
+   ],
+   "code": "",
+   "parent": "pyro5"
+  },
+  {
+   "id": "pyro5d",
+   "kind": "body",
+   "zh": "费罗",
+   "en": "Fairo",
+   "xyz": [
+    -3946434491,
+    -42879838463,
+    0
+   ],
+   "code": "",
+   "parent": "pyro5"
+  },
+  {
+   "id": "pyro5e",
+   "kind": "body",
+   "zh": "弗戈",
+   "en": "Fuego",
+   "xyz": [
+    -3780111815,
+    -42827195806,
+    0
+   ],
+   "code": "",
+   "parent": "pyro5"
+  },
+  {
+   "id": "pyro5c",
+   "kind": "body",
+   "zh": "阿迪尔",
+   "en": "Adir",
+   "xyz": [
+    -3815640758,
+    -42729093306,
+    0
+   ],
+   "code": "",
+   "parent": "pyro5"
+  },
+  {
+   "id": "pyro5a",
+   "kind": "body",
+   "zh": "伊格尼斯",
+   "en": "Ignis",
+   "xyz": [
+    -3965334849,
+    -42774798489,
+    0
+   ],
+   "code": "",
+   "parent": "pyro5"
+  },
+  {
+   "id": "pyro4",
+   "kind": "body",
+   "zh": "派罗 IV",
+   "en": "Pyro IV",
+   "xyz": [
+    -3704136987,
+    -43071659050,
+    0
+   ],
+   "code": "",
+   "parent": "pyro5"
+  },
+  {
+   "id": "pyro6_l5",
+   "kind": "lagrange",
+   "zh": "PYR6-L5",
+   "en": "PYR6 L5",
+   "xyz": [
+    29122470093,
+    61804894951,
+    0
+   ],
+   "code": "pyro6_l5",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_pyro6_l5",
+   "kind": "station",
+   "zh": "恩惠加油站",
+   "en": "Megumi Refueling",
+   "xyz": [
+    29108876042,
+    61780163358,
+    12705743
+   ],
+   "code": "pyro6_l5",
+   "parent": ""
+  },
+  {
+   "id": "pyro6_l3",
+   "kind": "lagrange",
+   "zh": "PYR6-L3",
+   "en": "PYR6 L3",
+   "xyz": [
+    52161403515,
+    -44126491028,
+    0
+   ],
+   "code": "pyro6_l3",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_pyro6_l3",
+   "kind": "station",
+   "zh": "终局空间站",
+   "en": "Endgame",
+   "xyz": [
+    52140941160,
+    -44113648884,
+    2735552
+   ],
+   "code": "pyro6_l3",
+   "parent": ""
+  },
+  {
+   "id": "pyro2_l5",
+   "kind": "lagrange",
+   "zh": "PYR2-L5",
+   "en": "PYR2 L5",
+   "xyz": [
+    -6127061353,
+    -8676078936,
+    0
+   ],
+   "code": "",
+   "parent": ""
+  },
+  {
+   "id": "pyro5_l5",
+   "kind": "lagrange",
+   "zh": "PYR5-L5",
+   "en": "PYR5 L5",
+   "xyz": [
+    -42314565481,
+    -7286465611,
+    0
+   ],
+   "code": "pyro5_l5",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_pyro5_l5",
+   "kind": "station",
+   "zh": "鼠巢空间站",
+   "en": "Rat's Nest",
+   "xyz": [
+    -42308391379,
+    -7276095290,
+    18513515
+   ],
+   "code": "pyro5_l5",
+   "parent": ""
+  },
+  {
+   "id": "jumppoint_pyro_nyx",
+   "kind": "jump",
+   "zh": "派罗—尼克斯跃迁点",
+   "en": "Pyro - Nyx Jump Point",
+   "xyz": [
+    -35275861897,
+    -36052313765,
+    0
+   ],
+   "code": "pyro-nyx_jp",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_pyro-nyx_jp",
+   "kind": "station",
+   "zh": "尼克斯星门",
+   "en": "Nyx Gateway",
+   "xyz": [
+    -35275901202,
+    -36052297816,
+    6728
+   ],
+   "code": "pyro-nyx_jp",
+   "parent": ""
+  },
+  {
+   "id": "jumppoint_pyro_stanton",
+   "kind": "jump",
+   "zh": "派罗—斯坦顿跃迁点",
+   "en": "Pyro-Stanton Jump Point",
+   "xyz": [
+    34178643296,
+    40591998291,
+    0
+   ],
+   "code": "pyro-stan_jp1",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_pyro-stan_jp1",
+   "kind": "station",
+   "zh": "斯坦顿星门",
+   "en": "Stanton Gateway",
+   "xyz": [
+    34178603991,
+    40592014239,
+    6728
+   ],
+   "code": "pyro-stan_jp1",
+   "parent": ""
+  },
+  {
+   "id": "pyro3_l4",
+   "kind": "lagrange",
+   "zh": "PYR3-L4",
+   "en": "PYR3 L4",
+   "xyz": [
+    -14623507633,
+    -10152318659,
+    0
+   ],
+   "code": "",
+   "parent": ""
+  },
+  {
+   "id": "pyro3_l1",
+   "kind": "lagrange",
+   "zh": "PYR3-L1",
+   "en": "PYR3 L1",
+   "xyz": [
+    -14610506608,
+    6575346202,
+    0
+   ],
+   "code": "pyro3_l1",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_pyro3_l1",
+   "kind": "station",
+   "zh": "星光服务站",
+   "en": "Starlight Service Station",
+   "xyz": [
+    -14605363939,
+    6564832242,
+    1357701
+   ],
+   "code": "pyro3_l1",
+   "parent": ""
+  },
+  {
+   "id": "pyro3_l2",
+   "kind": "lagrange",
+   "zh": "PYR3-L2",
+   "en": "PYR3 L2",
+   "xyz": [
+    -17714300564,
+    8346987623,
+    0
+   ],
+   "code": "",
+   "parent": ""
+  },
+  {
+   "id": "pyro2_l1",
+   "kind": "lagrange",
+   "zh": "PYR2-L1",
+   "en": "PYR2 L1",
+   "xyz": [
+    5587580868,
+    -7754529250,
+    0
+   ],
+   "code": "",
+   "parent": ""
+  },
+  {
+   "id": "pyro3_l5",
+   "kind": "lagrange",
+   "zh": "PYR3-L5",
+   "en": "PYR3 L5",
+   "xyz": [
+    12638431308,
+    12537403480,
+    0
+   ],
+   "code": "",
+   "parent": ""
+  },
+  {
+   "id": "pyro3_l3",
+   "kind": "lagrange",
+   "zh": "PYR3-L3",
+   "en": "PYR3 L3",
+   "xyz": [
+    14541573577,
+    -10269333143,
+    0
+   ],
+   "code": "pyro3_l3",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_pyro3_l3",
+   "kind": "station",
+   "zh": "补丁城",
+   "en": "Patch City",
+   "xyz": [
+    14526917430,
+    -10272845276,
+    2752554
+   ],
+   "code": "pyro3_l3",
+   "parent": ""
+  },
+  {
+   "id": "pyro5_l4",
+   "kind": "lagrange",
+   "zh": "PYR5-L4",
+   "en": "PYR5 L4",
+   "xyz": [
+    41429351212,
+    -11279333398,
+    0
+   ],
+   "code": "pyro5_l4",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_pyro5_l4",
+   "kind": "station",
+   "zh": "路德补给站",
+   "en": "Rod's Fuel 'N Supplies",
+   "xyz": [
+    41418353194,
+    -11259077204,
+    -9518769
+   ],
+   "code": "pyro5_l4",
+   "parent": ""
+  },
+  {
+   "id": "pyro5_l3",
+   "kind": "lagrange",
+   "zh": "PYR5-L3",
+   "en": "PYR5 L3",
+   "xyz": [
+    18302065350,
+    38841341857,
+    0
+   ],
+   "code": "",
+   "parent": ""
+  },
+  {
+   "id": "pyro5_l2",
+   "kind": "lagrange",
+   "zh": "PYR5-L2",
+   "en": "PYR5 L2",
+   "xyz": [
+    -4305013170,
+    -47034474215,
+    0
+   ],
+   "code": "pyro5_l2",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_pyro5_l2",
+   "kind": "station",
+   "zh": "煤气灯空间站",
+   "en": "Gaslight",
+   "xyz": [
+    -4296207044,
+    -47014547323,
+    17665446
+   ],
+   "code": "pyro5_l2",
+   "parent": ""
+  },
+  {
+   "id": "pyro5_l1",
+   "kind": "lagrange",
+   "zh": "PYR5-L1",
+   "en": "PYR5 L1",
+   "xyz": [
+    -3522319931,
+    -38482740114,
+    0
+   ],
+   "code": "",
+   "parent": ""
+  },
+  {
+   "id": "pyro6_l1",
+   "kind": "lagrange",
+   "zh": "PYR6-L1",
+   "en": "PYR6 L1",
+   "xyz": [
+    -47417386031,
+    46159162831,
+    0
+   ],
+   "code": "",
+   "parent": ""
+  },
+  {
+   "id": "pyro6",
+   "kind": "body",
+   "zh": "派罗 VI",
+   "en": "Terminus",
+   "xyz": [
+    -48118274199,
+    48503130832,
+    0
+   ],
+   "code": "",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_pyro6_leo",
+   "kind": "station",
+   "zh": "废墟空间站",
+   "en": "Ruin Station",
+   "xyz": [
+    -48117999061,
+    48503470234,
+    -100478
+   ],
+   "code": "pyro6_leo",
+   "parent": "pyro6"
+  },
+  {
+   "id": "pyro1",
+   "kind": "body",
+   "zh": "派罗 I",
+   "en": "Pyro I",
+   "xyz": [
+    -7920920767,
+    -2386976557,
+    0
+   ],
+   "code": "",
+   "parent": ""
+  },
+  {
+   "id": "pyro1_l2",
+   "kind": "lagrange",
+   "zh": "PYR1-L2",
+   "en": "PYR1 L2",
+   "xyz": [
+    -8713009555,
+    -2625677634,
+    0
+   ],
+   "code": "",
+   "parent": ""
+  },
+  {
+   "id": "pyro1_l4",
+   "kind": "lagrange",
+   "zh": "PYR1-L4",
+   "en": "PYR1 L4",
+   "xyz": [
+    -1893296270,
+    -8053202233,
+    0
+   ],
+   "code": "",
+   "parent": ""
+  },
+  {
+   "id": "pyro1_l5",
+   "kind": "lagrange",
+   "zh": "PYR1-L5",
+   "en": "PYR1 L5",
+   "xyz": [
+    -6027626630,
+    5666241158,
+    0
+   ],
+   "code": "",
+   "parent": ""
+  },
+  {
+   "id": "pyro1_l1",
+   "kind": "lagrange",
+   "zh": "PYR1-L1",
+   "en": "PYR1 L1",
+   "xyz": [
+    -7090224631,
+    -2272462148,
+    0
+   ],
+   "code": "",
+   "parent": ""
+  },
+  {
+   "id": "pyro1_l3",
+   "kind": "lagrange",
+   "zh": "PYR1-L3",
+   "en": "PYR1 L3",
+   "xyz": [
+    8274711419,
+    2229680540,
+    0
+   ],
+   "code": "",
+   "parent": ""
+  },
+  {
+   "id": "pyro2_l3",
+   "kind": "lagrange",
+   "zh": "PYR2-L3",
+   "en": "PYR2 L3",
+   "xyz": [
+    -2707846803,
+    10270479184,
+    0
+   ],
+   "code": "",
+   "parent": ""
+  },
+  {
+   "id": "pyro2_l2",
+   "kind": "lagrange",
+   "zh": "PYR2-L2",
+   "en": "PYR2 L2",
+   "xyz": [
+    6662973735,
+    -9597452964,
+    0
+   ],
+   "code": "",
+   "parent": ""
+  },
+  {
+   "id": "pyro2",
+   "kind": "body",
+   "zh": "派罗 II",
+   "en": "Monox",
+   "xyz": [
+    6057267232,
+    -8724930980,
+    0
+   ],
+   "code": "",
+   "parent": ""
+  },
+  {
+   "id": "pyro2_l4",
+   "kind": "lagrange",
+   "zh": "PYR2-L4",
+   "en": "PYR2 L4",
+   "xyz": [
+    10577229309,
+    -968166323,
+    0
+   ],
+   "code": "pyro2_l4",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_pyro2_l4",
+   "kind": "station",
+   "zh": "死局空间站",
+   "en": "Checkmate",
+   "xyz": [
+    10550859982,
+    -959304751,
+    2570931
+   ],
+   "code": "pyro2_l4",
+   "parent": ""
+  },
+  {
+   "id": "pyro3",
+   "kind": "body",
+   "zh": "派罗 III",
+   "en": "Bloom",
+   "xyz": [
+    -16103894559,
+    7587938546,
+    0
+   ],
+   "code": "",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_pyro3_leo",
+   "kind": "station",
+   "zh": "轨道讣闻站",
+   "en": "Orbituary",
+   "xyz": [
+    -16104579206,
+    7587500245,
+    226044
+   ],
+   "code": "pyro3_leo",
+   "parent": "pyro3"
+  }
+ ],
+ "nyx": [
+  {
+   "id": "keeger_segment_mission_vanduulinc_005",
+   "kind": "area",
+   "zh": "基格 · 入侵区设施",
+   "en": "",
+   "xyz": [
+    20212997335,
+    43536587350,
+    0
+   ],
+   "code": "nx-22",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_012",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    35921068675,
+    7182718620,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_027",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    -24791059628,
+    6153500454,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_016",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    34985164922,
+    -5825421351,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_025",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    18081803972,
+    -23890070801,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_030",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    -27797786803,
+    24363827180,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_001",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    16928479606,
+    11357524739,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "social_002_keeger_segment_rckcrk_097",
+   "kind": "area",
+   "zh": "QV碎岩站 BRK-235",
+   "en": "",
+   "xyz": [
+    -36769992594,
+    30853672881,
+    0
+   ],
+   "code": "nx-3-235",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_037",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    31221569497,
+    1773131944,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "glaciemring_segment_wtn-013",
+   "kind": "area",
+   "zh": "QV 物流站 · 冰川环带",
+   "en": "",
+   "xyz": [
+    -7965621396,
+    12712911225,
+    0
+   ],
+   "code": "nx-21",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_068",
+   "kind": "area",
+   "zh": "QV 碎岩站",
+   "en": "",
+   "xyz": [
+    -41879699820,
+    -23454013365,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_066",
+   "kind": "area",
+   "zh": "QV 碎岩站",
+   "en": "",
+   "xyz": [
+    22462109020,
+    -42419967685,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_029",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    16528957288,
+    -45064327033,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_020",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    1212157800,
+    29646227313,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_005",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    -39503226296,
+    27267106780,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_009",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    5614047129,
+    -30432484497,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_015",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    24255664116,
+    6156214817,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_011",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    -22550107103,
+    -19745272638,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_040",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    -7213630314,
+    -26976226530,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "jumppoint_nyx_pyro",
+   "kind": "jump",
+   "zh": "尼克斯—派罗跃迁点",
+   "en": "Nyx - Pyro Jump Point",
+   "xyz": [
+    -12000043845,
+    20784584131,
+    0
+   ],
+   "code": "nyx-pyro_jp1",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_nyx-pyro_jp1",
+   "kind": "station",
+   "zh": "派罗星门",
+   "en": "Pyro Gateway",
+   "xyz": [
+    -12000044530,
+    20784580529,
+    -38674
+   ],
+   "code": "nyx-pyro_jp1",
+   "parent": ""
+  },
+  {
+   "id": "glaciemring_segment_wtn-010",
+   "kind": "area",
+   "zh": "QV 物流站 · 冰川环带",
+   "en": "",
+   "xyz": [
+    7170643970,
+    -13177614360,
+    0
+   ],
+   "code": "nx-21",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_022",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    21184829577,
+    -17349485442,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_021",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    10420562318,
+    17200761143,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_006",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    -30081962621,
+    12780108537,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_033",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    -20959676115,
+    12566558392,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_mission_vanduulinc_004",
+   "kind": "area",
+   "zh": "基格 · 入侵区设施",
+   "en": "",
+   "xyz": [
+    -11487153390,
+    46605209762,
+    0
+   ],
+   "code": "nx-22",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_010",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    -4142046926,
+    35206893210,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_013",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    -30442159537,
+    -17087399925,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_035",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    27767236973,
+    15592960984,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_029",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    -18639426801,
+    -13381167627,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_005",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    -13127097398,
+    16034838405,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_034",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    -28472927399,
+    1368962526,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_021",
+   "kind": "area",
+   "zh": "QV碎岩站",
+   "en": "",
+   "xyz": [
+    22190966930,
+    42562436334,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_026",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    30103322017,
+    -21767583998,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_025",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    22306705398,
+    42501892832,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_018",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    -17600310037,
+    -31785178006,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_002",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    21798386961,
+    23856943335,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_004",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    -7893071519,
+    -16999836637,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "glaciemring_segment_wtn-003",
+   "kind": "area",
+   "zh": "QV 物流站 · 冰川环带",
+   "en": "",
+   "xyz": [
+    14985420988,
+    -674252602,
+    0
+   ],
+   "code": "nx-21",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_003",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    -517809834,
+    19561808645,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_017",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    -34609763767,
+    -9187792703,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_039",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    28813283605,
+    -13712538576,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_023",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    -29606129869,
+    -4994121877,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_028",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    15574769560,
+    30254414329,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_036",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    16335425492,
+    -13812890453,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_038",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    18634988132,
+    18290908816,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_030",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    -4412601419,
+    -47796746215,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_031",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    6354585544,
+    -25775684457,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_014",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    -26321614085,
+    -12628403077,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_008",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    -7741716802,
+    -20949049707,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_007",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    -1831735942,
+    -24024432868,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_019",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    -4528505789,
+    25979296315,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_032",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    3465226092,
+    -36878773211,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "tsg_gascloud_024",
+   "kind": "area",
+   "zh": "QV 采矿站",
+   "en": "",
+   "xyz": [
+    19523483647,
+    -29963955065,
+    -20
+   ],
+   "code": "nx-24",
+   "parent": ""
+  },
+  {
+   "id": "glaciemring_segment_wtn-014",
+   "kind": "area",
+   "zh": "QV 物流站 · 冰川环带",
+   "en": "",
+   "xyz": [
+    6470452401,
+    13533871706,
+    0
+   ],
+   "code": "nx-21",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_030",
+   "kind": "area",
+   "zh": "QV碎岩站",
+   "en": "",
+   "xyz": [
+    40461037058,
+    25824493804,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "glaciemring_segment_wtn-009",
+   "kind": "area",
+   "zh": "QV 物流站 · 冰川环带",
+   "en": "",
+   "xyz": [
+    15001672722,
+    122004321,
+    0
+   ],
+   "code": "nx-21",
+   "parent": ""
+  },
+  {
+   "id": "glaciemring_segment_wtn-004",
+   "kind": "area",
+   "zh": "QV 物流站 · 冰川环带",
+   "en": "",
+   "xyz": [
+    -9287443271,
+    11776648430,
+    0
+   ],
+   "code": "nx-21",
+   "parent": ""
+  },
+  {
+   "id": "glaciemring_segment_wtn-018",
+   "kind": "area",
+   "zh": "QV 物流站 · 冰川环带",
+   "en": "",
+   "xyz": [
+    -12512612830,
+    8268472186,
+    0
+   ],
+   "code": "nx-21",
+   "parent": ""
+  },
+  {
+   "id": "glaciemring_segment_wtn-020",
+   "kind": "area",
+   "zh": "QV 物流站 · 冰川环带",
+   "en": "",
+   "xyz": [
+    -14972519981,
+    -914810919,
+    0
+   ],
+   "code": "nx-21",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_006",
+   "kind": "area",
+   "zh": "QV碎岩站",
+   "en": "",
+   "xyz": [
+    20017698784,
+    43626731890,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "glaciemring_segment_wtn-015",
+   "kind": "area",
+   "zh": "QV 物流站 · 冰川环带",
+   "en": "",
+   "xyz": [
+    14835360565,
+    -2218386537,
+    0
+   ],
+   "code": "nx-21",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_043",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    -5391663601,
+    47696225884,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_065",
+   "kind": "area",
+   "zh": "QV 碎岩站",
+   "en": "",
+   "xyz": [
+    44313749553,
+    -18446994351,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_010",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    -11487148125,
+    -46605208163,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_032",
+   "kind": "area",
+   "zh": "QV碎岩站",
+   "en": "",
+   "xyz": [
+    -14743594510,
+    45679606182,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_042",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    -19100207806,
+    44036144257,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_020",
+   "kind": "area",
+   "zh": "QV碎岩站",
+   "en": "",
+   "xyz": [
+    47943820149,
+    2321660930,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_019",
+   "kind": "area",
+   "zh": "QV碎岩站",
+   "en": "",
+   "xyz": [
+    9278837355,
+    47094619410,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_035",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    -38765235919,
+    28306474244,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "jumppoint_nyx_castra",
+   "kind": "jump",
+   "zh": "尼克斯—斯坦顿跃迁点",
+   "en": "Nyx - Stanton Jump Point",
+   "xyz": [
+    -13499935650,
+    -23382715138,
+    0
+   ],
+   "code": "nyx-castra_jp1",
+   "parent": ""
+  },
+  {
+   "id": "rs_ext_nyx-castra_jp1",
+   "kind": "station",
+   "zh": "斯坦顿星门",
+   "en": "Stanton Gateway",
+   "xyz": [
+    -13499931610,
+    -23382701964,
+    -36662
+   ],
+   "code": "nyx-castra_jp1",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_020",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    31829891461,
+    -35928512487,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_001",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    -22306712830,
+    42501888931,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_032",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    -9461453307,
+    47058271338,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_040",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    47833174369,
+    3998428416,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "glaciemring_segment_wtn-017",
+   "kind": "area",
+   "zh": "QV 物流站 · 冰川环带",
+   "en": "",
+   "xyz": [
+    -2148409332,
+    -14842791132,
+    0
+   ],
+   "code": "nx-21",
+   "parent": ""
+  },
+  {
+   "id": "glaciemring_segment_wtn-001",
+   "kind": "area",
+   "zh": "QV 物流站 · 冰川环带",
+   "en": "",
+   "xyz": [
+    -13543345668,
+    6444913508,
+    0
+   ],
+   "code": "nx-21",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_070",
+   "kind": "area",
+   "zh": "QV 碎岩站",
+   "en": "",
+   "xyz": [
+    -46390450185,
+    -12325831885,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "glaciemring_segment_wtn-012",
+   "kind": "area",
+   "zh": "QV 物流站 · 冰川环带",
+   "en": "",
+   "xyz": [
+    -965057,
+    14999532319,
+    0
+   ],
+   "code": "nx-21",
+   "parent": ""
+  },
+  {
+   "id": "glaciemring_segment_wtn-019",
+   "kind": "area",
+   "zh": "QV 物流站 · 冰川环带",
+   "en": "",
+   "xyz": [
+    -9106873766,
+    -11919607023,
+    0
+   ],
+   "code": "nx-21",
+   "parent": ""
+  },
+  {
+   "id": "glaciemring_segment_wtn-005",
+   "kind": "area",
+   "zh": "QV 物流站 · 冰川环带",
+   "en": "",
+   "xyz": [
+    10889276248,
+    -10317954057,
+    0
+   ],
+   "code": "nx-21",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_016",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    11487156274,
+    -46605206155,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "glaciemring_segment_wtn-008",
+   "kind": "area",
+   "zh": "QV 物流站 · 冰川环带",
+   "en": "",
+   "xyz": [
+    14920634972,
+    -1538253889,
+    0
+   ],
+   "code": "nx-21",
+   "parent": ""
+  },
+  {
+   "id": "glaciemring_segment_wtn-007",
+   "kind": "area",
+   "zh": "QV 物流站 · 冰川环带",
+   "en": "",
+   "xyz": [
+    713453535,
+    -14983046017,
+    0
+   ],
+   "code": "nx-21",
+   "parent": ""
+  },
+  {
+   "id": "glaciemring_segment_wtn-016",
+   "kind": "area",
+   "zh": "QV 物流站 · 冰川环带",
+   "en": "",
+   "xyz": [
+    2380291832,
+    14808501481,
+    0
+   ],
+   "code": "nx-21",
+   "parent": ""
+  },
+  {
+   "id": "glaciemring_segment_wtn-006",
+   "kind": "area",
+   "zh": "QV 物流站 · 冰川环带",
+   "en": "",
+   "xyz": [
+    -13860831313,
+    5736009485,
+    0
+   ],
+   "code": "nx-21",
+   "parent": ""
+  },
+  {
+   "id": "glaciemring_segment_wtn-002",
+   "kind": "area",
+   "zh": "QV 物流站 · 冰川环带",
+   "en": "",
+   "xyz": [
+    4333117690,
+    -14361790185,
+    0
+   ],
+   "code": "nx-21",
+   "parent": ""
+  },
+  {
+   "id": "glaciemring_segment_wtn-011",
+   "kind": "area",
+   "zh": "QV 物流站 · 冰川环带",
+   "en": "",
+   "xyz": [
+    14166393191,
+    4931835629,
+    0
+   ],
+   "code": "nx-21",
+   "parent": ""
+  },
+  {
+   "id": "social_002_keeger_segment_rckcrk_094",
+   "kind": "area",
+   "zh": "QV碎岩站 BRK-608",
+   "en": "",
+   "xyz": [
+    -8335073483,
+    47270545290,
+    0
+   ],
+   "code": "nx-3-608",
+   "parent": ""
+  },
+  {
+   "id": "social_001_keeger_segment_rckcrk_112",
+   "kind": "area",
+   "zh": "QV碎岩站 BRK-425",
+   "en": "",
+   "xyz": [
+    27531031539,
+    -39318355602,
+    0
+   ],
+   "code": "nx-3-425",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_024",
+   "kind": "area",
+   "zh": "QV碎岩站",
+   "en": "",
+   "xyz": [
+    46877138615,
+    10321524850,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_009",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    -39503223913,
+    -27267110234,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_019",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    44880781709,
+    -17021029145,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_004",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    -47650025684,
+    -5785762895,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_007",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    -47650026190,
+    5785758730,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "nyx1_l1",
+   "kind": "lagrange",
+   "zh": "人民服务空间站 德尔塔 · 尼克斯 I L1",
+   "en": "Nyx I L1",
+   "xyz": [
+    6448255824,
+    -3813509109,
+    6763
+   ],
+   "code": "nx-12",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_013",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    572,
+    -48000000000,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_018",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    39503228680,
+    -27267103327,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_003",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    -31829888320,
+    35928515270,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_023",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    31829882038,
+    35928520835,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_006",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    0,
+    48000000000,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_021",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    44880777245,
+    17021040916,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_015",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    22306716545,
+    -42501886981,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_026",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    11487144051,
+    46605209168,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_027",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    -47941667723,
+    2365691419,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_034",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    -6927210557,
+    47497513134,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_033",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    24391566921,
+    41340675650,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_011",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    -31829885179,
+    -35928518053,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_social_003",
+   "kind": "area",
+   "zh": "人民服务空间站 西塔",
+   "en": "",
+   "xyz": [
+    40472669374,
+    -25806235238,
+    6763
+   ],
+   "code": "nx-13",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_028",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    30909680909,
+    -36723175600,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_002",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    -44880780221,
+    17021033069,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_012",
+   "kind": "area",
+   "zh": "QV碎岩站",
+   "en": "",
+   "xyz": [
+    42808982729,
+    -21711540657,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_017",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    47650026696,
+    -5785754564,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_031",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    -47363225576,
+    -7792615931,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_017",
+   "kind": "area",
+   "zh": "QV碎岩站",
+   "en": "",
+   "xyz": [
+    -47903544750,
+    -3041447093,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_022",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    47650025179,
+    5785767061,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_029",
+   "kind": "area",
+   "zh": "QV碎岩站",
+   "en": "",
+   "xyz": [
+    -41992080535,
+    -23252207903,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_014",
+   "kind": "area",
+   "zh": "QV碎岩站",
+   "en": "",
+   "xyz": [
+    47977332923,
+    1474966289,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_037",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    1717582127,
+    -47969260070,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_018",
+   "kind": "area",
+   "zh": "QV碎岩站",
+   "en": "",
+   "xyz": [
+    41432180074,
+    24235809339,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_022",
+   "kind": "area",
+   "zh": "QV碎岩站",
+   "en": "",
+   "xyz": [
+    -17954670262,
+    -44515500848,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_026",
+   "kind": "area",
+   "zh": "QV碎岩站",
+   "en": "",
+   "xyz": [
+    17657062924,
+    -44634382811,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_044",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    45819544918,
+    14302772581,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_mission_vanduulinc_001",
+   "kind": "area",
+   "zh": "基格 · 入侵区设施",
+   "en": "",
+   "xyz": [
+    -30239450309,
+    37277011692,
+    0
+   ],
+   "code": "nx-22",
+   "parent": ""
+  },
+  {
+   "id": "social_001_keeger_segment_rckcrk_102",
+   "kind": "area",
+   "zh": "QV碎岩站 BRK-546",
+   "en": "",
+   "xyz": [
+    16416937214,
+    45105181259,
+    0
+   ],
+   "code": "nx-3-546",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_011",
+   "kind": "area",
+   "zh": "QV碎岩站",
+   "en": "",
+   "xyz": [
+    -15156435287,
+    -45544291293,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_016",
+   "kind": "area",
+   "zh": "QV碎岩站",
+   "en": "",
+   "xyz": [
+    31891408703,
+    -35873918812,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_024",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    39503221529,
+    27267113687,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_023",
+   "kind": "area",
+   "zh": "QV碎岩站",
+   "en": "",
+   "xyz": [
+    -19397850186,
+    -43905847084,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_036",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    38597172222,
+    -28535211520,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_010",
+   "kind": "area",
+   "zh": "QV碎岩站",
+   "en": "",
+   "xyz": [
+    38549876925,
+    28599073220,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_039",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    -42546197534,
+    22222085308,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_004",
+   "kind": "area",
+   "zh": "QV碎岩站",
+   "en": "",
+   "xyz": [
+    40586139105,
+    -25627432813,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_071",
+   "kind": "area",
+   "zh": "QV 碎岩站",
+   "en": "",
+   "xyz": [
+    -46131282806,
+    -13262907028,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_028",
+   "kind": "area",
+   "zh": "QV碎岩站",
+   "en": "",
+   "xyz": [
+    25479610968,
+    40679103050,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_073",
+   "kind": "area",
+   "zh": "QV 碎岩站",
+   "en": "",
+   "xyz": [
+    8782525820,
+    -47189694216,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_067",
+   "kind": "area",
+   "zh": "QV 碎岩站",
+   "en": "",
+   "xyz": [
+    45966868582,
+    -13821974995,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_072",
+   "kind": "area",
+   "zh": "QV 碎岩站",
+   "en": "",
+   "xyz": [
+    -47034256582,
+    -9580120448,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_025",
+   "kind": "area",
+   "zh": "QV碎岩站",
+   "en": "",
+   "xyz": [
+    -34071051586,
+    33810700138,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_008",
+   "kind": "area",
+   "zh": "QV碎岩站",
+   "en": "",
+   "xyz": [
+    -33869738420,
+    34012362743,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_069",
+   "kind": "area",
+   "zh": "QV 碎岩站",
+   "en": "",
+   "xyz": [
+    44397347346,
+    18244877327,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_027",
+   "kind": "area",
+   "zh": "QV碎岩站",
+   "en": "",
+   "xyz": [
+    -47526974967,
+    6722101641,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_064",
+   "kind": "area",
+   "zh": "QV 碎岩站",
+   "en": "",
+   "xyz": [
+    -47968977586,
+    1725453390,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_005",
+   "kind": "area",
+   "zh": "QV碎岩站",
+   "en": "",
+   "xyz": [
+    -3981345798,
+    -47834599252,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_015",
+   "kind": "area",
+   "zh": "QV碎岩站",
+   "en": "",
+   "xyz": [
+    37938745174,
+    29404959014,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_031",
+   "kind": "area",
+   "zh": "QV碎岩站",
+   "en": "",
+   "xyz": [
+    -10735209578,
+    46784134868,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_033",
+   "kind": "area",
+   "zh": "QV碎岩站",
+   "en": "",
+   "xyz": [
+    45374455278,
+    -15657547964,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_013",
+   "kind": "area",
+   "zh": "QV碎岩站",
+   "en": "",
+   "xyz": [
+    4583649942,
+    47780646220,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_009",
+   "kind": "area",
+   "zh": "QV碎岩站",
+   "en": "",
+   "xyz": [
+    12985213522,
+    46210217807,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_rckcrk_007",
+   "kind": "area",
+   "zh": "QV碎岩站",
+   "en": "",
+   "xyz": [
+    46188328054,
+    13062861539,
+    0
+   ],
+   "code": "nx-25",
+   "parent": ""
+  },
+  {
+   "id": "social_001_keeger_segment_rckcrk_105",
+   "kind": "area",
+   "zh": "QV碎岩站 BRK-127",
+   "en": "",
+   "xyz": [
+    47270353273,
+    -8335028392,
+    0
+   ],
+   "code": "nx-3-127",
+   "parent": ""
+  },
+  {
+   "id": "social_001_keeger_segment_rckcrk_101",
+   "kind": "area",
+   "zh": "QV碎岩站 BRK-320",
+   "en": "",
+   "xyz": [
+    -27531183169,
+    39318601164,
+    0
+   ],
+   "code": "nx-3-320",
+   "parent": ""
+  },
+  {
+   "id": "glaciemring_segment_levski",
+   "kind": "area",
+   "zh": "德拉玛 · 列夫斯基",
+   "en": "",
+   "xyz": [
+    -9641675715,
+    -11490740301,
+    -113972
+   ],
+   "code": "nx-01",
+   "parent": ""
+  },
+  {
+   "id": "social_002_keeger_segment_rckcrk_098",
+   "kind": "area",
+   "zh": "QV碎岩站 BRK-304",
+   "en": "",
+   "xyz": [
+    -45281518527,
+    15909237276,
+    397131
+   ],
+   "code": "nx-3-304",
+   "parent": ""
+  },
+  {
+   "id": "social_002_keeger_segment_rckcrk_096",
+   "kind": "area",
+   "zh": "QV碎岩站 BRK-267",
+   "en": "",
+   "xyz": [
+    -40706101525,
+    -25435995554,
+    0
+   ],
+   "code": "nx-3-267",
+   "parent": ""
+  },
+  {
+   "id": "social_001_keeger_segment_rckcrk_095",
+   "kind": "area",
+   "zh": "QV碎岩站 BRK-204",
+   "en": "",
+   "xyz": [
+    -45105001775,
+    16416857971,
+    0
+   ],
+   "code": "nx-3-204",
+   "parent": ""
+  },
+  {
+   "id": "social_002_keeger_segment_rckcrk_099",
+   "kind": "area",
+   "zh": "QV碎岩站 BRK-521",
+   "en": "",
+   "xyz": [
+    -47998823160,
+    -4196,
+    0
+   ],
+   "code": "nx-3-521",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_social_004",
+   "kind": "area",
+   "zh": "人民服务空间站 拉姆达",
+   "en": "",
+   "xyz": [
+    43327745192,
+    20656821621,
+    6763
+   ],
+   "code": "nx-14",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_045",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    -33098659899,
+    -34763180419,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_014",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    -22306709114,
+    -42501890881,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_038",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    37002909544,
+    30574248728,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_outlaw_012",
+   "kind": "area",
+   "zh": "冰碛帮基地",
+   "en": "",
+   "xyz": [
+    -44880778733,
+    -17021036993,
+    0
+   ],
+   "code": "nx-20",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_mission_vanduulinc_003",
+   "kind": "area",
+   "zh": "基格 · 入侵区设施",
+   "en": "",
+   "xyz": [
+    -41638208716,
+    23880098250,
+    0
+   ],
+   "code": "nx-22",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_mission_vanduulinc_002",
+   "kind": "area",
+   "zh": "基格 · 入侵区设施",
+   "en": "",
+   "xyz": [
+    -37359468918,
+    30137525559,
+    0
+   ],
+   "code": "nx-22",
+   "parent": ""
+  },
+  {
+   "id": "keeger_segment_social_001",
+   "kind": "area",
+   "zh": "人民服务空间站 阿尔法",
+   "en": "",
+   "xyz": [
+    -45804334389,
+    -14351323863,
+    6763
+   ],
+   "code": "nx-11",
+   "parent": ""
+  },
+  {
+   "id": "nyx1",
+   "kind": "body",
+   "zh": "尼克斯 I",
+   "en": "Nyx I",
+   "xyz": [
+    6469339220,
+    -3794425469,
+    0
+   ],
+   "code": "",
+   "parent": ""
+  }
+ ]
+}
