@@ -189,6 +189,8 @@ OVERRIDES = {
     "量子跃迁异常退出": "Quantum jump aborted",
     "氢燃料不足": "Hydrogen fuel low",
     "量子燃料不足": "Quantum fuel low",
+    "遥测连续确认低于 20% 后；可用 {pct}":
+        "After telemetry confirms below 20% for a sustained period; {pct} available",
     "生命体征危急": "Critical vitals",
     "角色倒地": "Character downed",
     "角色死亡": "Character died",

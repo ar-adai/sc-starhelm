@@ -1,4 +1,4 @@
-# StarHelm (星寻者·星枢) v1.3.3
+# StarHelm (星寻者·星枢) v1.3.4
 
 An unofficial live telemetry cockpit for *Star Citizen* on Windows. It is a pure Qt
 desktop application that reads the client's local telemetry service on
@@ -6,9 +6,10 @@ desktop application that reads the client's local telemetry service on
 
 [简体中文](README.md) · [English](README.en.md)
 
-- **Current version:** v1.3.3 (2026-12-27)
+- **Current version:** v1.3.4 (2026-12-27)
 - **Repository:** <https://github.com/ar-adai/sc-starhelm>
 - **Downloads:** <https://github.com/ar-adai/sc-starhelm/releases>
+- **New in v1.3.4:** Fixed the false "Hydrogen fuel low" alert right after boarding. Hydrogen and quantum fuel alerts now require telemetry to stay below 20% for 2 seconds and at least 5 frames; initialization values from boarding are discarded, and real low levels still announce the reported percentage.
 - **New in v1.3.3:** The Ship page annunciator lights now use **two rows of five** instead of one long row of ten (first row PWR / WPN / THR / SHLD / COOL; second row QDRV / RADR / PROX / HIT / MISL). Light states, colours, blinking and voice alerts are unchanged.
 - **New in v1.3.2:** Corrected the Character vitals mapping to **water / food / drug level** (top to bottom) and restored the blood-oxygen reading in the large O₂ ring.
 - **New in v1.3.1:** Removed duplicate fuel/boost rows from the Ship reserves card; renamed the top panel to **Boost Output** and documented that it shows telemetry `boost.output` (afterburner thrust, not general main thrust).
@@ -37,7 +38,7 @@ upload data.
 
 ## Installation
 
-1. Download `StarHelm-v1.3.3-installer-win64.zip` from Releases and extract it.
+1. Download `StarHelm-v1.3.4-installer-win64.zip` from Releases and extract it.
 2. Run `星寻者·星枢安装向导.exe` and follow the installer.
 3. The default install path is `%LOCALAPPDATA%\Programs\星寻者·星枢`.
 
@@ -77,6 +78,30 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 - Voice alerts: the default alert templates follow the UI language; your custom lines are preserved.
   SAPI auto-selection prefers a voice matching the UI language and reselects on the next utterance
   after switching.
+
+## v1.3.4 fixes
+
+- Fixed a false **Hydrogen fuel low** announcement immediately after sitting in a ship. In the
+  protocol `VehicleFlightInstruments.hydrogen_fuel` is a non-optional float, so an initialization
+  frame with no reading yet looks like `0.0`; the old `< 20%` check announced it at once.
+  `quantum_fuel` is optional and was already `None` when absent.
+- The voice engine now requires a low reading for either fuel to persist for **2 seconds and at
+  least 5 frames**. Each fuel keeps its own timer and sample count. Boarding, leaving or changing
+  vehicle class discards these pending low states; a non-low reading clears the pending state;
+  refuelling to 25% or more re-arms the alert; a reactor explicitly marked off suppresses fuel-low
+  voice alerts. Once confirmed, the message still contains the actual reported percentage.
+- The low-fuel threshold remains 20% and the alert text/device handling is unchanged. The two Voice
+  page descriptions were updated in Chinese and English to say that low fuel must be confirmed.
+- Verified with seven synthetic-timing scenarios: transient boarding zeros then normal fuel (no
+  alert), sustained low values for both fuels (each alerts once after the confirmation), one-frame
+  low glitch (no alert), genuinely persistent 0% (alerts), reactor off then on, refuel/re-arm, and
+  exit/re-board. `py_compile`, `_verify_ui.py` and `build\_verify_i18n.py` passed.
+- Installed build verified: executable SHA-256
+  `7e86d7354132104d908754fbe486b5576ac17948d02ab2e1d31a4319462a1935`; `DisplayVersion=1.3.4`;
+  startup log `启动 v1.3.4 pid=25160`; English frozen window title; OCR self-test passed.
+- Limit: no live boarding frame was captured during this fix (the character was on foot); the
+  conclusion uses protocol semantics, a saved real vehicle frame and synthetic timing. The 2-second
+  confirmation delay for a real low-fuel alert is intentional, and the threshold is still 20%.
 
 ## v1.3.3 fixes
 
@@ -149,7 +174,7 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
   general main-engine thrust percentage. The "Boost Output" panel is rounded and visually smoothed;
   exact in-vehicle comparison with the game HUD is still pending.
 - Windows only. Some custom-painted components still use theme-independent colors.
-- v1.3.3 ships only Simplified Chinese and English. More languages require a dictionary and
+- v1.3.4 ships only Simplified Chinese and English. More languages require a dictionary and
   language registration.
 
 ## Privacy and safety

@@ -9,6 +9,8 @@
 """
 from __future__ import annotations
 
+import time
+
 import i18n
 
 
@@ -42,8 +44,8 @@ EVENTS = [
     ("qt_start", "量子跃迁开始", "进入跃迁中；可用 {destination}"),
     ("qt_end", "量子跃迁结束", "正常抵达冷却；可用 {destination}"),
     ("qt_aborted", "量子跃迁异常退出", "未正常抵达就退出跃迁；可用 {destination} {distance} {eta}"),
-    ("fuel_hydrogen", "氢燃料不足", "跌破 20% 时；可用 {pct}"),
-    ("fuel_quantum", "量子燃料不足", "跌破 20% 时；可用 {pct}"),
+    ("fuel_hydrogen", "氢燃料不足", "遥测连续确认低于 20% 后；可用 {pct}"),
+    ("fuel_quantum", "量子燃料不足", "遥测连续确认低于 20% 后；可用 {pct}"),
     ("health_low", "生命体征危急", "生命值跌破 30% 时；可用 {health} {pct}"),
     ("actor_downed", "角色倒地", "遥测事件：倒地"),
     ("actor_dead", "角色死亡", "遥测事件：角色死亡"),
@@ -55,6 +57,13 @@ _HIT_ON = {"轻微闪烁", "轻微常亮", "严重闪烁", "严重常亮"}
 _FACE4 = ["前", "后", "左", "右"]
 _FACE2 = ["前", "后"]
 _FACE1 = ["全向"]
+# 燃料低油量告警：氢燃料在协议中是普通 float（非 optional），上船/系统初始化
+# 的瞬态帧会读成 0.0。必须让低读数持续一小段时间且积累多帧才播报，避免把
+# 初始化占位值当成真正耗尽；已在播报后的状态仍按 25% 回差重新武装。
+FUEL_LOW_PCT = 20.0
+FUEL_REARM_PCT = 25.0
+FUEL_CONFIRM_SEC = 2.0
+FUEL_CONFIRM_SAMPLES = 5
 # 这些占位符值是界面术语（不是玩家/地点专名），英文播报时需要翻译；
 # 距离/时间格式化成 "12.3 公里"/"8.0 秒" 时也按单位模式翻译，避免出现中英混杂。
 _UI_PLACEHOLDERS = {"前", "后", "左", "右", "全向", "目的地", "护盾"}
@@ -91,6 +100,9 @@ class AlertEngine:
         self._prev_qt_dist = None
         self._prev_qt_eta = None
         self._fuel_low = {"hydrogen": False, "quantum": False}
+        self._fuel_low_since = {"hydrogen": None, "quantum": None}
+        self._fuel_low_samples = {"hydrogen": 0, "quantum": 0}
+        self._last_vehicle_key = None
         self._health_low = False
 
     def set_texts(self, texts: dict | None):
@@ -139,6 +151,20 @@ class AlertEngine:
         qst = qt.get("state") if qt else None
         # 量子校准/跃迁/冷却期间护盾会被游戏关闭：这不是受击。
         quantum_off = qst in ("校准中", "跃迁中", "冷却中")
+        try:
+            now = float(f.get("ts"))
+        except (TypeError, ValueError):
+            now = time.monotonic()
+
+        # 上船、下船或换船时重新等待燃料读数稳定。否则刚坐下时的初始化帧
+        # （尤其氢燃料的非 optional float 默认 0.0）会被当成真实低燃料。
+        vehicle_key = (True, v.get("class_name") or "") if v else (False, "")
+        if vehicle_key != self._last_vehicle_key:
+            for k in ("hydrogen", "quantum"):
+                self._fuel_low[k] = False
+                self._fuel_low_since[k] = None
+                self._fuel_low_samples[k] = 0
+            self._last_vehicle_key = vehicle_key
 
         # ---------------- 护盾 ----------------
         hit_name = ann.get("受击") or "正常"
@@ -242,17 +268,48 @@ class AlertEngine:
                 self._qt_dest = dest
         self._prev_qt = qst
 
-        # ---------------- 燃料 / 生命（跨阈值才触发，回血/加油后重新武装） ----------------
+        # ---------------- 燃料 / 生命（确认持续低油量才触发，回血/加油后重新武装） ----------------
+        # 只有读到真实百分比并且读数稳定低于 20% 连续 2 秒（至少 5 帧）才播报。
+        # 电源明确关闭（反应堆 False）时不报燃料不足；没有电源字段的旧测试帧不拦。
+        systems_on = power.get("反应堆") is not False
         for key, field in (("hydrogen", "hydrogen_fuel"), ("quantum", "quantum_fuel")):
             pct = ins.get(field)
             if pct is None:
-                continue
-            low = pct < 20.0
-            if low and not self._fuel_low[key]:
-                out.append(self._ev("fuel_" + key, 25.0, pct=round(pct, 1)))
-            if pct >= 25.0:
                 self._fuel_low[key] = False
-            elif low:
+                self._fuel_low_since[key] = None
+                self._fuel_low_samples[key] = 0
+                continue
+            try:
+                pct = float(pct)
+            except (TypeError, ValueError):
+                self._fuel_low[key] = False
+                self._fuel_low_since[key] = None
+                self._fuel_low_samples[key] = 0
+                continue
+            low = pct < FUEL_LOW_PCT
+            if not low:
+                self._fuel_low_since[key] = None
+                self._fuel_low_samples[key] = 0
+                if pct >= FUEL_REARM_PCT:
+                    self._fuel_low[key] = False
+                continue
+            if not systems_on:
+                self._fuel_low[key] = False
+                self._fuel_low_since[key] = None
+                self._fuel_low_samples[key] = 0
+                continue
+            if self._fuel_low[key]:
+                continue
+            since = self._fuel_low_since[key]
+            if since is None or now < since:
+                since = now
+                self._fuel_low_since[key] = now
+                self._fuel_low_samples[key] = 1
+            else:
+                self._fuel_low_samples[key] += 1
+            if (self._fuel_low_samples[key] >= FUEL_CONFIRM_SAMPLES
+                    and now - since >= FUEL_CONFIRM_SEC):
+                out.append(self._ev("fuel_" + key, 25.0, pct=round(pct, 1)))
                 self._fuel_low[key] = True
         a = f.get("actor") or {}
         hp = ((a.get("vitals") or {}).get("health") or {}).get("pct")

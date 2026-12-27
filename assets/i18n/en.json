@@ -731,6 +731,7 @@
   "遥测连接已断开": "Telemetry connection lost",
   "遥测连接断开": "Telemetry connection lost",
   "遥测连接设置": "Telemetry Connection",
+  "遥测连续确认低于 20% 后；可用 {pct}": "After telemetry confirms below 20% for a sustained period; {pct} available",
   "部分中断": "partial interruption",
   "配件": "Accessories",
   "采矿": "Mining",
