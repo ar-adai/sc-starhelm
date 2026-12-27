@@ -241,6 +241,9 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 - SCMDB (<https://scmdb.net>) for mining/ore data and blueprints (with the author's written permission,
   as stated by the project author).
 - The StarBridge (星桥) public star-map export for the interactive map.
+- The curved shield visuals and interpolation follow the community "星寻者" reference implementation
+  (matched verbatim, including its colour interpolation and arc-scale thresholds). Per the reference's
+  provenance note, that implementation was itself developed from CIG's in-game curved shield.
 - Community data for ship speeds, fuel capacities and mining equipment/UEX purchase caches.
 - The official game `global.ini` localization file for bilingual names.
 - Special thanks to the Star Citizen community tools that inspired this project.
