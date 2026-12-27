@@ -297,6 +297,9 @@ class VitalsBoard(QWidget):
         "suit_o2": (51.88 / 104.0, 49.75 / 145.0),
     }
     _RING_START, _RING_SPAN = 125.0, 292.0   # SVG 弧环覆盖的屏幕角度（°）
+    # 心电波形动画：每拍依次「从左到右绘制」→「短暂完整」→「从左到右擦除」，
+    # 相位区间按视频里的游戏内效果对齐；相位仍由真实心率推进。
+    _HEART_DRAW_END, _HEART_HOLD_END = 0.40, 0.60
     # 官方遥测只给出药物中毒等级 0–3（ActorVitals.intoxication_level），没有百分比。
     _DRUG_LEVEL_TEXT = {0: "清醒", 1: "轻度", 2: "中毒", 3: "过量"}
 
@@ -332,7 +335,7 @@ class VitalsBoard(QWidget):
         self.update()
 
     def _beat_tick(self):
-        """心跳监测器动画：扫描位置按真实心率同步，一轮心跳扫过一次心电波形。"""
+        """心跳监测器动画：相位按真实心率推进，每拍绘制、停留、擦除一次并循环。"""
         now = time.monotonic()
         dt = min(0.12, max(0.0, now - self._beat_last))
         self._beat_last = now
@@ -342,11 +345,11 @@ class VitalsBoard(QWidget):
         self.update()
 
     def _heart_tile(self, p: QPainter, rect: QRectF, hr):
-        """心电图标：按真实心率做 ECG 监护式扫描。
+        """心电图标：按真实心率重绘白色心电波形（对齐参考视频里的游戏内效果）。
 
-        左→右扫描一次代表一次心跳（每秒 hr/60 次）。只给中间波形上色，不再把两侧
-        白色支架也扫成粉色；扫描线经过 QRS 尖峰（波形中央）时才给粉色光晕。
-        波形/支架来自原始 SVG 的透明图层：heart_frame / heart_trace / heart_trace_pink。
+        两侧白色支架固定不动；每拍先把白色波形从左到右画出来，短暂完整显示后，
+        再从左边把它擦掉，然后进入下一拍。只使用白色 heart_trace，不渲染粉色
+        扫描带、扫描线或光晕。
         """
         self._tile_bg(p, rect)
         if hr is None:
@@ -355,49 +358,23 @@ class VitalsBoard(QWidget):
             self._pix(p, "heart.png", rect)
             p.restore()
             return
-        # 一轮扫描 = 一次心跳；QRS 峰在波形中央（phase≈0.50）
-        beat = max(0.0, 1.0 - abs(self._beat_phase - 0.50) / 0.14)
-        if beat > 0:
-            gl = QRadialGradient(rect.center(), rect.width() * 0.72)
-            gl.setColorAt(0.0, alpha(PINK, int(95 * beat)))
-            gl.setColorAt(0.55, alpha(PINK, int(38 * beat)))
-            gl.setColorAt(1.0, alpha(PINK, 0))
-            p.save()
-            p.setPen(Qt.NoPen)
-            p.setBrush(QBrush(gl))
-            p.drawEllipse(rect.center(), rect.width() * 0.72, rect.width() * 0.72)
-            p.restore()
-        # 白色监护支架 + 未扫描的暗波形
+        # 白色支架固定；白色波形按相位裁剪。绘制与擦除都从左向右推进。
         self._pix(p, "heart_frame.png", rect)
-        p.save()
-        p.setOpacity(0.26)
-        self._pix(p, "heart_trace.png", rect)
-        p.restore()
-        # 已扫描部分：粉色波形（只裁中间 x=0.26..0.74 的波形区，不碰支架）
         band_x0, band_w = 0.26, 0.48
-        if self._beat_phase > 0.0005:
-            sx = rect.x() + rect.width() * (band_x0 + band_w * self._beat_phase)
+        phase = self._beat_phase
+        if phase < self._HEART_DRAW_END:
+            frac = phase / self._HEART_DRAW_END
+            vis_x0, vis_w = band_x0, band_w * frac
+        elif phase < self._HEART_HOLD_END:
+            vis_x0, vis_w = band_x0, band_w
+        else:
+            frac = (phase - self._HEART_HOLD_END) / (1.0 - self._HEART_HOLD_END)
+            vis_x0, vis_w = band_x0 + band_w * frac, band_w * (1.0 - frac)
+        if vis_w > 0.001:
             p.save()
-            p.setClipRect(QRectF(rect.x() + rect.width() * band_x0, rect.y(),
-                                 rect.width() * band_w * self._beat_phase, rect.height()))
-            self._pix(p, "heart_trace_pink.png", rect)
-            p.restore()
-            # 扫描线只画在波形带内（y≈0.25..0.50），不贯穿整张卡
-            p.save()
-            p.setPen(QPen(alpha(PINK, 210 if beat > 0 else 155),
-                          max(1.0, rect.width() * 0.012)))
-            p.drawLine(QPointF(sx, rect.y() + rect.height() * 0.245),
-                       QPointF(sx, rect.y() + rect.height() * 0.505))
-            p.restore()
-        # 心跳瞬间的半透明粉色呼吸光（在白字上叠加，峰值时最明显）
-        if beat > 0:
-            gl2 = QRadialGradient(rect.center(), rect.width() * 0.62)
-            gl2.setColorAt(0.0, alpha(PINK, int(52 * beat)))
-            gl2.setColorAt(1.0, alpha(PINK, 0))
-            p.save()
-            p.setPen(Qt.NoPen)
-            p.setBrush(QBrush(gl2))
-            p.drawEllipse(rect.center(), rect.width() * 0.62, rect.width() * 0.62)
+            p.setClipRect(QRectF(rect.x() + rect.width() * vis_x0, rect.y(),
+                                 rect.width() * vis_w, rect.height()))
+            self._pix(p, "heart_trace.png", rect)
             p.restore()
 
     # -- 绘画小工具 ---------------------------------------------------------

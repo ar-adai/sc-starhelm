@@ -1,4 +1,4 @@
-# StarHelm (星寻者·星枢) v1.3.4
+# StarHelm (星寻者·星枢) v1.3.5
 
 An unofficial live telemetry cockpit for *Star Citizen* on Windows. It is a pure Qt
 desktop application that reads the client's local telemetry service on
@@ -6,9 +6,10 @@ desktop application that reads the client's local telemetry service on
 
 [简体中文](README.md) · [English](README.en.md)
 
-- **Current version:** v1.3.4 (2026-12-27)
+- **Current version:** v1.3.5 (2026-12-27)
 - **Repository:** <https://github.com/ar-adai/sc-starhelm>
 - **Downloads:** <https://github.com/ar-adai/sc-starhelm/releases>
+- **New in v1.3.5:** Rebuilt the Character page heartbeat tile from the supplied in-game reference video. The white brackets stay fixed while the white ECG trace is drawn from left to right, briefly held, then erased from left to right each beat, repeating at the real heart rate. The previous pink scan band, scan line and glow were removed.
 - **New in v1.3.4:** Fixed the false "Hydrogen fuel low" alert right after boarding. Hydrogen and quantum fuel alerts now require telemetry to stay below 20% for 2 seconds and at least 5 frames; initialization values from boarding are discarded, and real low levels still announce the reported percentage.
 - **New in v1.3.3:** The Ship page annunciator lights now use **two rows of five** instead of one long row of ten (first row PWR / WPN / THR / SHLD / COOL; second row QDRV / RADR / PROX / HIT / MISL). Light states, colours, blinking and voice alerts are unchanged.
 - **New in v1.3.2:** Corrected the Character vitals mapping to **water / food / drug level** (top to bottom) and restored the blood-oxygen reading in the large O₂ ring.
@@ -29,7 +30,7 @@ upload data.
 | --- | --- |
 | Systems | Connection state, frame rate, client/network performance, server/shard information, official RSI Status summary, game session. First page after telemetry connects. |
 | Ship | Speed gauge, hydrogen/quantum fuel, afterburner boost output (`boost.output`), G-force, compass, system state, IFCS, ship identity, shield arcs, shield/hull reserves, weapons/countermeasures, two-row annunciator matrix, altitude, location and jurisdiction. |
-| Character | Tracked-contract summary, personnel events, vitals board (health, heart rate, temperature, water, food, drug level) and clothing/environment (O₂ blood oxygen, radiation, temperature, breathable atmosphere, pressure, gravity), crime statistics. |
+| Character | Tracked-contract summary, personnel events, vitals board (health, temperature, water, food, drug level, plus a heartbeat ECG tile whose white waveform draws in, holds and wipes out per beat at the real heart rate) and clothing/environment (O₂ blood oxygen, radiation, temperature, breathable atmosphere, pressure, gravity), crime statistics. |
 | Star Map | Interactive pan/zoom star map with three systems, search/filter, current location, and quantum destination/ETA. Automatically opens on quantum travel without locking you there. |
 | Scan | SCMDB offline ore/blueprint reference, mining/salvage/scan operation state, and local OCR to read the in-game scan panel. OCR results are editable and must be confirmed by the user. |
 | Emotes | 34 emote actions triggered through the official telemetry action API. A greyed-out button means the game is not currently reporting that action. |
@@ -38,7 +39,7 @@ upload data.
 
 ## Installation
 
-1. Download `StarHelm-v1.3.4-installer-win64.zip` from Releases and extract it.
+1. Download `StarHelm-v1.3.5-installer-win64.zip` from Releases and extract it.
 2. Run `星寻者·星枢安装向导.exe` and follow the installer.
 3. The default install path is `%LOCALAPPDATA%\Programs\星寻者·星枢`.
 
@@ -78,6 +79,31 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 - Voice alerts: the default alert templates follow the UI language; your custom lines are preserved.
   SAPI auto-selection prefers a voice matching the UI language and reselects on the next utterance
   after switching.
+
+## v1.3.5 fixes
+
+- Rebuilt the Character page heartbeat animation after frame-by-frame review of the supplied 2.04-second,
+  720×1600, 25 fps in-game recording. In the game, the white brackets stay still and the white ECG trace is
+  drawn from left to right, held complete briefly, then erased from left to right. There is no pink scan
+  band, moving scan line or glow.
+- `VitalsBoard._heart_tile` now uses only the fixed white `heart_frame.png` and white `heart_trace.png`.
+  The beat phase runs 0.00–0.40 draw, 0.40–0.60 full hold, 0.60–1.00 erase, then loops. `_beat_tick`
+  still advances phase by `dt × heart_rate / 60` every 33 ms, so speed follows the real heart rate;
+  missing heart-rate data keeps the static icon.
+- Removed the pink waveform layer from the active animation, the wipe band, scan line, QRS radial glow
+  and breathing glow. `heart_trace_pink.png` remains in the asset folder but is no longer referenced.
+  The phase strip in `docs/screenshots/heart_beat_phases.png` was updated (phases 0.10 / 0.25 / 0.40 /
+  0.50 / 0.70 / 0.85 / 0.95).
+- Pixel checks: bright waveform pixels increase 6 → 100 → 197 while drawing, stay at 200 at phases
+  0.40 / 0.50 / 0.60, then decrease 177 → 24 → 6 while erasing; zero pink pixels in the heartbeat tile;
+  bracket side strips are pixel-identical across phases. `py_compile`, `_verify_ui.py` and
+  `build\_verify_i18n.py` passed. Installed build: executable SHA-256
+  `614246aecb04742692dc131245356790e0cf1ecc6e6df2c85eee87156aee7372`; `DisplayVersion=1.3.5`;
+  startup log `启动 v1.3.5 pid=6760`; English frozen window title; OCR self-test passed.
+- Limit: the 2-second clip confirms the wipe direction and style but cannot uniquely determine the
+  game's exact internal phase proportions. This build uses 40% draw / 20% hold / 40% erase at one beat
+  per second for the 58–60 bpm seen in the clip, driven by real heart rate. No side-by-side recording
+  against the game was captured after installing this build.
 
 ## v1.3.4 fixes
 
@@ -174,7 +200,7 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
   general main-engine thrust percentage. The "Boost Output" panel is rounded and visually smoothed;
   exact in-vehicle comparison with the game HUD is still pending.
 - Windows only. Some custom-painted components still use theme-independent colors.
-- v1.3.4 ships only Simplified Chinese and English. More languages require a dictionary and
+- v1.3.5 ships only Simplified Chinese and English. More languages require a dictionary and
   language registration.
 
 ## Privacy and safety

@@ -3,6 +3,22 @@
 版本号规则：`MAJOR.MINOR.PATCH`。新增功能升 MINOR，问题修复、文案与数据刷新升 PATCH。
 详细的技术说明、验证记录与限制见 [README.md](README.md)；英文概览见 [README.en.md](README.en.md)。
 
+## [1.3.5] - 2026-12-27
+
+### 心跳图标按参考视频重做
+- 用户提供 2.04 秒、720×1600、25 fps 的游戏内屏摄；逐帧确认游戏内效果为**白色支架固定、白色心电波形每拍从左到右绘制、短暂完整显示、再从左边擦除**，循环时没有粉色扫描带、扫描线或光晕。
+- `pages2.VitalsBoard._heart_tile`：移除旧粉色扫描带、扫描线、QRS 径向光晕与呼吸光；改为固定 `heart_frame.png` + 白色 `heart_trace.png`，按相位裁剪出绘制 / 完整 / 擦除区域。`_HEART_DRAW_END=0.40`、`_HEART_HOLD_END=0.60`。
+- `_beat_tick` 仍每 33 ms 按 `dt × 心率/60` 推进相位，59 bpm 约 1 秒一拍；无心率数据仍显示静态图标，不编造动画。`heart_trace_pink.png` 保留但不再引用。
+- 更新 `docs/screenshots/heart_beat_phases.png`（phase 0.10 / 0.25 / 0.40 / 0.50 / 0.70 / 0.85 / 0.95）与人物页整窗截图。
+
+### 验证
+- 逐相位像素检查通过：亮像素数在绘制阶段 `6 → 100 → 197` 递增，完整阶段 `0.40/0.50/0.60` 均为 `200`，擦除阶段 `177 → 24 → 6` 递减；心电图标区域粉色像素数为 0；支架侧边像素各相位完全一致。
+- `python -m py_compile`、`python _verify_ui.py`、`python build\_verify_i18n.py` 通过；中英文 8 页 + 待机页完整。
+- 打包并静默覆盖安装 v1.3.5：主程序 exe 3,962,850 B，SHA-256 `614246aecb04742692dc131245356790e0cf1ecc6e6df2c85eee87156aee7372`；dist 676 文件 / 393.7 MB；payload 172,211,846 B；安装向导文件夹 989 文件 / 189.3 MB。
+- 安装校验：注册表 `DisplayVersion=1.3.5`；安装副本 exe 哈希与 dist 一致；启动日志 `启动 v1.3.5 pid=6760`；冻结版英文标题 `StarHelm · Star Citizen · Live Telemetry Cockpit`；OCR 自检成功（约 6.2 秒）。
+- Release 资产：`StarHelm-v1.3.5-installer-win64.zip`（183,211,619 B / 174.7 MB，SHA-256 `ad77a482b361b482f91079569921032498875173605a76b0f7945fdc2469b149`）。
+- 限制：2 秒视频可确认擦除 / 重绘方向与样式，无法唯一反推游戏内部相位比例；本版按 40% 绘制 / 20% 停留 / 40% 擦除、59–60 bpm 约一秒一拍，并跟随真实心率。安装后未与游戏图标并排录屏。
+
 ## [1.3.4] - 2026-12-27
 
 ### 燃料不足语音防误报
