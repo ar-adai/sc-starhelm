@@ -179,6 +179,8 @@ class Sidebar(QWidget):
 class TopBar(QWidget):
     """顶栏：页面标题 + 连接状态 + 帧率 + 玩家/载具。"""
 
+    voice_toggled = Signal(bool)
+
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setFixedHeight(58)
@@ -187,6 +189,47 @@ class TopBar(QWidget):
         self._err = ""
         self._fps = 0.0
         self._frame = None
+        self._voice_on = bool(voice.is_enabled())
+        self.btn_voice = QPushButton(self)
+        self.btn_voice.setCheckable(True)
+        self.btn_voice.setCursor(Qt.PointingHandCursor)
+        self.btn_voice.setFocusPolicy(Qt.TabFocus)
+        self.btn_voice.setFixedHeight(28)
+        self.btn_voice.clicked.connect(self._on_voice_clicked)
+        self.set_voice_enabled(self._voice_on)
+
+    def _on_voice_clicked(self, checked: bool):
+        self.set_voice_enabled(checked)
+        self.voice_toggled.emit(bool(checked))
+
+    def set_voice_enabled(self, on: bool):
+        """同步快捷开关的外观与状态（配置保存由主窗口负责）。"""
+        self._voice_on = bool(on)
+        self.btn_voice.blockSignals(True)
+        self.btn_voice.setChecked(self._voice_on)
+        self.btn_voice.blockSignals(False)
+        text = i18n.tr("语音 开" if self._voice_on else "语音 关")
+        tip = i18n.tr("语音提示已开启，点击关闭" if self._voice_on
+                      else "语音提示已关闭，点击开启")
+        self.btn_voice.setText(text)
+        self.btn_voice.setToolTip(tip)
+        self.btn_voice.setAccessibleName(i18n.tr("语音提示"))
+        f = font(12.0, 600)
+        self.btn_voice.setFont(f)
+        # 按钮宽度随中英文实际字宽变化，顶栏在 paintEvent 中为它留出位置。
+        self.btn_voice.setFixedWidth(
+            max(76, int(QFontMetricsF(f).horizontalAdvance(text) + 26.0)))
+        if self._voice_on:
+            bg = f"rgba({CYAN_B.red()},{CYAN_B.green()},{CYAN_B.blue()},46)"
+            border, fg = CYAN_B.name(), TEXT.name()
+        else:
+            bg, border, fg = "transparent", LINE_HI.name(), MUTED.name()
+        self.btn_voice.setStyleSheet(
+            f"QPushButton{{background:{bg};border:1px solid {border};border-radius:14px;"
+            f"color:{fg};padding:0 8px;}}"
+            f"QPushButton:hover{{border-color:{CYAN_B.name()};color:{TEXT.name()};}}"
+            f"QPushButton:focus{{border-color:{CYAN_B.name()};}}")
+        self.update()
 
     def set_page(self, title: str):
         self._title = title
@@ -229,7 +272,9 @@ class TopBar(QWidget):
         conn_col = T.GREEN if self._conn else (T.ORANGE if self._err else T.CYAN_B)
         conn_w = 18.0 + T.text_w(f_status, conn_text)
         fps_w = T.text_w(f_status, fps_text) if fps_text else 0.0
-        status_w = conn_w + (24.0 + fps_w if fps_text else 0.0)
+        voice_w = float(self.btn_voice.width())
+        voice_gap = 16.0
+        status_w = conn_w + voice_w + voice_gap + (24.0 + fps_w if fps_text else 0.0)
 
         # 玩家名与 aUEC 是两个独立右对齐栏：中间固定留 16px + 竖线 + 16px。
         # 金额栏预留在最右侧（按 999,999,999,999 aUEC 约 130px 固定槽位右对齐），
@@ -252,7 +297,7 @@ class TopBar(QWidget):
         show_fps = bool(fps_text)
         if pname and _name_room(slot_w) < min(nw, 72.0) and show_fps:
             show_fps = False
-            status_w = conn_w
+            status_w = conn_w + voice_w + voice_gap
         # 极端情况下（超长金额 + 最小窗口）缩小金额字号，始终保证完整显示和玩家名空间。
         if money:
             sz = 13.5
@@ -295,6 +340,11 @@ class TopBar(QWidget):
         p.drawEllipse(QRectF(conn_left, self.height() / 2 - 4.5, 9, 9))
         draw_title(p, QRectF(conn_left + 18.0, 0, conn_w - 18.0 + 2, self.height()), conn_text,
                    f_status, conn_col, elide=False)
+        # 语音快捷开关紧贴连接状态左侧；宽度已计入 status_w，不覆盖连接文字或玩家名。
+        vx = int(round(conn_left - voice_gap - voice_w))
+        vy = int(round((self.height() - self.btn_voice.height()) / 2.0))
+        if self.btn_voice.x() != vx or self.btn_voice.y() != vy:
+            self.btn_voice.move(vx, vy)
         p.end()
 
 
@@ -442,6 +492,7 @@ class MainWindow(QMainWindow):
         self.cockpit.pages["settings"].language.connect(self._on_language_changed)
         self.cockpit.pages["voice"].load(self.cfg)
         self.cockpit.pages["voice"].changed.connect(self._on_voice_changed)
+        self.cockpit.topbar.voice_toggled.connect(self._on_topbar_voice_toggled)
         self.cockpit.pages["emotes"].emote.connect(self._on_emote)
         self._apply_prefs()
         # 构造时直接传入文字的 QLabel/QPushButton/QCheckBox 不走 setText 钩子，这里补一次源文案登记与翻译。
@@ -516,7 +567,8 @@ class MainWindow(QMainWindow):
 
     def _apply_voice_prefs(self):
         self.cfg.setdefault("voice", True)
-        voice.set_enabled(bool(self.cfg.get("voice", True)))
+        on = bool(self.cfg.get("voice", True))
+        voice.set_enabled(on)
         voice.configure({
             "backend": self.cfg.get("voice_backend") or "sapi",
             "voice": self.cfg.get("voice_name") or "",
@@ -525,12 +577,30 @@ class MainWindow(QMainWindow):
             "command": self.cfg.get("voice_command") or "",
         })
         self._alerts.set_texts(self.cfg.get("voice_texts") or {})
+        if hasattr(self, "cockpit"):
+            try:
+                self.cockpit.topbar.set_voice_enabled(on)
+            except Exception:
+                pass
+            try:
+                self.cockpit.pages["voice"].set_voice_enabled(on)
+            except Exception:
+                pass
 
     def _on_voice_changed(self, cfg: dict):
         self.cfg.update(cfg or {})
         save_config(self.cfg)
         voice.reset_debounce()
         self._apply_voice_prefs()
+
+    def _on_topbar_voice_toggled(self, on: bool):
+        """顶栏快捷开关：立即保存并生效，同时勾选语音页的总开关。"""
+        on = bool(on)
+        self.cfg["voice"] = on
+        save_config(self.cfg)
+        voice.reset_debounce()
+        self._apply_voice_prefs()
+        log.get_logger().info("语音提示：%s", "开启" if on else "关闭")
 
     def _on_appearance_changed(self, theme_name: str, accent: str):
         self.cfg["theme"] = theme_name or "深青"
@@ -561,6 +631,8 @@ class MainWindow(QMainWindow):
             self.cockpit.pages["voice"].retranslate_defaults()
         except Exception:
             pass
+        if hasattr(self, "cockpit"):
+            self.cockpit.topbar.set_voice_enabled(bool(self.cfg.get("voice", True)))
         try:
             self._tray_open_action.setText(i18n.tr("打开主窗口"))
             self._tray_quit_action.setText(i18n.tr("退出"))

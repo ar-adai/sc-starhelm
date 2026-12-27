@@ -313,6 +313,10 @@ class VoicePage(QWidget):
                 self._shown_defaults[k] = txt
         self._sync_backend()
 
+    def set_voice_enabled(self, on: bool):
+        """同步顶栏快捷开关，不触碰本页尚未保存的其他编辑。"""
+        self.chk_on.setChecked(bool(on))
+
     def _reset_texts(self):
         for k, ed in self.ed_texts.items():
             txt = i18n.tr(alert_engine.DEFAULT_TEXTS[k])

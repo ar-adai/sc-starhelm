@@ -1,4 +1,4 @@
-# StarHelm (星寻者·星枢) v1.3.5
+# StarHelm (星寻者·星枢) v1.3.6
 
 An unofficial live telemetry cockpit for *Star Citizen* on Windows. It is a pure Qt
 desktop application that reads the client's local telemetry service on
@@ -6,9 +6,10 @@ desktop application that reads the client's local telemetry service on
 
 [简体中文](README.md) · [English](README.en.md)
 
-- **Current version:** v1.3.5 (2026-12-27)
+- **Current version:** v1.3.6 (2026-12-27)
 - **Repository:** <https://github.com/ar-adai/sc-starhelm>
 - **Downloads:** <https://github.com/ar-adai/sc-starhelm/releases>
+- **New in v1.3.6:** Added a **voice quick switch** immediately left of the connection status in the top bar (`Voice On` / `Voice Off` in English). Clicking it applies and saves the setting immediately, without restarting, and the switch stays in sync with the master voice checkbox on the Voice page.
 - **New in v1.3.5:** Rebuilt the Character page heartbeat tile from the supplied in-game reference video. The white brackets stay fixed while the white ECG trace is drawn from left to right, briefly held, then erased from left to right each beat, repeating at the real heart rate. The previous pink scan band, scan line and glow were removed.
 - **New in v1.3.4:** Fixed the false "Hydrogen fuel low" alert right after boarding. Hydrogen and quantum fuel alerts now require telemetry to stay below 20% for 2 seconds and at least 5 frames; initialization values from boarding are discarded, and real low levels still announce the reported percentage.
 - **New in v1.3.3:** The Ship page annunciator lights now use **two rows of five** instead of one long row of ten (first row PWR / WPN / THR / SHLD / COOL; second row QDRV / RADR / PROX / HIT / MISL). Light states, colours, blinking and voice alerts are unchanged.
@@ -34,12 +35,12 @@ upload data.
 | Star Map | Interactive pan/zoom star map with three systems, search/filter, current location, and quantum destination/ETA. Automatically opens on quantum travel without locking you there. |
 | Scan | SCMDB offline ore/blueprint reference, mining/salvage/scan operation state, and local OCR to read the in-game scan panel. OCR results are editable and must be confirmed by the user. |
 | Emotes | 34 emote actions triggered through the official telemetry action API. A greyed-out button means the game is not currently reporting that action. |
-| Voice | 16 configurable voice alerts, SAPI or custom local TTS command, rate/volume, per-line test. |
+| Voice | 16 configurable voice alerts, SAPI or custom local TTS command, rate/volume, per-line test, and a quick Voice On/Off switch next to the top-bar connection status. |
 | Settings | Telemetry connection, themes/accent color, **interface language**, logs and diagnostics export. |
 
 ## Installation
 
-1. Download `StarHelm-v1.3.5-installer-win64.zip` from Releases and extract it.
+1. Download `StarHelm-v1.3.6-installer-win64.zip` from Releases and extract it.
 2. Run `星寻者·星枢安装向导.exe` and follow the installer.
 3. The default install path is `%LOCALAPPDATA%\Programs\星寻者·星枢`.
 
@@ -79,6 +80,36 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 - Voice alerts: the default alert templates follow the UI language; your custom lines are preserved.
   SAPI auto-selection prefers a voice matching the UI language and reselects on the next utterance
   after switching.
+
+## v1.3.6 fixes
+
+- Added a checkable capsule button in the top bar immediately to the left of the telemetry connection
+  indicator. It reads `Voice On` / `Voice Off` in English and `语音 开` / `语音 关` in Chinese, with
+  localized tooltips. Its width follows the actual text and reserves space in the right-hand layout;
+  it fits at both 1440×900 and the 1180×720 minimum window without covering the connection label,
+  player name or aUEC.
+- Clicking the button immediately saves `voice` to `config.json`, enables or disables the voice engine,
+  resets the per-event debounce state and synchronises the master checkbox on the Voice page. Saving
+  the Voice page updates the quick switch through the same configuration path. No restart is needed.
+- Alerts stop being spoken when off, but the alert state machine keeps running, matching the existing
+  behaviour; re-enabling voice does not replay stale alerts. The language switch refreshes the button
+  label, tooltip and width.
+- Verified by automated UI checks: toggling the top-bar button changed `voice`, `voice.is_enabled()`,
+  the button text/check state and the Voice-page checkbox, and persisted to the config file; saving
+  the Voice page updated the top-bar button. English labels were `Voice On` / `Voice Off` with English
+  tooltips. Layout coordinates at 1440×900 and 1180×720 were inside the reserved area.
+  `py_compile`, `_verify_ui.py` and `build\_verify_i18n.py` passed.
+- Installed build verified: executable SHA-256
+  `1774ed6385e9b190fba360534b292d4da4f9dca08831e454d2b6e3396d8c41a6`; `DisplayVersion=1.3.6`;
+  startup log `启动 v1.3.6 pid=26384`; English frozen window title; OCR self-test passed (about 5.6 s).
+- Limit: the switch is in the cockpit top bar, not in the not-yet-connected standby window. It only
+  controls voice output; it does not add automatic mining-mode switching.
+- Mining-ship check (not changed in this build): telemetry supplies `vehicle.state.class_name`, so
+  ships such as `ARGO_MOLE*` (including MOLE Teach), `MISC_Prospector*` and `DRAK_Golem*` are
+  identifiable for ship name and hologram display. (`MISC_Fortune` is a salvage ship, not a miner.)
+  The protocol has no
+  "is mining ship", "currently mining" or current mining-head field; those would require an offline
+  class list or other data and must not be presented as live mining state.
 
 ## v1.3.5 fixes
 
@@ -200,7 +231,7 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
   general main-engine thrust percentage. The "Boost Output" panel is rounded and visually smoothed;
   exact in-vehicle comparison with the game HUD is still pending.
 - Windows only. Some custom-painted components still use theme-independent colors.
-- v1.3.5 ships only Simplified Chinese and English. More languages require a dictionary and
+- v1.3.6 ships only Simplified Chinese and English. More languages require a dictionary and
   language registration.
 
 ## Privacy and safety
