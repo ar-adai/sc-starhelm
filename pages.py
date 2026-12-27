@@ -709,7 +709,9 @@ class ShipPage(QWidget):
         right.setContentsMargins(0, 0, 0, 0)
         right.setSpacing(12)
         self.p_bars = Panel("余量", "", pad=14, title_h=34)
-        self.bar_rows = [("护盾", CYAN_B), ("船体", GREEN), ("氢燃料", GREEN), ("量子燃料", CYAN), ("加力余量", GOLD)]
+        # 氢/量子燃料已在顶部仪表显示，加力余量已在顶部「加力输出」面板显示；
+        # 这里只保留未被顶部重复的护盾与船体余量。
+        self.bar_rows = [("护盾", CYAN_B), ("船体", GREEN)]
         self._bar_host = _BarPanel(self.bar_rows)
         self.p_bars.body.addWidget(self._bar_host)
         right.addWidget(self.p_bars)
@@ -880,24 +882,15 @@ class ShipPage(QWidget):
 
         # 右列：余量与武备（航速仪表已移到顶部仪表带）
         if has_v and ins:
-            b = ins.get("boost") or {}
             vals = [
                 ("护盾", sh.get("level") if sh else None, T.shield_arc_color(sh.get("level") or 0) if sh else DIM),
                 ("船体", v.get("health"), T.level_color(v.get("health"))),
-                ("氢燃料", ins.get("hydrogen_fuel"), T.level_color(ins.get("hydrogen_fuel"))),
-                ("量子燃料", ins.get("quantum_fuel"), T.level_color(ins.get("quantum_fuel"))),
-                ("加力余量", b.get("reserves"), RED if b.get("critical") else GOLD),
             ]
         else:
             vals = [(lb, None, DIM) for lb, _ in self.bar_rows]
         self._bar_host.set_values(vals)
-        scu = ins.get("fuel_scu") or {}
-        if scu.get("hydrogen_capacity") is not None:
-            self.p_bars.set_right(f"氢油箱 {scu['hydrogen_capacity']} SCU · 量子油箱 {scu.get('quantum_capacity', '—')} SCU", MUTED)
-        elif has_v:
-            self.p_bars.set_right("油箱容量未收录", DIM)
-        else:
-            self.p_bars.set_right("", DIM)
+        # 油箱容量已由顶部仪表下方的 SCU 读数展示，这里不再重复。
+        self.p_bars.set_right("", DIM)
 
         # 武备
         w = d.get("weapons") or {}

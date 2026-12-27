@@ -3,6 +3,22 @@
 版本号规则：`MAJOR.MINOR.PATCH`。新增功能升 MINOR，问题修复、文案与数据刷新升 PATCH。
 详细的技术说明、验证记录与限制见 [README.md](README.md)；英文概览见 [README.en.md](README.en.md)。
 
+## [1.3.1] - 2026-12-27
+
+### 修正
+- 飞船页右侧「余量」卡片去掉与顶部重复的「氢燃料 / 量子燃料 / 加力余量」三行，并移除卡片右上角重复的油箱容量文字；保留护盾/船体余量。
+- 顶部「推力输出」更名为「加力输出」（英文 Boost Output），无数据时显示「无加力数据」；提示文字注明来源为遥测 `flight.instruments.boost.output` / `boost.reserves`，官方协议没有单独的常规主推力字段。
+- 增补加力输出数据口径说明：`boost.output` / `boost.reserves` 为 0–1 比例，界面 ×100、平滑并四舍五入到整数百分比，不是按速度或物理模型推算。
+
+### 本轮实时核对
+- 用户反馈时连续采样 287 帧 / 15 秒：`vehicle=False`、`locomotion=步行`，所有帧都有 location 与 `jurisdiction=无政府`。无载具时航速/燃油/加力/G 等读数为空是正确行为；截图中「司法管辖 —」未在该采样中复现。
+- 尚未取得真实载具/加力帧；进入飞船并开启加力后的 `boost.output` 与游戏 HUD 对照仍待实测。
+
+### 验证
+- 中文 8 页、英文 8 页 + 待机页 UI 回归通过；英文 `Boost Output` 标题不截断，右侧「Reserves」只保留 Shield/Hull 两行。
+- v1.3.1 主程序 exe SHA-256 `838a41735077f6f704604122c2b5df9009ee5a3fb43b9dc55179f413f22578d6`；安装后 `DisplayVersion=1.3.1`；安装副本启动日志 `启动 v1.3.1`；冻结版英文标题正确；OCR 自检成功（约 6.2 秒）。
+- Release 资产：`StarHelm-v1.3.1-installer-win64.zip`（174.7 MB，SHA-256 `a0149cf2820ced01ccda97b09030c2f89f9ff6e5ed00a721b796a91dbbabb70c`）。
+
 ## [1.3.0] - 2026-12-27
 
 ### 新增

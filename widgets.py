@@ -449,10 +449,10 @@ class GForcePanel(QWidget):
 
 
 # ===========================================================================
-# 推力输出 · 数字面板（用户：推力不要仪表盘，按过载 G 的样式）
+# 加力输出 · 数字面板（遥测 boost.output / boost.reserves；按过载 G 的样式）
 # ===========================================================================
 class ThrustPanel(QWidget):
-    """数字推力读数（%），带平滑、分段条与加力余量；和 G 面板同一套视觉语言。"""
+    """加力推力输出读数（%），带平滑、分段条与加力余量；和 G 面板同一套视觉语言。"""
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -463,6 +463,8 @@ class ThrustPanel(QWidget):
         self._critical = False
         self.accent = CYAN_B
         self.setMinimumSize(150, 108)
+        self.setToolTip("加力推力输出：遥测 flight.instruments.boost.output / boost.reserves；"
+                        "官方协议没有单独上报常规主推力。")
         T.register_repaint(self)
         self._timer = QTimer(self)
         self._timer.setInterval(16)
@@ -496,7 +498,7 @@ class ThrustPanel(QWidget):
         p.setRenderHint(QPainter.Antialiasing, True)
         w, h = self.width(), self.height()
         T.paint_card(p, QRectF(0.5, 0.5, w - 1, h - 1), 14, BG1)
-        draw_text(p, QRectF(12, 8, w - 24, 20), "推力输出", font(13.5, 600, spacing=1.2), MUTED)
+        draw_text(p, QRectF(12, 8, w - 24, 20), "加力输出", font(13.5, 600, spacing=1.2), MUTED)
         has = self._raw is not None
         if has:
             if self._critical:
@@ -533,7 +535,7 @@ class ThrustPanel(QWidget):
                       font(10, 500, digit=True), DIM, Qt.AlignRight | Qt.AlignVCenter)
         else:
             paint_bar(p, 16, by, bw, 8, None, DIM)
-            draw_text(p, QRectF(16, by + 10, bw, 16), "无推力数据", font(10, 500), DIM,
+            draw_text(p, QRectF(16, by + 10, bw, 16), "无加力数据", font(10, 500), DIM,
                       Qt.AlignHCenter | Qt.AlignVCenter)
         p.end()
 

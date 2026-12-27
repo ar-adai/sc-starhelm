@@ -281,7 +281,8 @@ OVERRIDES = {
     "耦合": "Coupled", "巡航": "Cruise", "限速": "Speed Lim.", "近距辅助": "Prox.",
     "着陆近距": "Landing", "稳定": "Stability", "核心": "Core",
     "风阻": "Wind", "指令姿态": "Attitude",
-    "推力输出": "Thrust", "过载 G": "G-Force", "无推力数据": "No thrust data",
+    "推力输出": "Boost Output", "过载 G": "G-Force", "无推力数据": "No afterburner data",
+    "加力输出": "Boost Output", "无加力数据": "No afterburner data",
     "加力未启用": "Afterburner off", "加力启用": "Afterburner on",
     "加力临界": "Afterburner critical", "仅近行星上报": "Near planets only",
     "GPU 耗时": "GPU Time", "主菜单": "Main Menu", "加载中": "Loading",
@@ -290,6 +291,10 @@ OVERRIDES = {
     "未追踪合约": "Untracked Contract", "未命名合约": "Unnamed Contract",
     "RSI Status · 外部官网": "RSI Status · External site",
     "等待游戏上报可触发动作": "Waiting for triggerable actions",
+    "加力推力输出：遥测 flight.instruments.boost.output / boost.reserves；"
+    "官方协议没有单独上报常规主推力。":
+        "Afterburner thrust output from telemetry flight.instruments.boost.output / boost.reserves. "
+        "The official protocol does not report general main-engine thrust separately.",
     "高度": "Altitude", "武器就绪": "Weapons Ready", "安全": "Safe",
     "限速": "Limiter", "天体": "Celestial body", "空间站": "Space station",
     "拉格朗日点": "Lagrange point", "跃迁点": "Jump point", "区域": "Area",

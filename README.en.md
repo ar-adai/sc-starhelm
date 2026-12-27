@@ -1,4 +1,4 @@
-# StarHelm (星寻者·星枢) v1.3.0
+# StarHelm (星寻者·星枢) v1.3.1
 
 An unofficial live telemetry cockpit for *Star Citizen* on Windows. It is a pure Qt
 desktop application that reads the client's local telemetry service on
@@ -6,9 +6,10 @@ desktop application that reads the client's local telemetry service on
 
 [简体中文](README.md) · [English](README.en.md)
 
-- **Current version:** v1.3.0 (2026-12-27)
+- **Current version:** v1.3.1 (2026-12-27)
 - **Repository:** <https://github.com/ar-adai/sc-starhelm>
 - **Downloads:** <https://github.com/ar-adai/sc-starhelm/releases>
+- **New in v1.3.1:** Removed duplicate fuel/boost rows from the Ship reserves card; renamed the top panel to **Boost Output** and documented that it shows telemetry `boost.output` (afterburner thrust, not general main thrust).
 - **New in v1.3.0:** Settings → Interface Language with **简体中文 / English**, switched offline and saved immediately.
 
 Before real telemetry arrives, the app only shows a waiting window: it does not invent or
@@ -24,7 +25,7 @@ upload data.
 | Page | Contents |
 | --- | --- |
 | Systems | Connection state, frame rate, client/network performance, server/shard information, official RSI Status summary, game session. First page after telemetry connects. |
-| Ship | Speed gauge, hydrogen/quantum fuel, thrust, G-force, compass, system state, IFCS, ship identity, shield arcs, reserves, weapons/countermeasures, annunciators, altitude, location and jurisdiction. |
+| Ship | Speed gauge, hydrogen/quantum fuel, afterburner boost output (`boost.output`), G-force, compass, system state, IFCS, ship identity, shield arcs, shield/hull reserves, weapons/countermeasures, annunciators, altitude, location and jurisdiction. |
 | Character | Tracked-contract summary, personnel events, vitals board (health, heart rate, temperature, blood oxygen, food, water), clothing/environment, crime statistics. |
 | Star Map | Interactive pan/zoom star map with three systems, search/filter, current location, and quantum destination/ETA. Automatically opens on quantum travel without locking you there. |
 | Scan | SCMDB offline ore/blueprint reference, mining/salvage/scan operation state, and local OCR to read the in-game scan panel. OCR results are editable and must be confirmed by the user. |
@@ -34,7 +35,7 @@ upload data.
 
 ## Installation
 
-1. Download `StarHelm-v1.3.0-installer-win64.zip` from Releases and extract it.
+1. Download `StarHelm-v1.3.1-installer-win64.zip` from Releases and extract it.
 2. Run `星寻者·星枢安装向导.exe` and follow the installer.
 3. The default install path is `%LOCALAPPDATA%\Programs\星寻者·星枢`.
 
@@ -75,6 +76,20 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
   SAPI auto-selection prefers a voice matching the UI language and reselects on the next utterance
   after switching.
 
+## v1.3.1 fixes
+
+- The Ship page **Reserves** card now contains only shield and hull. The hydrogen/quantum fuel
+  rows and the afterburner reserves row were removed because they duplicate the top gauges and the
+  Boost Output panel; the duplicate tank-capacity header was removed as well.
+- The top thrust panel is now labeled **Boost Output** (`加力输出`) and reads telemetry
+  `flight.instruments.boost.output` and `boost.reserves`. The value is not derived from speed or a
+  physics model. The official protocol has no separate general main-engine thrust field, so this
+  panel should not be treated as the normal throttle/main-thrust percentage shown elsewhere in the game.
+- Live check at the time of the report: 287 telemetry frames over 15 seconds all reported
+  `vehicle=False` and walking; every frame included location with `jurisdiction=无政府`. Blank speed,
+  fuel, boost and G readings while on foot are therefore expected, not lost data. An in-vehicle
+  afterburner/HUD comparison is still pending.
+
 ## v1.3.0 highlights
 
 - **Offline i18n layer** (`i18n.py`): exact dictionary + regex templates, runtime hooks for Qt
@@ -100,8 +115,11 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 - Shield alerts require the game's hit annunciator. "Missile incoming" uses the missile annunciator;
   the protocol does not expose a separate lock-vs-incoming field. These semantics have not been fully
   re-verified in a live game session by the maintainer.
+- The telemetry protocol exposes only the afterburner `VehicleThrusterBoost` output/reserves, not a
+  general main-engine thrust percentage. The "Boost Output" panel is rounded and visually smoothed;
+  exact in-vehicle comparison with the game HUD is still pending.
 - Windows only. Some custom-painted components still use theme-independent colors.
-- v1.3.0 ships only Simplified Chinese and English. More languages require a dictionary and
+- v1.3.1 ships only Simplified Chinese and English. More languages require a dictionary and
   language registration.
 
 ## Privacy and safety
