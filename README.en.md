@@ -1,4 +1,4 @@
-# StarHelm (星寻者·星枢) v1.5.1
+# StarHelm (星寻者·星枢) v1.6.0
 
 An unofficial live telemetry cockpit for *Star Citizen* on Windows. It is a pure Qt
 desktop application that reads the client's local telemetry service on
@@ -6,9 +6,10 @@ desktop application that reads the client's local telemetry service on
 
 [简体中文](README.md) · [English](README.en.md)
 
-- **Current version:** v1.5.1 (2026-12-28)
+- **Current version:** v1.6.0 (2026-12-28) — **verified locally; not yet uploaded to GitHub**. The latest published GitHub release is still v1.5.1.
 - **Repository:** <https://github.com/ar-adai/sc-starhelm>
 - **Downloads:** <https://github.com/ar-adai/sc-starhelm/releases>
+- **New in v1.6.0 (local build, not yet uploaded):** The Character page can read the in-game **drug concentration** percentage from the game character panel with local OCR — press **Read drug concentration (game panel)** or enable **Auto (15 s)**. When a result is available the OCR text is shown exactly as read, with no rounding; until then the telemetry level is shown (e.g. `0 级` / `Level 0`). Percentages, heart rate and pressure on the Character page/overlay now follow the game panel's integer truncation instead of rounding. The Star Map remembers the quantum destination during idle/aligning, and during travel interpolates a moving **Me (estimated)** marker along the route from remaining distance (or ETA), with a live progress bar/percentage, remaining distance and ETA; gateway targets are paired with their jump point as the origin. OCR and the jump marker are screen/estimated data, not new telemetry fields. See the v1.6.0 notes below.
 - **Fixed in v1.5.1:** Some ship weapons still appeared in English in the Chinese UI (for example, the RSI Perseus's S8 main guns). A prebuilt offline ship-weapon catalog now resolves telemetry by current ship → mounted weapon → official localization key, and accepts 1- to 13+-digit instance suffixes, case differences, `_SCItem`, `MOX_` and `EntityClassDefinition.` prefixes. Weapons without an official Chinese entry keep their original class name; no translation is invented. See the v1.5.1 notes below.
 - **New in v1.5.0:** Added a temporary **Allow dragging the overlay (locks automatically after a drag)** switch on the Overlay page. It is available only while the overlay is visible; turning it on temporarily disables click-through so the overlay can be dragged anywhere, then releasing the mouse saves the new position, restores mouse pass-through and turns the switch off. It also auto-locks after 30 seconds without interaction. Normal play remains click-through. See the v1.5.0 notes below.
 - **New in v1.4.2:** Removed the last visible old community source name from the Settings → About card and replaced it with **publicly exported player-community data**. Obsolete translation entries and old references in code comments were removed, the English translation for the About block was regenerated, and the star-map asset was renamed to `assets/starmap_community.json` with loader, spec, README and third-party references updated. See the v1.4.2 notes below.
@@ -38,8 +39,8 @@ upload data.
 | --- | --- |
 | Systems | Connection state, frame rate, client/network performance, server/shard information, official RSI Status summary, game session. First page after telemetry connects. |
 | Ship | Speed gauge, hydrogen/quantum fuel, afterburner boost output (`boost.output`), G-force, compass, system state, IFCS, ship identity, shield arcs, shield/hull reserves, weapons/countermeasures, two-row annunciator matrix, altitude, location and jurisdiction. |
-| Character | Tracked-contract summary (title, issuer, goal and note wrap to the card width; the card fills the left column above the records), personnel events fixed at the bottom-left, vitals board (health, temperature, water, food, drug level, plus a heartbeat ECG tile whose white waveform draws in, holds and wipes out per beat at the real heart rate) and clothing/environment (O₂ blood oxygen, radiation, temperature, breathable atmosphere, pressure, gravity), crime statistics. |
-| Star Map | Interactive pan/zoom star map with three systems, search/filter, current location, and quantum destination/ETA. Automatically opens on quantum travel without locking you there. |
+| Character | Tracked-contract summary (title, issuer, goal and note wrap to the card width; the card fills the left column above the records), personnel events fixed at the bottom-left, vitals board (health, temperature, water, food, drug concentration, plus a heartbeat ECG tile whose white waveform draws in, holds and wipes out per beat at the real heart rate) and clothing/environment (O₂ blood oxygen, radiation, temperature, breathable atmosphere, pressure, gravity), crime statistics. Since v1.6.0 the drug concentration percentage can be read from the game character panel by local OCR (button or optional 15 s auto; displayed as read, no rounding) and falls back to the telemetry level (`N 级` / `Level N`) when unread; percentages, heart rate and pressure use the game panel's integer truncation. |
+| Star Map | Interactive pan/zoom star map with three systems, search/filter, current location, and quantum destination/ETA. Automatically opens on quantum travel without locking you there. Since v1.6.0 it remembers the destination and pre-jump total distance during idle/aligning, then during travel interpolates a moving **Me (estimated)** marker and progress bar/percentage along the origin → destination route from remaining distance (or ETA); gateway targets are paired with the corresponding jump point as the origin. The marker is an estimate along the route, not continuous game coordinates. |
 | Scan | SCMDB offline ore/blueprint reference, mining/salvage/scan operation state, and local OCR to read the in-game scan panel. OCR results are editable and must be confirmed by the user. |
 | Emotes | 34 emote actions triggered through the official telemetry action API. A greyed-out button means the game is not currently reporting that action. |
 | Voice | 16 configurable voice alerts, SAPI or custom local TTS command, rate/volume, per-line test, and a quick Voice On/Off switch next to the top-bar connection status. |
@@ -48,7 +49,7 @@ upload data.
 
 ## Installation
 
-1. Download `StarHelm-v1.4.0-installer-win64.zip` from Releases and extract it.
+1. Download the latest `StarHelm-v*-installer-win64.zip` from Releases and extract it.
 2. Run `星寻者·星枢安装向导.exe` and follow the installer.
 3. The default install path is `%LOCALAPPDATA%\Programs\星寻者·星枢`.
 
@@ -172,6 +173,58 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 - The installed directory, payload and release archive contain no old-named asset.
 - Reading the installed Settings → About label confirms it now shows public player-community data wording with no old source name; the existing overlay configuration remains enabled and its visible topmost click-through window is still present.
 - Release archive `StarHelm-v1.4.2-installer-win64.zip`: 183,246,038 B (174.8 MB), SHA-256 `32104e0f1e07e1a3e31300427d18d7ca104f671300e03d4334ffca7b84c95a58`.
+
+## v1.6.0 character-panel drug OCR and live quantum-jump tracking
+
+> Status: built, packaged, installed and verified locally; **not yet uploaded to GitHub**. The latest published GitHub release remains v1.5.1. Nothing will be pushed, tagged, released or uploaded until explicitly requested.
+
+### Character page: drug concentration from the game panel (local OCR)
+
+- Official telemetry `ActorVitals.intoxication_level` is only a 0–3 level, with no percentage. v1.6.0 adds a row at the top of the Character page's right column:
+  - **Read drug concentration (game panel)** — immediately grabs the drug area of the character panel from the primary screen and runs local OCR;
+  - **Auto (15 s)** — unchecked by default; when checked it reads once every 15 seconds while the Character page is visible;
+  - a status label: when unread, `药物浓度 OCR：未读取（遥测只有 0–3 等级）`; after success, `药物浓度 OCR：9%（HH:MM:SS）`.
+- Flow: `QGuiApplication.primaryScreen().grabWindow(0)` captures the primary screen → crop the fixed relative region (about (1120,470)–(1320,680) at 1920×1080) → save to `%LOCALAPPDATA%\StarHelm\ocr_cache` → call the bundled `ocr_worker` (RapidOCR, local/offline) on a background thread → parse and delete the temporary image.
+- `parse_drug_ocr_result` first finds a label containing 药 / 浓 / drug / concen, then accepts only a `%` number **below** that label. The 100% from the adjacent tile above is ignored; a result with the percentage above the label, no label, or only 100% returns empty. A tight crop (1140,620,1280,680) misreads 9% as 996, so a wider crop that includes the label and context is used.
+- With an OCR result, the value shows the OCR text exactly (e.g. `9%`), with no rounding, and the ring is filled by `pct/100`. Without a result it falls back to the telemetry level (`0 级` / `Level 0`) and fills the ring by level/3. No percentage is invented.
+- Limits: this is screen OCR, not telemetry. It requires the character panel to be visible, the game on the primary screen (the app normally runs on the secondary screen) and the 1920×1080 reference panel layout. A failed read reports unread/failed rather than inventing a value. **The overlay's Drug concentration item still shows only the telemetry level**; OCR percentages are not connected to it yet.
+
+### Character page/overlay: game-panel integer truncation
+
+- Telemetry normalization now keeps raw fields `actor.vitals.heart_rate_raw` and `actor.vitals.pressure_raw` (the existing `heart_rate`/`pressure` remain for compatibility); the existing `body_temperature_raw` is still used.
+- Character page: health/oxygen/food/water use `core.gauge_floor()` (`int(current*100/max)`); heart rate uses `heart_rate_raw` then `int()` (60.657 → 60 bpm); pressure uses `core.pressure_hpa(pressure_raw)` (`pressure_raw × 1013`, truncated: 0.99996 atm → 1012 HPA, 1.0 → 1013 HPA); body/external temperature remain truncated. No `:.0f` or `round` rounding.
+- Overlay: `_pct_int` is now `int(float(pct))`; health/oxygen/food/water text uses `core.gauge_floor` (colors still compare `_gauge_pct`); heart rate uses `heart_rate_raw` truncated; drug falls back to `N 级` / `Level N`.
+- Heart rate can vary from beat to beat, so the app and a game-panel screenshot taken at another instant may differ by 1; compare against simultaneous raw telemetry.
+
+### Star Map: live quantum-jump position (estimate)
+
+- State codes: 1 off, 2 idle, 3 aligning, 4 traveling, 5 cooldown (`quantum_travel.state_code`; falls back to the Chinese state names when absent).
+- Before travel: during idle/aligning (and any non-traveling frame) remember `destination` / `destination_id` whenever present; in state 2/3 record the pre-jump total distance when distance>0 (`_qt_pre_total_m`) and pre-jump ETA when eta>0 (`_qt_pre_eta`). In a real community capture the destination is already present during ALIGNING while distance is 0; remaining distance first appears during TRAVELING.
+- Origin: prefer the last known telemetry location (frozen before the first traveling frame). If the target is a gateway (Gateway / Jump Point / 星门), pair it by shared `code` with the corresponding jump point or gateway station (e.g. `rs_ext_stan-magnus_jp1` Nyx Gateway ↔ `jumppoint_stanton_magnus` Stanton–Nyx jump point).
+- Progress: during travel `progress = clamp(1 − distance/total)`. The total prefers the pre-jump distance; otherwise the first traveling frame's remaining distance is used as the baseline and the detail is marked `(since tracking)` / 「（自本次跟踪）」. If distance is missing, an ETA ratio is used; if neither is available, `progress=None` and no estimate is drawn.
+- Display: a cyan moving marker with the label `Me (estimated)` / 「我（估算）」 is interpolated along the origin→destination route; a progress bar and percentage appear at the top-left; the route pill shows origin → destination; the detail line shows `Quantum travel: origin → destination    Progress 26.1% · … km remaining · ETA … s`. During travel the long node names and the normal Me marker are hidden to avoid overlap.
+- End/off: leaving the traveling state clears origin/dest/total/progress; with `_follow` enabled the map fits again. State 1 (off) also clears the remembered destination and pre-jump distance.
+- No estimate marker is drawn when not traveling or when origin/destination/total/remaining distance is unavailable. Cross-system or unrecorded nodes show progress text only (the canvas draws the route line only when both ends are in the same system). The marker is a progress estimate interpolated from scalar telemetry distance/time, **not continuous game coordinates**; star-map data still comes from `assets/starmap_community.json`.
+- This live jump: the app had been started with the older version, so the destination was not captured during idle/aligning, `destination` was empty during travel, and the jump has ended (it cannot be re-tested). The in-game target was Nyx Gateway, origin the Stanton–Magnus jump point, total 18.41 Gm. The new build is designed to remember the destination before travel (the app is running now); the **next jump** can be observed live.
+
+### Verification
+
+- New offline regression `build\_test_character_live.py`:
+  - Character page with a synthetic frame (health=100 / oxygen=1.0 / hunger=97.86 / thirst=96.79 / body_temp=36.5 / heart_rate_raw=60.657 / pressure_raw=0.99996) captures `100%`, `97%`, `96%`, `60 次/分钟`, `36 摄氏度`, `20 摄氏度`, `1012 HPA`; the unread drug item shows `0 级`.
+  - Full OCR flow: the user-supplied 1920×1080 in-game character-panel screenshot showing 9% stands in for the primary-screen capture → crop → local OCR → parse → the Character page shows `9%` instead of `0 级` and the status line shows 9%. The parser also rejects results with only 100%, the percentage above the label, or no label.
+  - Star Map synthetic/real timing: aligning (distance=0, destination Nyx Gateway, id `rs_ext_stan-magnus_jp1`) remembers the destination; traveling distance=18.41e9→13.6e9 gives paired origin/destination, progress 26.1%, detail with `进度 26.1%`, and a drawn `我（估算）`; the next frame distance=8.173047e9 gives 55.6%; after travel active=false, origin/destination are cleared and the detail no longer starts with `量子跃迁中`; when the total comes from the first traveling frame the detail is marked `（自本次跟踪）`.
+  - Output: `CHARACTER / DRUG OCR / STARMAP TRACK TEST OK`.
+- Other regressions: `python -m py_compile` (all root `.py`), `_verify_ui.py` (Chinese/English 9 pages + standby in the 深青 theme, screenshots in `E:\工作区\sc-ui-preview`), `build\_verify_i18n.py`, `build\_test_overlay.py`, `build\_test_overlay_integration.py`, `build\_test_weapon_localization.py` all pass. (`build\_test_overlay_integration.py` once failed an end-of-drag-switch assertion on a standalone run; a rerun and all later full runs passed, unrelated to the changes here.)
+- Layout: Character page at 1312×875 and 1180×700 minimum, in Chinese and English, fits without the OCR row squeezing the panel; the 9% ring/status are correct (`build\character_drug_ocr_zh.png`, `character_zh_min.png`, `character_en_normal.png`, `character_en_min.png`); in the Star Map synthetic frame (`build\starmap_quantum_track_zh.png`) the origin/destination/Me labels do not overlap and the progress bar/26.1% render correctly. Both feature screenshots were copied to `docs\screenshots` (Character is a test frame with an OCR result; Star Map is a synthetic telemetry frame).
+- Installed build: the installed OCR helper returns `100%`, `药物浓`, `9%` for the 9% crop and parses to 9%; the Character page OCR button/checkbox/status row are visible in the installed accessibility tree; startup log `启动 v1.6.0 pid=19396`; the app is running on the Character page. The game is currently not on the character panel, so **the installed app's OCR button was not exercised end-to-end against a live character panel** (the full source flow and the installed OCR helper were verified with the 9% screenshot). Live quantum tracking likewise needs the next in-game jump.
+
+### Limits
+
+- The drug OCR region is hard-coded for the 1920×1080 character-panel layout; other resolutions, HUD scales or panel layouts may fail to read. Failures are reported as unread/failed; no custom OCR region is supported.
+- OCR is machine recognition and can misread digits; only a percentage below the `药物浓度` label in the wide region is accepted and shown exactly as read. Treat the game panel as authoritative and read again if a value looks wrong. OCR never writes back to the game or changes the telemetry level; the overlay still shows only the level.
+- Auto OCR is off by default; when enabled it runs every 15 seconds (small CPU cost) only while the Character page is visible.
+- The star-map estimate requires the app to be running before the jump (idle/aligning) so it can capture the destination and total distance. If the app starts mid-jump with an empty `destination`, no estimate marker is drawn. If the total is only available from the first traveling frame, progress starts at 0% and is marked "since tracking", not measured from the real departure point.
+- The current jump's target and the player's in-game state have since changed. If a later jump still shows "destination not recorded" or no moving marker, keep the telemetry from that moment or report the symptoms for diagnosis.
 
 ## v1.5.1 ship-weapon Chinese names and verification
 
@@ -492,9 +545,18 @@ The English column is the official English line from `global.ini`; where the off
   confirmed/corrected by the user. OCR was tuned mainly against Chinese-language game panels;
   English-panel OCR is not yet verified.
 - The large O₂ ring is blood oxygen (`ActorVitals.oxygen`); there is no suit-oxygen field in the
-  protocol. Drug concentration is available only as a 0–3 level, not a percentage; the UI shows the
-  raw level number (v1.3.9) and fills the ring by level/3. Reading the exact in-game drug percentage
-  would require OCR of the character panel.
+  protocol. Telemetry provides drug concentration only as a 0–3 level, not a percentage. Since
+  v1.6.0 the Character page can read the percentage from the visible game character panel with
+  local OCR (manual button or optional 15 s auto; the OCR text is shown as read, without rounding;
+  1920×1080 panel layout, game on the primary screen). Until read, it shows the telemetry level and
+  fills the ring by level/3. The overlay's drug item still shows only the telemetry level. OCR is
+  screen reading, not a telemetry field, and can misread.
+- The Star Map's moving marker during quantum travel is interpolated from telemetry remaining
+  distance/ETA against the captured pre-jump total distance, not continuous game coordinates. The
+  destination must be captured during idle/aligning before travel (remaining distance is 0 during
+  ALIGNING in real captures). If the app starts mid-jump with an empty destination, no marker is
+  drawn. If the total is only known from the first traveling frame, progress starts at 0% and is
+  marked "since tracking". Cross-system routes show progress text only.
 - Shield alerts require the game's hit annunciator. "Missile incoming" uses the missile annunciator;
   the protocol does not expose a separate lock-vs-incoming field. These semantics have not been fully
   re-verified in a live game session by the maintainer.
@@ -504,7 +566,7 @@ The English column is the official English line from `global.ini`; where the off
 - Windows only. Some custom-painted components still use theme-independent colors.
 - The overlay is fixed to the primary screen, and the game must run in Windowed or Borderless
   Fullscreen mode; exclusive fullscreen cannot be covered by a normal external topmost window.
-- v1.5.1 ships only Simplified Chinese and English. More languages require a dictionary and
+- v1.6.0 ships only Simplified Chinese and English. More languages require a dictionary and
   language registration.
 
 ## Privacy and safety
@@ -519,9 +581,11 @@ The English column is the official English line from `global.ini`; where the off
 
 ## Roadmap and update policy
 
-- **v1.5.x** maintenance: overlay drag/items/layout details, multi-monitor support and English wording
-  fixes; live English voice confirmation; OCR accuracy and correction workflow improvements.
-- **v1.6**: more language packs after English stabilizes; broader localization of community data.
+- **v1.6.x** maintenance: character-panel OCR region/resolution tuning, misread correction and overlay
+  integration; live quantum-tracking validation and cross-system display; overlay drag/items/layout
+  details, multi-monitor support and English wording fixes; live English voice confirmation; OCR
+  accuracy and correction workflow improvements.
+- **v1.7**: more language packs after English stabilizes; broader localization of community data.
 - Follows *Star Citizen* updates: refresh offline snapshots when CIG updates telemetry, star maps,
   ships or mining data. Missing protocol fields are shown as "not reported", never fabricated.
 - No fixed release dates. Each release is built, installed, smoke-tested and published with version,
@@ -535,6 +599,11 @@ The English column is the official English line from `global.ini`; where the off
   (`requirements-ocr.txt`, `ocr_worker.spec`); the release installer contains the prebuilt helper.
 - Installer build: zip `dist\星寻者·星枢` into `installer\payload.zip`, then build
   `installer\星寻者星枢安装向导.spec` with PyInstaller.
+- Character-panel OCR / star-map tracking regression: `python build\_test_character_live.py`. It needs
+  `build\user_drug_screenshot.png`, `build\_drug_crop_ocr.json` and the local OCR helper; these test
+  inputs are local, git-ignored and not needed in public release packages. The test uses the
+  screenshot as a stand-in for the primary-screen capture and does not touch the real desktop or
+  telemetry.
 - Language catalog: edit `assets/i18n/en.json`, or apply the reviewed terminology overrides with
   `python tools/i18n/merge_overrides.py` (offline). A full rebuild with machine translation is in
   `tools/i18n/build_catalog.py` and needs network access at build time.

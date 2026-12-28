@@ -466,6 +466,25 @@ def ring_gauge(g):
     return d
 
 
+def gauge_floor(g):
+    """游戏人物面板的整数百分比规则：直接截断，不四舍五入。"""
+    try:
+        cur, mx = float(g.get("current")), float(g.get("max"))
+    except (AttributeError, TypeError, ValueError):
+        return None
+    if mx <= 0:
+        return None
+    return int(cur * 100.0 / mx)
+
+
+def pressure_hpa(atm):
+    """人物面板气压：游戏按 1013 hPa/atm 截断到整数（不是四舍五入）。"""
+    try:
+        return int(float(atm) * 1013.0)
+    except (TypeError, ValueError):
+        return None
+
+
 def loc(loc_msg):
     if loc_msg is None:
         return None
@@ -580,8 +599,11 @@ def normalize(resp):
                 },
                 # 原始摄氏度用于按游戏面板规则截断显示（36.5→36）；gauge 仅保留 3 位小数。
                 "body_temperature_raw": float(v.body_temperature.current),
-                "heart_rate": _r(v.heart_rate, 0), "gravity": _r(v.gravity, 2),
-                "pressure": _r(v.pressure, 2), "intoxication": v.intoxication_level,
+                # 原值给界面按游戏面板规则截断（心率 60.657→60、气压 0.99996→1012）。
+                "heart_rate": _r(v.heart_rate, 0), "heart_rate_raw": float(v.heart_rate),
+                "gravity": _r(v.gravity, 2),
+                "pressure": _r(v.pressure, 2), "pressure_raw": float(v.pressure),
+                "intoxication": v.intoxication_level,
             },
             "state": {
                 "locomotion": ENUM["locomotion"].get(s.locomotion, "未知"),

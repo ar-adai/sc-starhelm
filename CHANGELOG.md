@@ -3,6 +3,43 @@
 版本号规则：`MAJOR.MINOR.PATCH`。新增功能升 MINOR，问题修复、文案与数据刷新升 PATCH。
 详细的技术说明、验证记录与限制见 [README.md](README.md)；英文概览见 [README.en.md](README.en.md)。
 
+## [1.6.0] - 2026-12-28
+
+### 人物页：药物浓度游戏面板 OCR（百分比原样显示）
+- 官方遥测 `ActorVitals.intoxication_level` 只有 0–3 等级、没有百分比。人物页右列顶部新增「读取药物浓度（游戏面板）」按钮、「自动（15 秒）」复选框（默认关闭）和 OCR 状态行。
+- `CharacterPage` 抓取主屏，按 1920×1080 人物面板的固定相对区域 (1120,470)–(1320,680) 裁剪，存到 `%LOCALAPPDATA%\StarHelm\ocr_cache`，后台线程调用随包 `ocr_worker`（RapidOCR，本机离线），解析后删除临时图。
+- 新增 `parse_drug_ocr_result`：找到含「药/浓/drug/concen」的标签后，只接受标签下方带 `%` 的数字，忽略上方相邻格的 100%。紧裁剪会把 9% 误读成 996，因此用包含标签的宽区域。
+- 有结果时药物浓度显示 OCR 原文（如「9%」），不四舍五入，圆环按 `pct/100` 填充；未读取时显示遥测等级「N 级」（英文 `Level N`）并按等级/3 填充。
+- 自动读取仅在人物页可见时每 15 秒运行；读取失败如实提示。OCR 不上传、不读内存；当前未接入悬浮窗（悬浮窗仍显示遥测等级）。
+
+### 人物页/悬浮窗：按游戏面板整数截断
+- `core.gauge_floor(g)`：`int(current*100/max)`；`core.pressure_hpa(atm)`：`int(atm*1013)`。
+- `core.normalize` 新增 `actor.vitals.heart_rate_raw`、`actor.vitals.pressure_raw`，保留 `heart_rate`/`pressure` 兼容。
+- 人物页生命/血氧/食物/水分百分比用 `gauge_floor`；心率用 `heart_rate_raw` 截断（60.657→60）；气压用 `pressure_raw` 按 1013 hPa/atm 截断（0.99996→1012 HPA）；体温/舱外温度继续截断；不再四舍五入。
+- 悬浮窗 `_pct_int` 改为 `int(float(pct))`；生命/血氧/食物/水分文本用 `gauge_floor`；心率用 `heart_rate_raw` 截断；药物回退文案改为「N 级」/`Level N`。
+
+### 星图：量子跃迁实时位置（估算）
+- `StarMapCanvas.set_quantum` 状态机：状态 1 关闭、2 待机、3 校准中、4 跃迁中、5 冷却中。待机/校准（以及任何非跃迁帧）只要遥测有 `destination`/`destination_id` 就记住终点；状态 2/3 且 distance>0 时记录跃迁前总距离，eta>0 时记录预跃迁 ETA。
+- 跃迁中：总距离优先用跃迁前总距离，否则用第一帧剩余距离（详情标注「自本次跟踪」）；`progress = clamp(1 - distance/total)`，distance 缺失时用 ETA 比例；无可用数据时 `progress=None`。
+- 起点优先用跃迁第一帧前冻结的上一个已知位置；星门/Gateway/Jump Point 目标按同 `code` 配对跃迁点/星门站（尼克斯星门 `rs_ext_stan-magnus_jp1` ↔ 斯坦顿—马格努斯跃迁点 `jumppoint_stanton_magnus`）。
+- 绘制：航线上插值绘制青色移动标记与「我（估算）」/`Me (estimated)`；左上角实时进度条与百分比；跃迁中隐藏起终点长节点名和原「我」；详情行显示进度、剩余距离、ETA。结束或关闭时清理；跨星系/缺失节点只显示进度文字；不伪造连续坐标。
+- 星图底部说明改为中英双语并随语言切换；明确移动标记是按剩余距离/ETA 的估算。
+
+### 测试与验证
+- 新增 `build\_test_character_live.py`（本地，被 `.gitignore` 忽略）：人物截断规则、OCR 解析（忽略上方 100%、拒绝无标签/标签上方百分比）、用用户 9% 人物面板截图走完整「截图→裁剪→OCR→解析→显示」流程、星图校准→跃迁 26.1%→55.6%→结束清理、真实校准时序 distance=0 与第一帧总距离来源标注；输出 `CHARACTER / DRUG OCR / STARMAP TRACK TEST OK`。
+- `python -m py_compile`（全部根目录 `.py`）、`_verify_ui.py`、`build\_verify_i18n.py`、`build\_test_overlay.py`、`build\_test_overlay_integration.py`（一次独立运行曾因拖动开关收尾断言偶发失败，单独复跑及后续全量通过）、`build\_test_weapon_localization.py` 均通过。
+- 渲染：人物页 1312×875 / 1180×700、中英文布局正常；星图合成帧标签不重叠。截图 `build\character_drug_ocr_zh.png`、`build\character_zh_min.png`、`build\character_en_normal.png`、`build\character_en_min.png`、`build\starmap_quantum_track_zh.png`；其中人物 OCR 与星图跃迁两张已复制到 `docs\screenshots`。
+- 安装版 v1.6.0：主程序 exe 4,020,589 B，SHA-256 `16320f988b3bb0c0e464cae1ff8eb799af46de701c11f5548f01d427aa80c087`；dist 677 文件 / 393.9 MB；payload 172,281,494 B（SHA-256 `25e73f796db800eed4531a4580a10ee0e83ed97315fc2810d89b7ec4fbe6ffc3`）；安装向导 1,968,229 B（SHA-256 `90b3a21cf434a66bb7d546acdff6f6436bca2f85a0324207cdb9bb26f046c679`），构建目录 989 文件 / 189.4 MB；`python installer\setup.py --silent` → `INSTALL_OK`；`DisplayVersion=1.6.0`；安装目录 678 文件；安装副本 exe 哈希与 dist 一致；启动日志 `启动 v1.6.0 pid=19396`；安装版 OCR 助手对 9% 裁剪图输出 `9%` 并解析为 9%；安装版侧栏 `v1.6.0 · 非官方社区工具`；人物页 OCR 按钮/复选框/状态行可见；用户配置与悬浮窗保持不变。
+- 本机归档 `release\StarHelm-v1.6.0-installer-win64.zip`：183,284,204 B，SHA-256 `8b934e2fdb3400ac3029455886357f78201bc3ed1e0c0fdb971ea888377ac15c`；`release\SHA256SUMS-v1.6.0.txt` 已生成。
+- **尚未上传 GitHub**：未 push、未打 tag、未创建/修改 Release、未上传资产。GitHub 最新已发布仍为 v1.5.1。等到用户明确通知后再上传。
+
+### 限制
+- OCR 区域按 1920×1080 人物面板布局硬编码；其他分辨率/HUD 缩放/布局可能读不到；失败会提示；不支持自定义区域；OCR 可能读错数字，以游戏面板为准。
+- 游戏须在主屏、人物面板须可见；游戏在星图/座舱时读取失败。
+- 自动 OCR 默认关闭，开启后每 15 秒运行一次；当前悬浮窗药物浓度仍只显示遥测等级。
+- 星图估算需在跃迁开始前（待机/校准）运行并捕获目的地；应用在跃迁中才启动且目的地为空时不画标记；总距离只能取第一帧时进度从 0% 开始并标注；跨星系只显示进度文字；跃迁位置是估算，不是连续坐标。
+- 本次跃迁发生时应用是旧版启动，未捕获目的地且已结束，无法补测；源码 OCR 全流程与安装版 OCR 助手已用 9% 截图验证，安装版对真实人物面板的 OCR 按钮与下一次真实跃迁需要现场验证。
+
 ## [1.5.1] - 2026-12-28
 
 ### 舰载武器中文名修复

@@ -2,8 +2,9 @@
 """可交互星图（支持平移/缩放/点选/聚焦/搜索），并叠加真实遥测位置与量子跃迁路线。
 
 数据：assets/starmap_community.json（玩家社区公开导出数据，284 个节点·3 星系，xyz 米→Gm）。
-遥测只提供层级地点名/ID 与量子目标/剩余距离/ETA，不能提供连续 XY，因此画在已收录节点上，
-不把标量剩余距离伪造成实际轨迹位置。
+遥测提供层级地点名/ID、量子目标/剩余距离/ETA，没有连续 XY。跃迁中的移动「我」是按剩余距离
+(必要时 ETA) 与跃迁前捕获的总距离/ETA 插值到星图航线上，只作进度估算；不是游戏连续坐标。
+目的地可能在跃迁中变为空，因此在待机/校准阶段就先记住，并在星门类目标上配对跃迁点作为起点。
 """
 from __future__ import annotations
 
@@ -83,6 +84,14 @@ class StarMapCanvas(QWidget):
         self._dest_id = None
         self._dest_name = ""
         self._qt_active = False
+        self._qt_total_m = None
+        self._qt_total_eta = None
+        self._qt_pre_total_m = None
+        self._qt_pre_eta = None
+        self._qt_total_source = ""
+        self._qt_progress = None
+        self._qt_last_distance_m = None
+        self._qt_last_eta = None
         self._search_ids = set()
         self._filter = "all"
         self._dragging = False
@@ -114,7 +123,7 @@ class StarMapCanvas(QWidget):
                     return sys_key, n
         return None
 
-    def _match_item(self, item):
+    def _match_item(self, item, systems=None):
         """item 可为 hierarchy 的 {id,name} 或纯字符串，返回 (system, node) 或 None。"""
         if isinstance(item, dict):
             cands = [item.get("id"), item.get("name")]
@@ -123,7 +132,9 @@ class StarMapCanvas(QWidget):
         cn = [_norm(x) for x in cands if x]
         if not cn:
             return None
-        for sys_key, arr in self._data.items():
+        order = list(systems) if systems else list(self._data.keys())
+        for sys_key in order:
+            arr = self._data.get(sys_key) or []
             for n in arr:
                 aliases = {str(n.get("id") or "").lower(), str(n.get("code") or "").lower(),
                            _norm(n.get("zh")), _norm(n.get("en")),
@@ -133,6 +144,61 @@ class StarMapCanvas(QWidget):
                     if c in aliases or any(c == _norm(str(n.get(k) or "")) for k in ("zh", "en", "code", "id")):
                         return sys_key, n
         return None
+
+    def _current_system(self):
+        if self._current_id:
+            got = self._node_for_system(self._current_id)
+            if got:
+                return got[0]
+        return self._system
+
+    def _quantum_dest(self, dest_id, dest_name):
+        """优先用目标 ID；只有名称时优先在当前星系/当前画布星系找，避免同名星门跨系误配。"""
+        if dest_id:
+            got = self._node_for_system(dest_id)
+            if got:
+                return got
+        if not dest_name:
+            return None
+        order = []
+        for k in (self._current_system(), self._system):
+            if k and k not in order:
+                order.append(k)
+        got = self._match_item({"name": dest_name}, systems=order)
+        if got:
+            return got
+        return self._match_item({"name": dest_name})
+
+    def _paired_jump_origin(self, hit):
+        """目标若是星门站，配对的跃迁点就是本次跃迁隧道的起点。"""
+        if not hit:
+            return None
+        sys_key, n = hit
+        label = f"{n.get('zh', '')} {n.get('en', '')}".lower()
+        if not any(w in label for w in ("星门", "gateway", "跃迁点", "jump point")):
+            return None
+        code = str(n.get("code") or "").lower()
+        if not code:
+            return None
+        want = "station" if n.get("kind") == "jump" else "jump"
+        for m in self._data.get(sys_key) or []:
+            if m.get("kind") == want and str(m.get("code") or "").lower() == code:
+                return sys_key, m
+        return None
+
+    def _fit_quantum_view(self):
+        o = self._node_for_system(self._origin_id) if self._origin_id else None
+        d = self._node_for_system(self._dest_id) if self._dest_id else None
+        sys_to_show = d[0] if d else (o[0] if o else None)
+        if sys_to_show and sys_to_show != self._system:
+            self._system = sys_to_show
+            self._view_ready = False
+            self._fit_ppm = 0.0
+            self.auto_fit()
+        if o and d and o[0] == d[0] == self._system:
+            self._fit_route(o, d)
+        elif not self._view_ready:
+            self.auto_fit()
 
     def set_system(self, key: str):
         if key in self._data and key != self._system:
@@ -239,41 +305,143 @@ class StarMapCanvas(QWidget):
                 self.auto_fit()
         self.update()
 
-    def set_quantum(self, qt: dict | None, active: bool, origin_id=None):
+    def set_quantum(self, qt: dict | None, state_code: int, current_id=None):
+        """量子状态机：跃迁前记住目的地/总距离，跃迁中按剩余距离更新插值进度。"""
         qt = qt or {}
-        if active:
-            if not self._qt_active:
-                self._origin_id = origin_id or self._current_id
-                self._dest_id = None
-                self._dest_name = qt.get("destination") or ""
-                did = qt.get("destination_id")
-                hit = self._node_for_system(did) if did else None
-                if not hit and self._dest_name:
-                    hit = self._match_item({"name": self._dest_name})
-                if hit:
-                    self._dest_id = str(hit[1].get("id"))
-                    self._dest_name = _node_label(hit[1]) or self._dest_name
-                self._qt_active = True
-                # 自动适配起终点
-                sys_to_show = None
-                o = self._node_for_system(self._origin_id) if self._origin_id else None
-                d = self._node_for_system(self._dest_id) if self._dest_id else None
-                if d:
-                    sys_to_show = d[0]
-                elif o:
-                    sys_to_show = o[0]
-                if sys_to_show and sys_to_show != self._system:
-                    self._system = sys_to_show
-                    self._view_ready = False
-                if self._view_ready:
-                    self._fit_route(o, d)
-        elif self._qt_active:
-            self._qt_active = False
-            self._origin_id = None
+        try:
+            state = int(state_code or 0)
+        except (TypeError, ValueError):
+            state = 0
+        active = state == 4
+        dest_name = str(qt.get("destination") or "").strip()
+        dest_id = str(qt.get("destination_id") or "").strip()
+        dest_updated = False
+
+        # 跃迁前（待机/校准）先记住目的地；进入跃迁后游戏可能把 destination 清空，
+        # 这时不能把已经记住的终点丢掉。
+        if dest_name or dest_id:
+            hit = self._quantum_dest(dest_id, dest_name)
+            if hit:
+                new_id = str(hit[1].get("id"))
+                new_name = _node_label(hit[1]) or dest_name or self._dest_name
+                if new_id != str(self._dest_id or "") or new_name != self._dest_name:
+                    self._dest_id, self._dest_name = new_id, new_name
+                    dest_updated = True
+            elif dest_id:
+                if dest_id != str(self._dest_id or ""):
+                    self._dest_id = dest_id
+                    self._dest_name = dest_name or self._dest_name
+                    dest_updated = True
+            elif dest_name and dest_name != self._dest_name:
+                self._dest_name = dest_name
+                dest_updated = True
+        elif not active and state != 3:
+            # 待机/关闭/冷却且没有选择目的地：清掉旧提示。
             self._dest_id = None
             self._dest_name = ""
-            if self._follow:
-                self.auto_fit()
+
+        if dest_updated and not active:
+            # 换了目的地：旧的预跃迁总距离不再适用。
+            self._qt_pre_total_m = None
+            self._qt_pre_eta = None
+
+        if not active and state in (2, 3):
+            dist = qt.get("distance")
+            if dist is not None:
+                try:
+                    d = float(dist)
+                    if d > 0:
+                        self._qt_pre_total_m = d
+                except (TypeError, ValueError):
+                    pass
+            eta = qt.get("eta")
+            if eta is not None:
+                try:
+                    e = float(eta)
+                    if e > 0:
+                        self._qt_pre_eta = e
+                except (TypeError, ValueError):
+                    pass
+
+        if active:
+            if not self._qt_active:
+                self._qt_active = True
+                self._qt_total_m = self._qt_pre_total_m
+                self._qt_total_eta = self._qt_pre_eta
+                self._qt_total_source = "pre-jump" if self._qt_total_m else ""
+                # 目标是星门站时，配对的跃迁点就是本次跃迁隧道起点；
+                # 否则退回到遥测里的上一个已知位置（引擎能拿到的仅此而已）。
+                origin_id = None
+                hit_dest = self._node_for_system(self._dest_id) if self._dest_id else None
+                if hit_dest:
+                    pair = self._paired_jump_origin(hit_dest)
+                    if pair:
+                        origin_id = str(pair[1].get("id"))
+                if not origin_id:
+                    origin_id = current_id or self._current_id
+                self._origin_id = origin_id
+                if self._qt_total_m is None and qt.get("distance") is not None:
+                    try:
+                        self._qt_total_m = float(qt.get("distance"))
+                    except (TypeError, ValueError):
+                        self._qt_total_m = None
+                    if self._qt_total_m:
+                        self._qt_total_source = "first-active"
+                if self._qt_total_eta is None and qt.get("eta") is not None:
+                    try:
+                        self._qt_total_eta = float(qt.get("eta"))
+                    except (TypeError, ValueError):
+                        self._qt_total_eta = None
+                self._qt_progress = 0.0 if self._qt_total_m else None
+                self._fit_quantum_view()
+            elif dest_updated:
+                # 目的地晚到：若它是星门，补上配对的跃迁点起点。
+                hit_dest = self._node_for_system(self._dest_id) if self._dest_id else None
+                if hit_dest:
+                    pair = self._paired_jump_origin(hit_dest)
+                    if pair:
+                        self._origin_id = str(pair[1].get("id"))
+                        self._fit_quantum_view()
+            dist = qt.get("distance")
+            if dist is not None:
+                try:
+                    d = float(dist)
+                    self._qt_last_distance_m = d
+                    if self._qt_total_m and self._qt_total_m > 0:
+                        self._qt_progress = max(0.0, min(1.0, 1.0 - d / self._qt_total_m))
+                except (TypeError, ValueError):
+                    pass
+            elif qt.get("eta") is not None:
+                try:
+                    e = float(qt.get("eta"))
+                    if self._qt_total_eta and self._qt_total_eta > 0:
+                        self._qt_progress = max(0.0, min(1.0, 1.0 - e / self._qt_total_eta))
+                except (TypeError, ValueError):
+                    pass
+            if qt.get("eta") is not None:
+                self._qt_last_eta = qt.get("eta")
+        else:
+            if self._qt_active:
+                self._qt_active = False
+                self._origin_id = None
+                self._dest_id = None
+                self._dest_name = ""
+                self._qt_total_m = None
+                self._qt_total_eta = None
+                self._qt_pre_total_m = None
+                self._qt_pre_eta = None
+                self._qt_total_source = ""
+                self._qt_progress = None
+                self._qt_last_distance_m = None
+                self._qt_last_eta = None
+                if self._follow:
+                    self.auto_fit()
+            elif state == 1:
+                self._origin_id = None
+                self._dest_id = None
+                self._dest_name = ""
+                self._qt_pre_total_m = None
+                self._qt_pre_eta = None
         self.update()
 
     def _fit_route(self, o, d):
@@ -548,6 +716,10 @@ class StarMapCanvas(QWidget):
             if sx < -100 or sx > w + 40 or sy < -30 or sy > h + 30:
                 continue
             sid = str(n.get("id"))
+            if self._qt_active and sid in (str(self._origin_id), str(self._dest_id)):
+                # 跃迁路线本身已经画出起点/终点，顶部路线条也写明了两端名称；
+                # 两节点在星图坐标上很近（跳点与星门站），隐藏长节点名避免叠字。
+                continue
             kind = n.get("kind") or "body"
             col = _KIND_COLOR.get(kind, TEXT)
             hot = sid in special
@@ -580,17 +752,35 @@ class StarMapCanvas(QWidget):
                 p.setBrush(Qt.NoBrush)
                 p.setPen(QPen(CYAN_B, 2.0))
                 p.drawEllipse(QPointF(x1, y1), 12, 12)
-                draw_text(p, QRectF(x1 + 14, y1 + 6, 60, 18), "起点", font(11.0, 600), CYAN_B)
+                draw_text(p, QRectF(x1 - 18, y1 - 32, 70, 18), "起点", font(11.0, 600), CYAN_B)
                 # 目的地标记
                 p.setPen(QPen(GOLD, 2.4))
                 p.drawEllipse(QPointF(x2, y2), 14, 14)
-                draw_text(p, QRectF(x2 + 16, y2 + 6, 80, 18), "目的地", font(11.0, 600), GOLD)
+                draw_text(p, QRectF(x2 + 8, y2 - 32, 80, 18), "目的地", font(11.0, 600), GOLD)
             elif d:
                 x2, y2 = self._sx(d["x"]), self._sy(d["y"])
                 p.setBrush(Qt.NoBrush)
                 p.setPen(QPen(GOLD, 2.4))
                 p.drawEllipse(QPointF(x2, y2), 14, 14)
                 draw_text(p, QRectF(x2 + 16, y2 + 6, 80, 18), "目的地", font(11.0, 600), GOLD)
+        # 量子跃迁中的实时估算位置：按剩余距离/跃迁初始距离插值到航线上。
+        # 遥测没有连续 XY，这是星图上的进度估算，不是游戏真实坐标。
+        if self._qt_active and self._origin_id and self._dest_id and by:
+            o = by.get(str(self._origin_id))
+            d = by.get(str(self._dest_id))
+            if o and d and o is not d and self._qt_progress is not None:
+                t = max(0.0, min(1.0, float(self._qt_progress)))
+                mx = o["x"] + (d["x"] - o["x"]) * t
+                my = o["y"] + (d["y"] - o["y"]) * t
+                sx, sy = self._sx(mx), self._sy(my)
+                p.setBrush(Qt.NoBrush)
+                p.setPen(QPen(alpha(CYAN_B, 130), 2.0))
+                p.drawEllipse(QPointF(sx, sy), 12, 12)
+                p.setBrush(CYAN_B)
+                p.setPen(QPen(QColor("#FFFFFF"), 1.4))
+                p.drawEllipse(QPointF(sx, sy), 5.5, 5.5)
+                draw_text(p, QRectF(sx - 32, sy + 16, 140, 18),
+                          i18n.pick("我（估算）", "Me (estimated)"), font(11.0, 700), CYAN_B)
         # 当前位置（非跃迁中）蓝环「我」
         cur = by.get(str(self._current_id)) if self._current_id else None
         if cur and not self._qt_active:
@@ -624,6 +814,17 @@ class StarMapCanvas(QWidget):
             p.setBrush(alpha(BG2, 230))
             p.drawRoundedRect(rr, 8, 8)
             draw_text(p, rr.adjusted(12, 0, -12, 0), txt, f_r, CYAN_B, elide=False)
+            # 实时进度条（按剩余距离/初始距离插值；不是连续坐标）。
+            if self._qt_progress is not None:
+                t = max(0.0, min(1.0, float(self._qt_progress)))
+                bar = QRectF(14, 52, 220, 6)
+                p.setPen(Qt.NoPen)
+                p.setBrush(alpha(CYAN_B, 45))
+                p.drawRoundedRect(bar, 3, 3)
+                p.setBrush(CYAN_B)
+                p.drawRoundedRect(QRectF(14, 52, 220 * t, 6), 3, 3)
+                draw_text(p, QRectF(242, 44, 90, 18), f"{t * 100:.1f}%",
+                          font(11.0, 600), CYAN_B)
 
         # 左下角图例
         legend = [("天体", _KIND_COLOR["body"]), ("空间站", _KIND_COLOR["station"]),
@@ -728,15 +929,28 @@ class StarmapPage(QWidget):
         self.detail.setStyleSheet("color:#9FBBC9;")
         self.detail.setWordWrap(True)
         root.addWidget(self.detail)
-        note = QLabel("星图坐标来自玩家社区公开导出的数据（284 节点/3 星系，仅作相对位置示意，非连续实时定位）。"
-                      "官方遥测只给层级地点与量子目标，故「我」/起点定位到已收录节点；剩余距离/ETA 为遥测原值。")
-        note.setFont(font(11.0))
-        note.setWordWrap(True)
-        note.setStyleSheet("color:#4D6B7A;")
-        root.addWidget(note)
+        self._note = QLabel()
+        self._note.setFont(font(11.0))
+        self._note.setWordWrap(True)
+        self._note.setStyleSheet("color:#4D6B7A;")
+        self._note_lang = None
+        self._apply_note()
+        root.addWidget(self._note)
         if self._data:
             self._select(self.canvas._system)
         self.update_frame(None)
+
+    def _apply_note(self):
+        self._note_lang = i18n.get_language()
+        self._note.setText(i18n.pick(
+            "星图坐标来自玩家社区公开导出的数据（284 节点/3 星系，仅作相对位置示意，非连续实时定位）。"
+            "跃迁中的移动「我」是按遥测剩余距离/时长插值到航线上的估算位置，不是游戏连续坐标；"
+            "起点/终点定位到已收录节点（星门目标会配对对应的跃迁点）。",
+            "Star-map coordinates are publicly exported player-community data (284 nodes / 3 systems, "
+            "relative positions only, not continuous live coordinates). The moving marker during "
+            "quantum travel is interpolated along the route from telemetry remaining distance/time; "
+            "it is an estimate, not continuous game coordinates. Origin/destination are matched to "
+            "recorded nodes (gateway targets are paired with their jump point)."))
 
     def _select(self, key):
         if key not in self._data:
@@ -798,6 +1012,8 @@ class StarmapPage(QWidget):
     # ------------------------------------------------------------------
     def update_frame(self, d: dict | None):
         d = d or {}
+        if self._note_lang != i18n.get_language():
+            self._apply_note()
         a = d.get("actor") or {}
         st = a.get("state") or {}
         loc = st.get("location") or {}
@@ -813,17 +1029,25 @@ class StarmapPage(QWidget):
         if code == 4 and not self.canvas._qt_active and self.canvas._current_id:
             origin_before = self.canvas._current_id
         self.canvas.set_location(hierarchy, path)
-        self.canvas.set_quantum(qt, code == 4, origin_id=origin_before)
+        self.canvas.set_quantum(qt, code, current_id=origin_before)
         self._refresh_info()
         if code == 4:
             dest = qt.get("destination") or self.canvas._dest_name or "—"
             extra = []
+            prog = self.canvas._qt_progress
+            if prog is not None and self.canvas._dest_id and self.canvas._origin_id:
+                suffix = (i18n.pick("（自本次跟踪）", " (since tracking)")
+                          if self.canvas._qt_total_source == "first-active" else "")
+                extra.append(i18n.pick(f"进度 {prog * 100:.1f}%{suffix}",
+                                       f"Progress {prog * 100:.1f}%{suffix}"))
             if qt.get("distance") is not None:
                 dkm = float(qt.get("distance")) / 1000.0
-                extra.append(f"剩余 {dkm:,.1f} 公里")
+                extra.append(i18n.pick(f"剩余 {dkm:,.1f} 公里", f"{dkm:,.1f} km remaining"))
             if qt.get("eta") is not None:
-                extra.append(f"ETA {T.fmt(qt.get('eta'), 1)} 秒")
-            self.detail.setText(f"量子跃迁中：{self._origin_label()} → {dest}    " + " · ".join(extra))
+                extra.append(i18n.pick(f"ETA {T.fmt(qt.get('eta'), 1)} 秒",
+                                       f"ETA {T.fmt(qt.get('eta'), 1)} s"))
+            prefix = i18n.pick("量子跃迁中：", "Quantum travel: ")
+            self.detail.setText(f"{prefix}{self._origin_label()} → {dest}    " + " · ".join(extra))
         elif a and self.detail.text().startswith("量子跃迁中"):
             self.detail.setText("单击节点查看详情；量子跃迁中自动显示「起点 → 目的地」。")
 

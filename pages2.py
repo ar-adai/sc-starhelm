@@ -11,7 +11,7 @@ from pathlib import Path
 
 from PySide6.QtCore import Qt, QRectF, QPointF, Signal, QTimer, QObject, QUrl
 from PySide6.QtGui import (QPainter, QColor, QPen, QBrush, QFontMetricsF, QPixmap, QIcon,
-                           QPainterPath, QRadialGradient, QDesktopServices)
+                           QPainterPath, QRadialGradient, QDesktopServices, QGuiApplication)
 from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QGridLayout, QLabel, QPushButton,
                                QLineEdit, QSizePolicy, QScrollArea, QFrame, QComboBox, QCheckBox,
                                QListWidget, QListWidgetItem, QFileDialog)
@@ -21,6 +21,7 @@ import log
 import voice
 import core
 import i18n
+import scan_reader
 from theme import (BG0, BG1, BG2, BG3, LINE, LINE_HI, CYAN, CYAN_B, GOLD, ORANGE, RED, CREAM,
                    PURPLE, PINK, GREEN, TEXT, MUTED, DIM, alpha, mix, font, draw_text,
                    paint_card, paint_chip, paint_led, paint_bar, paint_title)
@@ -301,7 +302,7 @@ def _vit_trim(v, nd: int) -> str:
 
 
 def _vit_whole(v) -> str:
-    """温度按游戏面板的整数方式截断显示（36.5→36、20.999→20），不做四舍五入。"""
+    """按游戏面板的整数方式截断显示（温度、百分比、心率、气压），不做四舍五入。"""
     try:
         return str(int(float(v)))
     except (TypeError, ValueError):
@@ -349,6 +350,7 @@ class VitalsBoard(QWidget):
         self._st = {}
         self._env = {}
         self._hr = None
+        self._drug_ocr = None
         self._beat_phase = 0.0
         self._beat_last = time.monotonic()
         self._beat_timer = QTimer(self)
@@ -356,22 +358,42 @@ class VitalsBoard(QWidget):
         self._beat_timer.timeout.connect(self._beat_tick)
         self._beat_timer.start()
         self.setMinimumHeight(380)
-        self.setToolTip(
-            "「身体状态」右侧三个环从上到下：水分（thirst）、食物（hunger）、"
-            "药物浓度（intoxication_level，原始等级数值 0–3）。\n"
-            "右侧大 O₂ 环：血氧饱和度（ActorVitals.oxygen），不是服装氧气。\n"
-            "药物浓度官方遥测只提供 0–3 等级，没有百分比；圆环按 等级/3 填充，"
-            "界面显示原始等级数值，不伪造百分比。\n"
-            "官方遥测没有「服装氧气」字段。")
+        self._apply_tooltip()
         T.register_repaint(self)
+
+    def _apply_tooltip(self):
+        zh = (
+            "「身体状态」右侧三个环从上到下：水分（thirst）、食物（hunger）、药物浓度。\n"
+            "百分比、心率和气压按游戏人物面板的整数截断规则显示，不做四舍五入。\n"
+            "药物浓度：官方遥测只提供 0–3 等级；百分比由本机 OCR 从游戏人物面板读取，"
+            "需要人物面板可见，不是遥测字段；未读取时显示遥测等级（如 0 级）。\n"
+            "右侧大 O₂ 环：血氧饱和度（ActorVitals.oxygen），不是服装氧气。")
+        en = (
+            "Body status right column, top to bottom: hydration (thirst), food (hunger), "
+            "drug concentration.\n"
+            "Percentages, heart rate and pressure follow the game panel's integer truncation, "
+            "not rounding.\n"
+            "Drug concentration: telemetry only provides levels 0–3. The percentage is read "
+            "locally by OCR from the game character panel (the panel must be visible) and is "
+            "not a telemetry field. Until read, the telemetry level is shown (for example, 0 级).\n"
+            "The large O2 ring is blood oxygen (ActorVitals.oxygen), not suit oxygen.")
+        self.setToolTip(i18n.pick(zh, en))
 
     def set_data(self, vit, st, env):
         self._vit, self._st, self._env = vit or {}, st or {}, env or {}
+        if getattr(self, "_tooltip_lang", None) != i18n.get_language():
+            self._tooltip_lang = i18n.get_language()
+            self._apply_tooltip()
         hr = self._vit.get("heart_rate")
         try:
             self._hr = None if hr is None else max(30.0, min(240.0, float(hr)))
         except (TypeError, ValueError):
             self._hr = None
+        self.update()
+
+    def set_drug_ocr(self, result):
+        """设置游戏人物面板 OCR 的药物浓度百分比；None 表示退回遥测等级。"""
+        self._drug_ocr = dict(result or {}) if result else None
         self.update()
 
     def _beat_tick(self):
@@ -607,19 +629,26 @@ class VitalsBoard(QWidget):
 
         # ---- 左：身体状况 ----
         hp, ox, hunger, thirst = gpct("health"), gpct("oxygen"), gpct("hunger"), gpct("thirst")
-        ox_txt = f"{ox:.0f}%" if ox is not None else "—"
-        hg_txt = f"{hunger:.0f}%" if hunger is not None else "—"
-        th_txt = f"{thirst:.0f}%" if thirst is not None else "—"
-        hp_txt = f"{hp:.0f}%" if hp is not None else "—"
+        # 游戏人物面板的百分比是截断整数，不是四舍五入；用原始 current/max 再截断。
+        hp_n = core.gauge_floor(vit.get("health"))
+        ox_n = core.gauge_floor(vit.get("oxygen"))
+        hunger_n = core.gauge_floor(vit.get("hunger"))
+        thirst_n = core.gauge_floor(vit.get("thirst"))
+        ox_txt = f"{ox_n}%" if ox_n is not None else "—"
+        hg_txt = f"{hunger_n}%" if hunger_n is not None else "—"
+        th_txt = f"{thirst_n}%" if thirst_n is not None else "—"
+        hp_txt = f"{hp_n}%" if hp_n is not None else "—"
 
         # 左列：生命 / 心率 / 体温
         r = QRectF(self._SMALL_X[0], self._SMALL_Y[0], self._SMALL_W, self._SMALL_H)
         self._health_tile(p, r, hp)
         self._caption(p, r, hp_txt, _VIT_TEXT if hp is None or hp > 20 else QColor("#FF8A7E"))
         r = QRectF(self._SMALL_X[0], self._SMALL_Y[1], self._SMALL_W, self._SMALL_H)
-        hr = vit.get("heart_rate")
+        hr = vit.get("heart_rate_raw")
+        if hr is None:
+            hr = vit.get("heart_rate")
         self._heart_tile(p, r, hr)
-        self._caption(p, r, f"{hr:.0f} 次/分钟" if hr is not None else "—")
+        self._caption(p, r, f"{_vit_whole(hr)} 次/分钟" if hr is not None else "—")
         r = QRectF(self._SMALL_X[0], self._SMALL_Y[2], self._SMALL_W, self._SMALL_H)
         self._pix(p, "temp.png", r)
         bt = vit.get("body_temperature_raw")
@@ -637,8 +666,20 @@ class VitalsBoard(QWidget):
             drug_level = None if drug is None else max(0, min(3, int(drug)))
         except (TypeError, ValueError):
             drug_level = None
-        drug_txt = "—" if drug_level is None else str(drug_level)
-        drug_pct = None if drug_level is None else drug_level * 100.0 / 3.0
+        ocr = self._drug_ocr or {}
+        try:
+            ocr_pct = float(ocr.get("pct")) if ocr.get("pct") is not None else None
+        except (TypeError, ValueError):
+            ocr_pct = None
+        if ocr_pct is not None and 0.0 <= ocr_pct <= 100.0:
+            # 游戏人物面板 OCR 的百分比原样显示，不四舍五入。
+            drug_txt = str(ocr.get("text") or f"{ocr_pct:g}%")
+            drug_pct = ocr_pct
+        else:
+            # 没有游戏面板 OCR 时，退回遥测原始等级（0–3），并标明“级”。
+            drug_txt = (i18n.pick(f"{drug_level} 级", f"Level {drug_level}")
+                        if drug_level is not None else "—")
+            drug_pct = None if drug_level is None else drug_level * 100.0 / 3.0
         r = QRectF(self._SMALL_X[1], self._SMALL_Y[0], self._SMALL_W, self._SMALL_H)
         self._gradient_ring(p, r, "oxygen", thirst)
         self._caption(p, r, th_txt)
@@ -680,8 +721,11 @@ class VitalsBoard(QWidget):
         # 下排：气压（遥测为 atm → 显示 hPa） / 重力
         r = QRectF(self._BIG_X[0], self._BIG_Y[2], self._BIG_W, self._BIG_H)
         self._pix(p, "pressure.png", r)
-        pres = vit.get("pressure")
-        self._caption(p, r, f"{pres * 1013.25:.0f} HPA" if pres is not None else "—")
+        pres = vit.get("pressure_raw")
+        if pres is None:
+            pres = vit.get("pressure")
+        pres_hpa = core.pressure_hpa(pres) if pres is not None else None
+        self._caption(p, r, f"{pres_hpa} HPA" if pres_hpa is not None else "—")
         r = QRectF(self._BIG_X[1], self._BIG_Y[2], self._BIG_W, self._BIG_H)
         self._pix(p, "gravity.png", r)
         grav = vit.get("gravity")
@@ -734,7 +778,72 @@ class CrimePanel(QWidget):
         p.end()
 
 
+# 游戏人物面板的「药物浓度」区域（1920×1080 下约为 1120,470–1320,680）。
+# 先裁整块区域再 OCR，包含上方的 100% 干扰项和“药物浓度”标签；解析时只取标签下方的百分比。
+_DRUG_OCR_ROI = (1120.0 / 1920.0, 470.0 / 1080.0, 1320.0 / 1920.0, 680.0 / 1080.0)
+_DRUG_PCT_RE = re.compile(r"(\d{1,3}(?:\.\d+)?)\s*%")
+_DRUG_LABEL_RE = re.compile(r"药|浓|drug|concen", re.I)
+
+
+class _DrugOcrBridge(QObject):
+    done = Signal(object)
+
+
+def parse_drug_ocr_result(result):
+    """从人物面板裁剪区的 OCR 结果取“药物浓度”标签下方的百分比。
+
+    返回 {"text": "9%", "pct": 9.0, "score": ...}；读不到或没有标签时返回 None。
+    区域里上方还会出现另一个 100%（相邻食物格），所以必须在标签下方取百分比。
+    """
+    ocr = (result or {}).get("ocr") or {}
+    lines = ocr.get("lines") if isinstance(ocr, dict) else None
+    if not lines and isinstance(ocr, dict):
+        lines = []
+        for v in ocr.get("variants") or []:
+            if isinstance(v, dict):
+                lines += v.get("lines") or []
+    label_ys = []
+    pcts = []
+    for ln in lines or []:
+        if not isinstance(ln, dict):
+            continue
+        text = str(ln.get("text") or "").strip()
+        if not text:
+            continue
+        try:
+            y = float((ln.get("box") or [[0, 0]])[0][1])
+        except (TypeError, ValueError, IndexError):
+            y = 0.0
+        try:
+            score = float(ln.get("score") or 0.0)
+        except (TypeError, ValueError):
+            score = 0.0
+        if _DRUG_LABEL_RE.search(text):
+            label_ys.append(y)
+        m = _DRUG_PCT_RE.search(text)
+        if not m:
+            continue
+        try:
+            val = float(m.group(1))
+        except ValueError:
+            continue
+        if 0.0 <= val <= 100.0:
+            pcts.append((y, val, score))
+    if not label_ys:
+        return None
+    label_y = max(label_ys)
+    below = [p for p in pcts if p[0] > label_y + 2.0]
+    if not below:
+        return None
+    # 该裁剪区域里药物百分比的 y 最大；取最下面的一项。
+    _y, val, score = max(below, key=lambda p: p[0])
+    text = f"{int(val)}%" if abs(val - round(val)) < 1e-9 else f"{val:g}%"
+    return {"text": text, "pct": val, "score": score}
+
+
 class CharacterPage(QWidget):
+    drug_ocr_changed = Signal(object)
+
     def __init__(self, parent=None):
         super().__init__(parent)
         root = QHBoxLayout(self)
@@ -756,6 +865,27 @@ class CharacterPage(QWidget):
         # 右列：体征面板 + 状态胶囊 + 犯罪统计
         right = QVBoxLayout()
         right.setSpacing(10)
+        # 药物浓度百分比：遥测只有 0–3 等级，百分比从游戏人物面板 OCR 读取。
+        ocr_row = QHBoxLayout()
+        ocr_row.setSpacing(8)
+        self.btn_drug_ocr = QPushButton()
+        self.btn_drug_ocr.setCursor(Qt.PointingHandCursor)
+        self.btn_drug_ocr.setFixedHeight(28)
+        self.btn_drug_ocr.setStyleSheet(
+            f"QPushButton{{background:{T.BG2.name()};color:{T.TEXT.name()};"
+            f"border:1px solid {T.LINE_HI.name()};border-radius:6px;padding:0 10px;}}"
+            f"QPushButton:hover{{background:{T.BG3.name()};}}")
+        self.btn_drug_ocr.clicked.connect(lambda: self._read_drug_ocr(auto=False))
+        self.chk_drug_auto = QCheckBox()
+        self.chk_drug_auto.setStyleSheet(f"QCheckBox{{color:{T.TEXT.name()};}}")
+        self.chk_drug_auto.toggled.connect(self._on_drug_auto_toggled)
+        self.lb_drug_ocr = QLabel()
+        self.lb_drug_ocr.setStyleSheet(f"color:{T.MUTED.name()};")
+        self.lb_drug_ocr.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Preferred)
+        ocr_row.addWidget(self.btn_drug_ocr)
+        ocr_row.addWidget(self.chk_drug_auto)
+        ocr_row.addWidget(self.lb_drug_ocr, 1)
+        right.addLayout(ocr_row)
         self.board = VitalsBoard()
         right.addWidget(self.board, 1)
         self.chips1 = ChipStrip([], h=52)
@@ -766,8 +896,171 @@ class CharacterPage(QWidget):
         right.addWidget(self.crime)
         root.addLayout(right, 8)
 
+        self._drug_ocr = None
+        self._drug_ocr_busy = False
+        self._drug_ocr_error = ""
+        self._ocr_lang = None
+        self._drug_ocr_bridge = _DrugOcrBridge(self)
+        self._drug_ocr_bridge.done.connect(self._on_drug_ocr_done)
+        self._drug_timer = QTimer(self)
+        self._drug_timer.setInterval(15000)
+        self._drug_timer.timeout.connect(self._auto_drug_ocr)
+        self._retranslate_ocr()
+
+    # ------------------------------------------------------------------
+    # 药物浓度：游戏人物面板 OCR（不是遥测字段）
+    # ------------------------------------------------------------------
+    def _retranslate_ocr(self):
+        self._ocr_lang = i18n.get_language()
+        self.btn_drug_ocr.setText(i18n.pick("读取药物浓度（游戏面板）", "Read drug concentration (game panel)"))
+        self.chk_drug_auto.setText(i18n.pick("自动（15 秒）", "Auto (15 s)"))
+        self.btn_drug_ocr.setToolTip(i18n.pick(
+            "打开游戏内的人物面板（身体状态），保持药物浓度区域可见，再点此读取。\n"
+            "只截取屏幕上的药物浓度文字并用本机 OCR 识别，不上传图片；识别的百分比不是遥测字段。",
+            "Open the in-game character panel (Body Status), keep the drug concentration area visible, "
+            "then click here. Only the on-screen drug concentration text is cropped and read by local "
+            "OCR; images are never uploaded. The OCR percentage is not a telemetry field."))
+        self.chk_drug_auto.setToolTip(i18n.pick(
+            "在「人物」页显示且游戏人物面板可见时，每 15 秒用本机 OCR 读取一次药物浓度百分比；"
+            "会占用少量 CPU。需要游戏画面在主屏幕。",
+            "While the Character page and the in-game character panel are visible, read the drug "
+            "concentration percentage with local OCR every 15 seconds; uses some CPU. The game "
+            "must be on the primary screen."))
+        self._update_drug_ocr_label()
+
+    def _update_drug_ocr_label(self):
+        if self._drug_ocr:
+            when = time.strftime("%H:%M:%S", time.localtime(self._drug_ocr.get("ts") or time.time()))
+            self.lb_drug_ocr.setText(i18n.pick(
+                f"药物浓度 OCR：{self._drug_ocr.get('text', '—')}（{when}）",
+                f"Drug concentration OCR: {self._drug_ocr.get('text', '—')} ({when})"))
+            self.lb_drug_ocr.setStyleSheet(f"color:{T.CYAN_B.name()};")
+            tip = i18n.pick(
+                "百分比来自游戏人物面板的本机 OCR 截图，不是遥测值；遥测只有 0–3 等级。",
+                "The percentage comes from local OCR of the game character panel, not telemetry; "
+                "telemetry only has levels 0–3.")
+            if self._drug_ocr_error:
+                tip += "\n" + self._drug_ocr_error
+            self.lb_drug_ocr.setToolTip(tip)
+        elif self._drug_ocr_error:
+            self.lb_drug_ocr.setText(i18n.pick("药物浓度 OCR：本次未读到", "Drug concentration OCR: no reading"))
+            self.lb_drug_ocr.setStyleSheet(f"color:{T.ORANGE.name()};")
+            self.lb_drug_ocr.setToolTip(self._drug_ocr_error)
+        else:
+            self.lb_drug_ocr.setText(i18n.pick(
+                "药物浓度 OCR：未读取（遥测只有 0–3 等级）",
+                "Drug concentration OCR: not read (telemetry has only levels 0–3)"))
+            self.lb_drug_ocr.setStyleSheet(f"color:{T.MUTED.name()};")
+            self.lb_drug_ocr.setToolTip(i18n.pick(
+                "点击左侧按钮读取游戏人物面板上的药物浓度百分比；需要游戏人物面板可见。",
+                "Click the button on the left to read the drug concentration percentage from the "
+                "in-game character panel; the panel must be visible."))
+
+    def _on_drug_auto_toggled(self, checked: bool):
+        if checked:
+            self._drug_timer.start()
+        else:
+            self._drug_timer.stop()
+
+    def _auto_drug_ocr(self):
+        if not self.isVisible() or self._drug_ocr_busy:
+            return
+        self._read_drug_ocr(auto=True)
+
+    def _read_drug_ocr(self, auto=False):
+        if self._drug_ocr_busy:
+            return
+        self._drug_ocr_busy = True
+        self.btn_drug_ocr.setEnabled(False)
+        self.lb_drug_ocr.setText(i18n.pick("药物浓度 OCR：正在读取游戏画面…",
+                                           "Drug concentration OCR: reading game screen..."))
+        self.lb_drug_ocr.setStyleSheet(f"color:{T.MUTED.name()};")
+        try:
+            screen = QGuiApplication.primaryScreen()
+            if screen is None:
+                raise RuntimeError("primary screen unavailable")
+            pm = screen.grabWindow(0)
+            if pm.isNull() or pm.width() < 200 or pm.height() < 200:
+                raise RuntimeError("primary screen capture failed")
+            w, h = pm.width(), pm.height()
+            x0, y0, x1, y1 = _DRUG_OCR_ROI
+            crop = pm.copy(int(round(x0 * w)), int(round(y0 * h)),
+                           max(1, int(round((x1 - x0) * w))),
+                           max(1, int(round((y1 - y0) * h))))
+            cache = scan_reader._ensure_cache_dir()
+            if cache is None:
+                raise RuntimeError("OCR cache directory unavailable")
+            path = cache / f"drug_ocr_{time.time_ns()}.png"
+            if not crop.save(str(path), "PNG"):
+                raise RuntimeError("failed to save screen crop")
+        except Exception as ex:  # noqa: BLE001
+            self._drug_ocr_busy = False
+            self.btn_drug_ocr.setEnabled(True)
+            self._drug_ocr_error = i18n.pick(
+                f"截取游戏画面失败：{type(ex).__name__}: {ex}",
+                f"Game screen capture failed: {type(ex).__name__}: {ex}")
+            self._update_drug_ocr_label()
+            return
+
+        def work():
+            try:
+                result = scan_reader.run_ocr(str(path), roi_px=None, variants=True)
+            except Exception as ex:  # noqa: BLE001
+                result = {"ok": False, "error": f"{type(ex).__name__}: {ex}"}
+            try:
+                self._drug_ocr_bridge.done.emit({"result": result, "path": str(path), "auto": auto})
+            except RuntimeError:
+                pass
+
+        threading.Thread(target=work, name="drug-ocr", daemon=True).start()
+
+    def _on_drug_ocr_done(self, payload):
+        self._drug_ocr_busy = False
+        self.btn_drug_ocr.setEnabled(True)
+        p = Path(str((payload or {}).get("path") or ""))
+        try:
+            if str(p) and p.is_file():
+                p.unlink()
+        except OSError:
+            pass
+        result = (payload or {}).get("result") or {}
+        parsed = parse_drug_ocr_result(result) if result.get("ok") else None
+        if not result.get("ok") or parsed is None:
+            detail = str(result.get("error") or "")
+            if result.get("ok") and parsed is None:
+                detail = i18n.pick(
+                    "未在裁剪区找到「药物浓度」标签下方的百分比；请打开游戏人物面板并保持药物浓度区域可见。",
+                    "No percentage was found below the Drug concentration label in the crop. Open the "
+                    "in-game character panel and keep the drug concentration area visible.")
+            self._drug_ocr_error = detail or i18n.pick("OCR 未读到药物浓度", "OCR could not read drug concentration")
+            self._update_drug_ocr_label()
+            return
+        self._drug_ocr_error = ""
+        self._drug_ocr = {
+            "text": parsed["text"], "pct": parsed["pct"], "score": parsed.get("score"),
+            "ts": time.time(), "source": "game-panel-ocr",
+        }
+        self.board.set_drug_ocr(self._drug_ocr)
+        self._update_drug_ocr_label()
+        try:
+            self.drug_ocr_changed.emit(dict(self._drug_ocr))
+        except RuntimeError:
+            pass
+
+    def showEvent(self, e):
+        super().showEvent(e)
+        if hasattr(self, "chk_drug_auto") and self.chk_drug_auto.isChecked():
+            self._drug_timer.start()
+
+    def hideEvent(self, e):
+        super().hideEvent(e)
+        if hasattr(self, "_drug_timer"):
+            self._drug_timer.stop()
+
     def update_frame(self, d: dict | None):
         d = d or {}
+        if self._ocr_lang != i18n.get_language():
+            self._retranslate_ocr()
         a = d.get("actor") or {}
         vit = a.get("vitals") or {}
         st = a.get("state") or {}

@@ -22,6 +22,7 @@ from PySide6.QtWidgets import (QCheckBox, QComboBox, QFrame, QGridLayout, QHBoxL
                                QPushButton, QScrollArea, QSizePolicy, QSpinBox, QVBoxLayout, QWidget)
 
 import i18n
+import core
 import theme as T
 from pages import Panel
 from theme import font
@@ -130,7 +131,8 @@ def _pct_int(pct) -> str | None:
     if pct is None:
         return None
     try:
-        return f"{float(pct):.0f}%"
+        # 与游戏人物面板一致：整数百分比直接截断，不四舍五入。
+        return f"{int(float(pct))}%"
     except (TypeError, ValueError):
         return None
 
@@ -197,24 +199,30 @@ def build_rows(d: dict | None, selected: list[str] | tuple[str, ...] | None = No
     if "health" in sel:
         hp = _gauge_pct(vitals.get("health"))
         if vitals_reported and gauge_present.get("health", True):
-            put("health", _pct_int(hp), _pct_tone(hp))
+            hp_n = core.gauge_floor(vitals.get("health"))
+            put("health", _pct_int(hp_n if hp_n is not None else hp), _pct_tone(hp))
     if "oxygen" in sel:
         ox = _gauge_pct(vitals.get("oxygen"))
         if vitals_reported and gauge_present.get("oxygen", True):
-            put("oxygen", _pct_int(ox), _pct_tone(ox))
+            ox_n = core.gauge_floor(vitals.get("oxygen"))
+            put("oxygen", _pct_int(ox_n if ox_n is not None else ox), _pct_tone(ox))
     if "hunger" in sel:
         p = _gauge_pct(vitals.get("hunger"))
         if vitals_reported and gauge_present.get("hunger", True):
-            put("hunger", _pct_int(p), _pct_tone(p))
+            p_n = core.gauge_floor(vitals.get("hunger"))
+            put("hunger", _pct_int(p_n if p_n is not None else p), _pct_tone(p))
     if "thirst" in sel:
         p = _gauge_pct(vitals.get("thirst"))
         if vitals_reported and gauge_present.get("thirst", True):
-            put("thirst", _pct_int(p), _pct_tone(p))
+            p_n = core.gauge_floor(vitals.get("thirst"))
+            put("thirst", _pct_int(p_n if p_n is not None else p), _pct_tone(p))
     if "heart_rate" in sel:
-        hr = vitals.get("heart_rate")
+        hr = vitals.get("heart_rate_raw")
+        if hr is None:
+            hr = vitals.get("heart_rate")
         if vitals_reported and hr is not None:
             try:
-                hrv = int(round(float(hr)))
+                hrv = int(float(hr))
                 put("heart_rate", i18n.pick(f"{hrv} 次/分钟", f"{hrv} bpm"))
             except (TypeError, ValueError):
                 pass
@@ -234,7 +242,8 @@ def build_rows(d: dict | None, selected: list[str] | tuple[str, ...] | None = No
         if vitals_reported and drug is not None:
             try:
                 level = max(0, min(3, int(drug)))
-                put("drug", str(level), "text" if level == 0 else
+                put("drug", i18n.pick(f"{level} 级", f"Level {level}"),
+                    "text" if level == 0 else
                     ("gold" if level == 1 else ("warn" if level == 2 else "bad")))
             except (TypeError, ValueError):
                 pass
