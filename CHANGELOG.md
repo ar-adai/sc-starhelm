@@ -3,6 +3,37 @@
 版本号规则：`MAJOR.MINOR.PATCH`。新增功能升 MINOR，问题修复、文案与数据刷新升 PATCH。
 详细的技术说明、验证记录与限制见 [README.md](README.md)；英文概览见 [README.en.md](README.en.md)。
 
+## [1.3.10] - 2026-12-28
+
+### 来源说明改为通用表述（并合并发布 v1.3.8–v1.3.10）
+- 星图页底部说明与轨道图数据来源改为「玩家社区公开导出的数据」；英文对应 `publicly exported player-community data` / `player-community public export data`。
+- 更新 `starmap_view.py`、`pages2.py`、i18n override 与 `assets/i18n/en.json`；同步清理 README、第三方说明及历史 Release Notes 中对特定社区名称的用户可见称呼。
+- 本版汇总 v1.3.8（温度/辐射/位置标签/遥测帧率标签）、v1.3.9（药物浓度数值）与 v1.3.10（星图来源文案）三轮修复，并从 v1.3.7 直接发布为 v1.3.10。
+
+### 验证
+- 中文与英文星图页底部说明均显示通用来源表述；轨道图说明同步更新。
+- `python -m py_compile`、`_verify_ui.py`、`build\_verify_i18n.py` 通过；中英文 8 页 + 待机页完整。
+- 打包安装 v1.3.10：exe 3,966,541 B，SHA-256 `ba37775a64352ccec7e6380bf05d98e895c9e3df6c814defa2b6dbbe25d63d78`；dist 676 文件 / 393.7 MB；payload 172,216,810 B；安装向导文件夹 989 文件 / 189.3 MB；注册表 `DisplayVersion=1.3.10`。
+- 安装副本启动日志 `启动 v1.3.10 pid=9520`；冻结版英文驾驶舱标题正常；OCR 自检 5714 ms。
+- Release 资产：`StarHelm-v1.3.10-installer-win64.zip`（183,220,059 B / 174.7 MB，SHA-256 `fcb57d4ee75edac9c4b02300b075e88240ed4198768cd4234758636601d701d0`）。
+
+## [1.3.9] - 2026-12-28
+
+### 药物浓度改为显示数值
+- 人物页胶囊环下方改为显示遥测原始等级数值 0 / 1 / 2 / 3，不再显示「清醒 / 轻度 / 中毒 / 过量」。
+- 圆环仍按 `等级/3` 填充；官方遥测没有百分比，不伪造 `%`。VitalsBoard Tooltip 与中英文说明同步更新。
+- 验证：实时帧 `intoxication_level=0` 显示 `0`；合成等级 2 显示 `2`、圆环 2/3；等级 3 同理。`_verify_ui.py`、`_verify_i18n.py` 通过。
+- 本地安装版为后续 v1.3.10 所包含；未单独发布 Release。
+
+## [1.3.8] - 2026-12-28
+
+### 实时遥测与游戏面板对齐
+- 体温与外部温度按游戏面板规则截断为整数：36.5 → 36 摄氏度；外部温度原始值 20.999994 → 20 摄氏度（不再是四舍五入的 21）。
+- `core.normalize` 新增 `body_temperature_raw` / `external_temp_raw`；辐射 0 R/s 的状态文字从「低剂量」改为「正常」；人物页位置标签「站点」改为「当前位置」。
+- 顶栏帧率改为「遥测 N 帧/秒」/「Telemetry N fps」，避免与游戏渲染 FPS 混淆。
+- 对照实时角色帧确认生命 95%、O2 100%、心率约 60、1013 HPA、1.00 G、UEC 954,693、UEE 与游戏面板一致；当时无载具帧，飞船页未做本轮实时对照。
+- 验证明细见本地 `NOTES_v1.3.8.md`；本地安装版为后续 v1.3.10 所包含，未单独发布 Release。
+
 ## [1.3.7] - 2026-12-28
 
 ### 人物页左列布局重排

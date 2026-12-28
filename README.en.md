@@ -1,4 +1,4 @@
-# StarHelm (星寻者·星枢) v1.3.7
+# StarHelm (星寻者·星枢) v1.3.10
 
 An unofficial live telemetry cockpit for *Star Citizen* on Windows. It is a pure Qt
 desktop application that reads the client's local telemetry service on
@@ -6,9 +6,10 @@ desktop application that reads the client's local telemetry service on
 
 [简体中文](README.md) · [English](README.en.md)
 
-- **Current version:** v1.3.7 (2026-12-28)
+- **Current version:** v1.3.10 (2026-12-28)
 - **Repository:** <https://github.com/ar-adai/sc-starhelm>
 - **Downloads:** <https://github.com/ar-adai/sc-starhelm/releases>
+- **New in v1.3.10:** Cumulative fixes from v1.3.8–v1.3.10: displayed temperatures are truncated to whole degrees like the game panel; zero radiation shows Normal; the location caption is Current location; the top-bar frame rate is explicitly labelled telemetry frame rate; drug concentration shows the raw 0–3 level number instead of words; and the star-map/orbit-map notes now say publicly exported player-community data instead of naming a specific community.
 - **New in v1.3.7:** Re-laid out the Character page's left column: **Personnel Records is fixed at the bottom-left**, and **the contract card fills the remaining space above it**. Contract title, issuer, goal and note now wrap by width (English at word boundaries), so contract text is no longer clipped.
 - **New in v1.3.6:** Added a **voice quick switch** immediately left of the connection status in the top bar (`Voice On` / `Voice Off` in English). Clicking it applies and saves the setting immediately, without restarting, and the switch stays in sync with the master voice checkbox on the Voice page.
 - **New in v1.3.5:** Rebuilt the Character page heartbeat tile from the supplied in-game reference video. The white brackets stay fixed while the white ECG trace is drawn from left to right, briefly held, then erased from left to right each beat, repeating at the real heart rate. The previous pink scan band, scan line and glow were removed.
@@ -41,7 +42,7 @@ upload data.
 
 ## Installation
 
-1. Download `StarHelm-v1.3.7-installer-win64.zip` from Releases and extract it.
+1. Download `StarHelm-v1.3.10-installer-win64.zip` from Releases and extract it.
 2. Run `星寻者·星枢安装向导.exe` and follow the installer.
 3. The default install path is `%LOCALAPPDATA%\Programs\星寻者·星枢`.
 
@@ -81,6 +82,49 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 - Voice alerts: the default alert templates follow the UI language; your custom lines are preserved.
   SAPI auto-selection prefers a voice matching the UI language and reselects on the next utterance
   after switching.
+
+## v1.3.8–v1.3.10 fixes
+
+### v1.3.8: live telemetry and game-panel alignment
+
+- The body-temperature tile now shows whole degrees using the game panel's truncation rule
+  (36.5 → **36 °C**); the external-temperature tile preserves the raw float before truncating
+  (20.999994 → **20 °C**, not a rounded 21).
+- Radiation at 0 R/s now shows **Normal** instead of "Low dose". The data caption that was
+  mislabelled "Site" for a jump point now says **Current location**.
+- The top-bar frame-rate label now reads **Telemetry N fps** (Chinese: `遥测 N 帧/秒`) so it is not
+  confused with the game's render/server FPS. `core.normalize` now also exposes
+  `body_temperature_raw` and `external_temp_raw` for this display.
+- At the time of comparison the character was on foot with no vehicle frame, so the Ship page was
+  not live-compared in this round.
+
+### v1.3.9: numeric drug concentration
+
+- The capsule ring caption now shows the raw telemetry level **0 / 1 / 2 / 3** instead of the words
+  Sober / Mild / Intoxicated / Overdosed. The ring still fills by `level/3`.
+- CIG telemetry exposes only the 0–3 level, not a percentage; the numeric caption therefore does
+  not invent a `%` value. The tooltip was updated accordingly.
+
+### v1.3.10: generic star-map source wording
+
+- The Star Map footer and orbit-map source note now say **publicly exported player-community data**
+  (Chinese: `玩家社区公开导出的数据`) and no longer name a specific community in user-visible text.
+- English translations were updated for both notes.
+
+### Verification
+
+- Live role frame at comparison time: on foot, UEE, no vehicle. Values after the fixes matched the
+  game panel: health 95%, O2 100%, heart rate about 60, 36 °C, 20 °C, 0 R/s, 1013 HPA, 1.00 G.
+- Drug level 0 displayed `0`; synthetic level 2 displayed `2` with a 2/3 ring; level 3 was also
+  tested. Chinese and English Star Map screenshots show the generic source wording.
+- `py_compile`, `_verify_ui.py` and `build\_verify_i18n.py` passed across 8 pages plus standby.
+- Installed v1.3.10: executable 3,966,541 B, SHA-256
+  `ba37775a64352ccec7e6380bf05d98e895c9e3df6c814defa2b6dbbe25d63d78`; dist 676 files / 393.7 MB;
+  payload 172,216,810 B; installer folder 989 files / 189.3 MB; `DisplayVersion=1.3.10`;
+  installed executable hash matches dist; startup log `启动 v1.3.10 pid=9520`; frozen English
+  cockpit title; OCR self-test passed (about 5.7 s).
+- Limits: no percentage is available for drug concentration; the Ship page was not live-checked
+  because no vehicle frame was present.
 
 ## v1.3.7 fixes
 
@@ -254,7 +298,7 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
   general main-engine thrust percentage. The "Boost Output" panel is rounded and visually smoothed;
   exact in-vehicle comparison with the game HUD is still pending.
 - Windows only. Some custom-painted components still use theme-independent colors.
-- v1.3.7 ships only Simplified Chinese and English. More languages require a dictionary and
+- v1.3.10 ships only Simplified Chinese and English. More languages require a dictionary and
   language registration.
 
 ## Privacy and safety
@@ -294,7 +338,7 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 
 - SCMDB (<https://scmdb.net>) for mining/ore data and blueprints (with the author's written permission,
   as stated by the project author).
-- The StarBridge (星桥) public star-map export for the interactive map.
+- Publicly exported player-community star-map data for the interactive map.
 - The curved shield visuals and interpolation follow the community "星寻者" reference implementation
   (matched verbatim, including its colour interpolation and arc-scale thresholds). Per the reference's
   provenance note, that implementation was itself developed from CIG's in-game curved shield.
