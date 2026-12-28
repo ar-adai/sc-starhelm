@@ -32,6 +32,55 @@ from starmap_view import StarMapCanvas, StarmapPage  # noqa: E402  可交互星�
 ASSETS = Path(__file__).resolve().parent / "assets"
 
 
+def _wrap_text_lines(text, fm: QFontMetricsF, max_width: float, max_lines=None):
+    """按字体实际宽度折行；超过 max_lines 时只在最后一行加省略号。"""
+    text = str(text or "")
+    if not text:
+        return [""]
+    lines, cur = [], ""
+    for para in text.split("\n"):
+        cur = ""
+        if not para:
+            lines.append("")
+            continue
+        for ch in para:
+            if not cur or fm.horizontalAdvance(cur + ch) <= max_width:
+                cur += ch
+            else:
+                # 英文等有空格文本优先在词边界换行；中文等无空格文本按字符折行。
+                idx = cur.rfind(" ")
+                if idx > 0:
+                    lines.append(cur[:idx].rstrip())
+                    cur = (cur[idx + 1:] + ch).lstrip()
+                else:
+                    lines.append(cur)
+                    cur = ch
+        if cur:
+            lines.append(cur.rstrip())
+    if not lines:
+        lines = [""]
+    if max_lines is not None and len(lines) > max_lines:
+        rest = "".join(lines[max_lines:])
+        lines = lines[:max_lines]
+        lines[-1] = fm.elidedText(lines[-1] + rest, Qt.ElideRight, max_width)
+    return lines
+
+
+def _paint_wrapped(p: QPainter, x: float, y: float, width: float, text, f, color,
+                   line_h: float, max_lines: int) -> int:
+    """绘制可折行文字（整句先翻译再折行），返回实际行数。"""
+    fm = QFontMetricsF(f)
+    lines = _wrap_text_lines(i18n.tr(str(text or "")), fm, width, max_lines)
+    p.save()
+    p.setFont(f)
+    p.setPen(QPen(color))
+    for i, line in enumerate(lines):
+        p.drawText(QRectF(x, y + i * line_h, width, line_h),
+                   int(Qt.AlignLeft | Qt.AlignVCenter), line)
+    p.restore()
+    return len(lines)
+
+
 # ===========================================================================
 # 人物页（按参考截图重做：左合约+人员记录，右骨骼体征+犯罪统计）
 # ===========================================================================
@@ -112,38 +161,21 @@ class ContractPanel(QWidget):
             draw_text(p, QRectF(w - 176, y, 160, 20), rtxt, font(12.5, 600, digit=True),
                       T.ORANGE if rem < 300 else T.CYAN_B, Qt.AlignRight | Qt.AlignVCenter)
         title = det.get("title") or "未命名合约"
-        # 合约标题可能较长（如「低风险货物找回 [埃克哈特-取回货物 VLRT] 50 REP」），
-        # 按实际字宽折成最多两行；放不下的部分用省略号，避免压到发行方/目标。
-        tf = font(15.0, 700)
-        fm_t = QFontMetricsF(tf)
-        max_tw = w - 32
-        t_lines, cur_l = [], ""
-        for ch in title:
-            if fm_t.horizontalAdvance(cur_l + ch) <= max_tw or not cur_l:
-                cur_l += ch
-            else:
-                t_lines.append(cur_l)
-                cur_l = ch
-                if len(t_lines) >= 2:
-                    break
-        rest = title[len("".join(t_lines)):] if t_lines else title
-        if len(t_lines) < 2:
-            t_lines.append(cur_l if t_lines else rest)
-            rest = ""
-        if rest:
-            t_lines[-1] = fm_t.elidedText(t_lines[-1] + rest, Qt.ElideRight, max_tw)
+        # 合约卡放在左列并占满人员记录上方空间后，按实际高度给标题/目标更多行，
+        # 底部说明也折行；避免长合约文字只显示一行或被横向裁掉。
+        if h >= 330:
+            max_title, max_giver, max_obj, max_note = 3, 2, 3, 4
+        elif h >= 270:
+            max_title, max_giver, max_obj, max_note = 2, 2, 2, 2
+        else:
+            max_title, max_giver, max_obj, max_note = 2, 1, 1, 1
         ty = y + 26
-        for i, line in enumerate(t_lines[:2]):
-            draw_text(p, QRectF(x, ty + i * 21, w - 32, 24), line, tf, T.GOLD)
-        ty_after = ty + (len(t_lines[:2]) * 21) + 6
-        draw_text(p, QRectF(x, ty_after, w - 32, 20), f"发行方：{det.get('giver') or '—'}",
-                  font(12.5), T.MUTED)
-        ty_after += 24
-        obj = det.get("objective") or "—"
-        fm = QFontMetricsF(font(12.5))
-        draw_text(p, QRectF(x, ty_after, w - 32, 20), "目标：" + fm.elidedText(obj, Qt.ElideRight, w - 78),
-                  font(12.5), T.TEXT)
-        ty_after += 28
+        ty += _paint_wrapped(p, x, ty, w - 32, title, font(15.0, 700), T.GOLD, 21, max_title) * 21 + 6
+        ty += _paint_wrapped(p, x, ty, w - 32, f"发行方：{det.get('giver') or '—'}",
+                             font(12.5), T.MUTED, 20, max_giver) * 20 + 4
+        ty += _paint_wrapped(p, x, ty, w - 32, "目标：" + str(det.get("objective") or "—"),
+                             font(12.5), T.TEXT, 20, max_obj) * 20 + 8
+        ty_after = ty
         done, total = int(det.get("completed") or 0), int(det.get("total") or 0)
         draw_text(p, QRectF(x, ty_after, w - 32, 20), f"进度 {done}/{total}", font(12.5, 600),
                   T.GREEN if total and done >= total else T.TEXT)
@@ -155,9 +187,9 @@ class ContractPanel(QWidget):
             p.setPen(Qt.NoPen)
             p.setBrush(T.GREEN if fill else T.TRACK)
             p.drawRoundedRect(rr, 3, 3)
-        draw_text(p, QRectF(x, ty_after + 48, w - 32, 34),
-                  "倒计时与进度来自游戏遥测 tracked_contract 字段（详情只在修订帧上报，已做本机缓存）。",
-                  font(11), T.DIM, elide=False)
+        _paint_wrapped(p, x, ty_after + 48, w - 32,
+                       "倒计时与进度来自游戏遥测 tracked_contract 字段（详情只在修订帧上报，已做本机缓存）。",
+                       font(11), T.DIM, 15, max_note)
         p.end()
 
 
@@ -701,12 +733,12 @@ class CharacterPage(QWidget):
         left = QVBoxLayout()
         left.setSpacing(12)
         self.contract = ContractPanel()
-        left.addWidget(self.contract)
+        # 合约占满人员记录上方的全部空间（用户：把合约往下拉一点，文字不要被挡住）。
+        left.addWidget(self.contract, 1)
         self.records = RecordsPanel()
-        # 人员记录适当缩小（用户：可适当缩小）；给右侧体征面板更大空间，比例对齐原图。
+        # 人员记录固定高度并贴在左列底部（用户标注：移到底部方框位置）。
         self.records.setFixedHeight(270)
         left.addWidget(self.records)
-        left.addStretch(1)
         root.addLayout(left, 4)
 
         # 右列：体征面板 + 状态胶囊 + 犯罪统计

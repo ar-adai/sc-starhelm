@@ -1,4 +1,4 @@
-# StarHelm (星寻者·星枢) v1.3.6
+# StarHelm (星寻者·星枢) v1.3.7
 
 An unofficial live telemetry cockpit for *Star Citizen* on Windows. It is a pure Qt
 desktop application that reads the client's local telemetry service on
@@ -6,9 +6,10 @@ desktop application that reads the client's local telemetry service on
 
 [简体中文](README.md) · [English](README.en.md)
 
-- **Current version:** v1.3.6 (2026-12-27)
+- **Current version:** v1.3.7 (2026-12-28)
 - **Repository:** <https://github.com/ar-adai/sc-starhelm>
 - **Downloads:** <https://github.com/ar-adai/sc-starhelm/releases>
+- **New in v1.3.7:** Re-laid out the Character page's left column: **Personnel Records is fixed at the bottom-left**, and **the contract card fills the remaining space above it**. Contract title, issuer, goal and note now wrap by width (English at word boundaries), so contract text is no longer clipped.
 - **New in v1.3.6:** Added a **voice quick switch** immediately left of the connection status in the top bar (`Voice On` / `Voice Off` in English). Clicking it applies and saves the setting immediately, without restarting, and the switch stays in sync with the master voice checkbox on the Voice page.
 - **New in v1.3.5:** Rebuilt the Character page heartbeat tile from the supplied in-game reference video. The white brackets stay fixed while the white ECG trace is drawn from left to right, briefly held, then erased from left to right each beat, repeating at the real heart rate. The previous pink scan band, scan line and glow were removed.
 - **New in v1.3.4:** Fixed the false "Hydrogen fuel low" alert right after boarding. Hydrogen and quantum fuel alerts now require telemetry to stay below 20% for 2 seconds and at least 5 frames; initialization values from boarding are discarded, and real low levels still announce the reported percentage.
@@ -31,7 +32,7 @@ upload data.
 | --- | --- |
 | Systems | Connection state, frame rate, client/network performance, server/shard information, official RSI Status summary, game session. First page after telemetry connects. |
 | Ship | Speed gauge, hydrogen/quantum fuel, afterburner boost output (`boost.output`), G-force, compass, system state, IFCS, ship identity, shield arcs, shield/hull reserves, weapons/countermeasures, two-row annunciator matrix, altitude, location and jurisdiction. |
-| Character | Tracked-contract summary, personnel events, vitals board (health, temperature, water, food, drug level, plus a heartbeat ECG tile whose white waveform draws in, holds and wipes out per beat at the real heart rate) and clothing/environment (O₂ blood oxygen, radiation, temperature, breathable atmosphere, pressure, gravity), crime statistics. |
+| Character | Tracked-contract summary (title, issuer, goal and note wrap to the card width; the card fills the left column above the records), personnel events fixed at the bottom-left, vitals board (health, temperature, water, food, drug level, plus a heartbeat ECG tile whose white waveform draws in, holds and wipes out per beat at the real heart rate) and clothing/environment (O₂ blood oxygen, radiation, temperature, breathable atmosphere, pressure, gravity), crime statistics. |
 | Star Map | Interactive pan/zoom star map with three systems, search/filter, current location, and quantum destination/ETA. Automatically opens on quantum travel without locking you there. |
 | Scan | SCMDB offline ore/blueprint reference, mining/salvage/scan operation state, and local OCR to read the in-game scan panel. OCR results are editable and must be confirmed by the user. |
 | Emotes | 34 emote actions triggered through the official telemetry action API. A greyed-out button means the game is not currently reporting that action. |
@@ -40,7 +41,7 @@ upload data.
 
 ## Installation
 
-1. Download `StarHelm-v1.3.6-installer-win64.zip` from Releases and extract it.
+1. Download `StarHelm-v1.3.7-installer-win64.zip` from Releases and extract it.
 2. Run `星寻者·星枢安装向导.exe` and follow the installer.
 3. The default install path is `%LOCALAPPDATA%\Programs\星寻者·星枢`.
 
@@ -80,6 +81,28 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 - Voice alerts: the default alert templates follow the UI language; your custom lines are preserved.
   SAPI auto-selection prefers a voice matching the UI language and reselects on the next utterance
   after switching.
+
+## v1.3.7 fixes
+
+- Re-laid out the Character page's left column: the contract card uses stretch=1 and fills all space
+  above the footer; Personnel Records keeps its 270 px height and is pinned to the bottom-left
+  (the previous trailing stretch below it was removed).
+- `ContractPanel` now uses width-based wrapping for the title, issuer, goal and footer note. English
+  breaks at spaces/word boundaries; Chinese wraps by character. Higher panels allow more lines
+  (at height ≥330: title up to 3, issuer 2, goal 3, note 4); smaller panels step down to fewer lines,
+  and only text beyond those caps ends with an ellipsis. The prior single-line goal ellipsis and
+  hard-clipped footer note are gone.
+- Verified at 1440×900: contract 534 px high, Personnel Records pinned at y=558 with height 270;
+  at the 1180×720 minimum the contract is 338 px high and Records remains 270. In a 1020×654 page
+  test the contract was 346 px and Records began at y=370. Chinese long-title/goal and English long-note
+  wrapping tests passed; extreme overlong text elides only at the configured line cap.
+- `py_compile`, `_verify_ui.py` and `build\_verify_i18n.py` passed. Installed build: executable SHA-256
+  `00313ed2a76e443edb81f5f00f6d93550d997ffa3eab733a568a5f373d593c80`; `DisplayVersion=1.3.7`;
+  startup log `启动 v1.3.7 pid=17924`; English frozen standby title
+  `StarHelm · Waiting for Telemetry` (the game was not running); OCR self-test passed (about 5.5 s).
+- Limit: only the left-column layout and contract text wrapping changed; telemetry fields and contract
+  caching are unchanged. With no tracked contract the tall contract card stays empty, and extremely
+  long text still ends with an ellipsis at the line cap instead of growing without bound.
 
 ## v1.3.6 fixes
 
@@ -231,7 +254,7 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
   general main-engine thrust percentage. The "Boost Output" panel is rounded and visually smoothed;
   exact in-vehicle comparison with the game HUD is still pending.
 - Windows only. Some custom-painted components still use theme-independent colors.
-- v1.3.6 ships only Simplified Chinese and English. More languages require a dictionary and
+- v1.3.7 ships only Simplified Chinese and English. More languages require a dictionary and
   language registration.
 
 ## Privacy and safety
