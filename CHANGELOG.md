@@ -18,7 +18,7 @@
 - 自动测试 `build\_test_weapon_localization.py`：269 类逐一断言中英文与 1/5/13 位实例号；页面级用真实英仙座帧渲染 `ShipPage` 与旧版 `ShipBriefWidget`，中文显示 `RSI 美杜莎 加农炮`、`NDB-30 中子速射炮`，无中文采矿激光保留原类名；英文界面武器行无中文。`GMISL_S03_CS_FSKI_Arrester` 的 API 英文名虽写作 Argos，仍通过类名显示正确中文“逮捕者 III-G 导弹”。另验证 66 个有官方中文的社区样本武器类名可正确解析。
 - `python -m py_compile`、`_verify_ui.py`、`build\_verify_i18n.py`、`build\_test_overlay.py`、`build\_test_overlay_integration.py` 通过。
 - 安装 v1.5.1：exe 4,005,898 B，SHA-256 `62f587e47fbcf1a6cc873007abc8224d7589419794f7be23e0c5b85c644126c2`；dist 677 文件 / 393.8 MB；目录文件 89,062 B（SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`）；payload 172,266,863 B；安装向导 1,968,229 B；安装后主程序目录 678 文件 / 393.8 MB；注册表 `DisplayVersion=1.5.1`；启动日志 `启动 v1.5.1 pid=23020`；安装版无障碍树显示 `v1.5.1 · 非官方社区工具`；OCR 自检约 5.3 秒。
-- 本地归档 `StarHelm-v1.5.1-installer-win64.zip`：183,269,501 B，SHA-256 `90eb940faa81a43f1d37dd0382d57f91f077ead4396503bfad1f2284e975c550`。**本轮未上传 GitHub，等待用户通知。**
+- 发布归档 `StarHelm-v1.5.1-installer-win64.zip`：183,269,501 B，SHA-256 `90eb940faa81a43f1d37dd0382d57f91f077ead4396503bfad1f2284e975c550`。已发布到 GitHub Release `v1.5.1`。
 
 ## [1.5.0] - 2026-12-28
 

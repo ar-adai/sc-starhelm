@@ -861,7 +861,7 @@
   安装版无障碍树确认侧栏版本文本 `v1.5.1 · 非官方社区工具`；实时遥测连接正常；OCR 自检成功（约 5.3 秒）。
 - 保存的真实帧采集时玩家在英仙座炮塔/驾驶状态；本次安装后游戏角色处于步行状态，安装版飞船页显示“未接入载具”，因此本轮没有实机武器列表截图，武器显示以真实遥测帧的页面级渲染验证为准。
 - 本地归档 `StarHelm-v1.5.1-installer-win64.zip`：183,269,501 B（174.8 MB），SHA-256
-  `90eb940faa81a43f1d37dd0382d57f91f077ead4396503bfad1f2284e975c550`。本版本**尚未上传 GitHub**。
+  `90eb940faa81a43f1d37dd0382d57f91f077ead4396503bfad1f2284e975c550`。本版本已发布到 GitHub Release（`v1.5.1`）。
 
 ### 限制
 - 目录对应 Live `5.0.0-LIVE.13486822`。游戏更新新增武器或变更实体类名时，运行 `tools/build_weapon_catalog.py --fetch` 刷新目录；未收录的新类名仍会回退到 `global.ini` 的通用 `item_Name` 查询。
@@ -874,9 +874,9 @@
 ### 仓库与下载
 - GitHub 仓库：<https://github.com/ar-adai/sc-starhelm>
 - 发布页：<https://github.com/ar-adai/sc-starhelm/releases>
-- GitHub 当前最新：**v1.5.0（2026-12-28）**。
-- 本机已验证、**尚未上传**：**v1.5.1（2026-12-28）**；本地归档 `release\StarHelm-v1.5.1-installer-win64.zip`（183,269,501 B / 174.8 MB，SHA-256 `90eb940faa81a43f1d37dd0382d57f91f077ead4396503bfad1f2284e975c550`）。
-- 已发布物：`StarHelm-v1.5.0-installer-win64.zip`（174.8 MB，SHA-256 `9e567122598c82ff5eb767627b72b542d103c635cc8098fec1928e3f471bb09e`；解压后运行 `星寻者·星枢安装向导.exe`，内含 OCR 助手与离线语言包）。v1.3.0–v1.3.7、v1.3.10 与 v1.4.0–v1.4.2 Release 继续保留；后续版本使用同一命名规则替换版本号。
+- 当前最新：**v1.5.1（2026-12-28）**；<https://github.com/ar-adai/sc-starhelm/releases/tag/v1.5.1>。
+- 发布物：`StarHelm-v1.5.1-installer-win64.zip`（183,269,501 B / 174.8 MB，SHA-256 `90eb940faa81a43f1d37dd0382d57f91f077ead4396503bfad1f2284e975c550`；解压后运行 `星寻者·星枢安装向导.exe`，内含 OCR 助手与离线语言包）。本地归档位于 `release\StarHelm-v1.5.1-installer-win64.zip`。
+- 上一版：`StarHelm-v1.5.0-installer-win64.zip`（174.8 MB，SHA-256 `9e567122598c82ff5eb767627b72b542d103c635cc8098fec1928e3f471bb09e`）。v1.3.0–v1.3.7、v1.3.10 与 v1.4.0–v1.4.2 Release 继续保留；后续版本使用同一命名规则替换版本号。
 - 当前没有自动更新器：请从 Releases 下载新安装包覆盖安装；本机 `%LOCALAPPDATA%\StarHelm` 下的连接设置、语音与语言配置会保留。
 
 ### 版本规则
