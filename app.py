@@ -267,7 +267,9 @@ class TopBar(QWidget):
         uec = ast.get("uec")
         f_status = font(12.5, 500)
         money = f"{T.fmt_int(uec)} aUEC" if uec is not None else ""
-        fps_text = f"{self._fps:.0f} 帧/秒" if self._fps > 0 else ""
+        # 明确标注这是遥测帧率，避免被误认为游戏渲染/服务器 FPS。
+        fps_text = (f"{i18n.tr('遥测')} {self._fps:.0f} {i18n.tr('帧/秒')}"
+                    if self._fps > 0 else "")
         conn_text = "遥测已连接" if self._conn else ("等待遥测服务" if not self._err else "未连接")
         conn_col = T.GREEN if self._conn else (T.ORANGE if self._err else T.CYAN_B)
         conn_w = 18.0 + T.text_w(f_status, conn_text)

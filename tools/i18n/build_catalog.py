@@ -290,6 +290,7 @@ OVERRIDES = {
     "语音 开": "Voice On", "语音 关": "Voice Off",
     "语音提示已开启，点击关闭": "Voice prompts are on. Click to turn off.",
     "语音提示已关闭，点击开启": "Voice prompts are off. Click to turn on.",
+    "遥测": "Telemetry",
     "GPU 耗时": "GPU Time", "主菜单": "Main Menu", "加载中": "Loading",
     "游戏中": "In Game", "暂停菜单": "Pause Menu", "游戏状态": "Game State",
     "游戏模式": "Game Mode", "玩家": "Player",

@@ -300,6 +300,14 @@ def _vit_trim(v, nd: int) -> str:
     return s
 
 
+def _vit_whole(v) -> str:
+    """温度按游戏面板的整数方式截断显示（36.5→36、20.999→20），不做四舍五入。"""
+    try:
+        return str(int(float(v)))
+    except (TypeError, ValueError):
+        return "—"
+
+
 class VitalsBoard(QWidget):
     """生命体征面板：按用户原版第 02 屏复刻。
 
@@ -614,8 +622,10 @@ class VitalsBoard(QWidget):
         self._caption(p, r, f"{hr:.0f} 次/分钟" if hr is not None else "—")
         r = QRectF(self._SMALL_X[0], self._SMALL_Y[2], self._SMALL_W, self._SMALL_H)
         self._pix(p, "temp.png", r)
-        bt = (vit.get("body_temperature") or {}).get("current")
-        self._caption(p, r, f"{_vit_trim(bt, 1)} 摄氏度" if bt is not None else "—")
+        bt = vit.get("body_temperature_raw")
+        if bt is None:
+            bt = (vit.get("body_temperature") or {}).get("current")
+        self._caption(p, r, f"{_vit_whole(bt)} 摄氏度" if bt is not None else "—")
 
         # 中央：原版 X 光骨骼卡
         self._pix(p, "skeleton.png", QRectF(96, 98, 173, 358))
@@ -657,8 +667,10 @@ class VitalsBoard(QWidget):
         # 中排：舱外气温 / 可呼吸大气
         r = QRectF(self._BIG_X[0], self._BIG_Y[1], self._BIG_W, self._BIG_H)
         self._pix(p, "air_temp.png", r)
-        et = env.get("external_temp")
-        self._caption(p, r, f"{_vit_trim(et, 1)} 摄氏度" if et is not None else "—")
+        et = env.get("external_temp_raw")
+        if et is None:
+            et = env.get("external_temp")
+        self._caption(p, r, f"{_vit_whole(et)} 摄氏度" if et is not None else "—")
         r = QRectF(self._BIG_X[1], self._BIG_Y[1], self._BIG_W, self._BIG_H)
         self._pix(p, "air_safe.png", r)
         br = env.get("breathable")
@@ -771,10 +783,19 @@ class CharacterPage(QWidget):
         med = "—" if hp is None else ("良好" if hp >= 80 else ("受伤" if hp >= 40 else "危重"))
         med_col = T.DIM if hp is None else (T.GREEN if hp >= 80 else (T.ORANGE if hp >= 40 else T.RED))
         rad = env.get("radiation")
-        rad_txt = "—" if rad is None else ("低剂量" if rad < 0.01 else ("注意" if rad < 0.1 else "超标"))
+        if rad is None:
+            rad_txt, rad_col = "—", T.DIM
+        elif rad <= 0.0:
+            rad_txt, rad_col = "正常", T.GREEN
+        elif rad < 0.01:
+            rad_txt, rad_col = "低剂量", T.GREEN
+        elif rad < 0.1:
+            rad_txt, rad_col = "注意", T.ORANGE
+        else:
+            rad_txt, rad_col = "超标", T.RED
         self.chips1.set_items([
             ("医疗情况", med, med_col),
-            ("辐射暴露", rad_txt, T.GREEN if rad is not None and rad < 0.01 else T.ORANGE),
+            ("辐射暴露", rad_txt, rad_col),
             ("可呼吸大气", ("是" if env.get("breathable") else "否") if a else "—",
              T.GREEN if env.get("breathable") else T.ORANGE),
             ("操作模式", st.get("operator_mode") or "—", T.GOLD),
@@ -782,7 +803,7 @@ class CharacterPage(QWidget):
         self.chips2.set_items([
             ("当前状态", st.get("locomotion") or "—", T.CYAN_B),
             ("机组角色", st.get("crew_role") or "—", T.TEXT),
-            ("站点", path[-1] if path else "—", T.TEXT),
+            ("当前位置", path[-1] if path else "—", T.TEXT),
             ("司法管辖", loc.get("jurisdiction") or ("停战区" if loc.get("armistice") else "—"), T.MUTED),
         ] if a else [])
 

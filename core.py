@@ -565,6 +565,8 @@ def normalize(resp):
                 "health": ring_gauge(v.health), "oxygen": ring_gauge(v.oxygen),
                 "hunger": ring_gauge(v.hunger), "thirst": ring_gauge(v.thirst),
                 "body_temperature": gauge(v.body_temperature),
+                # 原始摄氏度用于按游戏面板规则截断显示（36.5→36）；gauge 仅保留 3 位小数。
+                "body_temperature_raw": float(v.body_temperature.current),
                 "heart_rate": _r(v.heart_rate, 0), "gravity": _r(v.gravity, 2),
                 "pressure": _r(v.pressure, 2), "intoxication": v.intoxication_level,
             },
@@ -578,6 +580,8 @@ def normalize(resp):
             },
             "environment": {
                 "external_temp": _r(e.external_temperature, 1),
+                # 原始值用于与游戏内整数温度一致（20.999994→20，而不是先四舍五入成 21）。
+                "external_temp_raw": float(e.external_temperature),
                 "radiation": _r(e.ambient_radiation_rate, 3),
                 "breathable": e.breathable_atmosphere,
             },
