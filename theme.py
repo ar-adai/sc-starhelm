@@ -38,7 +38,7 @@ FONT_ZH = "Microsoft YaHei UI"
 FONT_EN = "Bahnschrift"
 FONT_MONO = "Consolas"
 
-VERSION = "1.5.0"
+VERSION = "1.5.1"
 APP_NAME = "星寻者·星枢"
 APP_SUB = "星际公民 · 实时遥测驾驶舱"
 

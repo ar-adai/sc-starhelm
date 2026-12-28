@@ -9,6 +9,7 @@
 """
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
@@ -16,9 +17,12 @@ import i18n
 
 _ROOT = Path(__file__).resolve().parent
 _INI_PATHS = [_ROOT / "assets" / "global.ini"]
+_WEAPON_CATALOG = _ROOT / "assets" / "ship_weapon_catalog.json"
 _CJK = re.compile(r"[\u3400-\u9fff]")
 _TAG = re.compile(r"<[^>]+>")
-_INSTANCE = re.compile(r"_\d{8,}$")
+_INSTANCE_ANY = re.compile(r"[_\s]\d+$")
+# 官方文本里的占位符（未完成翻译）不能当作武器名显示。
+_PLACEHOLDER = re.compile(r"^(?:<=\s*PLACEHOLDER\s*=>|PH\s*-|PLACEHOLDER\b|占位符)", re.I)
 # global.ini 里部分品牌没有稳定出现在「制造商：中文 (English)」格式的 Desc 首行，
 # 由 loc-research 在官方物品描述中逐条核对的补全（仅补有官方中文的；ACOM / J-Span 官方也无译文）。
 _MAKER_OVERRIDE = {
@@ -76,6 +80,14 @@ class Localizer:
         self._maker_rev: dict[str, str] | None = None
         self._en_names: dict[str, str] | None = None
         self.path: Path | None = None
+        # 舰载武器：类名/飞船 → 官方汉化键（构建期从当前 Live 载具挂载 + global.ini 生成）。
+        self._weapon_index_built = False
+        self._wc_weapons: dict[str, dict] = {}
+        self._wc_by_lower: dict[str, str] = {}
+        self._wc_ships: dict[str, list[str]] = {}
+        self._wc_ini_lower: dict[str, str] = {}
+        self._wc_ship_sets: dict[str, frozenset[str]] = {}
+        self._weapon_cache: dict[tuple[str, str, str], str] = {}
 
     def _load(self):
         if self._ini is not None:
@@ -104,6 +116,130 @@ class Localizer:
     def raw(self, key: str) -> str:
         self._load()
         return (self._ini or {}).get(key, "")
+
+    def preload(self):
+        """提前读入汉化文本、载具武器目录并建好索引，避免每帧重复匹配。"""
+        self._load()
+        self._build_weapon_index()
+
+    def _build_weapon_index(self):
+        if self._weapon_index_built:
+            return
+        self._load()
+        ini = self._ini or {}
+        lower: dict[str, str] = {}
+        ambiguous: set[str] = set()
+        for key in ini:
+            if not key.startswith(("item_Name", "vehicle_Name")):
+                continue
+            lk = key.casefold()
+            if lk in ambiguous:
+                continue
+            prev = lower.get(lk)
+            if prev is not None and prev != key:
+                # 仅大小写不同的两个词条：不猜用哪一个。
+                ambiguous.add(lk)
+                lower.pop(lk, None)
+                continue
+            lower[lk] = key
+        # 部分物品的本地化键带 _SCItem 后缀；没有同名的基础键时作为同义键。
+        for key in ini:
+            if not key.startswith(("item_Name", "vehicle_Name")):
+                continue
+            lk = key.casefold()
+            if lk.endswith("_scitem"):
+                base = lk[:-7]
+                if base not in lower and base not in ambiguous:
+                    lower[base] = key
+        self._wc_ini_lower = lower
+
+        cat = {}
+        try:
+            with _WEAPON_CATALOG.open("r", encoding="utf-8") as fh:
+                cat = json.load(fh)
+        except (OSError, ValueError):
+            cat = {}
+        for cls, info in (cat.get("weapons") or {}).items():
+            if not isinstance(cls, str) or not isinstance(info, dict):
+                continue
+            self._wc_weapons[cls] = {
+                "key": str(info.get("key") or ""),
+                "type": str(info.get("type") or ""),
+            }
+            self._wc_by_lower.setdefault(cls.casefold(), cls)
+        for ship, weapons in (cat.get("ships") or {}).items():
+            if isinstance(ship, str) and isinstance(weapons, list):
+                rows = [w for w in weapons if isinstance(w, str)]
+                self._wc_ships[ship] = rows
+                self._wc_ship_sets[ship.casefold()] = frozenset(w.casefold() for w in rows)
+        self._weapon_index_built = True
+
+    def _weapon_value(self, key: str, lang: str) -> str:
+        """按界面语言取词条行；占位符不算译名；英文界面不返回中文。"""
+        if not key:
+            return ""
+        v = self.raw(key)
+        if not v:
+            return ""
+        lines = []
+        for line in str(v).replace("\\n", "\n").split("\n"):
+            line = _TAG.sub("", line).strip()
+            if line:
+                lines.append(line)
+        if lang == "en":
+            for line in lines:
+                if not _CJK.search(line) and not _PLACEHOLDER.match(line):
+                    return line
+            return ""
+        for line in lines:
+            if _CJK.search(line) and not _PLACEHOLDER.match(line):
+                return line
+        for line in lines:
+            if not _PLACEHOLDER.match(line):
+                return line
+        return ""
+
+    def _weapon_key(self, cand: str, ship_set: frozenset[str]) -> str:
+        lc = cand.casefold()
+        cls = self._wc_by_lower.get(lc)
+        # 1) 「当前飞船 → 已装武器」命中时优先用该船确认过的武器条目。
+        if cls and lc in ship_set:
+            key = (self._wc_weapons.get(cls) or {}).get("key") or ""
+            if key:
+                return key
+        # 2) 通用武器目录：兼容玩家换装，或在目录中没有的新类名。
+        if cls:
+            key = (self._wc_weapons.get(cls) or {}).get("key") or ""
+            if key:
+                return key
+        # 3) 目录里没有的类名：直接查 global.ini 的 item_Name/vehicle_Name。
+        for prefix in ("item_Name", "item_Name_", "vehicle_Name", "vehicle_Name_"):
+            key = self._wc_ini_lower.get((prefix + cand).casefold())
+            if key:
+                return key
+        for prefix in ("item_Name", "item_Name_"):
+            key = self._wc_ini_lower.get((prefix + cand + "_short").casefold())
+            if key:
+                return key
+        return ""
+
+    def _has_weapon_entry(self, cand: str) -> bool:
+        """完整类名是否已是目录/汉化里的真实条目（此时不得把末尾数字当实例号）。"""
+        if cand.casefold() in self._wc_by_lower:
+            return True
+        for prefix in ("item_Name", "item_Name_", "vehicle_Name", "vehicle_Name_"):
+            if (prefix + cand).casefold() in self._wc_ini_lower:
+                return True
+        for prefix in ("item_Name", "item_Name_"):
+            if (prefix + cand + "_short").casefold() in self._wc_ini_lower:
+                return True
+        return False
+
+    def _remember_weapon(self, cache_key, value: str) -> str:
+        if len(self._weapon_cache) > 4096:
+            self._weapon_cache.clear()
+        self._weapon_cache[cache_key] = value
+        return value
 
     def english_name(self, zh: str) -> str:
         """官方简中名称 → global.ini 中同词条的官方英文行；查不到则原样返回。
@@ -153,28 +289,65 @@ class Localizer:
                     return line
         return lines[0] if lines else fallback
 
-    def weapon_name(self, raw: str) -> str:
-        """武器实例名 → 官方中文 item_Name；无译名返回清理后的原名。"""
-        self._load()
+    def weapon_name(self, raw: str, ship_class: str = "") -> str:
+        """武器实例名 → 官方中文 item_Name；无译名返回清理后的原名。
+
+        ship_class 为遥测 vehicle.class_name。先按「当前飞船已装武器」匹配，
+        再按类名通用匹配（兼容玩家自行更换的武器）；实例后缀可为任意位数数字。
+        """
         s = str(raw or "").strip()
         if not s:
             return "—"
+        # 部分工具/版本会在实体类名前加 Unreal 的 EntityClassDefinition. 前缀。
+        if s.casefold().startswith("entityclassdefinition."):
+            s = s[len("entityclassdefinition."):].strip()
+            if not s:
+                return "—"
         lang = i18n.get_language()
         if _CJK.search(s):
             return _clean(s, lang)
-        base = _INSTANCE.sub("", s)
-        # 武器名可能带多个实例后缀/空格；依次尝试
-        cands = [base]
-        m = re.match(r"^(MOX)_(.+)$", base)  # 个别 UI 写作 MOX_，官方键是 MXOX_
-        if m:
-            cands.append("MXOX_" + m.group(2))
-        for b in cands:
-            for key in ("item_Name" + b, "item_Name" + b + "_short",
-                        "vehicle_Name" + b, "vehicle_Name" + b + "_short"):
-                v = self.raw(key)
-                if v:
-                    return _clean(v, lang)
-        return base or s
+        if not self._weapon_index_built:
+            self.preload()
+        ship = str(ship_class or "").strip().casefold()
+        cache_key = (s.casefold(), ship, lang)
+        hit = self._weapon_cache.get(cache_key)
+        if hit is not None:
+            return hit
+
+        # 遥测实例名可能带一段或多段数字实例后缀（1 位到 13 位以上都出现过）；
+        # 先试完整类名。只有完整类名不是已知武器/词条时，才逐段去掉数字，
+        # 避免把 MISL_S09_CS_TALN_Argos_2 这类合法类名误当成基础型号的实例。
+        cands = [s]
+        if not self._has_weapon_entry(s):
+            cur = s
+            while True:
+                m = _INSTANCE_ANY.search(cur)
+                if not m:
+                    break
+                cur = cur[:m.start()]
+                if not cur or cur in cands:
+                    break
+                cands.append(cur)
+                if self._has_weapon_entry(cur):
+                    break
+        ship_set = self._wc_ship_sets.get(ship, frozenset())
+        for cand in cands:
+            key = self._weapon_key(cand, ship_set)
+            # 个别 UI 写作 MOX_，官方键是 MXOX_（兼容旧样本）。
+            if not key and cand.startswith("MOX_"):
+                key = self._weapon_key("MXOX_" + cand[4:], ship_set)
+            if key:
+                value = self._weapon_value(key, lang)
+                if value:
+                    return self._remember_weapon(cache_key, value)
+        # 已知武器类但官方没有对应语言的词条：保留原始类名（去掉实例数字后缀）。
+        for cand in cands:
+            if cand.casefold() in self._wc_by_lower:
+                return self._remember_weapon(cache_key, cand)
+            if any((prefix + cand).casefold() in self._wc_ini_lower
+                   for prefix in ("item_Name", "item_Name_", "vehicle_Name", "vehicle_Name_")):
+                return self._remember_weapon(cache_key, cand)
+        return self._remember_weapon(cache_key, s)
 
     # -- 制造商 ------------------------------------------------------------
     def _build_makers(self):
@@ -263,8 +436,12 @@ class Localizer:
 LOC = Localizer()
 
 
-def weapon_name(raw: str) -> str:
-    return LOC.weapon_name(raw)
+def preload():
+    LOC.preload()
+
+
+def weapon_name(raw: str, ship_class: str = "") -> str:
+    return LOC.weapon_name(raw, ship_class)
 
 
 def display_name(raw: str, fallback: str = "—") -> str:

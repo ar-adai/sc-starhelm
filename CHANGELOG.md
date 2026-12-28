@@ -3,6 +3,23 @@
 版本号规则：`MAJOR.MINOR.PATCH`。新增功能升 MINOR，问题修复、文案与数据刷新升 PATCH。
 详细的技术说明、验证记录与限制见 [README.md](README.md)；英文概览见 [README.en.md](README.en.md)。
 
+## [1.5.1] - 2026-12-28
+
+### 舰载武器中文名修复
+- 修复部分飞船的武器在中文界面仍显示英文的问题。遥测 `weapons.weapons[].name` 是实体类名加数字实例号；旧逻辑只剥离 8 位以上实例号，真实抓包中的 `KLWE_LaserRepeater_S5_1`、`BEHR_LaserCannon_S4_12057` 等无法匹配。
+- 新增离线舰载武器目录 `assets/ship_weapon_catalog.json`（当前 Live `5.0.0-LIVE.13486822`，286 艘有武器的载具、269 个舰载武器类：181 枪炮、66 导弹、19 采矿激光、3 炸弹；其中 132 类为默认挂载，其余来自当前物品库，覆盖可购买/可更换/非默认武器）。中文名只取自官方 `assets/global.ini`；250 类有中文，19 类没有。
+- 目录解决实体类名与 `item_Name` 不同名的情况：如 `RSI_Perseus_BallisticCannon_B_S8` → `item_NameRSI_BallisticCannon_S8`（RSI 美杜莎 加农炮）、`BEHR_BallisticGatling_S7` → SF7B 加特林、`Krig_LaserRepeater_Bespoke_S4` → 公理 L-22 激光速射炮、`RSI_BallisticCannon_S5_Meteor_Bespoke` → 狮子座加农炮。
+- 运行时 `weapon_name(raw, ship_class)`：启动时预加载并缓存；先按「当前飞船 → 已装武器 → 汉化键」匹配，再按通用武器目录和 `item_Name`/`vehicle_Name` 查询；支持任意位数/多段数字实例号、大小写差异、`_SCItem`、`_short`、`MOX_`→`MXOX_` 与 `EntityClassDefinition.` 前缀。玩家换装、武器不在该船默认列表时仍可解析。
+- 中文界面只取官方中文字行，英文界面只取英文行；占位符不作为译名。官方确实没有中文的 19 类（15 个采矿激光 + 剜度激光炮 + 其他 3 个物品）保留清理后的原类名，不猜译。已知但无中文的变体类名不会被继续剥离数字后误配到基础型号。
+- `core.normalize` 的 `display`、飞船页 `ShipPage` 和旧版 `FlightPage` 摘要都传入当前飞船类名。
+- 新增构建工具 `tools/build_weapon_catalog.py`，可用 `--fetch` 从公开载具 API 刷新数据并重新生成目录；运行时完全离线。
+
+### 验证
+- 自动测试 `build\_test_weapon_localization.py`：269 类逐一断言中英文与 1/5/13 位实例号；页面级用真实英仙座帧渲染 `ShipPage` 与旧版 `ShipBriefWidget`，中文显示 `RSI 美杜莎 加农炮`、`NDB-30 中子速射炮`，无中文采矿激光保留原类名；英文界面武器行无中文。`GMISL_S03_CS_FSKI_Arrester` 的 API 英文名虽写作 Argos，仍通过类名显示正确中文“逮捕者 III-G 导弹”。另验证 66 个有官方中文的社区样本武器类名可正确解析。
+- `python -m py_compile`、`_verify_ui.py`、`build\_verify_i18n.py`、`build\_test_overlay.py`、`build\_test_overlay_integration.py` 通过。
+- 安装 v1.5.1：exe 4,005,898 B，SHA-256 `62f587e47fbcf1a6cc873007abc8224d7589419794f7be23e0c5b85c644126c2`；dist 677 文件 / 393.8 MB；目录文件 89,062 B（SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`）；payload 172,266,863 B；安装向导 1,968,229 B；安装后主程序目录 678 文件 / 393.8 MB；注册表 `DisplayVersion=1.5.1`；启动日志 `启动 v1.5.1 pid=23020`；安装版无障碍树显示 `v1.5.1 · 非官方社区工具`；OCR 自检约 5.3 秒。
+- 本地归档 `StarHelm-v1.5.1-installer-win64.zip`：183,269,501 B，SHA-256 `90eb940faa81a43f1d37dd0382d57f91f077ead4396503bfad1f2284e975c550`。**本轮未上传 GitHub，等待用户通知。**
+
 ## [1.5.0] - 2026-12-28
 
 ### 悬浮窗临时拖动模式

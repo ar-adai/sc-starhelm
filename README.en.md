@@ -1,4 +1,4 @@
-# StarHelm (星寻者·星枢) v1.5.0
+# StarHelm (星寻者·星枢) v1.5.1
 
 An unofficial live telemetry cockpit for *Star Citizen* on Windows. It is a pure Qt
 desktop application that reads the client's local telemetry service on
@@ -6,9 +6,10 @@ desktop application that reads the client's local telemetry service on
 
 [简体中文](README.md) · [English](README.en.md)
 
-- **Current version:** v1.5.0 (2026-12-28)
+- **Current version:** v1.5.1 (2026-12-28)
 - **Repository:** <https://github.com/ar-adai/sc-starhelm>
 - **Downloads:** <https://github.com/ar-adai/sc-starhelm/releases>
+- **Fixed in v1.5.1:** Some ship weapons still appeared in English in the Chinese UI (for example, the RSI Perseus's S8 main guns). A prebuilt offline ship-weapon catalog now resolves telemetry by current ship → mounted weapon → official localization key, and accepts 1- to 13+-digit instance suffixes, case differences, `_SCItem`, `MOX_` and `EntityClassDefinition.` prefixes. Weapons without an official Chinese entry keep their original class name; no translation is invented. See the v1.5.1 notes below.
 - **New in v1.5.0:** Added a temporary **Allow dragging the overlay (locks automatically after a drag)** switch on the Overlay page. It is available only while the overlay is visible; turning it on temporarily disables click-through so the overlay can be dragged anywhere, then releasing the mouse saves the new position, restores mouse pass-through and turns the switch off. It also auto-locks after 30 seconds without interaction. Normal play remains click-through. See the v1.5.0 notes below.
 - **New in v1.4.2:** Removed the last visible old community source name from the Settings → About card and replaced it with **publicly exported player-community data**. Obsolete translation entries and old references in code comments were removed, the English translation for the About block was regenerated, and the star-map asset was renamed to `assets/starmap_community.json` with loader, spec, README and third-party references updated. See the v1.4.2 notes below.
 - **New in v1.4.1:** Fixed the Overlay page's checkbox controls. Unchecked boxes now use high-contrast square indicators, the whole row is clickable, a live status line explains whether the overlay is disabled, waiting for telemetry, showing N items, or has no selected data, and the Save/Reset bar is fixed at the bottom. This resolves the case where the controls looked like plain text, the saved configuration stayed disabled, and no overlay appeared. See the v1.4.1 notes below.
@@ -81,7 +82,9 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 - English text is shipped offline in `assets/i18n/en.json`; the app never downloads translations.
   Key UI and alert terms are reviewed overrides. The remaining base text is machine-translated at
   build time and some long sentences may read awkwardly — corrections are welcome.
-- Ship/weapon/manufacturer/ore/blueprint/star-map names use the official English data when available;
+- Ship/weapon/manufacturer/ore/blueprint/star-map names use the official English data when available
+  (weapons are resolved through the prebuilt ship-weapon catalog first, then by class name, with
+  instance-suffix and case handling; missing official lines keep the original class name);
   missing English place names are backfilled from the official `global.ini` bilingual entries.
   Some player-supplied text or Chinese-only community data may remain Chinese.
 - Voice alerts: the default alert templates follow the UI language; your custom lines are preserved.
@@ -170,6 +173,97 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 - Reading the installed Settings → About label confirms it now shows public player-community data wording with no old source name; the existing overlay configuration remains enabled and its visible topmost click-through window is still present.
 - Release archive `StarHelm-v1.4.2-installer-win64.zip`: 183,246,038 B (174.8 MB), SHA-256 `32104e0f1e07e1a3e31300427d18d7ca104f671300e03d4334ffca7b84c95a58`.
 
+## v1.5.1 ship-weapon Chinese names and verification
+
+### Problem and causes
+
+- Telemetry `weapons.weapons[].name` is an internal weapon class name plus a numeric instance ID, for example `MXOX_NeutronRepeater_S3_1014459094381`, `BEHR_LaserCannon_S4_12057` or `KLWE_LaserRepeater_S5_1`. Some ships' weapons still appeared in English in the Chinese UI.
+- Three causes were found:
+  1. The previous code stripped only 8+-digit instance IDs. Real captures also contain 1-digit and 5-digit IDs, which did not match any official `item_Name` key.
+  2. Some telemetry class names differ from the official `item_Name` key. For example, the Perseus S8 main gun `RSI_Perseus_BallisticCannon_B_S8` maps to `item_NameRSI_BallisticCannon_S8` (**RSI 美杜莎 加农炮** / RSI Medusa Cannon). The same applies to SF7B, KRIG Wolf, Meteor Leonids, the Tiburon C-07T, ATLS/ATLS_NTLS, the S5 turret and the Meteor rocket pod.
+  3. A few official English lines in `global.ini` are wrong or missing (CF-227/CF-337/CF-447/CF-557 are all labelled Bulldog), so an English-name reverse lookup alone is not enough; those inconsistencies must not be used to invent a translation.
+
+### Offline ship-weapon catalog
+
+- Added `assets/ship_weapon_catalog.json`, generated at build time by `tools/build_weapon_catalog.py`:
+  - vehicle loadouts come from the current Live version `5.0.0-LIVE.13486822` through the Star Citizen Wiki API (all 308 vehicles in the snapshot share that version);
+  - Chinese names come only from the shipped official `assets/global.ini`;
+  - the catalog covers 286 armed vehicles and 269 current Live ship-weapon classes (181 guns, 66 missiles, 19 mining lasers, 3 bombs); 132 classes appear in the default loadouts of the 286 vehicles, and the rest come from the current Live item library so bought, swapped and non-default weapons are covered;
+  - 250 classes have an official Chinese entry and 19 do not; the catalog stores class → localization key plus ship associations, and the runtime does not use the network.
+- The localization key is chosen in this order:
+  1. direct `item_Name<class>` / `vehicle_Name<class>` lookup (case-insensitive);
+  2. when the direct key is absent, the official English display name from the vehicle/item data is matched against the English line of `item_Name` entries; it is accepted only when there is a single match or all matches share the same Chinese text;
+  3. the few exceptions (wrong official English lines, S0 mining heads whose entity class differs from the item key, the CF-557 Idris variant and the CF-227 PDC variant) are listed in the generator's `MANUAL_ALIASES` after individual verification;
+  4. classes without an official Chinese entry are stored with `key=null`.
+
+### Runtime matching (`localization.py`)
+
+- `localization.preload()` reads `global.ini` and the weapon catalog once at startup and builds case-insensitive indexes and a result cache, so the 11.5 MB text is never scanned per frame.
+- `weapon_name(raw, ship_class)` resolves in this order:
+  1. the current ship's weapon list (telemetry `vehicle.class_name` → mounted weapon class → localization key);
+  2. the generic weapon-class catalog (supports swapped weapons that are not in the ship's default list);
+  3. direct `item_Name` / `vehicle_Name` lookup (including `_SCItem`, `_short` and case differences);
+  4. `MOX_` → `MXOX_` compatibility for older samples.
+- Instance suffixes of 1 to 13+ digits, multiple numeric segments and whitespace-separated numbers are supported. A leading `EntityClassDefinition.` is also accepted. Numeric suffixes are stripped only when the full name is not already a known weapon class/localization entry, so a known unlocalized variant such as `MISL_S09_CS_TALN_Argos_2` is not mistaken for an instance of a base model.
+- The Chinese UI takes only an official Chinese line; the English UI takes only an official English line and never turns a Chinese-only weapon into Chinese. Placeholder lines are not accepted as translations.
+- When the official localization has no line in the current language, the original class name is kept (with numeric instance suffixes cleaned) — no translation is invented.
+- `core.normalize`'s `display`, `ShipPage` and the legacy `FlightPage` summary all pass the current `vehicle.class_name`. Swapped weapons are not rejected by the default-loadout list: for example, the saved real Perseus telemetry frame reports two NDB-30s while the Live default loadout data lists GATS S3 secondary guns; the NDB-30s still resolve through the generic catalog.
+
+### Representative results (Chinese / English)
+
+| Telemetry weapon name | Chinese UI | English UI |
+| --- | --- | --- |
+| `RSI_Perseus_BallisticCannon_B_S8` | RSI 美杜莎 加农炮 | RSI Medusa Cannon |
+| `MXOX_NeutronRepeater_S3_1014459094381` | NDB-30 中子速射炮 | NDB-30 Repeater |
+| `KLWE_LaserRepeater_S5_1` | CF-557 吼兽 激光速射炮 | CF-557 Bulldog Repeater |
+| `BEHR_LaserCannon_S4_12057` | M6A 激光加农炮 | M6A Cannon |
+| `BEHR_BallisticGatling_S7` | SF7B 加特林 | SF7B Gatling |
+| `BEHR_BallisticCannon_S7_Tiburon` | C-07T 加农炮 | C-07T Cannon |
+| `Krig_LaserRepeater_Bespoke_S4` | 公理 L-22 激光速射炮 | Axiom L-22 Repeater |
+| `Krig_BallisticGatling_Bespoke_S4` | 无情 L-21 加特林 | Relentless L-21 Gatling |
+| `RSI_BallisticCannon_S5_Meteor_Bespoke` | 狮子座加农炮 | Leonids Cannon |
+| `HRST_LaserBeam_Tiburon` | 霸权-10T 激光光束炮 | Supremacy-10T Laser Beam |
+| `GATS_BallisticGatling_Mounted_S1_DRAK_Cutlass_Steel` | 黄蜂GT-210 实弹加特林 | YellowJacket GT-210 Gatling |
+| `RPOD_S3_FSKI_9x_S3` | 捷瑞可 XL 火箭吊舱 | Jericho XL |
+| `VNCL_Gen2_PlasmaCannon_S5` | “愤怒”加农炮 | 'WRATH' Cannon |
+| `ASAD_DistortionRepeater_S3_1001708676832` | DR Model-XJ3 畸变速射炮 | DR Model-XJ3 Repeater |
+| `KLWE_MassDriver_S10` | 毁灭者 电磁加农炮 | Destroyer Mass Driver Cannon |
+| `KLWE_LaserRepeater_PDC_S2` | CF-227 獾 激光速射炮 | CF-227 Bulldog Repeater |
+| `KLWE_LaserRepeater_S5_Idris_M` | CF-557 吼兽 激光速射炮 | CF-557 Bulldog Repeater |
+| `GMISL_S03_CS_FSKI_Arrester` | 逮捕者 III-G 导弹 | Arrester III-G Missile |
+| `BOMB_S05_FSKI` | 风爆 炸弹 | Stormburst Bomb |
+| `RPOD_S1_FSKI_3x_S3` | 矢箙 I 火箭吊舱 | Yebira I |
+| `ASAD_DistortionRepeater_S1` | DR Model-XJ1 畸变速射炮 | DR Model-XJ1 Repeater |
+| `BEHR_MassDriver_S12` | M9A 激光加农炮 | M9A Cannon |
+| `MOX_NeutronRepeater_S3` | NDB-30 中子速射炮 | NDB-30 Repeater |
+| `EntityClassDefinition.KLWE_MassDriver_S10_1001708676832` | 毁灭者 电磁加农炮 | Destroyer Mass Driver Cannon |
+| `Mining_Laser_GRIN_Arbor_S0` | S0 刀轴Arbor | `Mining_Laser_GRIN_Arbor_S0` |
+| `Mining_Laser_THCN_Helix_S0` | S0 螺旋Helix | `Mining_Laser_THCN_Helix_S0` |
+
+The English column is the official English line from `global.ini`; where the official file has no English line, the current language falls back to the original class name rather than showing Chinese.
+
+### Weapons with no official Chinese entry
+
+- 15 S1/S2 mining lasers: `Mining_Laser_GRIN_Arbor_S1`, `Mining_Laser_GRIN_Arbor_S2`, `Mining_Laser_GRIN_Lancet_S1`, `Mining_Laser_GRIN_Lancet_S2`, `Mining_Laser_SHIN_Hofstede_S1`, `Mining_Laser_SHIN_Hofstede_S2`, `Mining_Laser_SHIN_Klein_S1`, `Mining_Laser_SHIN_Klein_S2`, `Mining_Laser_THCN_Helix_S1`, `Mining_Laser_THCN_Helix_S2`, `Mining_Laser_THCN_Impact_S1`, `Mining_Laser_THCN_Impact_S2`, `Mining_Laser_DRAK_Golem_S1`, `Mining_Laser_GAMA_Hyun_S1`, `Mining_Laser_MPUV_Arm`.
+- Four other non-mining classes: `VNCL_Gen2_LaserCannon_S1`, `BANU_EnergyRepeater_S2`, `MISL_S09_CS_TALN_Argos_2`, `MISL_S10_IR_VNCL_Cleaver`.
+- These 19 classes have no matching Chinese entry in the current Live `global.ini`; the Chinese UI shows the cleaned original class name, the English UI does the same, and no translation is guessed.
+
+### Verification
+
+- `python build\_test_weapon_localization.py`:
+  - asserts all 269 catalog classes: 250 become Chinese in the Chinese UI, 19 keep their original class name; the English UI weapon rows contain no Chinese and all 19 unlocalized classes stay original; `_1`, `_12057` and `_1014459094381` instance suffixes produce identical results. `GMISL_S03_CS_FSKI_Arrester`, whose API English name is written as Argos, still resolves correctly through its class name to the Chinese “逮捕者 III-G 导弹”;
+  - page-level: a saved real Perseus telemetry frame with the S8 main gun, an NDB-30 with a 13-digit instance ID and an unlocalized mining laser is rendered in `ShipPage` and the legacy `ShipBriefWidget`; both show `RSI 美杜莎 加农炮`, `NDB-30 中子速射炮` and `Mining_Laser_GRIN_Arbor_S1`; the English UI shows `RSI Medusa Cannon`, `NDB-30 Repeater` and `Mining_Laser_GRIN_Arbor_S1`, with no Chinese in weapon rows;
+  - 66 community sample weapon class names that have an official Chinese line in `global.ini` (such as `ASAD_DistortionRepeater_S3` and `KLWE_MassDriver_S10`) resolve correctly.
+- `python -m py_compile`, `_verify_ui.py`, `build\_verify_i18n.py`, `build\_test_overlay.py` and `build\_test_overlay_integration.py` pass.
+- Installed v1.5.1: executable **4,005,898 B**, SHA-256 `62f587e47fbcf1a6cc873007abc8224d7589419794f7be23e0c5b85c644126c2`; dist 677 files / 393.8 MB; `_internal/assets/ship_weapon_catalog.json` 89,062 B with SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a` (matches the source); payload 172,266,863 B (SHA-256 `d6dae4090d87186904522cf4330d437e04fcbc2bbcf4bf746f1b49cce4b65940`); installer 1,968,229 B (SHA-256 `8166c32841aac06954a5fc99481db4b17067d86a3b9ed53eb457d9675c9b328b`); installer build folder 989 files / 189.4 MB; installed app folder 678 files / 393.8 MB; `DisplayVersion=1.5.1`; installed executable hash matches dist; startup log `启动 v1.5.1 pid=23020`; installed accessibility tree reports `v1.5.1 · 非官方社区工具`; live telemetry connected; OCR self-test passed (about 5.3 s).
+- The saved real frame was captured while the player was in the Perseus turret/pilot seat. After this installation the game character was on foot and the installed Ship page showed "no vehicle connected", so there is no in-game weapon-list screenshot from this round; weapon display is verified by page-level rendering with the saved real telemetry frame.
+- Local archive `StarHelm-v1.5.1-installer-win64.zip`: 183,269,501 B (174.8 MB), SHA-256 `90eb940faa81a43f1d37dd0382d57f91f077ead4396503bfad1f2284e975c550`. This version has **not been uploaded to GitHub**.
+
+### Limits
+
+- The catalog targets Live `5.0.0-LIVE.13486822`. After a game update adds weapons or changes entity class names, run `tools/build_weapon_catalog.py --fetch` to refresh it; unknown new classes still fall back to the generic `item_Name` lookup in `global.ini`.
+- Weapons whose official Chinese entry is missing are not given an invented name; showing the original class name is intentional.
+
 ## v1.5.0 temporary drag mode and verification
 
 ### Feature
@@ -184,7 +278,7 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 - Source: drag mode switched native style `0x080800a8` → `0x08080088`; a mouse drag moved the overlay from `(1692,110)` to `(1622,150)`; releasing restored `0x080800a8` and wrote `top_right / 98 / 150`; focus was not taken and there were no child widgets.
 - Installed v1.5.0: after enabling the switch with live telemetry, the overlay's native style switched to `0x08080088`; Windows mouse down/move/up messages moved it from `(1616,110)` to `(1346,15)`, and release immediately restored `0x080800a8` and saved `overlay_corner=top_right`, `overlay_margin_x=298`, `overlay_margin_y=15`. The test position was then restored to the original `28 / 110`.
 - Chinese and English 9-page + standby regressions pass, including the new drag switch and status translations.
-- Installed v1.5.0: executable **4,001,599 B**, SHA-256 `e26716ac2c657313c82a5d1ce0c55eb1e5a841640bf1d558e759ff4a4a69d4ac`; dist 676 files / 393.8 MB; payload 172,253,302 B (SHA-256 `6f2019f73fa6e3888a311f6966db85cafcb48002fb00cd7647d5e183526b37d7`); installer 1,968,229 B (SHA-256 `77e7bad2b15bc8b3da50c63a0a393da8894ea20f9c16667dec095e07bbbdd433`); installed folder 989 files / 189.4 MB; `DisplayVersion=1.5.0`; startup log `启动 v1.5.0 pid=20556`; OCR self-test about 5.6 s.
+- Installed v1.5.0: executable **4,001,599 B**, SHA-256 `e26716ac2c657313c82a5d1ce0c55eb1e5a841640bf1d558e759ff4a4a69d4ac`; dist 676 files / 393.8 MB; payload 172,253,302 B (SHA-256 `6f2019f73fa6e3888a311f6966db85cafcb48002fb00cd7647d5e183526b37d7`); installer 1,968,229 B (SHA-256 `77e7bad2b15bc8b3da50c63a0a393da8894ea20f9c16667dec095e07bbbdd433`); installer build folder 989 files / 189.4 MB; installed app folder 676 files / 393.8 MB; `DisplayVersion=1.5.0`; startup log `启动 v1.5.0 pid=20556`; OCR self-test about 5.6 s.
 - Release archive `StarHelm-v1.5.0-installer-win64.zip`: 183,256,993 B (174.8 MB), SHA-256 `9e567122598c82ff5eb767627b72b542d103c635cc8098fec1928e3f471bb09e`.
 
 ### Limits
@@ -410,7 +504,7 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 - Windows only. Some custom-painted components still use theme-independent colors.
 - The overlay is fixed to the primary screen, and the game must run in Windowed or Borderless
   Fullscreen mode; exclusive fullscreen cannot be covered by a normal external topmost window.
-- v1.5.0 ships only Simplified Chinese and English. More languages require a dictionary and
+- v1.5.1 ships only Simplified Chinese and English. More languages require a dictionary and
   language registration.
 
 ## Privacy and safety

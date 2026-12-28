@@ -600,9 +600,11 @@ def normalize(resp):
             },
         }
 
+    ship_class = ""
     v = resp.vehicle
     if v is not None and v.HasField("state"):
         st = v.state
+        ship_class = st.class_name or ""
         flight = None
         if has(st, "flight"):
             f = st.flight
@@ -697,7 +699,7 @@ def normalize(resp):
             "gimbals_locked": w.settings.gimbals_locked,
             "staggered_fire": w.settings.staggered_fire,
             "weapons": [
-                {"name": x.name, "display": localization.weapon_name(x.name),
+                {"name": x.name, "display": localization.weapon_name(x.name, ship_class=ship_class),
                  "powered": x.is_powered, "ready": x.ready_to_fire,
                  "preset": x.contained_in_preset} for x in w.weapons
             ],

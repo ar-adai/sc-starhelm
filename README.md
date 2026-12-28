@@ -1,4 +1,4 @@
-# 星寻者·星枢 v1.5.0
+# 星寻者·星枢 v1.5.1
 
 星际公民 · 实时遥测驾驶舱（非官方社区工具）。纯 Qt 自绘桌面端，读取《星际公民》客户端在本机回环端口
 `127.0.0.1:2942` 提供的官方遥测服务（gRPC，SDK 5.0 协议 `sc.game.telemetry.v1`）。
@@ -7,9 +7,10 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
-- **当前版本**：v1.5.0（2026-12-28）
+- **当前版本**：v1.5.1（2026-12-28）
 - **GitHub 仓库**：<https://github.com/ar-adai/sc-starhelm>
 - **下载最新安装包**：<https://github.com/ar-adai/sc-starhelm/releases/latest>
+- **v1.5.1 修复**：部分舰载武器在中文界面仍显示英文（例如英仙座的 S8 主炮）。新增离线舰载武器汉化目录，运行时按「当前飞船 → 已装武器 → 官方汉化键」匹配，并兼容 1 位到 13 位以上的实例号后缀、大小写差异、`_SCItem`、`MOX_` 与 `EntityClassDefinition.` 前缀；官方没有中文的武器保留原类名，不猜译。详见第二十六节。
 - **v1.5.0 新增**：「悬浮窗」页新增 **“允许拖动悬浮窗（拖动后自动锁定）”** 开关。悬浮窗显示时可开启，临时解除鼠标穿透，把悬浮窗拖到任意位置；松开鼠标自动恢复穿透并保存新位置，30 秒无操作也会自动锁定。正常游玩默认仍保持鼠标穿透。详见第二十五节。
 - **v1.4.2 修复**：设置页「关于」卡片中残留的旧社区名称已替换为「玩家社区公开导出的数据」；同步清理不再使用的旧翻译词条与代码注释，并把星图数据文件更名为 `assets/starmap_community.json`。界面与公开文档中不再出现该旧名称。详见第二十四节。
 - **v1.4.1 修复**：悬浮窗的复选框在深色主题下改为清晰的方框/勾选样式，整行均可点击；顶部新增“当前状态”实时提示，底部保存按钮固定可见。解决「看不到复选框像不能选」「保存了仍是未启用」以及因此看不到悬浮窗的问题。详见第二十三节。
@@ -105,7 +106,7 @@
 - 矿船识别：遥测上报 `vehicle.state.class_name`；已收录的矿船类名包括 `ARGO_MOLE*`（含 MOLE Teach）、`MISC_Prospector*`、`DRAK_Golem*`，界面会正常显示对应船名与舰影。协议没有「这是矿船」布尔量，也没有「正在采矿 / 当前矿头」字段；矿船身份只能按离线船型名单判断，不等同于正在采矿。`MISC_Fortune` 是打捞船，不属于矿船。
 - 扫描页矿脉数据：SCMDB（scmdb.net），游戏版本 5.0.0-live.13468618，离线参考。
 - 矿石蓝图：`assets/ore_blueprints.json`（scmdb live 5.0.0-live.13468618，1717 项 / 37 种矿石，`ore_blueprints.py` 离线索引）；1 SCU = 100 CSCU，不足 1 SCU 按游戏显示 CSCU。选择矿石只查询离线蓝图，不代表实时扫描到了该矿石。
-- 本地化名称：`assets/global.ini`（取自本机游戏目录的官方简中汉化文件）由 `localization.py` 懒加载；舰船名、厂商、武器（含实例号剥离）、地点名按当前界面语言显示官方中文或英文行，查不到保留原文。v1.3.0 起星图/地点只有中文时会用 `global.ini` 中英对照补官方英文；仍无英文的社区数据保留中文。
+- 本地化名称：`assets/global.ini`（取自本机游戏目录的官方简中汉化文件）由 `localization.py` 懒加载；舰船名、厂商、地点名按当前界面语言显示官方中文或英文行，查不到保留原文。武器使用 `assets/ship_weapon_catalog.json`（构建期从当前 Live 载具挂载 + 官方 `global.ini` 生成）：先按遥测里的飞船和已装武器匹配，再按武器类名通用匹配；支持 1 位到 13 位以上的实例号后缀、大小写差异和 `_SCItem`/`MOX_` 变体，中文界面只显示官方中文字行、英文界面只显示英文行，官方没有对应语言时保留原类名，不猜译。v1.3.0 起星图/地点只有中文时会用 `global.ini` 中英对照补官方英文；仍无英文的社区数据保留中文。
 - 星图：`assets/starmap_community.json`（玩家社区公开导出数据，284 节点 / 3 星系，字段含 id/kind/zh/en/xyz/code/parent）。坐标是星图节点坐标，**不是连续实时坐标**；遥测只提供 `actor.state.location.hierarchy` 层级地点与 `quantum_travel` 目标/剩余距离/ETA，因此「我」和起点定位到已收录节点，剩余距离/ETA 为遥测原值。
 - 矿头助手：`assets/mining_equipment.json` 来自 StarCitizenWiki API（属性）与 UEX 购买缓存（价格/地点/日期）。属性与 UEX 快照的 `game_version` 仍标注 4.10.3-LIVE.13165946（UEX 日期 2026-08～2026-12），仅供离线参考；碎裂公式 `所需功率 = 质量 × 0.2 ÷ (1 − 有效抗性)`、`可用功率 = 矿头功率 × Π 模块倍率` 是社区拟合模型，不是 CIG 官方数据，不保证游戏内结果。
 - **扫描 OCR（v1.2.1）**：官方 SDK 5.0 遥测与 Game.log 仍不提供扫描目标/成分/质量/抗性/当前矿头/采矿读数。扫描页现在用随程序附带的 RapidOCR（本机离线，`ocr_worker` 助手）读取屏幕截屏或游戏截图（游戏内截图键通常保存到 `StarCitizen\LIVE\screenshots`）；截屏功能对独占全屏可能无效，此时用游戏截图。识别是机器 OCR，可能读错数字/小数点/中文矿物名，**所有字段必须在对话框核对/校正后才用于矿头建议**。OCR 不使用/上传网络；不读取游戏内存。`operator_mode` 仅作模式提示且并非每次上报。
@@ -761,7 +762,7 @@
   dist 676 文件 / 393.8 MB；payload **172,253,302 B**（SHA-256
   `6f2019f73fa6e3888a311f6966db85cafcb48002fb00cd7647d5e183526b37d7`）；
   安装向导 **1,968,229 B**（SHA-256 `77e7bad2b15bc8b3da50c63a0a393da8894ea20f9c16667dec095e07bbbdd433`）；
-  安装目录 989 文件 / 189.4 MB；注册表 `DisplayVersion=1.5.0`；安装副本 exe 哈希与 dist 一致；
+  安装向导构建目录 989 文件 / 189.4 MB；安装后主程序目录 676 文件 / 393.8 MB；注册表 `DisplayVersion=1.5.0`；安装副本 exe 哈希与 dist 一致；
   启动日志 `启动 v1.5.0 pid=20556`；OCR 自检约 5.6 秒。
 - Release 压缩包 `StarHelm-v1.5.0-installer-win64.zip`：183,256,993 B（174.8 MB），SHA-256
   `9e567122598c82ff5eb767627b72b542d103c635cc8098fec1928e3f471bb09e`。
@@ -773,13 +774,109 @@
 
 ---
 
-## 二十六、发布、验证与后续更新
+## 二十六、v1.5.1 修复（2026-12-28，部分舰载武器仍显示英文）
+
+### 问题与根因
+- 遥测 `weapons.weapons[].name` 是「武器实体类名 + 数字实例号」，例如 `MXOX_NeutronRepeater_S3_1014459094381`、`BEHR_LaserCannon_S4_12057`、`KLWE_LaserRepeater_S5_1`。部分飞船的武器在中文界面仍显示英文。
+- 原因一：旧逻辑只剥离 8 位以上的数字实例号，真实抓包中的 1 位、5 位实例号匹配不到官方 `item_Name`。
+- 原因二：部分武器实体类名与官方 `item_Name` 词条不同名。例如英仙座 S8 主炮 `RSI_Perseus_BallisticCannon_B_S8` 对应 `item_NameRSI_BallisticCannon_S8`（RSI 美杜莎 加农炮）；同类还有 SF7B、KRIG Wolf、Meteor Leonids、Tiburon 的 C-07T、ATLS/ATLS_NTLS、S5 炮塔、Meteor 火箭吊舱等。
+- 原因三：官方 `global.ini` 中个别英文行本身有误或缺失（如 CF-227/CF-337/CF-447/CF-557 的英文行写成 Bulldog），不能只靠英文名反查，也不能据此猜译。
+
+### 离线舰载武器汉化目录
+- 新增 `assets/ship_weapon_catalog.json`，构建期由 `tools/build_weapon_catalog.py` 生成：
+  - 载具挂载来自当前 Live `5.0.0-LIVE.13486822` 的 Star Citizen Wiki API（308 艘载具全部同版本）；
+  - 中文名只取自随包官方汉化 `assets/global.ini`；
+  - 覆盖 286 艘有武器的载具、269 个当前 Live 舰载武器类（181 枪炮、66 导弹、19 采矿激光、3 炸弹）；其中 132 类出现在 286 艘载具的默认挂载里，其余来自当前 Live 物品库，供买来/改装/非默认武器匹配；
+  - 250 类有官方中文，19 类官方汉化没有中文；目录只记录类名 → 汉化键与飞船关联，运行时不联网。
+- 汉化键确定顺序：
+  1. 直接查 `item_Name<类名>` / `vehicle_Name<类名>`（大小写不敏感）；
+  2. 直接查不到时，用载具/物品库数据里的官方英文显示名，在 `global.ini` 的 `item_Name` 英文行中反查；只有唯一命中、或所有命中的中文一致时才采用；
+  3. 极少数特例（官方英文行有误、S0 采矿头实体名与词条名不同、CF-557 Idris 型/CF-227 PDC 型）逐项人工核对后写入生成脚本的 `MANUAL_ALIASES`；
+  4. 没有官方中文的类写入 `key=null`。
+
+### 运行时匹配（`localization.py`）
+- 启动时 `localization.preload()` 一次性读入 `global.ini` 与武器目录，建立大小写不敏感索引与结果缓存；避免每帧扫描 11.5 MB 文本。
+- `weapon_name(raw, ship_class)` 的匹配顺序：
+  1. 当前飞船的武器列表（遥测 `vehicle.class_name` → 该船已装武器类 → 汉化键）；
+  2. 武器类通用目录（兼容玩家换装、或不在该船默认列表的武器）；
+  3. `item_Name`/`vehicle_Name` 直接查询（含 `_SCItem`、`_short`、大小写差异）；
+  4. `MOX_` → `MXOX_` 兼容旧样本。
+- 实例号支持 1 位到 13 位以上数字、多段数字及空白分隔；同时兼容 `EntityClassDefinition.` 前缀。只有完整类名不是目录/汉化里已知的武器类时才会剥离数字，避免把已知但无中文的变体（如 `MISL_S09_CS_TALN_Argos_2`）误当成基础型号的实例。
+- 中文界面只显示官方中文字行，英文界面只显示官方英文字行，不会把只有中文的武器在英文界面显示成中文；占位符不作为译名。
+- 官方没有对应语言时保留原类名（可清理实例数字后缀），绝不猜译。
+- `core.normalize` 的 `display`、飞船页 `ShipPage` 与旧版 `FlightPage` 的 `ShipBriefWidget` 都传入当前 `vehicle.class_name`。玩家自行换装的武器不会被“默认挂载列表”误拦：例如保存的英仙座真实遥测帧里实际装了两门 NDB-30，而 Live 默认挂载数据里的副炮是 GATS S3，NDB-30 仍通过通用目录正确显示中文。
+
+### 匹配结果示例（中文界面）
+| 遥测武器名 | 显示 |
+| --- | --- |
+| `RSI_Perseus_BallisticCannon_B_S8`（RSI_Perseus） | RSI 美杜莎 加农炮 |
+| `MXOX_NeutronRepeater_S3_1014459094381` | NDB-30 中子速射炮 |
+| `KLWE_LaserRepeater_S5_1` | CF-557 吼兽 激光速射炮 |
+| `BEHR_LaserCannon_S4_12057` | M6A 激光加农炮 |
+| `BEHR_BallisticGatling_S7` | SF7B 加特林 |
+| `BEHR_BallisticCannon_S7_Tiburon` | C-07T 加农炮 |
+| `Krig_LaserRepeater_Bespoke_S4` | 公理 L-22 激光速射炮 |
+| `Krig_BallisticGatling_Bespoke_S4` | 无情 L-21 加特林 |
+| `RSI_BallisticCannon_S5_Meteor_Bespoke` | 狮子座加农炮 |
+| `HRST_LaserBeam_Tiburon` | 霸权-10T 激光光束炮 |
+| `GATS_BallisticGatling_Mounted_S1_DRAK_Cutlass_Steel` | 黄蜂GT-210 实弹加特林 |
+| `RPOD_S3_FSKI_9x_S3` | 捷瑞可 XL 火箭吊舱 |
+| `VNCL_Gen2_PlasmaCannon_S5` | “愤怒”加农炮 |
+| `VNCL_Gen2_TachyonBeam_S10` | 剜度 重拳 “湮灭者” 快子加农炮 |
+| `ASAD_DistortionRepeater_S3_1001708676832` | DR Model-XJ3 畸变速射炮 |
+| `KLWE_MassDriver_S10` | 毁灭者 电磁加农炮 |
+| `KLWE_LaserRepeater_PDC_S2` | CF-227 獾 激光速射炮 |
+| `KLWE_LaserRepeater_S5_Idris_M` | CF-557 吼兽 激光速射炮 |
+| `GMISL_S03_CS_FSKI_Arrester` | 逮捕者 III-G 导弹 |
+| `BOMB_S05_FSKI` | 风爆 炸弹 |
+| `RPOD_S1_FSKI_3x_S3` | 矢箙 I 火箭吊舱 |
+| `ASAD_DistortionRepeater_S1` | DR Model-XJ1 畸变速射炮 |
+| `BEHR_MassDriver_S12` | M9A 激光加农炮 |
+| `MOX_NeutronRepeater_S3` | NDB-30 中子速射炮 |
+| `EntityClassDefinition.KLWE_MassDriver_S10_1001708676832` | 毁灭者 电磁加农炮 |
+| `Mining_Laser_GRIN_Arbor_S0` | S0 刀轴Arbor |
+| `Mining_Laser_SHIN_Hofstede_S0` | S00 霍夫斯泰德Hofstede |
+| `Mining_Laser_SHIN_Klein_S0` | 劳森采矿激光器Lawson |
+| `Mining_Laser_THCN_Helix_S0` | S0 螺旋Helix |
+
+### 官方确实没有中文的武器（保留原类名）
+- 15 个 S1/S2 采矿激光：`Mining_Laser_GRIN_Arbor_S1`、`Mining_Laser_GRIN_Arbor_S2`、`Mining_Laser_GRIN_Lancet_S1`、`Mining_Laser_GRIN_Lancet_S2`、`Mining_Laser_SHIN_Hofstede_S1`、`Mining_Laser_SHIN_Hofstede_S2`、`Mining_Laser_SHIN_Klein_S1`、`Mining_Laser_SHIN_Klein_S2`、`Mining_Laser_THCN_Helix_S1`、`Mining_Laser_THCN_Helix_S2`、`Mining_Laser_THCN_Impact_S1`、`Mining_Laser_THCN_Impact_S2`、`Mining_Laser_DRAK_Golem_S1`、`Mining_Laser_GAMA_Hyun_S1`、`Mining_Laser_MPUV_Arm`。
+- 其余 4 个非采矿类：`VNCL_Gen2_LaserCannon_S1`、`BANU_EnergyRepeater_S2`、`MISL_S09_CS_TALN_Argos_2`、`MISL_S10_IR_VNCL_Cleaver`。
+- 这 19 类在当前 Live 的 `global.ini` 中没有对应中文词条；中文界面显示清理后的原类名，英文界面同样保留原类名，不猜译。
+
+### 验证
+- `python build\_test_weapon_localization.py`：
+  - 目录 269 类逐一断言：250 类中文界面为中文、19 类保持原类名；英文界面武器行无中文且 19 类保持原类名；`_1`、`_12057`、`_1014459094381` 三种实例后缀结果一致。`GMISL_S03_CS_FSKI_Arrester` 的 API 英文名虽写作 Argos，仍通过类名显示正确的中文“逮捕者 III-G 导弹”。
+  - 页面级：用保存的真实英仙座遥测帧替换为 S8 主炮、NDB-30（13 位实例号）和无中文采矿激光，飞船页与旧版 `ShipBriefWidget` 均显示 `RSI 美杜莎 加农炮`、`NDB-30 中子速射炮`、`Mining_Laser_GRIN_Arbor_S1`；英文界面显示 `RSI Medusa Cannon`、`NDB-30 Repeater`、`Mining_Laser_GRIN_Arbor_S1`，武器行无中文。
+  - 补充回归：从社区抓包/测试中提取、能在 `global.ini` 找到官方中文的 66 个武器类名均正确解析（如 `ASAD_DistortionRepeater_S3`、`KLWE_MassDriver_S10`）。
+- `python -m py_compile`、`_verify_ui.py`、`build\_verify_i18n.py`、`build\_test_overlay.py`、`build\_test_overlay_integration.py` 均通过。
+- 安装版 v1.5.1：主程序 exe **4,005,898 B**，SHA-256
+  `62f587e47fbcf1a6cc873007abc8224d7589419794f7be23e0c5b85c644126c2`；
+  dist 677 文件 / 393.8 MB；`_internal/assets/ship_weapon_catalog.json` 89,062 B，SHA-256
+  `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`（与源码一致）；
+  payload **172,266,863 B**（SHA-256 `d6dae4090d87186904522cf4330d437e04fcbc2bbcf4bf746f1b49cce4b65940`）；
+  安装向导 **1,968,229 B**（SHA-256 `8166c32841aac06954a5fc99481db4b17067d86a3b9ed53eb457d9675c9b328b`）；
+  安装向导构建目录 989 文件 / 189.4 MB；安装后主程序目录 678 文件 / 393.8 MB；
+  注册表 `DisplayVersion=1.5.1`；安装副本 exe 哈希与 dist 一致；启动日志 `启动 v1.5.1 pid=23020`；
+  安装版无障碍树确认侧栏版本文本 `v1.5.1 · 非官方社区工具`；实时遥测连接正常；OCR 自检成功（约 5.3 秒）。
+- 保存的真实帧采集时玩家在英仙座炮塔/驾驶状态；本次安装后游戏角色处于步行状态，安装版飞船页显示“未接入载具”，因此本轮没有实机武器列表截图，武器显示以真实遥测帧的页面级渲染验证为准。
+- 本地归档 `StarHelm-v1.5.1-installer-win64.zip`：183,269,501 B（174.8 MB），SHA-256
+  `90eb940faa81a43f1d37dd0382d57f91f077ead4396503bfad1f2284e975c550`。本版本**尚未上传 GitHub**。
+
+### 限制
+- 目录对应 Live `5.0.0-LIVE.13486822`。游戏更新新增武器或变更实体类名时，运行 `tools/build_weapon_catalog.py --fetch` 刷新目录；未收录的新类名仍会回退到 `global.ini` 的通用 `item_Name` 查询。
+- 官方汉化本身缺少中文的武器不会凭空生成译名；显示原类名是预期行为。
+
+---
+
+## 二十七、发布、验证与后续更新
 
 ### 仓库与下载
 - GitHub 仓库：<https://github.com/ar-adai/sc-starhelm>
 - 发布页：<https://github.com/ar-adai/sc-starhelm/releases>
-- 当前最新：**v1.5.0（2026-12-28）**。
-- 发布物：`StarHelm-v1.5.0-installer-win64.zip`（174.8 MB，SHA-256 `9e567122598c82ff5eb767627b72b542d103c635cc8098fec1928e3f471bb09e`；解压后运行 `星寻者·星枢安装向导.exe`，内含 OCR 助手与离线语言包）。v1.3.0–v1.3.7、v1.3.10 与 v1.4.0–v1.4.2 Release 继续保留；后续版本使用同一命名规则替换版本号。
+- GitHub 当前最新：**v1.5.0（2026-12-28）**。
+- 本机已验证、**尚未上传**：**v1.5.1（2026-12-28）**；本地归档 `release\StarHelm-v1.5.1-installer-win64.zip`（183,269,501 B / 174.8 MB，SHA-256 `90eb940faa81a43f1d37dd0382d57f91f077ead4396503bfad1f2284e975c550`）。
+- 已发布物：`StarHelm-v1.5.0-installer-win64.zip`（174.8 MB，SHA-256 `9e567122598c82ff5eb767627b72b542d103c635cc8098fec1928e3f471bb09e`；解压后运行 `星寻者·星枢安装向导.exe`，内含 OCR 助手与离线语言包）。v1.3.0–v1.3.7、v1.3.10 与 v1.4.0–v1.4.2 Release 继续保留；后续版本使用同一命名规则替换版本号。
 - 当前没有自动更新器：请从 Releases 下载新安装包覆盖安装；本机 `%LOCALAPPDATA%\StarHelm` 下的连接设置、语音与语言配置会保留。
 
 ### 版本规则
@@ -800,11 +897,12 @@
 - OCR：源码运行时若没有 `build/ocr_worker/dist/ocr_worker/ocr_worker.exe`，扫描 OCR 不可用，其余功能正常；发行安装包已内置 OCR 助手（约 233 MB，因此不重复提交到 Git 仓库）。OCR 自检：`星寻者·星枢.exe --ocr-test 图片 --ocr-out 结果.json --ocr-roi x0,y0,x1,y1`。
 - 主程序打包：`python -m PyInstaller starhelm.spec`（需 `pyinstaller==6.15.0`）。
 - 安装向导：先把 `dist\星寻者·星枢` 打成 `installer\payload.zip`，再在 `installer` 目录运行 PyInstaller 构建 `星寻者星枢安装向导.spec`。
+- 舰载武器目录：`python tools\build_weapon_catalog.py --fetch` 从公开载具 API 刷新 `build\_weapon_audit` 缓存并重新生成 `assets/ship_weapon_catalog.json`（构建期联网；运行时离线）。
 - 语言词典：编辑 `assets/i18n/en.json`；项目术语覆盖通过 `python tools/i18n/merge_overrides.py` 增量合并（构建期机器翻译完整重建见 `tools/i18n/build_catalog.py`，需要构建时联网）。
 
 ---
 
-## 二十七、许可证、第三方内容与免责声明
+## 二十八、许可证、第三方内容与免责声明
 
 - 本项目是《星际公民》的**非官方社区工具**，与 Cloud Imperium Games（CIG）无关联，也未获 CIG 背书。
 - 游戏名称、舰船图标/全息图、游戏本地化文件（`assets/global.ini`）等版权归 CIG 及其关联方所有；本项目只读取本机数据并展示，随发行包分发的游戏素材请遵守 CIG 的粉丝内容政策。

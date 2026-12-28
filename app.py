@@ -29,6 +29,7 @@ sys.path.insert(0, str(_BASE))
 import core  # noqa: E402
 import theme as T  # noqa: E402
 import i18n  # noqa: E402
+import localization  # noqa: E402
 from theme import (BG0, BG0_D, BG1, BG2, BG3, LINE, LINE_HI, CYAN, CYAN_B, GOLD, ORANGE, RED,
                    TEXT, MUTED, DIM, alpha, font)  # noqa: E402
 import log  # noqa: E402
@@ -450,6 +451,8 @@ class MainWindow(QMainWindow):
         self.cfg = load_config()
         _lang = self.cfg.get("language") or i18n.system_default_language()
         i18n.set_language(_lang if _lang in i18n.LANGUAGES else "zh")
+        # 提前读入官方汉化与舰载武器目录，实时帧到达时只做查表，不扫描 11 MB 文本。
+        localization.preload()
         self.setWindowTitle(f"{T.APP_NAME} · {T.APP_SUB}")
         self.setWindowIcon(QIcon(str(_BASE / "assets" / "app_icon.png")))
         self.setMinimumSize(1180, 720)

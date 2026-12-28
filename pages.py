@@ -485,8 +485,10 @@ class ShipBriefWidget(QWidget):
                       GOLD if min((c.get("amount") or 0) for c in cms) > 3 else RED)
             y += 19.0
         max_lines = max(0, int((h - y - 2) // 19.0))
+        ship_class = ((d.get("vehicle") or {}).get("class_name") or "")
         for i, x in enumerate(ws[:max_lines]):
-            nm = localization.weapon_name(x.get("name") or "") or x.get("display") or "—"
+            nm = (localization.weapon_name(x.get("name") or "", ship_class=ship_class)
+                  or x.get("display") or "—")
             state = "就绪" if x.get("ready") else ("通电" if x.get("powered") else "离线")
             col = GREEN if x.get("ready") else (MUTED if x.get("powered") else ORANGE)
             draw_text(p, QRectF(x2, y, rw - 42, 19), nm, fl, TEXT)
@@ -908,8 +910,10 @@ class ShipPage(QWidget):
                 wrows.append(("干扰弹", " · ".join(parts), GOLD if low > 3 else RED))
             else:
                 wrows.append(("干扰弹", "未上报", DIM))
+            ship_class = ((d.get("vehicle") or {}).get("class_name") or "")
             for x in ws[:3]:
-                short = localization.weapon_name(x.get("name") or "") or x.get("display") or "—"
+                short = (localization.weapon_name(x.get("name") or "", ship_class=ship_class)
+                         or x.get("display") or "—")
                 state = "就绪" if x.get("ready") else ("通电" if x.get("powered") else "离线")
                 wrows.append((short, state, GREEN if x.get("ready") else (MUTED if x.get("powered") else ORANGE)))
         else:

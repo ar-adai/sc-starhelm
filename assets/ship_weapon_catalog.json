@@ -1,0 +1,3620 @@
+{
+ "schema": 1,
+ "source": "Star Citizen Wiki API (api.star-citizen.wiki) vehicle ports + weapon items + CIG official global.ini",
+ "api": "https://api.star-citizen.wiki/api/v2/vehicles",
+ "game_version": "5.0.0-LIVE.13486822",
+ "generated": "2026-12-28",
+ "weapons": {
+  "AMRS_AAgun_CC_S3": {
+   "key": "item_NameAMRS_ScatterGun_S3",
+   "type": "gun",
+   "ships": []
+  },
+  "AMRS_LaserCannon_S1": {
+   "key": "item_NameAMRS_LaserCannon_S1",
+   "type": "gun",
+   "ships": []
+  },
+  "AMRS_LaserCannon_S2": {
+   "key": "item_NameAMRS_LaserCannon_S2",
+   "type": "gun",
+   "ships": [
+    "ORIG_m60"
+   ]
+  },
+  "AMRS_LaserCannon_S3": {
+   "key": "item_NameAMRS_LaserCannon_S3",
+   "type": "gun",
+   "ships": [
+    "AEGS_Avenger_Stalker",
+    "AEGS_Avenger_Titan",
+    "AEGS_Avenger_Titan_Renegade",
+    "AEGS_Avenger_Warlock",
+    "AEGS_Gladius_Valiant",
+    "AEGS_Sabre_Comet",
+    "AEGS_Sabre_Raven_EX",
+    "ANVL_Hornet_F7A_Mk2",
+    "ANVL_Hornet_F7CS",
+    "DRAK_Clipper",
+    "DRAK_Clipper_Collector_Military",
+    "MISC_Freelancer_MAX",
+    "RSI_Meteor_Collector_Stealth"
+   ]
+  },
+  "AMRS_LaserCannon_S4": {
+   "key": "item_NameAMRS_LaserCannon_S4",
+   "type": "gun",
+   "ships": [
+    "ESPR_Prowler_Utility_Collector_Indust",
+    "MISC_Starlancer_TAC_Collector_Military",
+    "RSI_Polaris",
+    "RSI_Polaris_Collector_Military",
+    "RSI_Zeus_CL",
+    "RSI_Zeus_CL_Collector_Indust",
+    "RSI_Zeus_ES",
+    "RSI_Zeus_ES_Collector_Indust"
+   ]
+  },
+  "AMRS_LaserCannon_S5": {
+   "key": "item_NameAMRS_LaserCannon_S5",
+   "type": "gun",
+   "ships": [
+    "CRUS_Starlifter_A2",
+    "RSI_Constellation_Phoenix",
+    "RSI_Constellation_Phoenix_GS"
+   ]
+  },
+  "AMRS_LaserCannon_S6": {
+   "key": "item_NameAMRS_LaserCannon_S6",
+   "type": "gun",
+   "ships": []
+  },
+  "AMRS_ScatterGun_S3": {
+   "key": "item_NameAMRS_ScatterGun_S3",
+   "type": "gun",
+   "ships": [
+    "AEGS_Sabre_Comet"
+   ]
+  },
+  "ANVL_BallisticGatling_Bespoke": {
+   "key": "item_NameAPAR_BallisticGatling_S4",
+   "type": "gun",
+   "ships": []
+  },
+  "APAR_BallisticGatling_S4": {
+   "key": "item_NameAPAR_BallisticGatling_S4",
+   "type": "gun",
+   "ships": [
+    "AEGS_Avenger_Stalker",
+    "AEGS_Avenger_Titan",
+    "AEGS_Avenger_Warlock",
+    "AEGS_Idris_M",
+    "AEGS_Idris_P",
+    "AEGS_Idris_P_Collector_Military",
+    "ANVL_Hornet_F7A_Mk2",
+    "ANVL_Hornet_F7A_Mk2_Exec_Military",
+    "ANVL_Hornet_F7A_Mk2_Exec_Stealth",
+    "ANVL_Hornet_F7CM_Mk2",
+    "ANVL_Hornet_F7CM_Mk2_Heartseeker",
+    "ANVL_Hornet_F7CR_Mk2",
+    "ANVL_Hornet_F7CS_Mk2",
+    "ANVL_Hornet_F7C_Mk2",
+    "ANVL_Hornet_F7C_Wildfire",
+    "ANVL_Hornet_F7_Mk2_Collector_Mod",
+    "DRAK_Buccaneer"
+   ]
+  },
+  "APAR_BallisticGatling_S6": {
+   "key": "item_NameAPAR_BallisticGatling_S6",
+   "type": "gun",
+   "ships": []
+  },
+  "APAR_BallisticScatterGun_S1": {
+   "key": "item_NameAPAR_BallisticScatterGun_S1",
+   "type": "gun",
+   "ships": [
+    "DRAK_Dragonfly",
+    "DRAK_Dragonfly_Pink",
+    "DRAK_Dragonfly_Yellow"
+   ]
+  },
+  "APAR_BallisticScatterGun_S1_Shark": {
+   "key": "item_NameAPAR_BallisticScatterGun_S1_Shark",
+   "type": "gun",
+   "ships": []
+  },
+  "APAR_BallisticScatterGun_S2": {
+   "key": "item_NameAPAR_BallisticScatterGun_S2",
+   "type": "gun",
+   "ships": [
+    "MISC_Razor_EX"
+   ]
+  },
+  "APAR_BallisticScatterGun_S2_Shark": {
+   "key": "item_NameAPAR_BallisticScatterGun_S2_Shark",
+   "type": "gun",
+   "ships": []
+  },
+  "APAR_BallisticScatterGun_S3": {
+   "key": "item_NameAPAR_BallisticScatterGun_S3",
+   "type": "gun",
+   "ships": []
+  },
+  "APAR_BallisticScatterGun_S3_Shark": {
+   "key": "item_NameAPAR_BallisticScatterGun_S3_Shark",
+   "type": "gun",
+   "ships": []
+  },
+  "APAR_MassDriver_S2": {
+   "key": "item_NameAPAR_MassDriver_S2",
+   "type": "gun",
+   "ships": []
+  },
+  "ASAD_DistortionRepeater_S1": {
+   "key": "item_NameASAD_DistortionRepeater_S1",
+   "type": "gun",
+   "ships": []
+  },
+  "ASAD_DistortionRepeater_S2": {
+   "key": "item_NameASAD_DistortionRepeater_S2",
+   "type": "gun",
+   "ships": []
+  },
+  "ASAD_DistortionRepeater_S3": {
+   "key": "item_NameASAD_DistortionRepeater_S3",
+   "type": "gun",
+   "ships": [
+    "DRAK_Cutlass_Blue"
+   ]
+  },
+  "BANU_EnergyRepeater_S2": {
+   "key": null,
+   "type": "gun",
+   "ships": []
+  },
+  "BANU_TachyonCannon_S1": {
+   "key": "item_NameBANU_TachyonCannon_S1",
+   "type": "gun",
+   "ships": []
+  },
+  "BANU_TachyonCannon_S2": {
+   "key": "item_NameBANU_TachyonCannon_S2",
+   "type": "gun",
+   "ships": []
+  },
+  "BANU_TachyonCannon_S3": {
+   "key": "item_NameBANU_TachyonCannon_S3",
+   "type": "gun",
+   "ships": [
+    "BANU_Defender"
+   ]
+  },
+  "BEHR_BallisticCannon_S4": {
+   "key": "item_NameBEHR_BallisticCannon_S4",
+   "type": "gun",
+   "ships": [
+    "AEGS_Redeemer"
+   ]
+  },
+  "BEHR_BallisticCannon_S7_Idris": {
+   "key": "item_NameHRST_BallisticCannon_S7",
+   "type": "gun",
+   "ships": []
+  },
+  "BEHR_BallisticCannon_S7_Tiburon": {
+   "key": "item_NameBEHR_BallisticCannon_s7_Tiburon",
+   "type": "gun",
+   "ships": [
+    "AEGS_Tiburon",
+    "AEGS_Tiburon_Collector_Military"
+   ]
+  },
+  "BEHR_BallisticCannon_VNG_S2": {
+   "key": "item_NameBEHR_BallisticCannon_VNG_S2",
+   "type": "gun",
+   "ships": [
+    "AEGS_Vanguard_Harbinger"
+   ]
+  },
+  "BEHR_BallisticGatling_Hornet_Bespoke": {
+   "key": "item_NameBEHR_BallisticGatling_Hornet_Bespoke",
+   "type": "gun",
+   "ships": [
+    "ANVL_Hornet_F7CM_Mk2_Heartseeker"
+   ]
+  },
+  "BEHR_BallisticGatling_PDC_S1": {
+   "key": "item_NameBEHR_BallisticGatling_PDC_S1",
+   "type": "gun",
+   "ships": [
+    "GRIN_MDC"
+   ]
+  },
+  "BEHR_BallisticGatling_S4": {
+   "key": "item_NameBEHR_BallisticGatling_S4",
+   "type": "gun",
+   "ships": [
+    "AEGS_Redeemer",
+    "ANVL_Hornet_F7A_Mk1"
+   ]
+  },
+  "BEHR_BallisticGatling_S5": {
+   "key": "item_NameBEHR_BallisticGatling_S5",
+   "type": "gun",
+   "ships": [
+    "DRAK_Ironclad",
+    "DRAK_Ironclad_Assault",
+    "DRAK_Ironclad_Assault_Collector_Military",
+    "DRAK_Ironclad_Collector_Industrial"
+   ]
+  },
+  "BEHR_BallisticGatling_S6": {
+   "key": "item_NameBEHR_BallisticGatling_S6",
+   "type": "gun",
+   "ships": []
+  },
+  "BEHR_BallisticGatling_S7": {
+   "key": "item_NameBEHR_BallisticGatling_SF7B_S7",
+   "type": "gun",
+   "ships": [
+    "CRUS_Starfighter_Inferno"
+   ]
+  },
+  "BEHR_BallisticGatling_S7_Collector": {
+   "key": "item_NameBEHR_BallisticGatling_SF7B_S7",
+   "type": "gun",
+   "ships": [
+    "CRUS_Starfighter_Inferno_Collector_Military"
+   ]
+  },
+  "BEHR_BallisticRepeater_S1": {
+   "key": "item_NameBEHR_BallisticRepeater_S1",
+   "type": "gun",
+   "ships": []
+  },
+  "BEHR_BallisticRepeater_S2": {
+   "key": "item_NameBEHR_BallisticRepeater_S2",
+   "type": "gun",
+   "ships": []
+  },
+  "BEHR_BallisticRepeater_S3": {
+   "key": "item_NameBEHR_BallisticRepeater_S3",
+   "type": "gun",
+   "ships": [
+    "AEGS_Vanguard",
+    "AEGS_Vanguard_Hoplite",
+    "DRAK_Ironclad",
+    "DRAK_Ironclad_Assault",
+    "DRAK_Ironclad_Assault_Collector_Military",
+    "DRAK_Ironclad_Collector_Industrial",
+    "ORIG_300i",
+    "ORIG_315p",
+    "ORIG_325a"
+   ]
+  },
+  "BEHR_BallisticRepeater_VNG_S2": {
+   "key": "item_NameBEHR_BallisticRepeater_VNG_S2",
+   "type": "gun",
+   "ships": [
+    "AEGS_Vanguard_Hoplite"
+   ]
+  },
+  "BEHR_DistortionCannon_VNG_S2": {
+   "key": "item_NameBEHR_DistortionCannon_VNG_S2",
+   "type": "gun",
+   "ships": []
+  },
+  "BEHR_DistortionRepeater_VNG_S2": {
+   "key": "item_NameBEHR_DistortionRepeater_VNG_S2",
+   "type": "gun",
+   "ships": [
+    "AEGS_Vanguard_Sentinel"
+   ]
+  },
+  "BEHR_JavelinBallisticCannon_S7": {
+   "key": "item_NameBEHR_LaserCannon_S7",
+   "type": "gun",
+   "ships": []
+  },
+  "BEHR_LaserCannon_S1": {
+   "key": "item_NameBEHR_LaserCannon_S1",
+   "type": "gun",
+   "ships": [
+    "ORIG_X1",
+    "RSI_Lynx"
+   ]
+  },
+  "BEHR_LaserCannon_S1_CleanAir": {
+   "key": "item_NameBEHR_LaserCannon_S1_CleanAir",
+   "type": "gun",
+   "ships": []
+  },
+  "BEHR_LaserCannon_S1_mr02": {
+   "key": "item_NameBEHR_LaserCannon_S1_mr02",
+   "type": "gun",
+   "ships": []
+  },
+  "BEHR_LaserCannon_S2": {
+   "key": "item_NameBEHR_LaserCannon_S2",
+   "type": "gun",
+   "ships": []
+  },
+  "BEHR_LaserCannon_S2_CleanAir": {
+   "key": "item_NameBEHR_LaserCannon_S2_CleanAir",
+   "type": "gun",
+   "ships": []
+  },
+  "BEHR_LaserCannon_S2_mr02": {
+   "key": "item_NameBEHR_LaserCannon_S2_mr02",
+   "type": "gun",
+   "ships": []
+  },
+  "BEHR_LaserCannon_S3": {
+   "key": "item_NameBEHR_LaserCannon_S3",
+   "type": "gun",
+   "ships": [
+    "AEGS_Redeemer",
+    "ANVL_Lightning_F8",
+    "ARGO_RAFT",
+    "CRUS_Spirit_A1",
+    "CRUS_Spirit_C1",
+    "CRUS_Spirit_C1_Civilian",
+    "DRAK_Command_Module",
+    "DRAK_Command_Module_Collector_Industrial",
+    "MISC_Freelancer",
+    "MISC_Freelancer_MIS",
+    "ORIG_300i",
+    "ORIG_350r",
+    "RSI_Apollo_Triage_Collector_Stealth",
+    "RSI_Apollo_Triage_Tier_3",
+    "RSI_Meteor_Collector_Military"
+   ]
+  },
+  "BEHR_LaserCannon_S3_CleanAir": {
+   "key": "item_NameBEHR_LaserCannon_S3_CleanAir",
+   "type": "gun",
+   "ships": []
+  },
+  "BEHR_LaserCannon_S3_mr02": {
+   "key": "item_NameBEHR_LaserCannon_S3_mr02",
+   "type": "gun",
+   "ships": []
+  },
+  "BEHR_LaserCannon_S4": {
+   "key": "item_NameBEHR_LaserCannon_S4",
+   "type": "gun",
+   "ships": [
+    "ANVL_Hornet_F7CM_Heartseeker",
+    "ANVL_Lightning_F8",
+    "CRUS_Starlifter_A2",
+    "CRUS_Starlifter_C2",
+    "CRUS_Starlifter_M2",
+    "DRAK_Corsair",
+    "DRAK_Corsair_Exec_Military",
+    "DRAK_Corsair_Exec_StealthIndustrial",
+    "MISC_Starfarer",
+    "MISC_Starfarer_Gemini",
+    "MISC_Starlancer_Max",
+    "MISC_Starlancer_Max_Collector_Indust",
+    "MISC_Starlancer_TAC",
+    "ORIG_325a",
+    "ORIG_890Jump"
+   ]
+  },
+  "BEHR_LaserCannon_S5": {
+   "key": "item_NameBEHR_LaserCannon_S5",
+   "type": "gun",
+   "ships": [
+    "AEGS_Idris_P",
+    "CRUS_Starlifter_A2",
+    "CRUS_Starlifter_A2_Collector_Military",
+    "CRUS_Starlifter_C2",
+    "CRUS_Starlifter_M2",
+    "DRAK_Corsair",
+    "DRAK_Corsair_Exec_Military",
+    "DRAK_Corsair_Exec_StealthIndustrial",
+    "MISC_Starlancer_TAC_Collector_Military",
+    "MRAI_Guardian",
+    "MRAI_Guardian_Military",
+    "MRAI_Guardian_QI",
+    "MRAI_Guardian_QI_Collector_Indust",
+    "ORIG_600i",
+    "ORIG_600i_Executive_Edition",
+    "ORIG_600i_Touring",
+    "RSI_Constellation_Aquila_GS"
+   ]
+  },
+  "BEHR_LaserCannon_S6": {
+   "key": "item_NameBEHR_LaserCannon_S6",
+   "type": "gun",
+   "ships": []
+  },
+  "BEHR_LaserCannon_S7": {
+   "key": "item_NameBEHR_LaserCannon_S7",
+   "type": "gun",
+   "ships": [
+    "AEGS_Idris_M",
+    "AEGS_Javelin"
+   ]
+  },
+  "BEHR_LaserCannon_S7_Idris_M": {
+   "key": "item_NameBEHR_LaserCannon_S7",
+   "type": "gun",
+   "ships": []
+  },
+  "BEHR_LaserCannon_S8": {
+   "key": "item_NameBEHR_LaserCannon_S7",
+   "type": "gun",
+   "ships": []
+  },
+  "BEHR_LaserCannon_S9": {
+   "key": "item_NameBEHR_LaserCannon_S7",
+   "type": "gun",
+   "ships": [
+    "AEGS_Javelin"
+   ]
+  },
+  "BEHR_LaserCannon_SF7E_S7": {
+   "key": "item_NameBEHR_LaserCannon_SF7E_S7",
+   "type": "gun",
+   "ships": [
+    "CRUS_Starfighter_Ion"
+   ]
+  },
+  "BEHR_LaserCannon_SF7E_S7_Collector": {
+   "key": "item_NameBEHR_LaserCannon_SF7E_S7",
+   "type": "gun",
+   "ships": [
+    "CRUS_Starfighter_Ion_Collector_Stealth"
+   ]
+  },
+  "BEHR_LaserCannon_VNG_S2": {
+   "key": "item_NameBEHR_LaserCannon_VNG_S2",
+   "type": "gun",
+   "ships": [
+    "AEGS_Vanguard"
+   ]
+  },
+  "BEHR_LaserRepeater_PDC_S1": {
+   "key": "item_NameBEHR_LaserRepeater_PDC_S1",
+   "type": "gun",
+   "ships": [
+    "AEGS_Idris_M",
+    "AEGS_Idris_P",
+    "AEGS_Idris_P_Collector_Military",
+    "AEGS_Reclaimer",
+    "ANVL_Liberator",
+    "ORIG_890Jump",
+    "RSI_Constellation_Phoenix",
+    "RSI_Constellation_Phoenix_GS",
+    "RSI_Perseus",
+    "RSI_Polaris",
+    "RSI_Polaris_Collector_Military"
+   ]
+  },
+  "BEHR_LaserRepeater_S10": {
+   "key": "item_NameBEHR_LaserRepeater_VNG_S2",
+   "type": "gun",
+   "ships": []
+  },
+  "BEHR_LaserRepeater_VNG_S2": {
+   "key": "item_NameBEHR_LaserRepeater_VNG_S2",
+   "type": "gun",
+   "ships": []
+  },
+  "BEHR_MassDriver_S12": {
+   "key": "item_NameBEHR_LaserCannon_S7",
+   "type": "gun",
+   "ships": []
+  },
+  "BEHR_Nova_BallisticGatling_S5": {
+   "key": "item_NameBEHR_BallisticGatling_NOVA_S5",
+   "type": "gun",
+   "ships": []
+  },
+  "BOMB_S03_FSKI_Thunderball": {
+   "key": "item_NameBOMB_S03_FSKI_Thunderball",
+   "type": "bomb",
+   "ships": []
+  },
+  "BOMB_S05_FSKI": {
+   "key": "item_NameBOMB_S05_FSKI_Stormburst",
+   "type": "bomb",
+   "ships": [
+    "CRUS_Spirit_A1"
+   ]
+  },
+  "BOMB_S10_FSKI_Colossus": {
+   "key": "item_NameBOMB_S10_FSKI_Colossus",
+   "type": "bomb",
+   "ships": [
+    "CRUS_Starlifter_A2",
+    "CRUS_Starlifter_A2_Collector_Military"
+   ]
+  },
+  "Bengal_BallisticCannon_S7": {
+   "key": "item_NameGATS_BallisticCannon_S3",
+   "type": "gun",
+   "ships": []
+  },
+  "Bengal_BallisticCannon_S8": {
+   "key": "item_NameGATS_BallisticCannon_S3",
+   "type": "gun",
+   "ships": []
+  },
+  "Bengal_BallisticGatling_S6": {
+   "key": "item_NameAPAR_BallisticGatling_S4",
+   "type": "gun",
+   "ships": []
+  },
+  "Bengal_Turret_BallisticCannon_S8": {
+   "key": "item_NameHRST_Nova_BallisticCannon_S5",
+   "type": "gun",
+   "ships": []
+  },
+  "ESPR_BallisticCannon_S1": {
+   "key": "item_NameESPR_BallisticCannon_S1",
+   "type": "gun",
+   "ships": []
+  },
+  "ESPR_BallisticCannon_S2": {
+   "key": "item_NameESPR_BallisticCannon_S2",
+   "type": "gun",
+   "ships": []
+  },
+  "ESPR_BallisticCannon_S3": {
+   "key": "item_NameESPR_BallisticCannon_S3",
+   "type": "gun",
+   "ships": [
+    "ESPR_Prowler_Utility",
+    "ESPR_Prowler_Utility_Collector_Indust"
+   ]
+  },
+  "ESPR_BallisticCannon_S4": {
+   "key": "item_NameESPR_BallisticCannon_S4",
+   "type": "gun",
+   "ships": []
+  },
+  "ESPR_BallisticCannon_S5": {
+   "key": "item_NameESPR_BallisticCannon_S5",
+   "type": "gun",
+   "ships": [
+    "AEGS_Vanguard",
+    "AEGS_Vanguard_Harbinger",
+    "AEGS_Vanguard_Hoplite",
+    "ESPR_Prowler"
+   ]
+  },
+  "ESPR_BallisticCannon_S6": {
+   "key": "item_NameESPR_BallisticCannon_S6",
+   "type": "gun",
+   "ships": []
+  },
+  "ESPR_LaserCannon_S1": {
+   "key": "item_NameESPR_LaserCannon_S1",
+   "type": "gun",
+   "ships": []
+  },
+  "ESPR_LaserCannon_S2": {
+   "key": "item_NameESPR_LaserCannon_S2",
+   "type": "gun",
+   "ships": [
+    "ESPR_Talon_Shrike",
+    "VNCL_Stinger"
+   ]
+  },
+  "ESPR_LaserCannon_S3": {
+   "key": "item_NameESPR_LaserCannon_S3",
+   "type": "gun",
+   "ships": [
+    "ESPR_Prowler"
+   ]
+  },
+  "ESPR_LaserCannon_S4": {
+   "key": "item_NameESPR_LaserCannon_S4",
+   "type": "gun",
+   "ships": [
+    "ESPR_Prowler_Utility",
+    "ESPR_Talon",
+    "VNCL_Stinger"
+   ]
+  },
+  "ESPR_LaserCannon_S5": {
+   "key": "item_NameESPR_LaserCannon_S5",
+   "type": "gun",
+   "ships": []
+  },
+  "ESPR_LaserCannon_S6": {
+   "key": "item_NameESPR_LaserCannon_S6",
+   "type": "gun",
+   "ships": []
+  },
+  "GATS_BallisticCannon_S1": {
+   "key": "item_NameGATS_BallisticCannon_S1",
+   "type": "gun",
+   "ships": []
+  },
+  "GATS_BallisticCannon_S2": {
+   "key": "item_NameGATS_BallisticCannon_S2",
+   "type": "gun",
+   "ships": [
+    "ANVL_Lightning_F8C",
+    "ANVL_Lightning_F8C_Collector_Military",
+    "ANVL_Lightning_F8C_Collector_Stealth",
+    "ANVL_Lightning_F8C_Exec",
+    "ANVL_Lightning_F8C_Plat"
+   ]
+  },
+  "GATS_BallisticCannon_S3": {
+   "key": "item_NameGATS_BallisticCannon_S3",
+   "type": "gun",
+   "ships": [
+    "ANVL_Hornet_F7C_Wildfire",
+    "ANVL_Lightning_F8C",
+    "ANVL_Lightning_F8C_Collector_Military",
+    "ANVL_Lightning_F8C_Collector_Stealth",
+    "ANVL_Lightning_F8C_Exec",
+    "ANVL_Lightning_F8C_Plat"
+   ]
+  },
+  "GATS_BallisticGatling_Mounted_S1": {
+   "key": "item_NameGATS_BallisticGatling_S1",
+   "type": "gun",
+   "ships": []
+  },
+  "GATS_BallisticGatling_Mounted_S1_DRAK_Cutlass_Steel": {
+   "key": "item_NameGATS_BallisticGatling_S1",
+   "type": "gun",
+   "ships": [
+    "ANVL_Asgard",
+    "ANVL_Asgard_Collector_Military",
+    "ANVL_Valkyrie",
+    "DRAK_Cutlass_Steel",
+    "MISC_Starlancer_TAC",
+    "MISC_Starlancer_TAC_Collector_Military"
+   ]
+  },
+  "GATS_BallisticGatling_S1": {
+   "key": "item_NameGATS_BallisticGatling_S1",
+   "type": "gun",
+   "ships": [
+    "ANVL_Arrow",
+    "DRAK_Buccaneer",
+    "TMBL_Cyclone_TR"
+   ]
+  },
+  "GATS_BallisticGatling_S2": {
+   "key": "item_NameGATS_BallisticGatling_S2",
+   "type": "gun",
+   "ships": [
+    "ANVL_Auxilia",
+    "ANVL_Ballista",
+    "ANVL_Spartan",
+    "DRAK_Ironclad",
+    "DRAK_Ironclad_Assault",
+    "DRAK_Ironclad_Assault_Collector_Military",
+    "DRAK_Ironclad_Collector_Industrial"
+   ]
+  },
+  "GATS_BallisticGatling_S3": {
+   "key": "item_NameGATS_BallisticGatling_S3",
+   "type": "gun",
+   "ships": [
+    "AEGS_Gladius",
+    "AEGS_Gladius_PIR",
+    "AEGS_Sabre_Firebird",
+    "AEGS_Sabre_Firebird_Collector_Milt",
+    "ANVL_Hornet_F7CM",
+    "ANVL_Hornet_F7CM_Heartseeker",
+    "DRAK_Clipper",
+    "DRAK_Clipper_Collector_Military",
+    "DRAK_Cutlass_Black",
+    "DRAK_Cutlass_Blue",
+    "DRAK_Cutlass_Red",
+    "DRAK_Cutlass_Steel",
+    "DRAK_Herald",
+    "RSI_Apollo_Medivac",
+    "RSI_Perseus"
+   ]
+  },
+  "GLSN_BallisticGatling_S2": {
+   "key": "item_NameGLSN_BallisticGatling_S2",
+   "type": "gun",
+   "ships": [
+    "GLSN_Basher"
+   ]
+  },
+  "GLSN_BallisticGatling_S4": {
+   "key": "item_NameGLSN_BallisticGatling_S4",
+   "type": "gun",
+   "ships": [
+    "GLSN_Shiv"
+   ]
+  },
+  "GLSN_LaserRepeater_S2": {
+   "key": "item_NameGLSN_LaserRepeater_S2",
+   "type": "gun",
+   "ships": [
+    "GLSN_Basher"
+   ]
+  },
+  "GLSN_LaserRepeater_S3": {
+   "key": "item_NameGLSN_LaserRepeater_S3",
+   "type": "gun",
+   "ships": [
+    "GLSN_Shiv"
+   ]
+  },
+  "GMISL_S01_CS_FSKI_Spark": {
+   "key": "item_NameGMISL_S01_CS_FSKI_Spark",
+   "type": "missile",
+   "ships": []
+  },
+  "GMISL_S01_EM_BEHR_Pioneer": {
+   "key": "item_NameGMISL_S01_EM_BEHR_Pioneer",
+   "type": "missile",
+   "ships": []
+  },
+  "GMISL_S01_EM_THCN_TaskForce": {
+   "key": "item_NameGMISL_S01_EM_THCN_TaskForce",
+   "type": "missile",
+   "ships": []
+  },
+  "GMISL_S01_IR_BEHR_Marksman": {
+   "key": "item_NameGMISL_S01_IR_BEHR_Marksman",
+   "type": "missile",
+   "ships": [
+    "TMBL_Storm_AA"
+   ]
+  },
+  "GMISL_S02_CS_FSKI_Tempest": {
+   "key": "item_NameGMISL_S02_CS_FSKI_Tempest",
+   "type": "missile",
+   "ships": []
+  },
+  "GMISL_S02_CS_THCN_StrikeForce": {
+   "key": "item_NameGMISL_S02_CS_THCN_StrikeForce",
+   "type": "missile",
+   "ships": []
+  },
+  "GMISL_S02_EM_TALN_Dominator": {
+   "key": "item_NameGMISL_S02_EM_TALN_Dominator",
+   "type": "missile",
+   "ships": [
+    "TMBL_Cyclone_AA",
+    "TMBL_Cyclone_MT"
+   ]
+  },
+  "GMISL_S02_IR_FSKI_Ignite": {
+   "key": "item_NameGMISL_S02_IR_FSKI_Ignite",
+   "type": "missile",
+   "ships": [
+    "TMBL_Nova",
+    "TMBL_Storm_AA"
+   ]
+  },
+  "GMISL_S03_CS_FSKI_Arrester": {
+   "key": "item_NameGMISL_S03_CS_FSKI_Arrester",
+   "type": "missile",
+   "ships": []
+  },
+  "GMISL_S03_EM_FSKI_Thunderbolt": {
+   "key": "item_NameGMISL_S03_EM_FSKI_Thunderbolt",
+   "type": "missile",
+   "ships": []
+  },
+  "GMISL_S03_IR_NOVP_Viper": {
+   "key": "item_NameGMISL_S03_IR_NOVP_Viper",
+   "type": "missile",
+   "ships": []
+  },
+  "GMISL_S04_CS_TALN_Assailant": {
+   "key": "item_NameGMISL_S04_CS_TALN_Assailant",
+   "type": "missile",
+   "ships": []
+  },
+  "GMISL_S04_IR_BEHR_Pathfinder": {
+   "key": "item_NameGMISL_S04_IR_BEHR_Pathfinder",
+   "type": "missile",
+   "ships": []
+  },
+  "GMISL_S05_CS_TALN_Stalker": {
+   "key": "item_NameGMISL_S05_CS_TALN_Stalker",
+   "type": "missile",
+   "ships": []
+  },
+  "GMISL_S05_EM_TALN_Reaper": {
+   "key": "item_NameGMISL_S05_EM_TALN_Reaper",
+   "type": "missile",
+   "ships": []
+  },
+  "GMISL_S05_EM_TALN_Scimitar": {
+   "key": "item_NameGMISL_S05_EM_TALN_Scimitar",
+   "type": "missile",
+   "ships": [
+    "ANVL_Ballista"
+   ]
+  },
+  "GMISL_S05_IR_TALN_Valkyrie": {
+   "key": "item_NameGMISL_S05_IR_TALN_Valkyrie",
+   "type": "missile",
+   "ships": []
+  },
+  "GMISL_S07_IR_TALN_Hellion": {
+   "key": "item_NameGMISL_S07_IR_TALN_Hellion",
+   "type": "missile",
+   "ships": [
+    "ANVL_Ballista"
+   ]
+  },
+  "GMISL_S09_CS_TALN_Argos": {
+   "key": "item_NameGMISL_S09_CS_TALN_Argos",
+   "type": "missile",
+   "ships": []
+  },
+  "GMISL_S09_EM_TALN_Seeker": {
+   "key": "item_NameGMISL_S09_EM_TALN_Seeker",
+   "type": "missile",
+   "ships": []
+  },
+  "GMISL_S09_IR_TALN_Typhoon": {
+   "key": "item_NameGMISL_S09_IR_TALN_Typhoon",
+   "type": "missile",
+   "ships": []
+  },
+  "HRST_LaserBeam_Bespoke": {
+   "key": "item_NameHRST_LaserBeam_S10_Bespoke",
+   "type": "gun",
+   "ships": []
+  },
+  "HRST_LaserBeam_Tiburon": {
+   "key": "item_NameHRST_Tiburon_S10_laserbeam",
+   "type": "gun",
+   "ships": [
+    "AEGS_Tiburon",
+    "AEGS_Tiburon_Collector_Military"
+   ]
+  },
+  "HRST_LaserRepeater_S1": {
+   "key": "item_NameHRST_LaserRepeater_S1",
+   "type": "gun",
+   "ships": []
+  },
+  "HRST_LaserRepeater_S2": {
+   "key": "item_NameHRST_LaserRepeater_S2",
+   "type": "gun",
+   "ships": []
+  },
+  "HRST_LaserRepeater_S3": {
+   "key": "item_NameHRST_LaserRepeater_S3",
+   "type": "gun",
+   "ships": [
+    "ANVL_Asgard_Collector_Military",
+    "ANVL_Centurion",
+    "ARGO_RAFT_Collector_Indust",
+    "MISC_Freelancer_DUR"
+   ]
+  },
+  "HRST_LaserRepeater_S4": {
+   "key": "item_NameHRST_LaserRepeater_S4",
+   "type": "gun",
+   "ships": [
+    "CRUS_Starlifter_A2_Collector_Military",
+    "MISC_Starlancer_TAC_Collector_Military",
+    "MRAI_Guardian_MX_Collector_Military",
+    "RSI_Apollo_Triage_Collector_Stealth"
+   ]
+  },
+  "HRST_LaserRepeater_S5": {
+   "key": "item_NameHRST_LaserRepeater_S5",
+   "type": "gun",
+   "ships": [
+    "AEGS_Idris_P_Collector_Military",
+    "AEGS_Vanguard_Sentinel",
+    "CRUS_Starlifter_A2_Collector_Military"
+   ]
+  },
+  "HRST_LaserRepeater_S6": {
+   "key": "item_NameHRST_LaserRepeater_S6",
+   "type": "gun",
+   "ships": []
+  },
+  "HRST_LaserScatterGun_S1": {
+   "key": "item_NameHRST_LaserScattergun_S1",
+   "type": "gun",
+   "ships": []
+  },
+  "HRST_LaserScatterGun_S2": {
+   "key": "item_NameHRST_LaserScattergun_S2",
+   "type": "gun",
+   "ships": []
+  },
+  "HRST_LaserScatterGun_S3": {
+   "key": "item_NameHRST_LaserScattergun_S3",
+   "type": "gun",
+   "ships": []
+  },
+  "HRST_Nova_BallisticCannon_S5": {
+   "key": "item_NameHRST_Nova_BallisticCannon_S5",
+   "type": "gun",
+   "ships": [
+    "TMBL_Nova"
+   ]
+  },
+  "HRST_Storm_LaserRepeater_S3": {
+   "key": "item_NameHRST_Storm_LaserRepeater_S3",
+   "type": "gun",
+   "ships": [
+    "TMBL_Storm"
+   ]
+  },
+  "JOKR_DistortionCannon_S1": {
+   "key": "item_NameJOKR_DistortionCannon_S1",
+   "type": "gun",
+   "ships": [
+    "ANVL_Hawk"
+   ]
+  },
+  "JOKR_DistortionCannon_S2": {
+   "key": "item_NameJOKR_DistortionCannon_S2",
+   "type": "gun",
+   "ships": []
+  },
+  "JOKR_DistortionCannon_S3": {
+   "key": "item_NameJOKR_DistortionCannon_S3",
+   "type": "gun",
+   "ships": [
+    "AEGS_Vanguard_Sentinel"
+   ]
+  },
+  "KBAR_BallisticCannon_S1": {
+   "key": "item_NameKBAR_BallisticCannon_S1",
+   "type": "gun",
+   "ships": [
+    "RSI_Aurora_GS_ES",
+    "TMBL_Cyclone_MT"
+   ]
+  },
+  "KBAR_BallisticCannon_S2": {
+   "key": "item_NameKBAR_BallisticCannon_S2",
+   "type": "gun",
+   "ships": []
+  },
+  "KBAR_BallisticCannon_S3": {
+   "key": "item_NameKBAR_BallisticCannon_S3",
+   "type": "gun",
+   "ships": [
+    "AEGS_Avenger_Titan_Renegade"
+   ]
+  },
+  "KLWE_LaserRepeater_PDC_S2": {
+   "key": "item_NameKLWE_LaserRepeater_S2",
+   "type": "gun",
+   "ships": []
+  },
+  "KLWE_LaserRepeater_S1": {
+   "key": "item_NameKLWE_LaserRepeater_S1",
+   "type": "gun",
+   "ships": [
+    "ANVL_C8R_Pisces",
+    "ANVL_C8X_Pisces_Expedition",
+    "ANVL_C8_Pisces",
+    "ANVL_Hornet_F7CM",
+    "ANVL_Hornet_F7CM_Heartseeker",
+    "CNOU_Mustang_Gamma",
+    "CNOU_Mustang_Omega",
+    "DRAK_Golem",
+    "DRAK_Golem_BTALA",
+    "DRAK_Golem_OX",
+    "DRAK_Pitbull",
+    "DRAK_Pitbull_Collector_Stealth",
+    "DRAK_Vulture",
+    "KRIG_P52_Merlin",
+    "KRIG_P72_Archimedes",
+    "KRIG_P72_Archimedes_Emerald",
+    "MISC_Fortune",
+    "MISC_Fortune_Collector_Industrial",
+    "MISC_Hull_A",
+    "MISC_Prospector",
+    "MISC_Prospector_BTALA",
+    "ORIG_85X",
+    "ORIG_X1_Force",
+    "RSI_Aurora_GS_CL",
+    "RSI_Aurora_GS_LN",
+    "RSI_Aurora_GS_LX",
+    "RSI_Aurora_GS_MR",
+    "RSI_Aurora_GS_SE",
+    "RSI_Salvation",
+    "RSI_Ursa_Medivac",
+    "RSI_Ursa_Medivac_Stealth",
+    "RSI_Ursa_Rover",
+    "RSI_Ursa_Rover_Emerald",
+    "RSI_Ursa_Rover_Survey",
+    "XIAN_Nox",
+    "XIAN_Nox_Collector_Mod"
+   ]
+  },
+  "KLWE_LaserRepeater_S1_ATLS": {
+   "key": "item_NameKLWE_LaserRepeater_S1",
+   "type": "gun",
+   "ships": [
+    "ARGO_ATLS_GEO_IKTI",
+    "ARGO_ATLS_IKTI",
+    "ARGO_ATLS_IKTI_ARGOS"
+   ]
+  },
+  "KLWE_LaserRepeater_S1_ATLS_NTLS": {
+   "key": "item_NameKLWE_LaserRepeater_S1_ATLS_NTLS",
+   "type": "gun",
+   "ships": [
+    "ARGO_ATLS_GEO_IKTI_NTLS"
+   ]
+  },
+  "KLWE_LaserRepeater_S1_mr01": {
+   "key": "item_NameKLWE_LaserRepeater_S1_mr01",
+   "type": "gun",
+   "ships": []
+  },
+  "KLWE_LaserRepeater_S2": {
+   "key": "item_NameKLWE_LaserRepeater_S2",
+   "type": "gun",
+   "ships": [
+    "AEGS_Eclipse",
+    "AEGS_Eclipse_BIS2950",
+    "ANVL_Hawk",
+    "ANVL_Hornet_F7A_Mk1",
+    "ANVL_Hornet_F7CM",
+    "ANVL_Lightning_F8C",
+    "ANVL_Lightning_F8C_Collector_Military",
+    "ANVL_Lightning_F8C_Collector_Stealth",
+    "ANVL_Lightning_F8C_Exec",
+    "ANVL_Lightning_F8C_Plat",
+    "ANVL_Terrapin",
+    "ANVL_Terrapin_Medic",
+    "ANVL_Terrapin_Medic_Collector_Medic",
+    "ARGO_MOLE",
+    "ARGO_MOLE_BTALA",
+    "ARGO_MOTH",
+    "CNOU_Mustang_Alpha",
+    "CNOU_Mustang_Alpha_CitizenCon2018",
+    "CNOU_Mustang_Beta",
+    "CNOU_Mustang_Delta",
+    "CRUS_Spirit_A1",
+    "DRAK_Corsair",
+    "DRAK_Corsair_Exec_Military",
+    "DRAK_Corsair_Exec_StealthIndustrial",
+    "DRAK_Cutlass_Steel",
+    "DRAK_Cutter",
+    "DRAK_Cutter_Rambler",
+    "DRAK_Cutter_Scout",
+    "DRAK_Herald",
+    "DRAK_Pitbull",
+    "DRAK_Pitbull_Collector_Stealth",
+    "GRIN_MFC",
+    "GRIN_MTC",
+    "MISC_Fury",
+    "MISC_Razor",
+    "MISC_Razor_LX",
+    "MISC_Reliant",
+    "MISC_Reliant_Mako",
+    "MISC_Reliant_Sen",
+    "MISC_Reliant_Tana",
+    "MISC_Starlite",
+    "MISC_Starlite_Collector_Industrial",
+    "ORIG_85X",
+    "ORIG_m50",
+    "RSI_Aurora_Mk2",
+    "RSI_Skylark_Display",
+    "TMBL_Nova"
+   ]
+  },
+  "KLWE_LaserRepeater_S2_mr01": {
+   "key": "item_NameKLWE_LaserRepeater_S2_mr01",
+   "type": "gun",
+   "ships": []
+  },
+  "KLWE_LaserRepeater_S3": {
+   "key": "item_NameKLWE_LaserRepeater_S3",
+   "type": "gun",
+   "ships": [
+    "AEGS_Gladius",
+    "AEGS_Gladius_PIR",
+    "AEGS_Gladius_Valiant",
+    "AEGS_Reclaimer",
+    "AEGS_Retaliator",
+    "AEGS_Sabre",
+    "AEGS_Sabre_Raven_EX",
+    "ANVL_Arrow",
+    "ANVL_Asgard",
+    "ANVL_Asgard_Collector_Military",
+    "ANVL_Gladiator",
+    "ANVL_Hornet_F7A_Mk1",
+    "ANVL_Hornet_F7C",
+    "ANVL_Hornet_F7CM_Mk2",
+    "ANVL_Hornet_F7CM_Mk2_Heartseeker",
+    "ANVL_Hornet_F7CR",
+    "ANVL_Hornet_F7_Mk2_Collector_Mod",
+    "ANVL_Hurricane",
+    "ANVL_Liberator",
+    "ANVL_Lightning_F8",
+    "ANVL_Lightning_F8C",
+    "ANVL_Lightning_F8C_Collector_Military",
+    "ANVL_Lightning_F8C_Collector_Stealth",
+    "ANVL_Lightning_F8C_Exec",
+    "ANVL_Lightning_F8C_Plat",
+    "ANVL_Valkyrie",
+    "CNOU_Nomad",
+    "CRUS_Star_Runner",
+    "DRAK_Buccaneer",
+    "DRAK_Command_Module",
+    "DRAK_Command_Module_Collector_Industrial",
+    "DRAK_Cutlass_Black",
+    "DRAK_Cutlass_Black_Exec_Military",
+    "DRAK_Cutlass_Black_Exec_Stealth",
+    "DRAK_Cutlass_Blue",
+    "DRAK_Cutlass_Red",
+    "DRAK_Cutlass_Steel",
+    "DRAK_Marauder",
+    "GAMA_Syulen",
+    "GAMA_Syulen_Exec_Stealth",
+    "GAMA_Tyilui",
+    "MISC_Freelancer",
+    "MISC_Freelancer_DUR",
+    "MISC_Freelancer_MAX",
+    "MISC_Freelancer_MIS",
+    "MISC_Hull_B",
+    "MISC_Hull_C",
+    "MISC_Reliant_Tana",
+    "MISC_Starfarer",
+    "MISC_Starfarer_Gemini",
+    "ORIG_100i",
+    "ORIG_125a",
+    "ORIG_135c",
+    "ORIG_350r",
+    "ORIG_400i",
+    "ORIG_600i",
+    "ORIG_600i_Executive_Edition",
+    "ORIG_600i_Touring",
+    "ORIG_890Jump",
+    "RSI_Constellation_Andromeda_GS",
+    "RSI_Constellation_Aquila_GS",
+    "RSI_Constellation_Mk5_Centaurus",
+    "RSI_Constellation_Phoenix",
+    "RSI_Constellation_Phoenix_GS",
+    "RSI_Constellation_Taurus",
+    "RSI_Constellation_Taurus_GS",
+    "RSI_Constellation_Taurus_GS_Military",
+    "RSI_Polaris",
+    "RSI_Polaris_Collector_Military",
+    "RSI_Scorpius",
+    "RSI_Scorpius_Antares",
+    "RSI_Scorpius_Stealth",
+    "RSI_Zeus_CL",
+    "RSI_Zeus_CL_Collector_Indust",
+    "RSI_Zeus_ES",
+    "RSI_Zeus_ES_Collector_Indust"
+   ]
+  },
+  "KLWE_LaserRepeater_S3_mr01": {
+   "key": "item_NameKLWE_LaserRepeater_S3_mr01",
+   "type": "gun",
+   "ships": []
+  },
+  "KLWE_LaserRepeater_S4": {
+   "key": "item_NameKLWE_LaserRepeater_S4",
+   "type": "gun",
+   "ships": [
+    "AEGS_Hammerhead_GS",
+    "AEGS_Tiburon",
+    "AEGS_Tiburon_Collector_Military",
+    "ANVL_Asgard",
+    "ANVL_Asgard_Collector_Military",
+    "ANVL_Carrack",
+    "ANVL_Carrack_Expedition",
+    "ANVL_Centurion",
+    "ANVL_Gladiator",
+    "ANVL_Hurricane",
+    "ANVL_Paladin",
+    "ANVL_Valkyrie",
+    "CRUS_Intrepid",
+    "CRUS_Intrepid_Collector_Indust",
+    "CRUS_Starlifter_A2",
+    "CRUS_Starlifter_C2",
+    "CRUS_Starlifter_M2",
+    "DRAK_Caterpillar",
+    "DRAK_Caterpillar_Pirate",
+    "GAMA_Railen",
+    "GAMA_Tyilui",
+    "MISC_Starfarer",
+    "MISC_Starlancer_Max",
+    "MISC_Starlancer_Max_Collector_Indust",
+    "MISC_Starlancer_TAC",
+    "MRAI_Guardian_MX",
+    "ORIG_400i",
+    "ORIG_m80",
+    "ORIG_m80_Collector_Stealth",
+    "RSI_Apollo_Medivac",
+    "RSI_Apollo_Triage_Tier_3",
+    "RSI_Hermes",
+    "XIAN_Scout"
+   ]
+  },
+  "KLWE_LaserRepeater_S5": {
+   "key": "item_NameKLWE_LaserRepeater_S5",
+   "type": "gun",
+   "ships": [
+    "AEGS_Idris_M",
+    "AEGS_Idris_P",
+    "AEGS_Reclaimer",
+    "ANVL_Paladin",
+    "CRUS_Starlifter_A2",
+    "MISC_Starfarer_Gemini",
+    "MISC_Starlancer_TAC",
+    "ORIG_m80",
+    "ORIG_m80_Collector_Stealth",
+    "RSI_Constellation_Andromeda_GS",
+    "RSI_Constellation_Mk5_Centaurus",
+    "RSI_Constellation_Taurus",
+    "RSI_Constellation_Taurus_GS",
+    "RSI_Constellation_Taurus_GS_Military",
+    "RSI_Galaxy",
+    "RSI_Galaxy_TEMP_Cargo",
+    "RSI_Galaxy_TEMP_Medical"
+   ]
+  },
+  "KLWE_LaserRepeater_S5_Idris_M": {
+   "key": "item_NameKLWE_LaserRepeater_S5",
+   "type": "gun",
+   "ships": []
+  },
+  "KLWE_LaserRepeater_S5_Turret": {
+   "key": "item_NameKLWE_LaserRepeater_S5",
+   "type": "gun",
+   "ships": [
+    "ANVL_Liberator"
+   ]
+  },
+  "KLWE_LaserRepeater_S6": {
+   "key": "item_NameKLWE_LaserRepeater_S6",
+   "type": "gun",
+   "ships": []
+  },
+  "KLWE_MassDriver_S1": {
+   "key": "item_NameKLWE_MassDriver_S1",
+   "type": "gun",
+   "ships": []
+  },
+  "KLWE_MassDriver_S10": {
+   "key": "item_NameKLWE_MassDriver_S10",
+   "type": "gun",
+   "ships": [
+    "AEGS_Idris_M"
+   ]
+  },
+  "KLWE_MassDriver_S2": {
+   "key": "item_NameKLWE_MassDriver_S2",
+   "type": "gun",
+   "ships": []
+  },
+  "KLWE_MassDriver_S3": {
+   "key": "item_NameKLWE_MassDriver_S3",
+   "type": "gun",
+   "ships": []
+  },
+  "KRIG_BallisticGatling_S2": {
+   "key": "item_NameKRIG_BallisticGatling_S2",
+   "type": "gun",
+   "ships": [
+    "KRIG_P52_Merlin",
+    "KRIG_S65_Stingray_BALLISTIC"
+   ]
+  },
+  "KRIG_LaserCannon_S3": {
+   "key": "item_NameKRIG_LaserCannon_S3",
+   "type": "gun",
+   "ships": [
+    "AEGS_Sabre_Raven"
+   ]
+  },
+  "KRIG_LaserRepeater_Bespoke_S2": {
+   "key": "item_NameKRIG_LaserRepeater_Bespoke_S2",
+   "type": "gun",
+   "ships": [
+    "KRIG_S65_Stingray"
+   ]
+  },
+  "KRON_LaserCannon_S1": {
+   "key": "item_NameKRON_LaserCannon_S1",
+   "type": "gun",
+   "ships": [
+    "ANVL_C8X_Pisces_Expedition"
+   ]
+  },
+  "KRON_LaserCannon_S2": {
+   "key": "item_NameKRON_LaserCannon_S2",
+   "type": "gun",
+   "ships": []
+  },
+  "KRON_LaserCannon_S3": {
+   "key": "item_NameKRON_LaserCannon_S3",
+   "type": "gun",
+   "ships": [
+    "RSI_Mantis",
+    "RSI_Meteor"
+   ]
+  },
+  "Krig_BallisticGatling_Bespoke_S4": {
+   "key": "item_NameKRIG_Wolf_BallisticGatling_S4",
+   "type": "gun",
+   "ships": [
+    "KRIG_L21_Wolf",
+    "KRIG_L21_Wolf_Collector_Military",
+    "KRIG_L21_Wolf_Collector_Stealth",
+    "KRIG_S65_Stingray_BALLISTIC"
+   ]
+  },
+  "Krig_LaserRepeater_Bespoke_S4": {
+   "key": "item_NameKRIG_Wolf_LaserRepeater_S4",
+   "type": "gun",
+   "ships": [
+    "KRIG_L22_AlphaWolf",
+    "KRIG_L22_AlphaWolf_Collector_Military",
+    "KRIG_S65_Stingray"
+   ]
+  },
+  "MISL_S01_CS_FSKI_Spark": {
+   "key": "item_NameMISL_S01_CS_FSKI_Spark",
+   "type": "missile",
+   "ships": [
+    "ANVL_Hornet_F7CM_Mk2",
+    "ANVL_Hornet_F7_Mk2_Collector_Mod",
+    "DRAK_Cutter",
+    "DRAK_Cutter_Rambler",
+    "DRAK_Golem",
+    "DRAK_Golem_BTALA",
+    "DRAK_Golem_Collector_Indust",
+    "DRAK_Golem_OX",
+    "MISC_Starlite",
+    "MISC_Starlite_Collector_Industrial"
+   ]
+  },
+  "MISL_S01_EM_BEHR_Pioneer": {
+   "key": "item_NameMISL_S01_EM_BEHR_Pioneer",
+   "type": "missile",
+   "ships": [
+    "AEGS_Gladius_Valiant",
+    "DRAK_Marauder",
+    "ORIG_m80",
+    "ORIG_m80_Collector_Stealth"
+   ]
+  },
+  "MISL_S01_EM_THCN_TaskForce": {
+   "key": "item_NameMISL_S01_EM_THCN_TaskForce",
+   "type": "missile",
+   "ships": [
+    "GAMA_Railen",
+    "GAMA_Tyilui",
+    "RSI_Aurora_GS_CL",
+    "RSI_Aurora_GS_ES"
+   ]
+  },
+  "MISL_S01_IR_BEHR_Marksman": {
+   "key": "item_NameMISL_S01_IR_BEHR_Marksman",
+   "type": "missile",
+   "ships": [
+    "AEGS_Gladius_PIR",
+    "ANVL_C8R_Pisces",
+    "ANVL_C8X_Pisces_Expedition",
+    "ANVL_C8_Pisces",
+    "ANVL_Hornet_F7A_Mk1",
+    "ANVL_Hornet_F7C",
+    "ANVL_Hornet_F7CM",
+    "ANVL_Hornet_F7CR",
+    "ANVL_Hornet_F7CR_Mk2",
+    "ANVL_Hornet_F7CS",
+    "ANVL_Hornet_F7CS_Mk2",
+    "ANVL_Hornet_F7C_Mk2",
+    "ANVL_Hornet_F7C_Wildfire",
+    "CRUS_Intrepid",
+    "CRUS_Intrepid_Collector_Indust",
+    "DRAK_Clipper",
+    "DRAK_Clipper_Collector_Military",
+    "DRAK_Pitbull",
+    "DRAK_Pitbull_Collector_Stealth",
+    "GLSN_Basher",
+    "KRIG_L21_Wolf",
+    "KRIG_L21_Wolf_Collector_Military",
+    "KRIG_L21_Wolf_Collector_Stealth",
+    "MISC_Fury_Miru",
+    "MISC_Razor",
+    "MISC_Razor_EX",
+    "MISC_Razor_LX",
+    "ORIG_400i",
+    "ORIG_m50",
+    "ORIG_m60",
+    "RSI_Aurora_GS_MR",
+    "RSI_Aurora_Mk2",
+    "RSI_Constellation_Andromeda_GS",
+    "RSI_Constellation_Phoenix",
+    "RSI_Constellation_Phoenix_GS",
+    "RSI_Skylark_Display"
+   ]
+  },
+  "MISL_S01_IR_VNCL_Arrow": {
+   "key": "item_NameMISL_S01_IR_VNCL_Arrow",
+   "type": "missile",
+   "ships": [
+    "VNCL_Blade",
+    "VNCL_Scythe"
+   ]
+  },
+  "MISL_S02_CS_FSKI_Tempest": {
+   "key": "item_NameMISL_S02_CS_FSKI_Tempest",
+   "type": "missile",
+   "ships": [
+    "AEGS_Avenger_Stalker",
+    "ARGO_MOTH",
+    "CRUS_Star_Runner",
+    "DRAK_Buccaneer",
+    "DRAK_Cutlass_Black",
+    "DRAK_Cutlass_Black_Exec_Military",
+    "DRAK_Cutlass_Black_Exec_Stealth",
+    "DRAK_Cutlass_Blue",
+    "DRAK_Cutlass_Steel",
+    "DRAK_Cutter_Scout",
+    "ESPR_Talon",
+    "GAMA_Hyun",
+    "GAMA_Railen",
+    "GAMA_Tyilui",
+    "GLSN_Shiv",
+    "KRIG_S65_Stingray",
+    "KRIG_S65_Stingray_BALLISTIC",
+    "ORIG_315p",
+    "RSI_Galaxy",
+    "RSI_Galaxy_TEMP_Cargo",
+    "RSI_Galaxy_TEMP_Medical",
+    "RSI_Scorpius",
+    "RSI_Scorpius_Antares",
+    "RSI_Scorpius_Stealth",
+    "XNAA_SanTokYai"
+   ]
+  },
+  "MISL_S02_CS_FSKI_Tempest_CitCon": {
+   "key": "item_NameMISL_S02_CS_FSKI_Tempest",
+   "type": "missile",
+   "ships": []
+  },
+  "MISL_S02_CS_FSKI_Tempest_TURRET_Super": {
+   "key": "item_NameMISL_S02_CS_FSKI_Tempest",
+   "type": "missile",
+   "ships": []
+  },
+  "MISL_S02_CS_THCN_StrikeForce": {
+   "key": "item_NameMISL_S02_CS_THCN_StrikeForce",
+   "type": "missile",
+   "ships": [
+    "AEGS_Redeemer",
+    "CNOU_Nomad",
+    "MISC_Reliant_Tana",
+    "ORIG_100i",
+    "ORIG_125a",
+    "ORIG_135c",
+    "ORIG_300i",
+    "ORIG_350r",
+    "ORIG_400i",
+    "RSI_Aurora_GS_LX",
+    "RSI_Constellation_Andromeda_GS",
+    "RSI_Constellation_Aquila_GS",
+    "RSI_Constellation_Mk5_Centaurus",
+    "RSI_Constellation_Taurus",
+    "RSI_Constellation_Taurus_GS",
+    "RSI_Constellation_Taurus_GS_Military"
+   ]
+  },
+  "MISL_S02_EM_TALN_Dominator": {
+   "key": "item_NameMISL_S02_EM_TALN_Dominator",
+   "type": "missile",
+   "ships": [
+    "AEGS_Avenger_Warlock",
+    "AEGS_Vanguard",
+    "AEGS_Vanguard_Harbinger",
+    "AEGS_Vanguard_Hoplite",
+    "AEGS_Vanguard_Sentinel",
+    "ANVL_Arrow",
+    "ANVL_Hornet_F7A_Mk1",
+    "ANVL_Hornet_F7C",
+    "ANVL_Hornet_F7CR",
+    "ANVL_Hornet_F7C_Wildfire",
+    "DRAK_Herald",
+    "KRIG_L22_AlphaWolf",
+    "KRIG_L22_AlphaWolf_Collector_Military",
+    "MISC_Freelancer_DUR",
+    "MISC_Freelancer_MAX",
+    "ORIG_325a",
+    "RSI_Aurora_GS_LN",
+    "RSI_Mantis",
+    "RSI_Meteor",
+    "RSI_Meteor_Collector_Military",
+    "RSI_Meteor_Collector_Stealth",
+    "RSI_Zeus_CL",
+    "RSI_Zeus_CL_Collector_Indust",
+    "RSI_Zeus_ES",
+    "RSI_Zeus_ES_Collector_Indust"
+   ]
+  },
+  "MISL_S02_IR_FSKI_Ignite": {
+   "key": "item_NameMISL_S02_IR_FSKI_Ignite",
+   "type": "missile",
+   "ships": [
+    "AEGS_Avenger_Stalker",
+    "AEGS_Avenger_Titan",
+    "AEGS_Avenger_Titan_Renegade",
+    "AEGS_Avenger_Warlock",
+    "AEGS_Gladius",
+    "AEGS_Gladius_PIR",
+    "AEGS_Vanguard",
+    "AEGS_Vanguard_Harbinger",
+    "AEGS_Vanguard_Hoplite",
+    "AEGS_Vanguard_Sentinel",
+    "ANVL_Arrow",
+    "ANVL_Gladiator",
+    "ANVL_Hornet_F7A_Mk2",
+    "ANVL_Hornet_F7A_Mk2_Exec_Military",
+    "ANVL_Hornet_F7A_Mk2_Exec_Stealth",
+    "ANVL_Hornet_F7CM_Mk2",
+    "ANVL_Hornet_F7CM_Mk2_Heartseeker",
+    "ANVL_Hornet_F7CS",
+    "ANVL_Hornet_F7_Mk2_Collector_Mod",
+    "ANVL_Hurricane",
+    "ANVL_Lightning_F8",
+    "ANVL_Lightning_F8C",
+    "ANVL_Lightning_F8C_Collector_Military",
+    "ANVL_Lightning_F8C_Collector_Stealth",
+    "ANVL_Lightning_F8C_Exec",
+    "ANVL_Lightning_F8C_Exec_Military",
+    "ANVL_Lightning_F8C_Exec_Stealth",
+    "ANVL_Lightning_F8C_Plat",
+    "BANU_Defender",
+    "DRAK_Buccaneer",
+    "DRAK_Clipper",
+    "DRAK_Clipper_Collector_Military",
+    "GAMA_Syulen",
+    "GAMA_Syulen_Exec_Military",
+    "GAMA_Syulen_Exec_Stealth",
+    "MISC_Freelancer",
+    "MISC_Fury",
+    "MISC_Fury_Miru",
+    "MISC_Reliant",
+    "MISC_Reliant_Mako",
+    "MISC_Reliant_Sen",
+    "MISC_Reliant_Tana",
+    "MISC_Starlancer_TAC",
+    "MISC_Starlancer_TAC_Collector_Military",
+    "MRAI_Guardian",
+    "MRAI_Guardian_MX",
+    "MRAI_Guardian_MX_Collector_Military",
+    "MRAI_Guardian_Military",
+    "ORIG_890Jump",
+    "RSI_Apollo_Medivac",
+    "RSI_Apollo_Triage_Collector_Stealth",
+    "RSI_Apollo_Triage_Tier_3",
+    "RSI_Aurora_GS_SE",
+    "RSI_Hermes",
+    "RSI_Mantis",
+    "RSI_Polaris",
+    "RSI_Polaris_Collector_Military"
+   ]
+  },
+  "MISL_S02_IR_NOVP_Rattler": {
+   "key": "item_NameMISL_S02_IR_NOVP_Rattler",
+   "type": "missile",
+   "ships": [
+    "ANVL_Hornet_F7CM_Heartseeker"
+   ]
+  },
+  "MISL_S02_IR_VNCL_Bullet": {
+   "key": "item_NameMISL_S02_IR_VNCL_Bullet",
+   "type": "missile",
+   "ships": [
+    "VNCL_Glaive",
+    "VNCL_Stinger"
+   ]
+  },
+  "MISL_S03_CS_FSKI_Arrester": {
+   "key": "item_NameMISL_S03_CS_FSKI_Arrester",
+   "type": "missile",
+   "ships": [
+    "AEGS_Gladius",
+    "AEGS_Hammerhead_GS",
+    "AEGS_Sabre",
+    "AEGS_Sabre_Comet",
+    "AEGS_Sabre_Raven_EX",
+    "AEGS_Tiburon",
+    "AEGS_Tiburon_Collector_Military",
+    "AEGS_Vanguard",
+    "AEGS_Vanguard_Harbinger",
+    "AEGS_Vanguard_Sentinel",
+    "ANVL_Asgard",
+    "ANVL_Asgard_Collector_Military",
+    "ANVL_Gladiator",
+    "ANVL_Liberator",
+    "ANVL_Paladin",
+    "CRUS_Spirit_A1",
+    "CRUS_Spirit_C1",
+    "CRUS_Spirit_C1_Civilian",
+    "CRUS_Star_Runner",
+    "CRUS_Starfighter_Inferno",
+    "CRUS_Starfighter_Inferno_Collector_Military",
+    "CRUS_Starfighter_Ion",
+    "CRUS_Starfighter_Ion_Collector_Stealth",
+    "DRAK_Clipper",
+    "DRAK_Clipper_Collector_Military",
+    "DRAK_Corsair",
+    "DRAK_Corsair_Exec_Military",
+    "DRAK_Corsair_Exec_StealthIndustrial",
+    "DRAK_Cutlass_Black",
+    "DRAK_Cutlass_Black_Exec_Military",
+    "DRAK_Cutlass_Black_Exec_Stealth",
+    "DRAK_Cutlass_Steel",
+    "ESPR_Talon_Shrike",
+    "GLSN_Shiv",
+    "MISC_Freelancer",
+    "MISC_Freelancer_DUR",
+    "MISC_Freelancer_MIS",
+    "MISC_Starfarer_Gemini",
+    "MRAI_Guardian_QI",
+    "MRAI_Guardian_QI_Collector_Indust",
+    "ORIG_325a",
+    "ORIG_600i",
+    "ORIG_600i_Executive_Edition",
+    "ORIG_600i_Touring",
+    "ORIG_890Jump",
+    "RSI_Polaris",
+    "RSI_Polaris_Collector_Military"
+   ]
+  },
+  "MISL_S03_EM_FSKI_Thunderbolt": {
+   "key": "item_NameMISL_S03_EM_FSKI_Thunderbolt",
+   "type": "missile",
+   "ships": [
+    "AEGS_Sabre",
+    "AEGS_Sabre_Comet",
+    "AEGS_Sabre_Firebird",
+    "AEGS_Sabre_Firebird_Collector_Milt",
+    "MISC_Freelancer_MAX",
+    "MISC_Freelancer_MIS",
+    "MISC_Hull_B",
+    "MISC_Starlancer_Max",
+    "MISC_Starlancer_Max_Collector_Indust",
+    "MISC_Starlancer_TAC",
+    "MISC_Starlancer_TAC_Collector_Military",
+    "ORIG_m80",
+    "ORIG_m80_Collector_Stealth"
+   ]
+  },
+  "MISL_S03_IR_NOVP_Viper": {
+   "key": "item_NameMISL_S03_IR_NOVP_Viper",
+   "type": "missile",
+   "ships": [
+    "AEGS_Gladius_Valiant",
+    "AEGS_Hammerhead_GS",
+    "AEGS_Tiburon",
+    "AEGS_Tiburon_Collector_Military",
+    "CRUS_Starfighter_Inferno",
+    "CRUS_Starfighter_Inferno_Collector_Military",
+    "CRUS_Starfighter_Ion",
+    "CRUS_Starfighter_Ion_Collector_Stealth"
+   ]
+  },
+  "MISL_S03_IR_VNCL_Chaos": {
+   "key": "item_NameMISL_S03_IR_VNCL_Chaos",
+   "type": "missile",
+   "ships": []
+  },
+  "MISL_S04_CS_TALN_Assailant": {
+   "key": "item_NameMISL_S04_CS_TALN_Assailant",
+   "type": "missile",
+   "ships": []
+  },
+  "MISL_S04_EM_TALN_Raptor": {
+   "key": "item_NameMISL_S04_EM_TALN_Raptor",
+   "type": "missile",
+   "ships": [
+    "ANVL_Paladin",
+    "RSI_Meteor",
+    "RSI_Meteor_Collector_Military",
+    "RSI_Meteor_Collector_Stealth"
+   ]
+  },
+  "MISL_S04_IR_BEHR_Pathfinder": {
+   "key": "item_NameMISL_S04_IR_BEHR_Pathfinder",
+   "type": "missile",
+   "ships": []
+  },
+  "MISL_S04_IR_VNCL_Dragon": {
+   "key": "item_NameMISL_S04_IR_VNCL_Dragon",
+   "type": "missile",
+   "ships": []
+  },
+  "MISL_S05_CS_TALN_Stalker": {
+   "key": "item_NameMISL_S05_CS_TALN_Stalker",
+   "type": "missile",
+   "ships": [
+    "AEGS_Idris_M",
+    "AEGS_Vanguard_Harbinger",
+    "ANVL_Gladiator"
+   ]
+  },
+  "MISL_S05_EM_TALN_Reaper": {
+   "key": "item_NameMISL_S05_EM_TALN_Reaper",
+   "type": "missile",
+   "ships": [
+    "DRAK_Ironclad",
+    "DRAK_Ironclad_Assault",
+    "DRAK_Ironclad_Assault_Collector_Military",
+    "DRAK_Ironclad_Collector_Industrial",
+    "RSI_Perseus"
+   ]
+  },
+  "MISL_S05_EM_TALN_Scimitar": {
+   "key": "item_NameMISL_S05_EM_TALN_Scimitar",
+   "type": "missile",
+   "ships": []
+  },
+  "MISL_S05_IR_TALN_Valkyrie": {
+   "key": "item_NameMISL_S05_IR_TALN_Valkyrie",
+   "type": "missile",
+   "ships": []
+  },
+  "MISL_S07_IR_TALN_Hellion": {
+   "key": "item_NameMISL_S07_IR_TALN_Hellion",
+   "type": "missile",
+   "ships": []
+  },
+  "MISL_S09_CS_TALN_Argos": {
+   "key": "item_NameMISL_S09_CS_TALN_Argos",
+   "type": "missile",
+   "ships": [
+    "AEGS_Eclipse",
+    "AEGS_Eclipse_BIS2950",
+    "AEGS_Javelin"
+   ]
+  },
+  "MISL_S09_CS_TALN_Argos_2": {
+   "key": null,
+   "type": "missile",
+   "ships": []
+  },
+  "MISL_S09_EM_TALN_Seeker": {
+   "key": "item_NameMISL_S09_EM_TALN_Seeker",
+   "type": "missile",
+   "ships": []
+  },
+  "MISL_S09_IR_TALN_Typhoon": {
+   "key": "item_NameMISL_S09_IR_TALN_Typhoon",
+   "type": "missile",
+   "ships": []
+  },
+  "MISL_S10_CS_BEHR_Executor": {
+   "key": "item_NameMISL_S10_CS_BEHR_Executor",
+   "type": "missile",
+   "ships": []
+  },
+  "MISL_S10_CS_TALN_Vanquisher": {
+   "key": "item_NameMISL_S10_CS_TALN_Vanquisher",
+   "type": "missile",
+   "ships": []
+  },
+  "MISL_S10_EM_BEHR_Executor": {
+   "key": "item_NameMISL_S10_EM_BEHR_Executor",
+   "type": "missile",
+   "ships": []
+  },
+  "MISL_S10_EM_TALN_Vanquisher": {
+   "key": "item_NameMISL_S10_EM_TALN_Vanquisher",
+   "type": "missile",
+   "ships": []
+  },
+  "MISL_S10_IR_BEHR_Executor": {
+   "key": "item_NameMISL_S10_IR_BEHR_Executor",
+   "type": "missile",
+   "ships": []
+  },
+  "MISL_S10_IR_BEHR_Torpedo": {
+   "key": "item_NameMISL_S10_IR_BEHR_Torpedo",
+   "type": "missile",
+   "ships": [
+    "RSI_Polaris",
+    "RSI_Polaris_Collector_Military"
+   ]
+  },
+  "MISL_S10_IR_TALN_Vanquisher": {
+   "key": "item_NameMISL_S10_IR_TALN_Vanquisher",
+   "type": "missile",
+   "ships": []
+  },
+  "MISL_S10_IR_VNCL_Cleaver": {
+   "key": null,
+   "type": "missile",
+   "ships": []
+  },
+  "MISL_S12_CS_BEHR_Executor": {
+   "key": "item_NameMISL_S12_CS_BEHR_Executor",
+   "type": "missile",
+   "ships": []
+  },
+  "MISL_S12_CS_TALN_Calamity": {
+   "key": "item_NameMISL_S12_CS_TALN_Calamity",
+   "type": "missile",
+   "ships": []
+  },
+  "MISL_S12_EM_BEHR_Executor": {
+   "key": "item_NameMISL_S12_EM_BEHR_Executor",
+   "type": "missile",
+   "ships": []
+  },
+  "MISL_S12_EM_TALN_Calamity": {
+   "key": "item_NameMISL_S12_EM_TALN_Calamity",
+   "type": "missile",
+   "ships": []
+  },
+  "MISL_S12_IR_BEHR_Executor": {
+   "key": "item_NameMISL_S12_IR_BEHR_Executor",
+   "type": "missile",
+   "ships": []
+  },
+  "MISL_S12_IR_TALN_Calamity": {
+   "key": "item_NameMISL_S12_IR_TALN_Calamity",
+   "type": "missile",
+   "ships": []
+  },
+  "MXOX_NeutronCannon_S1": {
+   "key": "item_NameMXOX_NeutronCannon_S1",
+   "type": "gun",
+   "ships": [
+    "DRAK_Golem_Collector_Indust"
+   ]
+  },
+  "MXOX_NeutronCannon_S2": {
+   "key": "item_NameMXOX_NeutronCannon_S2",
+   "type": "gun",
+   "ships": []
+  },
+  "MXOX_NeutronCannon_S3": {
+   "key": "item_NameMXOX_NeutronCannon_S3",
+   "type": "gun",
+   "ships": []
+  },
+  "MXOX_NeutronRepeater_S1": {
+   "key": "item_NameMXOX_NeutronRepeater_S1",
+   "type": "gun",
+   "ships": [
+    "MISC_Prospector_Collector_Indust"
+   ]
+  },
+  "MXOX_NeutronRepeater_S2": {
+   "key": "item_NameMXOX_NeutronRepeater_S2",
+   "type": "gun",
+   "ships": [
+    "ANVL_Lightning_F8C_Exec_Military",
+    "ANVL_Lightning_F8C_Exec_Stealth",
+    "DRAK_Corsair_Exec_Military",
+    "DRAK_Corsair_Exec_StealthIndustrial"
+   ]
+  },
+  "MXOX_NeutronRepeater_S3": {
+   "key": "item_NameMXOX_NeutronRepeater_S3",
+   "type": "gun",
+   "ships": [
+    "ANVL_Hornet_F7A_Mk2_Exec_Military",
+    "ANVL_Hornet_F7A_Mk2_Exec_Stealth",
+    "ANVL_Lightning_F8C_Exec_Military",
+    "ANVL_Lightning_F8C_Exec_Stealth",
+    "DRAK_Cutlass_Black_Exec_Military",
+    "DRAK_Cutlass_Black_Exec_Stealth",
+    "GAMA_Syulen_Exec_Military",
+    "GAMA_Syulen_Exec_Stealth"
+   ]
+  },
+  "Mining_Laser_DRAK_Golem_S1": {
+   "key": null,
+   "type": "mining",
+   "ships": [
+    "DRAK_Golem",
+    "DRAK_Golem_BTALA",
+    "DRAK_Golem_Collector_Indust"
+   ]
+  },
+  "Mining_Laser_GAMA_Hyun_S1": {
+   "key": null,
+   "type": "mining",
+   "ships": []
+  },
+  "Mining_Laser_GRIN_Arbor_S0": {
+   "key": "item_NameMining_Head_S00_Arbor_SCItem",
+   "type": "mining",
+   "ships": [
+    "GRIN_ROC"
+   ]
+  },
+  "Mining_Laser_GRIN_Arbor_S1": {
+   "key": null,
+   "type": "mining",
+   "ships": [
+    "GAMA_Hyun",
+    "MISC_Prospector",
+    "MISC_Prospector_Collector_Indust"
+   ]
+  },
+  "Mining_Laser_GRIN_Arbor_S2": {
+   "key": null,
+   "type": "mining",
+   "ships": [
+    "ARGO_MOLE"
+   ]
+  },
+  "Mining_Laser_GRIN_Lancet_S1": {
+   "key": null,
+   "type": "mining",
+   "ships": []
+  },
+  "Mining_Laser_GRIN_Lancet_S2": {
+   "key": null,
+   "type": "mining",
+   "ships": []
+  },
+  "Mining_Laser_MPUV_Arm": {
+   "key": null,
+   "type": "mining",
+   "ships": []
+  },
+  "Mining_Laser_SHIN_Hofstede_S0": {
+   "key": "item_NameMining_Head_S00_Hofstede_SCItem",
+   "type": "mining",
+   "ships": [
+    "GRIN_ROC_DS"
+   ]
+  },
+  "Mining_Laser_SHIN_Hofstede_S1": {
+   "key": null,
+   "type": "mining",
+   "ships": []
+  },
+  "Mining_Laser_SHIN_Hofstede_S2": {
+   "key": null,
+   "type": "mining",
+   "ships": [
+    "ARGO_MOLE_BTALA"
+   ]
+  },
+  "Mining_Laser_SHIN_Klein_S0": {
+   "key": "item_NameMining_Head_S00_Klein_SCItem",
+   "type": "mining",
+   "ships": [
+    "ARGO_ATLS_GEO",
+    "ARGO_ATLS_GEO_Collector_Grad01",
+    "ARGO_ATLS_GEO_Collector_Grad02",
+    "ARGO_ATLS_GEO_Collector_Grad03"
+   ]
+  },
+  "Mining_Laser_SHIN_Klein_S1": {
+   "key": null,
+   "type": "mining",
+   "ships": []
+  },
+  "Mining_Laser_SHIN_Klein_S2": {
+   "key": null,
+   "type": "mining",
+   "ships": []
+  },
+  "Mining_Laser_THCN_Helix_S0": {
+   "key": "item_NameMining_Head_S00_Helix_SCItem",
+   "type": "mining",
+   "ships": []
+  },
+  "Mining_Laser_THCN_Helix_S1": {
+   "key": null,
+   "type": "mining",
+   "ships": [
+    "MISC_Prospector_BTALA"
+   ]
+  },
+  "Mining_Laser_THCN_Helix_S2": {
+   "key": null,
+   "type": "mining",
+   "ships": [
+    "ARGO_MOLE_BTALA"
+   ]
+  },
+  "Mining_Laser_THCN_Impact_S1": {
+   "key": null,
+   "type": "mining",
+   "ships": []
+  },
+  "Mining_Laser_THCN_Impact_S2": {
+   "key": null,
+   "type": "mining",
+   "ships": []
+  },
+  "NONE_LaserRepeater_S1": {
+   "key": "item_NameHRST_Pyro_LaserRepeater_S1",
+   "type": "gun",
+   "ships": []
+  },
+  "NONE_LaserRepeater_S2": {
+   "key": "item_NameHRST_Pyro_LaserRepeater_S2",
+   "type": "gun",
+   "ships": []
+  },
+  "NONE_LaserRepeater_S3": {
+   "key": "item_NameHRST_Pyro_LaserRepeater_S3",
+   "type": "gun",
+   "ships": []
+  },
+  "NOVP_Rocket_Venom_S1_Strike_TL_IR": {
+   "key": "item_NameNOVP_Rocket_Venom_S1_Strike_TL_IR",
+   "type": "missile",
+   "ships": [
+    "ANVL_Hornet_F7CM_Heartseeker"
+   ]
+  },
+  "PRAR_DistortionScatterGun_S4": {
+   "key": "item_NamePRAR_DistortionScatterGun_S4",
+   "type": "gun",
+   "ships": []
+  },
+  "PRAR_DistortionScatterGun_S5": {
+   "key": "item_NamePRAR_DistortionScatterGun_S5",
+   "type": "gun",
+   "ships": []
+  },
+  "PRAR_DistortionScatterGun_S6": {
+   "key": "item_NamePRAR_DistortionScatterGun_S6",
+   "type": "gun",
+   "ships": []
+  },
+  "RPOD_S1_FSKI_3x_S3": {
+   "key": "item_NameFSKI_S1_RPOD_3x_S3",
+   "type": "gun",
+   "ships": []
+  },
+  "RPOD_S1_HRST_6x_S1": {
+   "key": "item_NameHRST_S1_RPOD_6x_S1",
+   "type": "gun",
+   "ships": []
+  },
+  "RPOD_S1_THCN_4x_S2": {
+   "key": "item_NameTHCN_S1_RPOD_4x_S2",
+   "type": "gun",
+   "ships": []
+  },
+  "RPOD_S2_FSKI_6x_S3": {
+   "key": "item_NameFSKI_S2_RPOD_6x_S3",
+   "type": "gun",
+   "ships": []
+  },
+  "RPOD_S2_HRST_12x_S1": {
+   "key": "item_NameHRST_S2_RPOD_12x_S1",
+   "type": "gun",
+   "ships": []
+  },
+  "RPOD_S2_THCN_8x_S2": {
+   "key": "item_NameTHCN_S2_RPOD_8x_S2",
+   "type": "gun",
+   "ships": []
+  },
+  "RPOD_S3_FSKI_9x_S3": {
+   "key": "item_NameHRST_S3_RPOD_18x_S1",
+   "type": "gun",
+   "ships": [
+    "AEGS_Vanguard_Harbinger"
+   ]
+  },
+  "RPOD_S3_HRST_18x_S1": {
+   "key": "item_NameHRST_S3_RPOD_18x_S1",
+   "type": "gun",
+   "ships": [
+    "CNOU_Mustang_Delta"
+   ]
+  },
+  "RPOD_S3_THCN_12x_S2": {
+   "key": "item_NameTHCN_S3_RPOD_12x_S2",
+   "type": "gun",
+   "ships": []
+  },
+  "RSI_BallisticCannon_S5_Meteor_Bespoke": {
+   "key": "item_NameRSI_BallisticCannon_Meteor_Bespoke",
+   "type": "gun",
+   "ships": [
+    "RSI_Meteor",
+    "RSI_Meteor_Collector_Military",
+    "RSI_Meteor_Collector_Stealth"
+   ]
+  },
+  "RSI_Bespoke_BallisticCannon_A": {
+   "key": "item_NameRSI_Bespoke_BallisticCannon_A",
+   "type": "gun",
+   "ships": [
+    "RSI_Polaris",
+    "RSI_Polaris_Collector_Military"
+   ]
+  },
+  "RSI_Constellation_Taurus_Tractor_Beam": {
+   "key": "item_NameGRIN_TractorBeam_S2",
+   "type": "gun",
+   "ships": []
+  },
+  "RSI_Meteor_LaserRepeater_S5": {
+   "key": "item_NameRSI_LaserRepeater_S5",
+   "type": "gun",
+   "ships": []
+  },
+  "RSI_Perseus_BallisticCannon_B_S8": {
+   "key": "item_NameRSI_BallisticCannon_S8",
+   "type": "gun",
+   "ships": [
+    "RSI_Perseus"
+   ]
+  },
+  "TOAG_LaserGatling_S2": {
+   "key": "item_NameTOAG_LaserGatling_S2",
+   "type": "gun",
+   "ships": [
+    "MRAI_Pulse"
+   ]
+  },
+  "TOAG_LaserRepeater_S3": {
+   "key": "item_NameTOAG_LaserRepeater_S3",
+   "type": "gun",
+   "ships": [
+    "GAMA_Hyun",
+    "XNAA_SanTokYai"
+   ]
+  },
+  "VNCL_Gen2_LaserBeam_S9": {
+   "key": "item_NameVNCL_Gen2_LaserBeam_S9",
+   "type": "gun",
+   "ships": [
+    "VNCL_Mauler"
+   ]
+  },
+  "VNCL_Gen2_LaserCannon_S1": {
+   "key": null,
+   "type": "gun",
+   "ships": [
+    "VNCL_Mauler"
+   ]
+  },
+  "VNCL_Gen2_LaserRepeater_S6": {
+   "key": "item_NameVNCL_Gen2_LaserRepeater_S6",
+   "type": "gun",
+   "ships": [
+    "VNCL_Mauler"
+   ]
+  },
+  "VNCL_Gen2_PlasmaCannon_S5": {
+   "key": "item_NameVNCL_PlasmaCannon_S5",
+   "type": "gun",
+   "ships": [
+    "VNCL_Stinger"
+   ]
+  },
+  "VNCL_Gen2_PlasmaCannon_S8": {
+   "key": "item_NameVNCL_Gen2_PlasmaCannon_S8",
+   "type": "gun",
+   "ships": [
+    "VNCL_Mauler"
+   ]
+  },
+  "VNCL_Gen2_TachyonBeam_S10": {
+   "key": "item_NameVNCL_Gen2_TachyonCannon_S10",
+   "type": "gun",
+   "ships": [
+    "VNCL_Mauler"
+   ]
+  },
+  "VNCL_Gen2_TachyonCannon_S7": {
+   "key": "item_NameVNCL_Gen2_TachyonCannon_S7",
+   "type": "gun",
+   "ships": [
+    "VNCL_Mauler"
+   ]
+  },
+  "VNCL_LaserCannon_S1": {
+   "key": "item_NameVNCL_LaserCannon_S1",
+   "type": "gun",
+   "ships": [
+    "VNCL_Glaive",
+    "VNCL_Scythe"
+   ]
+  },
+  "VNCL_LaserCannon_S2": {
+   "key": "item_NameVNCL_LaserCannon_S2",
+   "type": "gun",
+   "ships": []
+  },
+  "VNCL_NeutronCannon_S5": {
+   "key": "item_NameVNCL_NeutronCannon_S5",
+   "type": "gun",
+   "ships": [
+    "VNCL_Scythe"
+   ]
+  },
+  "VNCL_PlasmaCannon_S2": {
+   "key": "item_NameVNCL_PlasmaCannon_S2",
+   "type": "gun",
+   "ships": [
+    "VNCL_Blade"
+   ]
+  },
+  "VNCL_PlasmaCannon_S3": {
+   "key": "item_NameVNCL_PlasmaCannon_S3",
+   "type": "gun",
+   "ships": [
+    "VNCL_Blade"
+   ]
+  },
+  "VNCL_PlasmaCannon_S5": {
+   "key": "item_NameVNCL_PlasmaCannon_S5",
+   "type": "gun",
+   "ships": [
+    "VNCL_Glaive",
+    "VNCL_Scythe"
+   ]
+  }
+ },
+ "ships": {
+  "AEGS_Avenger_Stalker": [
+   "AMRS_LaserCannon_S3",
+   "APAR_BallisticGatling_S4",
+   "MISL_S02_CS_FSKI_Tempest",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "AEGS_Avenger_Titan": [
+   "AMRS_LaserCannon_S3",
+   "APAR_BallisticGatling_S4",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "AEGS_Avenger_Titan_Renegade": [
+   "AMRS_LaserCannon_S3",
+   "KBAR_BallisticCannon_S3",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "AEGS_Avenger_Warlock": [
+   "AMRS_LaserCannon_S3",
+   "APAR_BallisticGatling_S4",
+   "MISL_S02_EM_TALN_Dominator",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "AEGS_Eclipse": [
+   "KLWE_LaserRepeater_S2",
+   "MISL_S09_CS_TALN_Argos"
+  ],
+  "AEGS_Eclipse_BIS2950": [
+   "KLWE_LaserRepeater_S2",
+   "MISL_S09_CS_TALN_Argos"
+  ],
+  "AEGS_Gladius": [
+   "GATS_BallisticGatling_S3",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_IR_FSKI_Ignite",
+   "MISL_S03_CS_FSKI_Arrester"
+  ],
+  "AEGS_Gladius_PIR": [
+   "GATS_BallisticGatling_S3",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S01_IR_BEHR_Marksman",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "AEGS_Gladius_Valiant": [
+   "AMRS_LaserCannon_S3",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S01_EM_BEHR_Pioneer",
+   "MISL_S03_IR_NOVP_Viper"
+  ],
+  "AEGS_Hammerhead_GS": [
+   "KLWE_LaserRepeater_S4",
+   "MISL_S03_CS_FSKI_Arrester",
+   "MISL_S03_IR_NOVP_Viper"
+  ],
+  "AEGS_Idris_M": [
+   "APAR_BallisticGatling_S4",
+   "BEHR_LaserCannon_S7",
+   "BEHR_LaserRepeater_PDC_S1",
+   "KLWE_LaserRepeater_S5",
+   "KLWE_MassDriver_S10",
+   "MISL_S05_CS_TALN_Stalker"
+  ],
+  "AEGS_Idris_P": [
+   "APAR_BallisticGatling_S4",
+   "BEHR_LaserCannon_S5",
+   "BEHR_LaserRepeater_PDC_S1",
+   "KLWE_LaserRepeater_S5"
+  ],
+  "AEGS_Idris_P_Collector_Military": [
+   "APAR_BallisticGatling_S4",
+   "BEHR_LaserRepeater_PDC_S1",
+   "HRST_LaserRepeater_S5"
+  ],
+  "AEGS_Javelin": [
+   "BEHR_LaserCannon_S7",
+   "BEHR_LaserCannon_S9",
+   "MISL_S09_CS_TALN_Argos"
+  ],
+  "AEGS_Reclaimer": [
+   "BEHR_LaserRepeater_PDC_S1",
+   "KLWE_LaserRepeater_S3",
+   "KLWE_LaserRepeater_S5"
+  ],
+  "AEGS_Redeemer": [
+   "BEHR_BallisticCannon_S4",
+   "BEHR_BallisticGatling_S4",
+   "BEHR_LaserCannon_S3",
+   "MISL_S02_CS_THCN_StrikeForce"
+  ],
+  "AEGS_Retaliator": [
+   "KLWE_LaserRepeater_S3"
+  ],
+  "AEGS_Sabre": [
+   "KLWE_LaserRepeater_S3",
+   "MISL_S03_CS_FSKI_Arrester",
+   "MISL_S03_EM_FSKI_Thunderbolt"
+  ],
+  "AEGS_Sabre_Comet": [
+   "AMRS_LaserCannon_S3",
+   "AMRS_ScatterGun_S3",
+   "MISL_S03_CS_FSKI_Arrester",
+   "MISL_S03_EM_FSKI_Thunderbolt"
+  ],
+  "AEGS_Sabre_Firebird": [
+   "GATS_BallisticGatling_S3",
+   "MISL_S03_EM_FSKI_Thunderbolt"
+  ],
+  "AEGS_Sabre_Firebird_Collector_Milt": [
+   "GATS_BallisticGatling_S3",
+   "MISL_S03_EM_FSKI_Thunderbolt"
+  ],
+  "AEGS_Sabre_Raven": [
+   "KRIG_LaserCannon_S3"
+  ],
+  "AEGS_Sabre_Raven_EX": [
+   "AMRS_LaserCannon_S3",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S03_CS_FSKI_Arrester"
+  ],
+  "AEGS_Tiburon": [
+   "BEHR_BallisticCannon_S7_Tiburon",
+   "HRST_LaserBeam_Tiburon",
+   "KLWE_LaserRepeater_S4",
+   "MISL_S03_CS_FSKI_Arrester",
+   "MISL_S03_IR_NOVP_Viper"
+  ],
+  "AEGS_Tiburon_Collector_Military": [
+   "BEHR_BallisticCannon_S7_Tiburon",
+   "HRST_LaserBeam_Tiburon",
+   "KLWE_LaserRepeater_S4",
+   "MISL_S03_CS_FSKI_Arrester",
+   "MISL_S03_IR_NOVP_Viper"
+  ],
+  "AEGS_Vanguard": [
+   "BEHR_BallisticRepeater_S3",
+   "BEHR_LaserCannon_VNG_S2",
+   "ESPR_BallisticCannon_S5",
+   "MISL_S02_EM_TALN_Dominator",
+   "MISL_S02_IR_FSKI_Ignite",
+   "MISL_S03_CS_FSKI_Arrester"
+  ],
+  "AEGS_Vanguard_Harbinger": [
+   "BEHR_BallisticCannon_VNG_S2",
+   "ESPR_BallisticCannon_S5",
+   "MISL_S02_EM_TALN_Dominator",
+   "MISL_S02_IR_FSKI_Ignite",
+   "MISL_S03_CS_FSKI_Arrester",
+   "MISL_S05_CS_TALN_Stalker",
+   "RPOD_S3_FSKI_9x_S3"
+  ],
+  "AEGS_Vanguard_Hoplite": [
+   "BEHR_BallisticRepeater_S3",
+   "BEHR_BallisticRepeater_VNG_S2",
+   "ESPR_BallisticCannon_S5",
+   "MISL_S02_EM_TALN_Dominator",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "AEGS_Vanguard_Sentinel": [
+   "BEHR_DistortionRepeater_VNG_S2",
+   "HRST_LaserRepeater_S5",
+   "JOKR_DistortionCannon_S3",
+   "MISL_S02_EM_TALN_Dominator",
+   "MISL_S02_IR_FSKI_Ignite",
+   "MISL_S03_CS_FSKI_Arrester"
+  ],
+  "ANVL_Arrow": [
+   "GATS_BallisticGatling_S1",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_EM_TALN_Dominator",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "ANVL_Asgard": [
+   "GATS_BallisticGatling_Mounted_S1_DRAK_Cutlass_Steel",
+   "KLWE_LaserRepeater_S3",
+   "KLWE_LaserRepeater_S4",
+   "MISL_S03_CS_FSKI_Arrester"
+  ],
+  "ANVL_Asgard_Collector_Military": [
+   "GATS_BallisticGatling_Mounted_S1_DRAK_Cutlass_Steel",
+   "HRST_LaserRepeater_S3",
+   "KLWE_LaserRepeater_S3",
+   "KLWE_LaserRepeater_S4",
+   "MISL_S03_CS_FSKI_Arrester"
+  ],
+  "ANVL_Auxilia": [
+   "GATS_BallisticGatling_S2"
+  ],
+  "ANVL_Ballista": [
+   "GATS_BallisticGatling_S2",
+   "GMISL_S05_EM_TALN_Scimitar",
+   "GMISL_S07_IR_TALN_Hellion"
+  ],
+  "ANVL_C8R_Pisces": [
+   "KLWE_LaserRepeater_S1",
+   "MISL_S01_IR_BEHR_Marksman"
+  ],
+  "ANVL_C8X_Pisces_Expedition": [
+   "KLWE_LaserRepeater_S1",
+   "KRON_LaserCannon_S1",
+   "MISL_S01_IR_BEHR_Marksman"
+  ],
+  "ANVL_C8_Pisces": [
+   "KLWE_LaserRepeater_S1",
+   "MISL_S01_IR_BEHR_Marksman"
+  ],
+  "ANVL_Carrack": [
+   "KLWE_LaserRepeater_S4"
+  ],
+  "ANVL_Carrack_Expedition": [
+   "KLWE_LaserRepeater_S4"
+  ],
+  "ANVL_Centurion": [
+   "HRST_LaserRepeater_S3",
+   "KLWE_LaserRepeater_S4"
+  ],
+  "ANVL_Gladiator": [
+   "KLWE_LaserRepeater_S3",
+   "KLWE_LaserRepeater_S4",
+   "MISL_S02_IR_FSKI_Ignite",
+   "MISL_S03_CS_FSKI_Arrester",
+   "MISL_S05_CS_TALN_Stalker"
+  ],
+  "ANVL_Hawk": [
+   "JOKR_DistortionCannon_S1",
+   "KLWE_LaserRepeater_S2"
+  ],
+  "ANVL_Hornet_F7A_Mk1": [
+   "BEHR_BallisticGatling_S4",
+   "KLWE_LaserRepeater_S2",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S01_IR_BEHR_Marksman",
+   "MISL_S02_EM_TALN_Dominator"
+  ],
+  "ANVL_Hornet_F7A_Mk2": [
+   "AMRS_LaserCannon_S3",
+   "APAR_BallisticGatling_S4",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "ANVL_Hornet_F7A_Mk2_Exec_Military": [
+   "APAR_BallisticGatling_S4",
+   "MISL_S02_IR_FSKI_Ignite",
+   "MXOX_NeutronRepeater_S3"
+  ],
+  "ANVL_Hornet_F7A_Mk2_Exec_Stealth": [
+   "APAR_BallisticGatling_S4",
+   "MISL_S02_IR_FSKI_Ignite",
+   "MXOX_NeutronRepeater_S3"
+  ],
+  "ANVL_Hornet_F7C": [
+   "KLWE_LaserRepeater_S3",
+   "MISL_S01_IR_BEHR_Marksman",
+   "MISL_S02_EM_TALN_Dominator"
+  ],
+  "ANVL_Hornet_F7CM": [
+   "GATS_BallisticGatling_S3",
+   "KLWE_LaserRepeater_S1",
+   "KLWE_LaserRepeater_S2",
+   "MISL_S01_IR_BEHR_Marksman"
+  ],
+  "ANVL_Hornet_F7CM_Heartseeker": [
+   "BEHR_LaserCannon_S4",
+   "GATS_BallisticGatling_S3",
+   "KLWE_LaserRepeater_S1",
+   "MISL_S02_IR_NOVP_Rattler",
+   "NOVP_Rocket_Venom_S1_Strike_TL_IR"
+  ],
+  "ANVL_Hornet_F7CM_Mk2": [
+   "APAR_BallisticGatling_S4",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S01_CS_FSKI_Spark",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "ANVL_Hornet_F7CM_Mk2_Heartseeker": [
+   "APAR_BallisticGatling_S4",
+   "BEHR_BallisticGatling_Hornet_Bespoke",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "ANVL_Hornet_F7CR": [
+   "KLWE_LaserRepeater_S3",
+   "MISL_S01_IR_BEHR_Marksman",
+   "MISL_S02_EM_TALN_Dominator"
+  ],
+  "ANVL_Hornet_F7CR_Mk2": [
+   "APAR_BallisticGatling_S4",
+   "MISL_S01_IR_BEHR_Marksman"
+  ],
+  "ANVL_Hornet_F7CS": [
+   "AMRS_LaserCannon_S3",
+   "MISL_S01_IR_BEHR_Marksman",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "ANVL_Hornet_F7CS_Mk2": [
+   "APAR_BallisticGatling_S4",
+   "MISL_S01_IR_BEHR_Marksman"
+  ],
+  "ANVL_Hornet_F7C_Mk2": [
+   "APAR_BallisticGatling_S4",
+   "MISL_S01_IR_BEHR_Marksman"
+  ],
+  "ANVL_Hornet_F7C_Wildfire": [
+   "APAR_BallisticGatling_S4",
+   "GATS_BallisticCannon_S3",
+   "MISL_S01_IR_BEHR_Marksman",
+   "MISL_S02_EM_TALN_Dominator"
+  ],
+  "ANVL_Hornet_F7_Mk2_Collector_Mod": [
+   "APAR_BallisticGatling_S4",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S01_CS_FSKI_Spark",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "ANVL_Hurricane": [
+   "KLWE_LaserRepeater_S3",
+   "KLWE_LaserRepeater_S4",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "ANVL_Liberator": [
+   "BEHR_LaserRepeater_PDC_S1",
+   "KLWE_LaserRepeater_S3",
+   "KLWE_LaserRepeater_S5_Turret",
+   "MISL_S03_CS_FSKI_Arrester"
+  ],
+  "ANVL_Lightning_F8": [
+   "BEHR_LaserCannon_S3",
+   "BEHR_LaserCannon_S4",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "ANVL_Lightning_F8C": [
+   "GATS_BallisticCannon_S2",
+   "GATS_BallisticCannon_S3",
+   "KLWE_LaserRepeater_S2",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "ANVL_Lightning_F8C_Collector_Military": [
+   "GATS_BallisticCannon_S2",
+   "GATS_BallisticCannon_S3",
+   "KLWE_LaserRepeater_S2",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "ANVL_Lightning_F8C_Collector_Stealth": [
+   "GATS_BallisticCannon_S2",
+   "GATS_BallisticCannon_S3",
+   "KLWE_LaserRepeater_S2",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "ANVL_Lightning_F8C_Exec": [
+   "GATS_BallisticCannon_S2",
+   "GATS_BallisticCannon_S3",
+   "KLWE_LaserRepeater_S2",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "ANVL_Lightning_F8C_Exec_Military": [
+   "MISL_S02_IR_FSKI_Ignite",
+   "MXOX_NeutronRepeater_S2",
+   "MXOX_NeutronRepeater_S3"
+  ],
+  "ANVL_Lightning_F8C_Exec_Stealth": [
+   "MISL_S02_IR_FSKI_Ignite",
+   "MXOX_NeutronRepeater_S2",
+   "MXOX_NeutronRepeater_S3"
+  ],
+  "ANVL_Lightning_F8C_Plat": [
+   "GATS_BallisticCannon_S2",
+   "GATS_BallisticCannon_S3",
+   "KLWE_LaserRepeater_S2",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "ANVL_Paladin": [
+   "KLWE_LaserRepeater_S4",
+   "KLWE_LaserRepeater_S5",
+   "MISL_S03_CS_FSKI_Arrester",
+   "MISL_S04_EM_TALN_Raptor"
+  ],
+  "ANVL_Spartan": [
+   "GATS_BallisticGatling_S2"
+  ],
+  "ANVL_Terrapin": [
+   "KLWE_LaserRepeater_S2"
+  ],
+  "ANVL_Terrapin_Medic": [
+   "KLWE_LaserRepeater_S2"
+  ],
+  "ANVL_Terrapin_Medic_Collector_Medic": [
+   "KLWE_LaserRepeater_S2"
+  ],
+  "ANVL_Valkyrie": [
+   "GATS_BallisticGatling_Mounted_S1_DRAK_Cutlass_Steel",
+   "KLWE_LaserRepeater_S3",
+   "KLWE_LaserRepeater_S4"
+  ],
+  "ARGO_ATLS_GEO": [
+   "Mining_Laser_SHIN_Klein_S0"
+  ],
+  "ARGO_ATLS_GEO_Collector_Grad01": [
+   "Mining_Laser_SHIN_Klein_S0"
+  ],
+  "ARGO_ATLS_GEO_Collector_Grad02": [
+   "Mining_Laser_SHIN_Klein_S0"
+  ],
+  "ARGO_ATLS_GEO_Collector_Grad03": [
+   "Mining_Laser_SHIN_Klein_S0"
+  ],
+  "ARGO_ATLS_GEO_IKTI": [
+   "KLWE_LaserRepeater_S1_ATLS"
+  ],
+  "ARGO_ATLS_GEO_IKTI_NTLS": [
+   "KLWE_LaserRepeater_S1_ATLS_NTLS"
+  ],
+  "ARGO_ATLS_IKTI": [
+   "KLWE_LaserRepeater_S1_ATLS"
+  ],
+  "ARGO_ATLS_IKTI_ARGOS": [
+   "KLWE_LaserRepeater_S1_ATLS"
+  ],
+  "ARGO_MOLE": [
+   "KLWE_LaserRepeater_S2",
+   "Mining_Laser_GRIN_Arbor_S2"
+  ],
+  "ARGO_MOLE_BTALA": [
+   "KLWE_LaserRepeater_S2",
+   "Mining_Laser_SHIN_Hofstede_S2",
+   "Mining_Laser_THCN_Helix_S2"
+  ],
+  "ARGO_MOTH": [
+   "KLWE_LaserRepeater_S2",
+   "MISL_S02_CS_FSKI_Tempest"
+  ],
+  "ARGO_RAFT": [
+   "BEHR_LaserCannon_S3"
+  ],
+  "ARGO_RAFT_Collector_Indust": [
+   "HRST_LaserRepeater_S3"
+  ],
+  "BANU_Defender": [
+   "BANU_TachyonCannon_S3",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "CNOU_Mustang_Alpha": [
+   "KLWE_LaserRepeater_S2"
+  ],
+  "CNOU_Mustang_Alpha_CitizenCon2018": [
+   "KLWE_LaserRepeater_S2"
+  ],
+  "CNOU_Mustang_Beta": [
+   "KLWE_LaserRepeater_S2"
+  ],
+  "CNOU_Mustang_Delta": [
+   "KLWE_LaserRepeater_S2",
+   "RPOD_S3_HRST_18x_S1"
+  ],
+  "CNOU_Mustang_Gamma": [
+   "KLWE_LaserRepeater_S1"
+  ],
+  "CNOU_Mustang_Omega": [
+   "KLWE_LaserRepeater_S1"
+  ],
+  "CNOU_Nomad": [
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_CS_THCN_StrikeForce"
+  ],
+  "CRUS_Intrepid": [
+   "KLWE_LaserRepeater_S4",
+   "MISL_S01_IR_BEHR_Marksman"
+  ],
+  "CRUS_Intrepid_Collector_Indust": [
+   "KLWE_LaserRepeater_S4",
+   "MISL_S01_IR_BEHR_Marksman"
+  ],
+  "CRUS_Spirit_A1": [
+   "BEHR_LaserCannon_S3",
+   "BOMB_S05_FSKI",
+   "KLWE_LaserRepeater_S2",
+   "MISL_S03_CS_FSKI_Arrester"
+  ],
+  "CRUS_Spirit_C1": [
+   "BEHR_LaserCannon_S3",
+   "MISL_S03_CS_FSKI_Arrester"
+  ],
+  "CRUS_Spirit_C1_Civilian": [
+   "BEHR_LaserCannon_S3",
+   "MISL_S03_CS_FSKI_Arrester"
+  ],
+  "CRUS_Star_Runner": [
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_CS_FSKI_Tempest",
+   "MISL_S03_CS_FSKI_Arrester"
+  ],
+  "CRUS_Starfighter_Inferno": [
+   "BEHR_BallisticGatling_S7",
+   "MISL_S03_CS_FSKI_Arrester",
+   "MISL_S03_IR_NOVP_Viper"
+  ],
+  "CRUS_Starfighter_Inferno_Collector_Military": [
+   "BEHR_BallisticGatling_S7_Collector",
+   "MISL_S03_CS_FSKI_Arrester",
+   "MISL_S03_IR_NOVP_Viper"
+  ],
+  "CRUS_Starfighter_Ion": [
+   "BEHR_LaserCannon_SF7E_S7",
+   "MISL_S03_CS_FSKI_Arrester",
+   "MISL_S03_IR_NOVP_Viper"
+  ],
+  "CRUS_Starfighter_Ion_Collector_Stealth": [
+   "BEHR_LaserCannon_SF7E_S7_Collector",
+   "MISL_S03_CS_FSKI_Arrester",
+   "MISL_S03_IR_NOVP_Viper"
+  ],
+  "CRUS_Starlifter_A2": [
+   "AMRS_LaserCannon_S5",
+   "BEHR_LaserCannon_S4",
+   "BEHR_LaserCannon_S5",
+   "BOMB_S10_FSKI_Colossus",
+   "KLWE_LaserRepeater_S4",
+   "KLWE_LaserRepeater_S5"
+  ],
+  "CRUS_Starlifter_A2_Collector_Military": [
+   "BEHR_LaserCannon_S5",
+   "BOMB_S10_FSKI_Colossus",
+   "HRST_LaserRepeater_S4",
+   "HRST_LaserRepeater_S5"
+  ],
+  "CRUS_Starlifter_C2": [
+   "BEHR_LaserCannon_S4",
+   "BEHR_LaserCannon_S5",
+   "KLWE_LaserRepeater_S4"
+  ],
+  "CRUS_Starlifter_M2": [
+   "BEHR_LaserCannon_S4",
+   "BEHR_LaserCannon_S5",
+   "KLWE_LaserRepeater_S4"
+  ],
+  "DRAK_Buccaneer": [
+   "APAR_BallisticGatling_S4",
+   "GATS_BallisticGatling_S1",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_CS_FSKI_Tempest",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "DRAK_Caterpillar": [
+   "KLWE_LaserRepeater_S4"
+  ],
+  "DRAK_Caterpillar_Pirate": [
+   "KLWE_LaserRepeater_S4"
+  ],
+  "DRAK_Clipper": [
+   "AMRS_LaserCannon_S3",
+   "GATS_BallisticGatling_S3",
+   "MISL_S01_IR_BEHR_Marksman",
+   "MISL_S02_IR_FSKI_Ignite",
+   "MISL_S03_CS_FSKI_Arrester"
+  ],
+  "DRAK_Clipper_Collector_Military": [
+   "AMRS_LaserCannon_S3",
+   "GATS_BallisticGatling_S3",
+   "MISL_S01_IR_BEHR_Marksman",
+   "MISL_S02_IR_FSKI_Ignite",
+   "MISL_S03_CS_FSKI_Arrester"
+  ],
+  "DRAK_Command_Module": [
+   "BEHR_LaserCannon_S3",
+   "KLWE_LaserRepeater_S3"
+  ],
+  "DRAK_Command_Module_Collector_Industrial": [
+   "BEHR_LaserCannon_S3",
+   "KLWE_LaserRepeater_S3"
+  ],
+  "DRAK_Corsair": [
+   "BEHR_LaserCannon_S4",
+   "BEHR_LaserCannon_S5",
+   "KLWE_LaserRepeater_S2",
+   "MISL_S03_CS_FSKI_Arrester"
+  ],
+  "DRAK_Corsair_Exec_Military": [
+   "BEHR_LaserCannon_S4",
+   "BEHR_LaserCannon_S5",
+   "KLWE_LaserRepeater_S2",
+   "MISL_S03_CS_FSKI_Arrester",
+   "MXOX_NeutronRepeater_S2"
+  ],
+  "DRAK_Corsair_Exec_StealthIndustrial": [
+   "BEHR_LaserCannon_S4",
+   "BEHR_LaserCannon_S5",
+   "KLWE_LaserRepeater_S2",
+   "MISL_S03_CS_FSKI_Arrester",
+   "MXOX_NeutronRepeater_S2"
+  ],
+  "DRAK_Cutlass_Black": [
+   "GATS_BallisticGatling_S3",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_CS_FSKI_Tempest",
+   "MISL_S03_CS_FSKI_Arrester"
+  ],
+  "DRAK_Cutlass_Black_Exec_Military": [
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_CS_FSKI_Tempest",
+   "MISL_S03_CS_FSKI_Arrester",
+   "MXOX_NeutronRepeater_S3"
+  ],
+  "DRAK_Cutlass_Black_Exec_Stealth": [
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_CS_FSKI_Tempest",
+   "MISL_S03_CS_FSKI_Arrester",
+   "MXOX_NeutronRepeater_S3"
+  ],
+  "DRAK_Cutlass_Blue": [
+   "ASAD_DistortionRepeater_S3",
+   "GATS_BallisticGatling_S3",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_CS_FSKI_Tempest"
+  ],
+  "DRAK_Cutlass_Red": [
+   "GATS_BallisticGatling_S3",
+   "KLWE_LaserRepeater_S3"
+  ],
+  "DRAK_Cutlass_Steel": [
+   "GATS_BallisticGatling_Mounted_S1_DRAK_Cutlass_Steel",
+   "GATS_BallisticGatling_S3",
+   "KLWE_LaserRepeater_S2",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_CS_FSKI_Tempest",
+   "MISL_S03_CS_FSKI_Arrester"
+  ],
+  "DRAK_Cutter": [
+   "KLWE_LaserRepeater_S2",
+   "MISL_S01_CS_FSKI_Spark"
+  ],
+  "DRAK_Cutter_Rambler": [
+   "KLWE_LaserRepeater_S2",
+   "MISL_S01_CS_FSKI_Spark"
+  ],
+  "DRAK_Cutter_Scout": [
+   "KLWE_LaserRepeater_S2",
+   "MISL_S02_CS_FSKI_Tempest"
+  ],
+  "DRAK_Dragonfly": [
+   "APAR_BallisticScatterGun_S1"
+  ],
+  "DRAK_Dragonfly_Pink": [
+   "APAR_BallisticScatterGun_S1"
+  ],
+  "DRAK_Dragonfly_Yellow": [
+   "APAR_BallisticScatterGun_S1"
+  ],
+  "DRAK_Golem": [
+   "KLWE_LaserRepeater_S1",
+   "MISL_S01_CS_FSKI_Spark",
+   "Mining_Laser_DRAK_Golem_S1"
+  ],
+  "DRAK_Golem_BTALA": [
+   "KLWE_LaserRepeater_S1",
+   "MISL_S01_CS_FSKI_Spark",
+   "Mining_Laser_DRAK_Golem_S1"
+  ],
+  "DRAK_Golem_Collector_Indust": [
+   "MISL_S01_CS_FSKI_Spark",
+   "MXOX_NeutronCannon_S1",
+   "Mining_Laser_DRAK_Golem_S1"
+  ],
+  "DRAK_Golem_OX": [
+   "KLWE_LaserRepeater_S1",
+   "MISL_S01_CS_FSKI_Spark"
+  ],
+  "DRAK_Herald": [
+   "GATS_BallisticGatling_S3",
+   "KLWE_LaserRepeater_S2",
+   "MISL_S02_EM_TALN_Dominator"
+  ],
+  "DRAK_Ironclad": [
+   "BEHR_BallisticGatling_S5",
+   "BEHR_BallisticRepeater_S3",
+   "GATS_BallisticGatling_S2",
+   "MISL_S05_EM_TALN_Reaper"
+  ],
+  "DRAK_Ironclad_Assault": [
+   "BEHR_BallisticGatling_S5",
+   "BEHR_BallisticRepeater_S3",
+   "GATS_BallisticGatling_S2",
+   "MISL_S05_EM_TALN_Reaper"
+  ],
+  "DRAK_Ironclad_Assault_Collector_Military": [
+   "BEHR_BallisticGatling_S5",
+   "BEHR_BallisticRepeater_S3",
+   "GATS_BallisticGatling_S2",
+   "MISL_S05_EM_TALN_Reaper"
+  ],
+  "DRAK_Ironclad_Collector_Industrial": [
+   "BEHR_BallisticGatling_S5",
+   "BEHR_BallisticRepeater_S3",
+   "GATS_BallisticGatling_S2",
+   "MISL_S05_EM_TALN_Reaper"
+  ],
+  "DRAK_Marauder": [
+   "KLWE_LaserRepeater_S3",
+   "MISL_S01_EM_BEHR_Pioneer"
+  ],
+  "DRAK_Pitbull": [
+   "KLWE_LaserRepeater_S1",
+   "KLWE_LaserRepeater_S2",
+   "MISL_S01_IR_BEHR_Marksman"
+  ],
+  "DRAK_Pitbull_Collector_Stealth": [
+   "KLWE_LaserRepeater_S1",
+   "KLWE_LaserRepeater_S2",
+   "MISL_S01_IR_BEHR_Marksman"
+  ],
+  "DRAK_Vulture": [
+   "KLWE_LaserRepeater_S1"
+  ],
+  "ESPR_Prowler": [
+   "ESPR_BallisticCannon_S5",
+   "ESPR_LaserCannon_S3"
+  ],
+  "ESPR_Prowler_Utility": [
+   "ESPR_BallisticCannon_S3",
+   "ESPR_LaserCannon_S4"
+  ],
+  "ESPR_Prowler_Utility_Collector_Indust": [
+   "AMRS_LaserCannon_S4",
+   "ESPR_BallisticCannon_S3"
+  ],
+  "ESPR_Talon": [
+   "ESPR_LaserCannon_S4",
+   "MISL_S02_CS_FSKI_Tempest"
+  ],
+  "ESPR_Talon_Shrike": [
+   "ESPR_LaserCannon_S2",
+   "MISL_S03_CS_FSKI_Arrester"
+  ],
+  "GAMA_Hyun": [
+   "MISL_S02_CS_FSKI_Tempest",
+   "Mining_Laser_GRIN_Arbor_S1",
+   "TOAG_LaserRepeater_S3"
+  ],
+  "GAMA_Railen": [
+   "KLWE_LaserRepeater_S4",
+   "MISL_S01_EM_THCN_TaskForce",
+   "MISL_S02_CS_FSKI_Tempest"
+  ],
+  "GAMA_Syulen": [
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "GAMA_Syulen_Exec_Military": [
+   "MISL_S02_IR_FSKI_Ignite",
+   "MXOX_NeutronRepeater_S3"
+  ],
+  "GAMA_Syulen_Exec_Stealth": [
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_IR_FSKI_Ignite",
+   "MXOX_NeutronRepeater_S3"
+  ],
+  "GAMA_Tyilui": [
+   "KLWE_LaserRepeater_S3",
+   "KLWE_LaserRepeater_S4",
+   "MISL_S01_EM_THCN_TaskForce",
+   "MISL_S02_CS_FSKI_Tempest"
+  ],
+  "GLSN_Basher": [
+   "GLSN_BallisticGatling_S2",
+   "GLSN_LaserRepeater_S2",
+   "MISL_S01_IR_BEHR_Marksman"
+  ],
+  "GLSN_Shiv": [
+   "GLSN_BallisticGatling_S4",
+   "GLSN_LaserRepeater_S3",
+   "MISL_S02_CS_FSKI_Tempest",
+   "MISL_S03_CS_FSKI_Arrester"
+  ],
+  "GRIN_MDC": [
+   "BEHR_BallisticGatling_PDC_S1"
+  ],
+  "GRIN_MFC": [
+   "KLWE_LaserRepeater_S2"
+  ],
+  "GRIN_MTC": [
+   "KLWE_LaserRepeater_S2"
+  ],
+  "GRIN_ROC": [
+   "Mining_Laser_GRIN_Arbor_S0"
+  ],
+  "GRIN_ROC_DS": [
+   "Mining_Laser_SHIN_Hofstede_S0"
+  ],
+  "KRIG_L21_Wolf": [
+   "Krig_BallisticGatling_Bespoke_S4",
+   "MISL_S01_IR_BEHR_Marksman"
+  ],
+  "KRIG_L21_Wolf_Collector_Military": [
+   "Krig_BallisticGatling_Bespoke_S4",
+   "MISL_S01_IR_BEHR_Marksman"
+  ],
+  "KRIG_L21_Wolf_Collector_Stealth": [
+   "Krig_BallisticGatling_Bespoke_S4",
+   "MISL_S01_IR_BEHR_Marksman"
+  ],
+  "KRIG_L22_AlphaWolf": [
+   "Krig_LaserRepeater_Bespoke_S4",
+   "MISL_S02_EM_TALN_Dominator"
+  ],
+  "KRIG_L22_AlphaWolf_Collector_Military": [
+   "Krig_LaserRepeater_Bespoke_S4",
+   "MISL_S02_EM_TALN_Dominator"
+  ],
+  "KRIG_P52_Merlin": [
+   "KLWE_LaserRepeater_S1",
+   "KRIG_BallisticGatling_S2"
+  ],
+  "KRIG_P72_Archimedes": [
+   "KLWE_LaserRepeater_S1"
+  ],
+  "KRIG_P72_Archimedes_Emerald": [
+   "KLWE_LaserRepeater_S1"
+  ],
+  "KRIG_S65_Stingray": [
+   "KRIG_LaserRepeater_Bespoke_S2",
+   "Krig_LaserRepeater_Bespoke_S4",
+   "MISL_S02_CS_FSKI_Tempest"
+  ],
+  "KRIG_S65_Stingray_BALLISTIC": [
+   "KRIG_BallisticGatling_S2",
+   "Krig_BallisticGatling_Bespoke_S4",
+   "MISL_S02_CS_FSKI_Tempest"
+  ],
+  "MISC_Fortune": [
+   "KLWE_LaserRepeater_S1"
+  ],
+  "MISC_Fortune_Collector_Industrial": [
+   "KLWE_LaserRepeater_S1"
+  ],
+  "MISC_Freelancer": [
+   "BEHR_LaserCannon_S3",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_IR_FSKI_Ignite",
+   "MISL_S03_CS_FSKI_Arrester"
+  ],
+  "MISC_Freelancer_DUR": [
+   "HRST_LaserRepeater_S3",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_EM_TALN_Dominator",
+   "MISL_S03_CS_FSKI_Arrester"
+  ],
+  "MISC_Freelancer_MAX": [
+   "AMRS_LaserCannon_S3",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_EM_TALN_Dominator",
+   "MISL_S03_EM_FSKI_Thunderbolt"
+  ],
+  "MISC_Freelancer_MIS": [
+   "BEHR_LaserCannon_S3",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S03_CS_FSKI_Arrester",
+   "MISL_S03_EM_FSKI_Thunderbolt"
+  ],
+  "MISC_Fury": [
+   "KLWE_LaserRepeater_S2",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "MISC_Fury_Miru": [
+   "MISL_S01_IR_BEHR_Marksman",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "MISC_Hull_A": [
+   "KLWE_LaserRepeater_S1"
+  ],
+  "MISC_Hull_B": [
+   "KLWE_LaserRepeater_S3",
+   "MISL_S03_EM_FSKI_Thunderbolt"
+  ],
+  "MISC_Hull_C": [
+   "KLWE_LaserRepeater_S3"
+  ],
+  "MISC_Prospector": [
+   "KLWE_LaserRepeater_S1",
+   "Mining_Laser_GRIN_Arbor_S1"
+  ],
+  "MISC_Prospector_BTALA": [
+   "KLWE_LaserRepeater_S1",
+   "Mining_Laser_THCN_Helix_S1"
+  ],
+  "MISC_Prospector_Collector_Indust": [
+   "MXOX_NeutronRepeater_S1",
+   "Mining_Laser_GRIN_Arbor_S1"
+  ],
+  "MISC_Razor": [
+   "KLWE_LaserRepeater_S2",
+   "MISL_S01_IR_BEHR_Marksman"
+  ],
+  "MISC_Razor_EX": [
+   "APAR_BallisticScatterGun_S2",
+   "MISL_S01_IR_BEHR_Marksman"
+  ],
+  "MISC_Razor_LX": [
+   "KLWE_LaserRepeater_S2",
+   "MISL_S01_IR_BEHR_Marksman"
+  ],
+  "MISC_Reliant": [
+   "KLWE_LaserRepeater_S2",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "MISC_Reliant_Mako": [
+   "KLWE_LaserRepeater_S2",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "MISC_Reliant_Sen": [
+   "KLWE_LaserRepeater_S2",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "MISC_Reliant_Tana": [
+   "KLWE_LaserRepeater_S2",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_CS_THCN_StrikeForce",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "MISC_Starfarer": [
+   "BEHR_LaserCannon_S4",
+   "KLWE_LaserRepeater_S3",
+   "KLWE_LaserRepeater_S4"
+  ],
+  "MISC_Starfarer_Gemini": [
+   "BEHR_LaserCannon_S4",
+   "KLWE_LaserRepeater_S3",
+   "KLWE_LaserRepeater_S5",
+   "MISL_S03_CS_FSKI_Arrester"
+  ],
+  "MISC_Starlancer_Max": [
+   "BEHR_LaserCannon_S4",
+   "KLWE_LaserRepeater_S4",
+   "MISL_S03_EM_FSKI_Thunderbolt"
+  ],
+  "MISC_Starlancer_Max_Collector_Indust": [
+   "BEHR_LaserCannon_S4",
+   "KLWE_LaserRepeater_S4",
+   "MISL_S03_EM_FSKI_Thunderbolt"
+  ],
+  "MISC_Starlancer_TAC": [
+   "BEHR_LaserCannon_S4",
+   "GATS_BallisticGatling_Mounted_S1_DRAK_Cutlass_Steel",
+   "KLWE_LaserRepeater_S4",
+   "KLWE_LaserRepeater_S5",
+   "MISL_S02_IR_FSKI_Ignite",
+   "MISL_S03_EM_FSKI_Thunderbolt"
+  ],
+  "MISC_Starlancer_TAC_Collector_Military": [
+   "AMRS_LaserCannon_S4",
+   "BEHR_LaserCannon_S5",
+   "GATS_BallisticGatling_Mounted_S1_DRAK_Cutlass_Steel",
+   "HRST_LaserRepeater_S4",
+   "MISL_S02_IR_FSKI_Ignite",
+   "MISL_S03_EM_FSKI_Thunderbolt"
+  ],
+  "MISC_Starlite": [
+   "KLWE_LaserRepeater_S2",
+   "MISL_S01_CS_FSKI_Spark"
+  ],
+  "MISC_Starlite_Collector_Industrial": [
+   "KLWE_LaserRepeater_S2",
+   "MISL_S01_CS_FSKI_Spark"
+  ],
+  "MRAI_Guardian": [
+   "BEHR_LaserCannon_S5",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "MRAI_Guardian_MX": [
+   "KLWE_LaserRepeater_S4",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "MRAI_Guardian_MX_Collector_Military": [
+   "HRST_LaserRepeater_S4",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "MRAI_Guardian_Military": [
+   "BEHR_LaserCannon_S5",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "MRAI_Guardian_QI": [
+   "BEHR_LaserCannon_S5",
+   "MISL_S03_CS_FSKI_Arrester"
+  ],
+  "MRAI_Guardian_QI_Collector_Indust": [
+   "BEHR_LaserCannon_S5",
+   "MISL_S03_CS_FSKI_Arrester"
+  ],
+  "MRAI_Pulse": [
+   "TOAG_LaserGatling_S2"
+  ],
+  "ORIG_100i": [
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_CS_THCN_StrikeForce"
+  ],
+  "ORIG_125a": [
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_CS_THCN_StrikeForce"
+  ],
+  "ORIG_135c": [
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_CS_THCN_StrikeForce"
+  ],
+  "ORIG_300i": [
+   "BEHR_BallisticRepeater_S3",
+   "BEHR_LaserCannon_S3",
+   "MISL_S02_CS_THCN_StrikeForce"
+  ],
+  "ORIG_315p": [
+   "BEHR_BallisticRepeater_S3",
+   "MISL_S02_CS_FSKI_Tempest"
+  ],
+  "ORIG_325a": [
+   "BEHR_BallisticRepeater_S3",
+   "BEHR_LaserCannon_S4",
+   "MISL_S02_EM_TALN_Dominator",
+   "MISL_S03_CS_FSKI_Arrester"
+  ],
+  "ORIG_350r": [
+   "BEHR_LaserCannon_S3",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_CS_THCN_StrikeForce"
+  ],
+  "ORIG_400i": [
+   "KLWE_LaserRepeater_S3",
+   "KLWE_LaserRepeater_S4",
+   "MISL_S01_IR_BEHR_Marksman",
+   "MISL_S02_CS_THCN_StrikeForce"
+  ],
+  "ORIG_600i": [
+   "BEHR_LaserCannon_S5",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S03_CS_FSKI_Arrester"
+  ],
+  "ORIG_600i_Executive_Edition": [
+   "BEHR_LaserCannon_S5",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S03_CS_FSKI_Arrester"
+  ],
+  "ORIG_600i_Touring": [
+   "BEHR_LaserCannon_S5",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S03_CS_FSKI_Arrester"
+  ],
+  "ORIG_85X": [
+   "KLWE_LaserRepeater_S1",
+   "KLWE_LaserRepeater_S2"
+  ],
+  "ORIG_890Jump": [
+   "BEHR_LaserCannon_S4",
+   "BEHR_LaserRepeater_PDC_S1",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_IR_FSKI_Ignite",
+   "MISL_S03_CS_FSKI_Arrester"
+  ],
+  "ORIG_X1": [
+   "BEHR_LaserCannon_S1"
+  ],
+  "ORIG_X1_Force": [
+   "KLWE_LaserRepeater_S1"
+  ],
+  "ORIG_m50": [
+   "KLWE_LaserRepeater_S2",
+   "MISL_S01_IR_BEHR_Marksman"
+  ],
+  "ORIG_m60": [
+   "AMRS_LaserCannon_S2",
+   "MISL_S01_IR_BEHR_Marksman"
+  ],
+  "ORIG_m80": [
+   "KLWE_LaserRepeater_S4",
+   "KLWE_LaserRepeater_S5",
+   "MISL_S01_EM_BEHR_Pioneer",
+   "MISL_S03_EM_FSKI_Thunderbolt"
+  ],
+  "ORIG_m80_Collector_Stealth": [
+   "KLWE_LaserRepeater_S4",
+   "KLWE_LaserRepeater_S5",
+   "MISL_S01_EM_BEHR_Pioneer",
+   "MISL_S03_EM_FSKI_Thunderbolt"
+  ],
+  "RSI_Apollo_Medivac": [
+   "GATS_BallisticGatling_S3",
+   "KLWE_LaserRepeater_S4",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "RSI_Apollo_Triage_Collector_Stealth": [
+   "BEHR_LaserCannon_S3",
+   "HRST_LaserRepeater_S4",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "RSI_Apollo_Triage_Tier_3": [
+   "BEHR_LaserCannon_S3",
+   "KLWE_LaserRepeater_S4",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "RSI_Aurora_GS_CL": [
+   "KLWE_LaserRepeater_S1",
+   "MISL_S01_EM_THCN_TaskForce"
+  ],
+  "RSI_Aurora_GS_ES": [
+   "KBAR_BallisticCannon_S1",
+   "MISL_S01_EM_THCN_TaskForce"
+  ],
+  "RSI_Aurora_GS_LN": [
+   "KLWE_LaserRepeater_S1",
+   "MISL_S02_EM_TALN_Dominator"
+  ],
+  "RSI_Aurora_GS_LX": [
+   "KLWE_LaserRepeater_S1",
+   "MISL_S02_CS_THCN_StrikeForce"
+  ],
+  "RSI_Aurora_GS_MR": [
+   "KLWE_LaserRepeater_S1",
+   "MISL_S01_IR_BEHR_Marksman"
+  ],
+  "RSI_Aurora_GS_SE": [
+   "KLWE_LaserRepeater_S1",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "RSI_Aurora_Mk2": [
+   "KLWE_LaserRepeater_S2",
+   "MISL_S01_IR_BEHR_Marksman"
+  ],
+  "RSI_Constellation_Andromeda_GS": [
+   "KLWE_LaserRepeater_S3",
+   "KLWE_LaserRepeater_S5",
+   "MISL_S01_IR_BEHR_Marksman",
+   "MISL_S02_CS_THCN_StrikeForce"
+  ],
+  "RSI_Constellation_Aquila_GS": [
+   "BEHR_LaserCannon_S5",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_CS_THCN_StrikeForce"
+  ],
+  "RSI_Constellation_Mk5_Centaurus": [
+   "KLWE_LaserRepeater_S3",
+   "KLWE_LaserRepeater_S5",
+   "MISL_S02_CS_THCN_StrikeForce"
+  ],
+  "RSI_Constellation_Phoenix": [
+   "AMRS_LaserCannon_S5",
+   "BEHR_LaserRepeater_PDC_S1",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S01_IR_BEHR_Marksman"
+  ],
+  "RSI_Constellation_Phoenix_GS": [
+   "AMRS_LaserCannon_S5",
+   "BEHR_LaserRepeater_PDC_S1",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S01_IR_BEHR_Marksman"
+  ],
+  "RSI_Constellation_Taurus": [
+   "KLWE_LaserRepeater_S3",
+   "KLWE_LaserRepeater_S5",
+   "MISL_S02_CS_THCN_StrikeForce"
+  ],
+  "RSI_Constellation_Taurus_GS": [
+   "KLWE_LaserRepeater_S3",
+   "KLWE_LaserRepeater_S5",
+   "MISL_S02_CS_THCN_StrikeForce"
+  ],
+  "RSI_Constellation_Taurus_GS_Military": [
+   "KLWE_LaserRepeater_S3",
+   "KLWE_LaserRepeater_S5",
+   "MISL_S02_CS_THCN_StrikeForce"
+  ],
+  "RSI_Galaxy": [
+   "KLWE_LaserRepeater_S5",
+   "MISL_S02_CS_FSKI_Tempest"
+  ],
+  "RSI_Galaxy_TEMP_Cargo": [
+   "KLWE_LaserRepeater_S5",
+   "MISL_S02_CS_FSKI_Tempest"
+  ],
+  "RSI_Galaxy_TEMP_Medical": [
+   "KLWE_LaserRepeater_S5",
+   "MISL_S02_CS_FSKI_Tempest"
+  ],
+  "RSI_Hermes": [
+   "KLWE_LaserRepeater_S4",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "RSI_Lynx": [
+   "BEHR_LaserCannon_S1"
+  ],
+  "RSI_Mantis": [
+   "KRON_LaserCannon_S3",
+   "MISL_S02_EM_TALN_Dominator",
+   "MISL_S02_IR_FSKI_Ignite"
+  ],
+  "RSI_Meteor": [
+   "KRON_LaserCannon_S3",
+   "MISL_S02_EM_TALN_Dominator",
+   "MISL_S04_EM_TALN_Raptor",
+   "RSI_BallisticCannon_S5_Meteor_Bespoke"
+  ],
+  "RSI_Meteor_Collector_Military": [
+   "BEHR_LaserCannon_S3",
+   "MISL_S02_EM_TALN_Dominator",
+   "MISL_S04_EM_TALN_Raptor",
+   "RSI_BallisticCannon_S5_Meteor_Bespoke"
+  ],
+  "RSI_Meteor_Collector_Stealth": [
+   "AMRS_LaserCannon_S3",
+   "MISL_S02_EM_TALN_Dominator",
+   "MISL_S04_EM_TALN_Raptor",
+   "RSI_BallisticCannon_S5_Meteor_Bespoke"
+  ],
+  "RSI_Perseus": [
+   "BEHR_LaserRepeater_PDC_S1",
+   "GATS_BallisticGatling_S3",
+   "MISL_S05_EM_TALN_Reaper",
+   "RSI_Perseus_BallisticCannon_B_S8"
+  ],
+  "RSI_Polaris": [
+   "AMRS_LaserCannon_S4",
+   "BEHR_LaserRepeater_PDC_S1",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_IR_FSKI_Ignite",
+   "MISL_S03_CS_FSKI_Arrester",
+   "MISL_S10_IR_BEHR_Torpedo",
+   "RSI_Bespoke_BallisticCannon_A"
+  ],
+  "RSI_Polaris_Collector_Military": [
+   "AMRS_LaserCannon_S4",
+   "BEHR_LaserRepeater_PDC_S1",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_IR_FSKI_Ignite",
+   "MISL_S03_CS_FSKI_Arrester",
+   "MISL_S10_IR_BEHR_Torpedo",
+   "RSI_Bespoke_BallisticCannon_A"
+  ],
+  "RSI_Salvation": [
+   "KLWE_LaserRepeater_S1"
+  ],
+  "RSI_Scorpius": [
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_CS_FSKI_Tempest"
+  ],
+  "RSI_Scorpius_Antares": [
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_CS_FSKI_Tempest"
+  ],
+  "RSI_Scorpius_Stealth": [
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_CS_FSKI_Tempest"
+  ],
+  "RSI_Skylark_Display": [
+   "KLWE_LaserRepeater_S2",
+   "MISL_S01_IR_BEHR_Marksman"
+  ],
+  "RSI_Ursa_Medivac": [
+   "KLWE_LaserRepeater_S1"
+  ],
+  "RSI_Ursa_Medivac_Stealth": [
+   "KLWE_LaserRepeater_S1"
+  ],
+  "RSI_Ursa_Rover": [
+   "KLWE_LaserRepeater_S1"
+  ],
+  "RSI_Ursa_Rover_Emerald": [
+   "KLWE_LaserRepeater_S1"
+  ],
+  "RSI_Ursa_Rover_Survey": [
+   "KLWE_LaserRepeater_S1"
+  ],
+  "RSI_Zeus_CL": [
+   "AMRS_LaserCannon_S4",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_EM_TALN_Dominator"
+  ],
+  "RSI_Zeus_CL_Collector_Indust": [
+   "AMRS_LaserCannon_S4",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_EM_TALN_Dominator"
+  ],
+  "RSI_Zeus_ES": [
+   "AMRS_LaserCannon_S4",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_EM_TALN_Dominator"
+  ],
+  "RSI_Zeus_ES_Collector_Indust": [
+   "AMRS_LaserCannon_S4",
+   "KLWE_LaserRepeater_S3",
+   "MISL_S02_EM_TALN_Dominator"
+  ],
+  "TMBL_Cyclone_AA": [
+   "GMISL_S02_EM_TALN_Dominator"
+  ],
+  "TMBL_Cyclone_MT": [
+   "GMISL_S02_EM_TALN_Dominator",
+   "KBAR_BallisticCannon_S1"
+  ],
+  "TMBL_Cyclone_TR": [
+   "GATS_BallisticGatling_S1"
+  ],
+  "TMBL_Nova": [
+   "GMISL_S02_IR_FSKI_Ignite",
+   "HRST_Nova_BallisticCannon_S5",
+   "KLWE_LaserRepeater_S2"
+  ],
+  "TMBL_Storm": [
+   "HRST_Storm_LaserRepeater_S3"
+  ],
+  "TMBL_Storm_AA": [
+   "GMISL_S01_IR_BEHR_Marksman",
+   "GMISL_S02_IR_FSKI_Ignite"
+  ],
+  "VNCL_Blade": [
+   "MISL_S01_IR_VNCL_Arrow",
+   "VNCL_PlasmaCannon_S2",
+   "VNCL_PlasmaCannon_S3"
+  ],
+  "VNCL_Glaive": [
+   "MISL_S02_IR_VNCL_Bullet",
+   "VNCL_LaserCannon_S1",
+   "VNCL_PlasmaCannon_S5"
+  ],
+  "VNCL_Mauler": [
+   "VNCL_Gen2_LaserBeam_S9",
+   "VNCL_Gen2_LaserCannon_S1",
+   "VNCL_Gen2_LaserRepeater_S6",
+   "VNCL_Gen2_PlasmaCannon_S8",
+   "VNCL_Gen2_TachyonBeam_S10",
+   "VNCL_Gen2_TachyonCannon_S7"
+  ],
+  "VNCL_Scythe": [
+   "MISL_S01_IR_VNCL_Arrow",
+   "VNCL_LaserCannon_S1",
+   "VNCL_NeutronCannon_S5",
+   "VNCL_PlasmaCannon_S5"
+  ],
+  "VNCL_Stinger": [
+   "ESPR_LaserCannon_S2",
+   "ESPR_LaserCannon_S4",
+   "MISL_S02_IR_VNCL_Bullet",
+   "VNCL_Gen2_PlasmaCannon_S5"
+  ],
+  "XIAN_Nox": [
+   "KLWE_LaserRepeater_S1"
+  ],
+  "XIAN_Nox_Collector_Mod": [
+   "KLWE_LaserRepeater_S1"
+  ],
+  "XIAN_Scout": [
+   "KLWE_LaserRepeater_S4"
+  ],
+  "XNAA_SanTokYai": [
+   "MISL_S02_CS_FSKI_Tempest",
+   "TOAG_LaserRepeater_S3"
+  ]
+ }
+}
