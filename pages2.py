@@ -29,7 +29,6 @@ from widgets import RingMeter, AnalogGauge
 from pages import Panel, MetricGrid, ChipStrip
 from scan_page import ScanPage  # noqa: E402  新版第 04 屏（原版扫描结果/作业控制/矿石蓝图对照）
 from starmap_view import StarMapCanvas, StarmapPage  # noqa: E402  可交互星图（平移/缩放/点选/量子路线）
-from sponsor import SponsorButton  # noqa: E402  人员记录卡底部的自愿赞助入口
 
 ASSETS = Path(__file__).resolve().parent / "assets"
 
@@ -231,13 +230,6 @@ class RecordsPanel(QWidget):
         self.empty.setStyleSheet(f"color:{T.DIM.name()};")
         self.empty.setAlignment(Qt.AlignCenter)
         lay.addWidget(self.empty)
-        # 自愿赞助入口（完全免费，赞助仅用于后续开发）；放在人员记录卡底部左侧。
-        sponsor_row = QHBoxLayout()
-        sponsor_row.setContentsMargins(0, 2, 0, 0)
-        self.btn_sponsor = SponsorButton()
-        sponsor_row.addWidget(self.btn_sponsor)
-        sponsor_row.addStretch(1)
-        lay.addLayout(sponsor_row)
         self._timer = QTimer(self)
         self._timer.setInterval(1000)
         self._timer.timeout.connect(self._tick)
@@ -867,7 +859,6 @@ class CharacterPage(QWidget):
         self.records = RecordsPanel()
         # 人员记录固定高度并贴在左列底部（用户标注：移到底部方框位置）。
         self.records.setFixedHeight(270)
-        self.records.btn_sponsor.clicked.connect(self._open_sponsor)
         left.addWidget(self.records)
         root.addLayout(left, 4)
 
@@ -919,14 +910,6 @@ class CharacterPage(QWidget):
     # ------------------------------------------------------------------
     # 药物浓度：游戏人物面板 OCR（不是遥测字段）
     # ------------------------------------------------------------------
-    def _open_sponsor(self):
-        """打开自愿赞助窗口（本地收款码图片，不联网、不影响任何功能）。"""
-        try:
-            from sponsor import SponsorDialog
-            SponsorDialog(self).exec()
-        except Exception as ex:  # noqa: BLE001
-            log.get_logger().error("打开自愿赞助窗口失败: %s", ex)
-
     def _retranslate_ocr(self):
         self._ocr_lang = i18n.get_language()
         self.btn_drug_ocr.setText(i18n.pick("读取药物浓度（游戏面板）", "Read drug concentration (game panel)"))
