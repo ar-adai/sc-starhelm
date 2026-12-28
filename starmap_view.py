@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""可交互星图（参考星桥的平移/缩放/点选/聚焦/搜索），并叠加真实遥测位置与量子跃迁路线。
+"""可交互星图（支持平移/缩放/点选/聚焦/搜索），并叠加真实遥测位置与量子跃迁路线。
 
-数据：assets/starmap_xingqiao.json（星桥公开星图导出，284 个节点·3 星系，xyz 米→Gm）。
+数据：assets/starmap_community.json（玩家社区公开导出数据，284 个节点·3 星系，xyz 米→Gm）。
 遥测只提供层级地点名/ID 与量子目标/剩余距离/ETA，不能提供连续 XY，因此画在已收录节点上，
 不把标量剩余距离伪造成实际轨迹位置。
 """
@@ -436,7 +436,7 @@ class StarMapCanvas(QWidget):
                 self._focus_node(n)
                 self._emit_select()
             else:
-                # 双击空白：以该屏幕点为中心放大（星桥行为）
+                # 双击空白：以该屏幕点为中心放大（社区星图常见操作）
                 wx = self._center[0] + (e.position().x() - self.width() / 2.0) / self._ppm
                 wy = self._center[1] - (e.position().y() - self.height() / 2.0) / self._ppm
                 self._center = [wx, wy]
@@ -647,7 +647,7 @@ class StarmapPage(QWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
         self._data = {}
-        for name in ("starmap_xingqiao.json", "starmap.json"):
+        for name in ("starmap_community.json", "starmap.json"):
             try:
                 p = ASSETS / name
                 if p.is_file():

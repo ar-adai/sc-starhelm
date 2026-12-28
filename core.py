@@ -77,7 +77,7 @@ ACTION_ZH = {
     "v_set_ifcs_coupled": "耦合/解耦",
 }
 
-# 34 个官方表情动作：中文名与顺序取自星桥 v2.0.0（mk2_pages.py / EMOTE_ACTIONS）
+# 34 个官方表情动作：中文名与顺序取自社区参考实现（mk2_pages.py / EMOTE_ACTIONS）
 # Social 13 + Emote2 13 + Emote3 8；动作名与游戏 Telemetry Actions 白名单一致。
 EMOTE_ACTIONS = [
     "emote_agree", "emote_angry", "emote_atease", "emote_attention",
@@ -107,7 +107,7 @@ ACTION_ZH.update(EMOTE_ZH)
 
 
 def emote_receipt(action_name, ok, status="", message=""):
-    """按星桥 v2.0.0 真实回执口径映射表情触发结果；未授权绝不显示成功。"""
+    """按社区参考实现的真实回执口径映射表情触发结果；未授权绝不显示成功。"""
     if action_name not in EMOTE_ZH:
         return {"action": action_name, "label": "", "text": "不支持", "ok": False}
     label = EMOTE_ZH[action_name]
@@ -327,7 +327,7 @@ def proximity_alert(ann):
 
 
 # ---------------------------------------------------------------------------
-# 导航与地图规则层（口径依据：星桥 v2.0.0 发布说明 / README.md / 使用说明.txt
+# 导航与地图规则层（口径依据：社区参考发布说明 / README.md / 使用说明.txt
 # 十二～十四节；只落规则与已核实统计，不含第三方加密地图瓦片与坐标）
 # ---------------------------------------------------------------------------
 NAV_LAYERS = ["星图", "地表", "城市", "空间站", "室内"]

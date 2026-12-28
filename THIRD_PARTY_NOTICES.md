@@ -27,7 +27,7 @@ subject to their respective rights holders' terms.
 
 - SCMDB (<https://scmdb.net>) data — used with the author's written permission
   as stated by this project's author. SCMDB data remains subject to SCMDB's terms.
-- Publicly exported player-community star-map data (`assets/starmap_xingqiao.json`,
+- Publicly exported player-community star-map data (`assets/starmap_community.json`,
   `assets/starmap.json`).
 - Community ship-speed/fuel snapshots (`assets/ship_speeds.json`,
   `assets/ship_fuel.json`) and mining equipment/UEX purchase caches

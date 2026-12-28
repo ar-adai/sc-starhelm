@@ -12,7 +12,7 @@ datas = [
     ("assets/ore_blueprints.json", "assets"),
     ("assets/ship_fuel.json", "assets"),
     ("assets/global.ini", "assets"),
-    ("assets/starmap_xingqiao.json", "assets"),
+    ("assets/starmap_community.json", "assets"),
     ("assets/mining_equipment.json", "assets"),
     ("assets/vitals_icons", "assets/vitals_icons"),
     ("assets/ship_atlas", "assets/ship_atlas"),

@@ -424,7 +424,6 @@
   "无聊": "Bored",
   "无舰船数据": "No ship data",
   "星图": "Star Map",
-  "星图坐标来自星桥公开导出数据（284 节点/3 星系，仅作相对位置示意，非连续实时定位）。官方遥测只给层级地点与量子目标，故「我」/起点定位到已收录节点；剩余距离/ETA 为遥测原值。": "The star map coordinates come from Starbridge's publicly exported data (284 nodes/3 galaxies, only relative position indication, non-continuous real-time positioning). The official telemetry only gives the level location and quantum target, so \"I\"/starting point is positioned to the included node; the remaining distance/ETA is the original telemetry value.",
   "星图坐标来自玩家社区公开导出的数据（284 节点/3 星系，仅作相对位置示意，非连续实时定位）。官方遥测只给层级地点与量子目标，故「我」/起点定位到已收录节点；剩余距离/ETA 为遥测原值。": "The star map coordinates come from publicly exported player-community data (284 nodes/3 galaxies, only relative position indication, non-continuous real-time positioning). The official telemetry only gives the level location and quantum target, so \"I\"/starting point is positioned to the included node; the remaining distance/ETA is the original telemetry value.",
   "星寻者·星枢": "StarHelm",
   "星寻者·星枢 · 实时遥测驾驶舱": "StarHelm · Live Telemetry Cockpit",
@@ -726,7 +725,6 @@
   "跳点站": "hop station",
   "跳舞": "Dance",
   "身体状况": "Physical Condition",
-  "轨道图为各星系天体相对位置示意图（数据来源：本地 assets/starmap.json 收录的星桥星图坐标），不代表实时位置；金色圆环标记为角色当前所在星系内的匹配地点。": "The orbit map is a schematic diagram of the relative positions of celestial bodies in each galaxy (data source: Starbridge star map coordinates collected in local assets/starmap.json) and does not represent real-time positions; the golden ring marks the matching location in the galaxy where the character is currently located.",
   "轨道图为各星系天体相对位置示意图（数据来源：本地 assets/starmap.json 收录的玩家社区公开导出数据），不代表实时位置；金色圆环标记为角色当前所在星系内的匹配地点。": "The orbit map is a schematic diagram of the relative positions of celestial bodies in each galaxy (data source: player-community public export data collected in local assets/starmap.json) and does not represent real-time positions; the golden ring marks the matching location in the galaxy where the character is currently located.",
   "轻度": "Mild",
   "轻微常亮": "Slightly on",
@@ -835,9 +833,9 @@
  },
  "patterns": [
   {
-   "regex": "^(.+?)\\ (.+?)\\ ——\\ 星际公民实时遥测驾驶舱（非官方社区工具）。\\\n数据来源：星际公民客户端本机遥测服务（gRPC，127\\.0\\.0\\.1:2942，SDK\\ 5\\.0\\ 协议\\ sc\\.game\\.telemetry\\.v1）。\\\n本程序只读本机回环端口，不读取游戏内存、不注入、不修改游戏文件、不上传任何数据。\\\n界面为纯\\ Qt\\ 自绘；舰影图鉴与星图坐标来自本地已收录资源，未收录的舰船不显示舰影。\\\n扫描页矿脉档案来自\\ SCMDB（scmdb\\.net，已获作者书面授权），为离线参考数据，非实时扫描结果。\\\n感谢社区参考：星桥（面板信息架构）、星寻者（弧形护盾视觉）、SCMDB（采矿数据）。$",
-   "replace": "{0} {1} - Star Citizen Live Telemetry Cockpit (unofficial community tool).\nData source: Star Citizen Client Native Telemetry Service (gRPC, 127.0.0.1:2942, SDK 5.0 protocol sc.game.telemetry.v1).\nThis program only reads the local loopback port, does not read game memory, does not inject, does not modify game files, and does not upload any data.\nThe interface is pure Qt self-drawing; ship shadow illustrations and star map coordinates come from local collected resources, and ships that are not included will not display ship shadows.\nThe scanned page vein file comes from SCMDB (scmdb.net, with written authorization from the author), which is offline reference data and is not a real-time scan result.\nThanks to the community for reference: StarBridge (panel information architecture), StarSeeker (curved shield vision), SCMDB (mining data).",
-   "src": "{0} {1} —— 星际公民实时遥测驾驶舱（非官方社区工具）。\n数据来源：星际公民客户端本机遥测服务（gRPC，127.0.0.1:2942，SDK 5.0 协议 sc.game.telemetry.v1）。\n本程序只读本机回环端口，不读取游戏内存、不注入、不修改游戏文件、不上传任何数据。\n界面为纯 Qt 自绘；舰影图鉴与星图坐标来自本地已收录资源，未收录的舰船不显示舰影。\n扫描页矿脉档案来自 SCMDB（scmdb.net，已获作者书面授权），为离线参考数据，非实时扫描结果。\n感谢社区参考：星桥（面板信息架构）、星寻者（弧形护盾视觉）、SCMDB（采矿数据）。"
+   "regex": "^(.+?)\\ (.+?)\\ ——\\ 星际公民实时遥测驾驶舱（非官方社区工具）。\\\n数据来源：星际公民客户端本机遥测服务（gRPC，127\\.0\\.0\\.1:2942，SDK\\ 5\\.0\\ 协议\\ sc\\.game\\.telemetry\\.v1）。\\\n本程序只读本机回环端口，不读取游戏内存、不注入、不修改游戏文件、不上传任何数据。\\\n界面为纯\\ Qt\\ 自绘；舰影图鉴与星图坐标来自本地已收录资源，未收录的舰船不显示舰影。\\\n扫描页矿脉档案来自\\ SCMDB（scmdb\\.net，已获作者书面授权），为离线参考数据，非实时扫描结果。\\\n感谢社区参考：玩家社区公开导出的数据（面板信息架构）、星寻者（弧形护盾视觉）、SCMDB（采矿数据）。$",
+   "replace": "{0} {1} - Star Citizen Live Telemetry Cockpit (unofficial community tool).\nData source: Star Citizen Client Native Telemetry Service (gRPC, 127.0.0.1:2942, SDK 5.0 protocol sc.game.telemetry.v1).\nThis program only reads the local loopback port, does not read game memory, does not inject, does not modify game files, and does not upload any data.\nThe interface is pure Qt self-drawing; ship shadow illustrations and star map coordinates come from local collected resources, and ships that are not included will not display ship shadows.\nThe scanned page vein file comes from SCMDB (scmdb.net, with written authorization from the author), which is offline reference data and is not a real-time scan result.\nThanks to the community for reference: publicly exported player-community data (panel information architecture), StarSeeker (curved shield vision), SCMDB (mining data).",
+   "src": "{0} {1} —— 星际公民实时遥测驾驶舱（非官方社区工具）。\n数据来源：星际公民客户端本机遥测服务（gRPC，127.0.0.1:2942，SDK 5.0 协议 sc.game.telemetry.v1）。\n本程序只读本机回环端口，不读取游戏内存、不注入、不修改游戏文件、不上传任何数据。\n界面为纯 Qt 自绘；舰影图鉴与星图坐标来自本地已收录资源，未收录的舰船不显示舰影。\n扫描页矿脉档案来自 SCMDB（scmdb.net，已获作者书面授权），为离线参考数据，非实时扫描结果。\n感谢社区参考：玩家社区公开导出的数据（面板信息架构）、星寻者（弧形护盾视觉）、SCMDB（采矿数据）。"
   },
   {
    "regex": "^矿头：<b>(.+?)</b>　模块：(.+?)<br>有效抗性：(.+?)%　所需功率：(.+?)　可用功率：(.+?)　差额：(.+?)<br><span\\ style='color:\\#7C99A8'>模型：required\\ =\\ mass\\ ×\\ 0\\.2\\ ÷\\ \\(1\\ −\\ 有效抗性\\)，社区拟合值，不是\\ CIG\\ 官方保证；实际还受命中、充能、版本影响。</span>$",

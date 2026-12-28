@@ -1,4 +1,4 @@
-# StarHelm (星寻者·星枢) v1.4.1
+# StarHelm (星寻者·星枢) v1.4.2
 
 An unofficial live telemetry cockpit for *Star Citizen* on Windows. It is a pure Qt
 desktop application that reads the client's local telemetry service on
@@ -6,9 +6,10 @@ desktop application that reads the client's local telemetry service on
 
 [简体中文](README.md) · [English](README.en.md)
 
-- **Current version:** v1.4.1 (2026-12-28)
+- **Current version:** v1.4.2 (2026-12-28)
 - **Repository:** <https://github.com/ar-adai/sc-starhelm>
 - **Downloads:** <https://github.com/ar-adai/sc-starhelm/releases>
+- **New in v1.4.2:** Removed the last visible old community source name from the Settings → About card and replaced it with **publicly exported player-community data**. Obsolete translation entries and old references in code comments were removed, the English translation for the About block was regenerated, and the star-map asset was renamed to `assets/starmap_community.json` with loader, spec, README and third-party references updated. See the v1.4.2 notes below.
 - **New in v1.4.1:** Fixed the Overlay page's checkbox controls. Unchecked boxes now use high-contrast square indicators, the whole row is clickable, a live status line explains whether the overlay is disabled, waiting for telemetry, showing N items, or has no selected data, and the Save/Reset bar is fixed at the bottom. This resolves the case where the controls looked like plain text, the saved configuration stayed disabled, and no overlay appeared. See the v1.4.1 notes below.
 - **New in v1.4.0:** Added an **Overlay** page where the player selects which of **16 live telemetry items** appear above the game, plus screen corner, horizontal/vertical margins, font size (9–24 px) and opacity (35–100%). The overlay is **always on top, completely click-through and never takes focus**: during play, mouse clicks pass straight to the game, and the overlay cannot be clicked, dragged or closed. All settings are changed from the main app. It appears only with live telemetry and hides when none of the selected items has data. See the new overlay section below.
 - **New in v1.3.10:** Cumulative fixes from v1.3.8–v1.3.10: displayed temperatures are truncated to whole degrees like the game panel; zero radiation shows Normal; the location caption is Current location; the top-bar frame rate is explicitly labelled telemetry frame rate; drug concentration shows the raw 0–3 level number instead of words; and the star-map/orbit-map notes now say publicly exported player-community data instead of naming a specific community.
@@ -135,6 +136,35 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 ### Note
 
 - If the status says the overlay is visible but you still cannot see it, make sure the game is in Windowed or Borderless Fullscreen mode (Windows cannot cover exclusive fullscreen with a normal external topmost window) and that you are looking at the primary screen (the overlay is fixed to the primary screen in this version).
+
+## v1.4.2 cleanup and verification
+
+### Problem
+
+- The Settings → About card's acknowledgements still ended with a specific old community source name. The Star Map footer, orbit-map note, README and release notes had already moved to generic wording, so this was inconsistent.
+- Some unused old translation entries, comments and the star-map data filename also still carried the same old name.
+
+### Fix
+
+- The About acknowledgement now reads **publicly exported player-community data** for the panel information architecture, alongside StarSeeker for curved shield visuals and SCMDB for mining data.
+- Removed two obsolete translation entries and their English translations, and regenerated the English pattern for the full About block so it translates correctly.
+- Replaced the remaining old references in code comments with generic community wording.
+- Renamed the star-map asset to **`assets/starmap_community.json`** and updated the loader, `starhelm.spec`, README and `THIRD_PARTY_NOTICES.md`. The older `assets/starmap.json` remains as a compatibility fallback.
+- The installer clears the previous program directory during upgrade, so the old-named asset does not remain. No star-map, overlay, telemetry or settings behavior changed.
+
+![About card (Chinese): publicly exported player-community data](docs/screenshots/about_zh.png)
+
+![About card (English)](docs/screenshots/about_en.png)
+
+### Verification
+
+- A controlled scan of current tracked files finds zero occurrences of the old source name, its old English rendering, or the old asset filename.
+- The Star Map loads all three systems (`nyx / pyro / stanton`, 284 nodes) in Chinese and English; the About card is fully translated in both languages.
+- `python -m py_compile`, `_verify_ui.py` and `build\_verify_i18n.py` pass across 9 pages plus standby.
+- Installed v1.4.2: executable **3,996,601 B**, SHA-256 `c67b9b65ad6bf137b185363e704f384ee02f8c031afdb2a564aaabfba85c883c`; dist 676 files / 393.7 MB; payload 172,247,141 B (SHA-256 `29f78bcf89d4aabe08a62f4f7383bf28d1c0835e04655ea52562bbfdeee63ae5`); installer 1,968,229 B (SHA-256 `840f18b5ff83230b0b20b12773c538ae116e15ed0161afde9c734ba7c7498166`); installed folder 989 files / 189.4 MB; `DisplayVersion=1.4.2`; installed executable hash matches dist; startup log `启动 v1.4.2 pid=8764`; OCR self-test about 5.1 s.
+- The installed directory, payload and release archive contain no old-named asset.
+- Reading the installed Settings → About label confirms it now shows public player-community data wording with no old source name; the existing overlay configuration remains enabled and its visible topmost click-through window is still present.
+- Release archive `StarHelm-v1.4.2-installer-win64.zip`: 183,246,038 B (174.8 MB), SHA-256 `32104e0f1e07e1a3e31300427d18d7ca104f671300e03d4334ffca7b84c95a58`.
 
 ## v1.3.8–v1.3.10 fixes
 
@@ -353,7 +383,7 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 - Windows only. Some custom-painted components still use theme-independent colors.
 - The overlay is fixed to the primary screen, and the game must run in Windowed or Borderless
   Fullscreen mode; exclusive fullscreen cannot be covered by a normal external topmost window.
-- v1.4.0 ships only Simplified Chinese and English. More languages require a dictionary and
+- v1.4.2 ships only Simplified Chinese and English. More languages require a dictionary and
   language registration.
 
 ## Privacy and safety
