@@ -19,7 +19,7 @@ import sys
 from PySide6.QtCore import Qt, QPoint, QPointF, QRect, QRectF, QSize, QTimer, Signal
 from PySide6.QtGui import QColor, QFontMetricsF, QGuiApplication, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QFrame, QGridLayout, QHBoxLayout, QLabel,
-                               QPushButton, QScrollArea, QSpinBox, QVBoxLayout, QWidget)
+                               QPushButton, QScrollArea, QSizePolicy, QSpinBox, QVBoxLayout, QWidget)
 
 import i18n
 import theme as T
@@ -299,6 +299,91 @@ def build_rows(d: dict | None, selected: list[str] | tuple[str, ...] | None = No
 
 
 # ---------------------------------------------------------------------------
+# 高对比度复选框：深色主题下默认的 Fusion 未勾选方框几乎看不见
+# ---------------------------------------------------------------------------
+class OverlayCheckBox(QCheckBox):
+    """方框始终清晰可见、整行可点击的 QCheckBox。
+
+    仍继承 QCheckBox，因此键盘操作、焦点、无障碍勾选状态与 Toggle 动作都保留；
+    只重写绘制与命中区域，解决默认指示器在深色主题下不可辨认的问题。
+    """
+
+    def __init__(self, text: str, parent=None, box_size: int = 18):
+        super().__init__(text, parent)
+        self._box_size = int(box_size)
+        self.setCursor(Qt.PointingHandCursor)
+        self.setAttribute(Qt.WA_Hover, True)
+        self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
+        self.setMinimumHeight(self._box_size + 11)
+        self.setFocusPolicy(Qt.StrongFocus)
+        T.register_repaint(self)
+
+    def hitButton(self, pos):  # noqa: N802
+        # 整行都可点击；默认命中区域可能只覆盖文字与其左侧的小图标。
+        return self.isEnabled() and self.rect().contains(pos)
+
+    def enterEvent(self, e):  # noqa: N802
+        self.update()
+        super().enterEvent(e)
+
+    def leaveEvent(self, e):  # noqa: N802
+        self.update()
+        super().leaveEvent(e)
+
+    def paintEvent(self, e):  # noqa: N802
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing, True)
+        p.setRenderHint(QPainter.TextAntialiasing, True)
+        w, h = self.width(), self.height()
+        enabled = self.isEnabled()
+        hover = enabled and self.underMouse()
+
+        if hover:
+            p.setPen(Qt.NoPen)
+            p.setBrush(T.alpha(T.CYAN, 18))
+            p.drawRoundedRect(QRectF(0.5, 0.5, w - 1.0, h - 1.0), 5.0, 5.0)
+
+        box = float(self._box_size)
+        bx = 2.0
+        by = (h - box) / 2.0
+        rect = QRectF(bx + 0.5, by + 0.5, box - 1.0, box - 1.0)
+        accent = QColor(T.CYAN_B)
+        if not enabled:
+            accent = QColor(T.DIM)
+        if self.isChecked():
+            p.setPen(QPen(accent, 1.2))
+            p.setBrush(accent)
+            p.drawRoundedRect(rect, 4.0, 4.0)
+            mark = QColor(T.BLACK) if accent.lightness() > 145 else QColor("#F4FAFF")
+            pen = QPen(mark, max(2.0, box * 0.14), Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin)
+            p.setPen(pen)
+            p.setBrush(Qt.NoBrush)
+            path = QPainterPath()
+            path.moveTo(bx + box * 0.22, by + box * 0.53)
+            path.lineTo(bx + box * 0.42, by + box * 0.72)
+            path.lineTo(bx + box * 0.79, by + box * 0.28)
+            p.drawPath(path)
+        else:
+            p.setBrush(T.alpha(T.BG0, 238))
+            p.setPen(QPen(T.alpha(accent, 255 if hover else 165), 1.5 if hover else 1.2))
+            p.drawRoundedRect(rect, 4.0, 4.0)
+
+        tx = bx + box + 10.0
+        txt = i18n.tr(self.text())
+        if self.hasFocus():
+            p.setPen(QPen(T.alpha(T.CYAN_B, 150), 1.0, Qt.DotLine))
+            p.setBrush(Qt.NoBrush)
+            p.drawRoundedRect(QRectF(0.5, 0.5, w - 1.0, h - 1.0), 4.0, 4.0)
+        p.setFont(self.font())
+        p.setPen(QPen(T.TEXT if enabled else T.DIM))
+        fm = QFontMetricsF(self.font())
+        shown = fm.elidedText(txt, Qt.ElideRight, max(0.0, w - tx - 2.0))
+        p.drawText(QRectF(tx, 0.0, w - tx - 2.0, float(h)),
+                   int(Qt.AlignLeft | Qt.AlignVCenter), shown)
+        p.end()
+
+
+# ---------------------------------------------------------------------------
 # Windows 原生置顶 / 鼠标穿透样式
 # ---------------------------------------------------------------------------
 _WIN32 = sys.platform == "win32"
@@ -411,6 +496,9 @@ class OverlayWindow(QWidget):
         self._last_frame = None
         self._rows = []
         self.hide()
+
+    def shown_count(self) -> int:
+        return len(self._rows)
 
     # -- 鼠标 ---------------------------------------------------------------
     # 这些覆盖是最后一道保险；实际穿透由 Win32 扩展样式与 Qt 标志共同保证。
@@ -684,6 +772,7 @@ class OverlayPage(QWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
         self._loading = True
+        self._status_sig = None
         outer = QVBoxLayout(self)
         outer.setContentsMargins(0, 0, 0, 0)
         outer.setSpacing(0)
@@ -704,7 +793,7 @@ class OverlayPage(QWidget):
         root.setContentsMargins(16, 12, 16, 14)
         root.setSpacing(12)
 
-        self.checks: dict[str, QCheckBox] = {}
+        self.checks: dict[str, OverlayCheckBox] = {}
         lab = f"color:{T.MUTED.name()}; font-size:13px;"
         combo_css = (
             f"QComboBox{{background:{T.BG1.name()};border:1px solid {T.LINE.name()};border-radius:8px;"
@@ -728,10 +817,14 @@ class OverlayPage(QWidget):
 
         # ---- 总开关与行为说明 ----
         card = Panel("置顶悬浮窗", "鼠标穿透 · 置顶")
-        self.chk_on = QCheckBox("启用置顶悬浮窗（仅在实时遥测时显示）")
+        self.chk_on = OverlayCheckBox("启用置顶悬浮窗（仅在实时遥测时显示）", box_size=20)
         self.chk_on.setFont(font(13.5, 500))
-        self.chk_on.setStyleSheet(f"color:{T.TEXT.name()};")
+        self.chk_on.setMinimumHeight(34)
         card.body.addWidget(self.chk_on)
+        self.lb_status = QLabel("当前状态：未启用")
+        self.lb_status.setFont(font(12.5, 500))
+        self.lb_status.setStyleSheet(f"color:{T.MUTED.name()};")
+        card.body.addWidget(self.lb_status)
         self.lb_tip = QLabel(
             "悬浮窗只显示当前真实遥测里已上报的项目；没有数据的项目自动跳过，"
             "所有选中项目都无数据时自动隐藏。\n"
@@ -749,18 +842,17 @@ class OverlayPage(QWidget):
         card2 = Panel("显示项目", "")
         grid = QGridLayout()
         grid.setHorizontalSpacing(28)
-        grid.setVerticalSpacing(7)
+        grid.setVerticalSpacing(2)
         for ci, (group_title, keys) in enumerate(ITEM_GROUPS):
             hdr = QLabel(group_title)
             hdr.setFont(font(12.5, 600))
             hdr.setStyleSheet(f"color:{T.CYAN_B.name()}; padding-bottom:2px;")
             grid.addWidget(hdr, 0, ci)
             for ri, key in enumerate(keys, start=1):
-                chk = QCheckBox(ITEM_LABELS[key])
+                chk = OverlayCheckBox(ITEM_LABELS[key], box_size=18)
                 chk.setFont(font(13.0, 500))
-                chk.setStyleSheet(f"color:{T.TEXT.name()};")
                 chk.setChecked(key in DEFAULT_ITEMS)
-                grid.addWidget(chk, ri, ci, Qt.AlignLeft | Qt.AlignVCenter)
+                grid.addWidget(chk, ri, ci)
                 self.checks[key] = chk
         for ci in range(len(ITEM_GROUPS)):
             grid.setColumnStretch(ci, 1)
@@ -837,9 +929,19 @@ class OverlayPage(QWidget):
         form.setColumnStretch(1, 1)
         card3.body.addLayout(form)
         root.addWidget(card3)
+        root.addStretch(1)
 
-        # ---- 保存/恢复 ----
-        actions = QHBoxLayout()
+        scroll.setWidget(content)
+        outer.addWidget(scroll, 1)
+
+        # ---- 保存/恢复（固定在页面底部，任何窗口高度下都无需滚动即可点击）----
+        action_bar = QWidget()
+        action_bar.setObjectName("overlayActionBar")
+        action_bar.setStyleSheet(
+            f"#overlayActionBar{{background:{T.BG0.name()};"
+            f"border-top:1px solid {T.LINE.name()};}}")
+        actions = QHBoxLayout(action_bar)
+        actions.setContentsMargins(16, 8, 16, 10)
         actions.setSpacing(10)
         self.btn_save = QPushButton("保存并应用悬浮窗设置")
         self.btn_save.setCursor(Qt.PointingHandCursor)
@@ -858,10 +960,34 @@ class OverlayPage(QWidget):
         actions.addWidget(self.btn_defaults)
         actions.addStretch(1)
         actions.addWidget(self.msg)
-        root.addLayout(actions)
-        root.addStretch(1)
-        scroll.setWidget(content)
-        outer.addWidget(scroll)
+        outer.addWidget(action_bar)
+
+    def set_overlay_status(self, enabled: bool, visible: bool, count: int, live: bool):
+        """更新顶部状态，让玩家知道是未启用、等待遥测、无数据还是已显示。"""
+        enabled, visible, live = bool(enabled), bool(visible), bool(live)
+        try:
+            count = int(count)
+        except (TypeError, ValueError):
+            count = 0
+        sig = (enabled, visible, count, live, i18n.get_language(), T.CURRENT_THEME)
+        if sig == self._status_sig:
+            return
+        self._status_sig = sig
+        if not enabled:
+            txt = i18n.tr("当前状态：未启用")
+            color = T.MUTED
+        elif visible:
+            txt = i18n.pick(f"当前状态：悬浮窗正在显示（{count} 项）",
+                            f"Current status: overlay visible ({count} items)")
+            color = T.GREEN
+        elif live:
+            txt = i18n.tr("当前状态：已启用，但当前没有可显示的已选遥测")
+            color = T.ORANGE
+        else:
+            txt = i18n.tr("当前状态：已启用，正在等待实时遥测")
+            color = T.GOLD
+        self.lb_status.setText(txt)
+        self.lb_status.setStyleSheet(f"color:{color.name()};")
 
     # -- 配置读写 -----------------------------------------------------------
     def load(self, cfg: dict | None):
@@ -879,6 +1005,7 @@ class OverlayPage(QWidget):
         self.spn_opacity.setValue(c["overlay_opacity"])
         self.msg.setText("")
         self._loading = False
+        self.set_overlay_status(c["overlay_enabled"], False, 0, False)
 
     def _collect(self) -> dict:
         return {

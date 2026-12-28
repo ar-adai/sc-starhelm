@@ -1,4 +1,4 @@
-# StarHelm (星寻者·星枢) v1.4.0
+# StarHelm (星寻者·星枢) v1.4.1
 
 An unofficial live telemetry cockpit for *Star Citizen* on Windows. It is a pure Qt
 desktop application that reads the client's local telemetry service on
@@ -6,9 +6,10 @@ desktop application that reads the client's local telemetry service on
 
 [简体中文](README.md) · [English](README.en.md)
 
-- **Current version:** v1.4.0 (2026-12-28)
+- **Current version:** v1.4.1 (2026-12-28)
 - **Repository:** <https://github.com/ar-adai/sc-starhelm>
 - **Downloads:** <https://github.com/ar-adai/sc-starhelm/releases>
+- **New in v1.4.1:** Fixed the Overlay page's checkbox controls. Unchecked boxes now use high-contrast square indicators, the whole row is clickable, a live status line explains whether the overlay is disabled, waiting for telemetry, showing N items, or has no selected data, and the Save/Reset bar is fixed at the bottom. This resolves the case where the controls looked like plain text, the saved configuration stayed disabled, and no overlay appeared. See the v1.4.1 notes below.
 - **New in v1.4.0:** Added an **Overlay** page where the player selects which of **16 live telemetry items** appear above the game, plus screen corner, horizontal/vertical margins, font size (9–24 px) and opacity (35–100%). The overlay is **always on top, completely click-through and never takes focus**: during play, mouse clicks pass straight to the game, and the overlay cannot be clicked, dragged or closed. All settings are changed from the main app. It appears only with live telemetry and hides when none of the selected items has data. See the new overlay section below.
 - **New in v1.3.10:** Cumulative fixes from v1.3.8–v1.3.10: displayed temperatures are truncated to whole degrees like the game panel; zero radiation shows Normal; the location caption is Current location; the top-bar frame rate is explicitly labelled telemetry frame rate; drug concentration shows the raw 0–3 level number instead of words; and the star-map/orbit-map notes now say publicly exported player-community data instead of naming a specific community.
 - **New in v1.3.7:** Re-laid out the Character page's left column: **Personnel Records is fixed at the bottom-left**, and **the contract card fills the remaining space above it**. Contract title, issuer, goal and note now wrap by width (English at word boundaries), so contract text is no longer clipped.
@@ -92,6 +93,7 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 - **Appearance:** primary-screen corner (top left / top right / bottom left / bottom right), horizontal and vertical margins (0–1000 px), font size (9–24 px) and whole-window opacity (35–100%). With many items or a large font, the overlay automatically uses two or more columns to stay on screen.
 - **Click-through and topmost:** the window combines `FramelessWindowHint | WindowStaysOnTopHint | Tool | WindowTransparentForInput | WindowDoesNotAcceptFocus` with `WA_TranslucentBackground`, `WA_ShowWithoutActivating` and `WA_TransparentForMouseEvents`. Once shown, it also applies Win32 `WS_EX_TRANSPARENT | WS_EX_LAYERED | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW | WS_EX_TOPMOST`, and re-confirms topmost and the extended styles every 1.5 seconds using `SWP_NOACTIVATE`. It never takes focus, and game clicks pass through to the game.
 - **Not interactive:** the overlay is drawn entirely with `QPainter` and contains no buttons, menus or other interactive child widgets. It cannot be clicked, dragged or closed on screen; all options live on the Overlay page.
+- **Controls:** the Overlay page uses high-contrast checkbox squares with full-row click targets, a live status line, and a Save/Reset bar fixed to the bottom of the page.
 - **Data rules:** only values reported by the current telemetry frame are shown. `core.normalize` now carries message-level and Gauge-level presence markers, so missing vitals, instruments or vehicle fields are skipped instead of being shown as `0%` or `0`. If none of the selected items has data, the overlay hides.
 - **Limits:** it displays on the primary screen. Run the game in Windowed or Borderless Fullscreen mode; Windows does not allow a normal external topmost window to cover exclusive fullscreen. The overlay only reads local official telemetry; it does not inject into the game or modify game files.
 
@@ -107,6 +109,32 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 - Installed v1.4.0: executable **3,992,449 B**, SHA-256 `349389ba4b429be2486f755ebd5d481d8acba582715a1e84ca18b1c00d98a2f1`; dist 676 files / 393.7 MB; payload 172,240,278 B (SHA-256 `40fa2c4a6c7ecb76a00fc871286808cc769052f713883163297741e00f408932`); installer 1,968,229 B (SHA-256 `586730487be12d5d011ac5e0dc67330777aca1e86f6e3d2e9fb62867d52bae1b`); installed folder 989 files / 189.4 MB; `DisplayVersion=1.4.0`; installed executable hash matches dist; startup log `启动 v1.4.0 pid=19684`; frozen English cockpit title; OCR self-test about 5.2 s.
 - Frozen live check: with live game telemetry, the default overlay was temporarily enabled through the installed UI and verified on screen. The enumerated window style was `0x080800a8`, including `WS_EX_TRANSPARENT | WS_EX_LAYERED | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW | WS_EX_TOPMOST`; it was visible, was not the foreground window, and `WindowFromPoint` in the overlay area returned the window below. The overlay was then disabled through the UI and the default items were restored.
 - Release archive `StarHelm-v1.4.0-installer-win64.zip`: 183,243,408 B (174.8 MB), SHA-256 `b687ffb6a6b70cb8dbf144ca64fcb9926fca60f80558657c5fde7087b196f06a`.
+
+## v1.4.1 fixes and verification
+
+### Problem
+
+- On the dark themes in v1.4.0, the native unchecked checkbox indicator was almost invisible; only the label text was obvious. The clickable area was also effectively concentrated near the text and small indicator.
+- The saved configuration therefore remained `overlay_enabled=False` for players who could not enable it, so no overlay window appeared. Even when enabled, there was no clear in-page status explaining waiting, no-data or visible state.
+
+### Fix
+
+- Added `OverlayCheckBox`, a `QCheckBox` subclass that keeps keyboard, focus and accessibility behavior but replaces the indicator paint with a clearly visible bordered square, a high-contrast check mark, hover/focus feedback and a full-row `hitButton` target.
+- Added a live status label: disabled / waiting for live telemetry / enabled but no selected telemetry currently available / overlay visible with the number of items.
+- Moved Save and Reset Defaults into a bar fixed below the scrolling content, so they remain visible even at the 1180×720 minimum window size.
+- Default disabled behavior, saved item choices, corner, margins, font size and opacity are unchanged.
+
+### Verification
+
+- Source checks: actual mouse-event clicks on the far-right blank part of the top toggle row and on an unchecked item row both switch the checkbox; the status line tracks disabled/waiting/visible/empty data through timeout and recovery; Chinese and English regressions pass across 9 pages plus standby; the Save bar is visible at 1180×720.
+- Installed v1.4.1 live check: with telemetry at about 20 fps, a real mouse click on the blank part of the top toggle row checked it; clicking the fixed Save button changed the status to `当前状态：悬浮窗正在显示（3 项）` and a visible `StarHelm Overlay` window appeared.
+- The overlay window's extended style was `0x080800a8`, including `WS_EX_TRANSPARENT | WS_EX_LAYERED | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW | WS_EX_TOPMOST`; it was not the foreground window and `WindowFromPoint` returned the window below it.
+- Installed v1.4.1: executable **3,996,585 B**, SHA-256 `f481dbb8ca201583bab78e7f69515b8f53ddcfdd2411575a0d5e0e01518c5102`; dist 676 files / 393.7 MB; payload 172,245,609 B (SHA-256 `7188cba38dda8c5c237b1c9259241342be75b09aba1caa4a1254166b8f39e7bb`); installer 1,968,229 B (SHA-256 `37cadde558347917826a1692cffd28f840eae0e121e8c9e94f234302e890e6b4`); installed folder 989 files / 189.4 MB; `DisplayVersion=1.4.1`; startup log `启动 v1.4.1 pid=13452`; OCR self-test about 5.6 s.
+- Release archive `StarHelm-v1.4.1-installer-win64.zip`: 183,246,337 B (174.8 MB), SHA-256 `a62f6ad8ba420fd95426b6927e34947441fd73657ea261dcd1f38a218c93af6b`.
+
+### Note
+
+- If the status says the overlay is visible but you still cannot see it, make sure the game is in Windowed or Borderless Fullscreen mode (Windows cannot cover exclusive fullscreen with a normal external topmost window) and that you are looking at the primary screen (the overlay is fixed to the primary screen in this version).
 
 ## v1.3.8–v1.3.10 fixes
 

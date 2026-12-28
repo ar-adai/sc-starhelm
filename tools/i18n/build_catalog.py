@@ -371,6 +371,11 @@ OVERRIDES = {
     "保存并应用悬浮窗设置": "Save and apply overlay settings",
     "至少选择一项要显示的内容": "Select at least one item to show",
     "已恢复默认并应用": "Defaults restored and applied",
+    "当前状态：未启用": "Current status: disabled",
+    "当前状态：已启用，正在等待实时遥测":
+        "Current status: enabled, waiting for live telemetry",
+    "当前状态：已启用，但当前没有可显示的已选遥测":
+        "Current status: enabled, but none of the selected items currently has telemetry data",
 }
 
 

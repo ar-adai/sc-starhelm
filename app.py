@@ -579,6 +579,7 @@ class MainWindow(QMainWindow):
                 self.overlay.update()
             except Exception:
                 pass
+            self._sync_overlay_status()
 
     def _apply_voice_prefs(self):
         self.cfg.setdefault("voice", True)
@@ -626,6 +627,19 @@ class MainWindow(QMainWindow):
             self.overlay.update_frame(self._last_frame)
         else:
             self.overlay.clear()
+        self._sync_overlay_status()
+
+    def _sync_overlay_status(self):
+        """同步悬浮窗页顶部状态，解释未显示的原因。"""
+        try:
+            page = self.cockpit.pages.get("overlay")
+            if page is not None:
+                page.set_overlay_status(bool(self.cfg.get("overlay_enabled")),
+                                        bool(self.overlay.isVisible()),
+                                        self.overlay.shown_count(),
+                                        bool(self._data_live))
+        except Exception:
+            pass
 
     def _on_appearance_changed(self, theme_name: str, accent: str):
         self.cfg["theme"] = theme_name or "深青"
@@ -679,6 +693,7 @@ class MainWindow(QMainWindow):
                     pass
             else:
                 self.overlay.clear()
+            self._sync_overlay_status()
         self.update()
 
     def _refresh_window_title(self):
@@ -747,6 +762,7 @@ class MainWindow(QMainWindow):
             self.overlay.update_frame(d)
         else:
             self.overlay.clear()
+        self._sync_overlay_status()
 
     def _voice_alerts(self, prev: dict | None, d: dict):
         """真实遥测告警状态机：误报过滤 + 可自定义文案。关闭语音也更新状态，避免开启时突发播报。"""
@@ -809,7 +825,9 @@ class MainWindow(QMainWindow):
         self._scene_vehicle = None
         self._qt_active = False
         self._qt_return_page = None
-        self.overlay.clear()
+        if hasattr(self, "overlay"):
+            self.overlay.clear()
+            self._sync_overlay_status()
         self.stack.setCurrentIndex(0)
         self.setWindowTitle(f"{T.APP_NAME} · 等待遥测数据")
         self.setMinimumSize(560, 360)
@@ -843,6 +861,7 @@ class MainWindow(QMainWindow):
             self.cockpit.apply_frame(self._last_frame, fps, age)
         elif self.stack.currentIndex() == 0:
             self.standby.set_status(self._last_status, "starting")
+        self._sync_overlay_status()
 
     # -- 表情 ---------------------------------------------------------------
     def _on_emote(self, name: str):
