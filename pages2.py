@@ -341,7 +341,7 @@ class VitalsBoard(QWidget):
     # 相位区间按视频里的游戏内效果对齐；相位仍由真实心率推进。
     _HEART_DRAW_END, _HEART_HOLD_END = 0.40, 0.60
     # 官方遥测只给出药物中毒等级 0–3（ActorVitals.intoxication_level），没有百分比。
-    _DRUG_LEVEL_TEXT = {0: "清醒", 1: "轻度", 2: "中毒", 3: "过量"}
+    # 界面按用户要求显示原始等级数值，不显示等级文字，也不伪造百分比。
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -358,10 +358,10 @@ class VitalsBoard(QWidget):
         self.setMinimumHeight(380)
         self.setToolTip(
             "「身体状态」右侧三个环从上到下：水分（thirst）、食物（hunger）、"
-            "药物浓度（intoxication_level，0–3 级：清醒 / 轻度 / 中毒 / 过量）。\n"
+            "药物浓度（intoxication_level，原始等级数值 0–3）。\n"
             "右侧大 O₂ 环：血氧饱和度（ActorVitals.oxygen），不是服装氧气。\n"
             "药物浓度官方遥测只提供 0–3 等级，没有百分比；圆环按 等级/3 填充，"
-            "界面显示等级文字，不伪造百分比。\n"
+            "界面显示原始等级数值，不伪造百分比。\n"
             "官方遥测没有「服装氧气」字段。")
         T.register_repaint(self)
 
@@ -637,7 +637,7 @@ class VitalsBoard(QWidget):
             drug_level = None if drug is None else max(0, min(3, int(drug)))
         except (TypeError, ValueError):
             drug_level = None
-        drug_txt = self._DRUG_LEVEL_TEXT.get(drug_level, "—")
+        drug_txt = "—" if drug_level is None else str(drug_level)
         drug_pct = None if drug_level is None else drug_level * 100.0 / 3.0
         r = QRectF(self._SMALL_X[1], self._SMALL_Y[0], self._SMALL_W, self._SMALL_H)
         self._gradient_ring(p, r, "oxygen", thirst)

@@ -303,17 +303,17 @@ OVERRIDES = {
         "The official protocol does not report general main-engine thrust separately.",
     "清醒": "Sober", "轻度": "Mild", "中毒": "Intoxicated", "过量": "Overdosed",
     "「身体状态」右侧三个环从上到下：水分（thirst）、食物（hunger）、"
-    "药物浓度（intoxication_level，0–3 级：清醒 / 轻度 / 中毒 / 过量）。\n"
+    "药物浓度（intoxication_level，原始等级数值 0–3）。\n"
     "右侧大 O₂ 环：血氧饱和度（ActorVitals.oxygen），不是服装氧气。\n"
     "药物浓度官方遥测只提供 0–3 等级，没有百分比；圆环按 等级/3 填充，"
-    "界面显示等级文字，不伪造百分比。\n"
+    "界面显示原始等级数值，不伪造百分比。\n"
     "官方遥测没有「服装氧气」字段。":
         "Body Condition right-hand rings, top to bottom: Water (thirst), Food (hunger), "
-        "drug concentration (intoxication_level, 0-3: Sober / Mild / Intoxicated / Overdosed).\n"
+        "drug concentration (intoxication_level, raw level value 0-3).\n"
         "The large O2 ring on the right shows blood oxygen saturation (ActorVitals.oxygen), "
         "not suit oxygen.\n"
         "Drug concentration is reported only as a 0-3 level, not a percentage; the ring is "
-        "filled by level/3 and the caption shows the level text, without inventing a percentage.\n"
+        "filled by level/3 and the caption shows the raw numeric level, without inventing a percentage.\n"
         "The official telemetry has no suit-oxygen field.",
     "高度": "Altitude", "武器就绪": "Weapons Ready", "安全": "Safe",
     "限速": "Limiter", "天体": "Celestial body", "空间站": "Space station",
