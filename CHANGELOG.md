@@ -16,7 +16,7 @@
 - 更新 `build\_test_character_live.py`（移除 OCR 解析与模拟读取测试，改为断言控件、属性、方法与提示中均无药物 OCR；输出 `CHARACTER / VITALS / STARMAP TRACK TEST OK`）。同版本修订后的完整回归全部通过。
 - 真实游戏实测：安装版 v1.8.2（pid 24248）连接运行中的 `StarCitizen.exe` 真实遥测（约 20 帧/秒），人物页显示真实 85% 生命、59 次/分钟、0 级药物浓度，且没有 OCR 行；实机截图 `docs/screenshots/character_no_ocr_live_v182.png`。
 - 重新构建并覆盖安装（版本号仍为 1.8.2）：exe **4,029,208 B**（SHA-256 `e175b322085cec66b06710959350bcd2194c6ce44d786f4f5034879473399b6c`）、payload **172,608,226 B**（SHA-256 `7ab88f374e94ee48d4e49a6bd9349d94bfdbc7326b565aaf7c383454936e46de`）、安装向导未变（1,968,229 B）、归档 `StarHelm-v1.8.2-installer-win64.zip` **183,609,399 B**（SHA-256 `fd9f9e578da11bb6eb982e263cf95b29456233d00de903c64ee94a06788a6cc0`）。覆盖安装保留用户配置。
-- 教程视频重做：神经语音旁白（`zh-CN-YunxiNeural`，-12%）、8:36、全部实机画面取自本次运行中游戏的真实遥测、去除中段赞助与药物 OCR 讲解、仅片尾保留指定赞助声明。
+- 教程视频重做：神经语音旁白（`zh-CN-YunxiNeural`，-12%）、8:36、全部实机画面取自本次运行中游戏的真实遥测、去除中段赞助与药物 OCR 讲解、仅片尾保留指定赞助声明。新版已发布到 B 站：<https://www.bilibili.com/video/BV1822czXEiR>（BV1822czXEiR，2026-12-29 01:53:23）；旧稿已删除。
 
 ### 验证
 - `build\_test_offline_pages.py` 改为断言人物页 `findChildren(sponsor.SponsorButton) == []`、`records` 无 `btn_sponsor`、人物页无 `_open_sponsor`；侧栏入口可见并仍能打开隐藏 `SponsorDialog`；输出 `OFFLINE PAGES TEST OK`。
