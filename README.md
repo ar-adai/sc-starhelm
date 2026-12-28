@@ -1,4 +1,4 @@
-# 星寻者·星枢 v1.6.0
+# 星寻者·星枢 v1.6.1
 
 星际公民 · 实时遥测驾驶舱（非官方社区工具）。纯 Qt 自绘桌面端，读取《星际公民》客户端在本机回环端口
 `127.0.0.1:2942` 提供的官方遥测服务（gRPC，SDK 5.0 协议 `sc.game.telemetry.v1`）。
@@ -7,10 +7,11 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
-- **当前版本**：v1.6.0（2026-12-28，**本机已验证；尚未上传 GitHub**，GitHub 最新已发布仍为 v1.5.1）
+- **当前版本**：v1.6.1（2026-12-29，**本机已验证；尚未上传 GitHub**，GitHub 最新已发布仍为 v1.5.1）
 - **GitHub 仓库**：<https://github.com/ar-adai/sc-starhelm>
 - **下载最新安装包**：<https://github.com/ar-adai/sc-starhelm/releases/latest>
-- **v1.6.0 新增（本机已验证，尚未上传）**：人物页「药物浓度」可由本机 OCR 读取游戏人物面板上的百分比——点「读取药物浓度（游戏面板）」或勾选「自动（15 秒）」，有结果时按 OCR 原样显示、不四舍五入，未读取时回退显示遥测等级（如「0 级」）；人物页/悬浮窗的百分比、心率、气压改为与游戏人物面板一致的整数截断规则。星图会在跃迁待机/校准阶段先记住目的地，跃迁中按剩余距离（或 ETA）沿航线插值绘制移动的「我（估算）」，并显示实时进度、剩余距离与 ETA；星门目标自动配对对应的跃迁点作为起点。OCR 与跃迁位置都是屏幕/估算数据，不是新遥测字段。详见第二十七节。
+- **v1.6.1 修复（2026-12-29，本机已验证，尚未上传）**：对照 CIG SDK 5.0.0 官方文档、proto 与 Telemetry Viewer 源码复核遥测语义。飞船页「加力」主读数改为游戏 HUD 的加力余量 `boost.reserves`（剩余加力燃料），当前推力输出 `boost.output` 作为底部次级读数，不再把未按加力时的 `output=0` 当成加力条；对抗措施按官方枚举显示 **诱饵弹（DECOY）/噪声场（NOISE）**，多个发射舱按类型汇总（实测 Ironclad：诱饵弹 60、噪声场 30）；扫描页只按 `actor.state.operator_mode` 显示当前操作模式，步行/EVA 明确显示「未上报（仅就座时）」，不再把“采矿模式”画成激活样式；飞行/扫描/采矿/打捞模式、触发扫描、扫描焦距、牵引距离等按钮改为官方 `TriggerGameAction` 动作，只在 `ListTriggerableActions` 列出且已就座时可用。药物百分比和扫描面板读数仍由本机 OCR 读取——官方遥测确实没有这些字段。详见第二十七节。
+- **v1.6.0 新增（本机构建，已被 v1.6.1 取代；未发布）**：人物页「药物浓度」可由本机 OCR 读取游戏人物面板上的百分比——点「读取药物浓度（游戏面板）」或勾选「自动（15 秒）」，有结果时按 OCR 原样显示、不四舍五入，未读取时回退显示遥测等级（如「0 级」）；人物页/悬浮窗的百分比、心率、气压改为与游戏人物面板一致的整数截断规则。星图会在跃迁待机/校准阶段先记住目的地，跃迁中按剩余距离（或 ETA）沿航线插值绘制移动的「我（估算）」，并显示实时进度、剩余距离与 ETA；星门目标自动配对对应的跃迁点作为起点。OCR 与跃迁位置都是屏幕/估算数据，不是新遥测字段。详见第二十八节。
 - **v1.5.1 修复**：部分舰载武器在中文界面仍显示英文（例如英仙座的 S8 主炮）。新增离线舰载武器汉化目录，运行时按「当前飞船 → 已装武器 → 官方汉化键」匹配，并兼容 1 位到 13 位以上的实例号后缀、大小写差异、`_SCItem`、`MOX_` 与 `EntityClassDefinition.` 前缀；官方没有中文的武器保留原类名，不猜译。详见第二十六节。
 - **v1.5.0 新增**：「悬浮窗」页新增 **“允许拖动悬浮窗（拖动后自动锁定）”** 开关。悬浮窗显示时可开启，临时解除鼠标穿透，把悬浮窗拖到任意位置；松开鼠标自动恢复穿透并保存新位置，30 秒无操作也会自动锁定。正常游玩默认仍保持鼠标穿透。详见第二十五节。
 - **v1.4.2 修复**：设置页「关于」卡片中残留的旧社区名称已替换为「玩家社区公开导出的数据」；同步清理不再使用的旧翻译词条与代码注释，并把星图数据文件更名为 `assets/starmap_community.json`。界面与公开文档中不再出现该旧名称。详见第二十四节。
@@ -81,10 +82,10 @@
 | 页面 | 内容 |
 | --- | --- |
 | 系统（第一页） | 连接遥测后默认显示；连接/帧率/客户端性能/数据流；**服务器与网络（服务器 FPS、帧耗时、卡顿、分片 ID、分片名称、按分片 ID 推断的区域与分片号）**；**官方服务器状态（RSI Status 外部官网：总体/Platform/PU/AC 状态、最近公告、打开官网）**；游戏会话；原「量子航行」面板已由官方服务器状态替代（量子状态仍在飞船页/星图显示） |
-| 飞船 | **恢复 v1.1.2 的完整「飞船综合监控」页**（系统状态、IFCS、舰船识别/护盾四面弧、护盾与船体余量、武备与干扰、**2 排 × 5 个的告警灯矩阵**、高度、位置与司法管辖），并把仪表盘加到顶部：航速大表、氢/量子小表统一放在同一个卡片框里；**燃油油箱图标和 SCU 读数移到表盘下方（框内底部）**；**加力输出（遥测 boost.output）**、过载 G、**实时航向罗盘**；航速量程按船型极速档案自适应；全部数据来自当前遥测 |
+| 飞船 | **恢复 v1.1.2 的完整「飞船综合监控」页**（系统状态、IFCS、舰船识别/护盾四面弧、护盾与船体余量、**武备与对抗措施**、**2 排 × 5 个的告警灯矩阵**、高度、位置与司法管辖），并把仪表盘加到顶部：航速大表、氢/量子小表统一放在同一个卡片框里；**燃油油箱图标和 SCU 读数移到表盘下方（框内底部）**；**加力余量（游戏 HUD 的加力条，遥测 `boost.reserves`；`boost.output` 作底部次级读数，v1.6.1）**、过载 G、**实时航向罗盘**；航速量程按船型极速档案自适应；全部数据来自当前遥测 |
 | 人物 | 合约简报卡（**本机缓存 tracked_contract details，合约不再一闪而过**；标题、发行方、目标、说明按卡片宽度自动折行；占满左列上方）+ **固定在左下角的人员记录**；右侧「身体状况」（X 光骨骼 + 生命 / 心率 / 体温 / 水分 / 食物 / 药物浓度）与「服装与环境状况」（O₂ 大环显示血氧饱和度）；13 张矢量图标；生命环与水分/食物/血氧弧环按真实比例动态填充；药物浓度环在未读取 OCR 时按等级/3 填充、读取后按 OCR 百分比填充，白色端点块随亮弧终点移动；**心跳图标按参考视频重做：白色支架不动，白色心电波形每拍从左到右绘制、短暂完整、再从左边擦除并循环；不渲染粉色扫描带或光晕，速度跟随真实心率（v1.3.5）**；**v1.6.0：药物浓度可由本机 OCR 读取游戏人物面板百分比（按钮或可选 15 秒自动；原样显示不四舍五入），未读取时显示遥测等级「N 级」；百分比/心率/气压按游戏面板整数截断规则显示**；**遥测没有服装氧气字段**（O₂ 环是血氧，不是服装氧气） |
 | 星图 | 可交互星图（参考玩家社区公开数据）：左键拖动平移、滚轮以鼠标为中心缩放、单击选中、双击聚焦、全图/定位、星系切换、搜索、按类型筛选；显示遥测解析出的当前位置「我」；进入量子跃迁时自动切到星图并画出起点 → 目的地、剩余距离与 ETA；**v1.6.0：跃迁待机/校准阶段先记住目的地与总距离，跃迁中按剩余距离（或 ETA）沿航线插值绘制移动的「我（估算）」、进度条与百分比，星门目标自动配对对应跃迁点作为起点**；**进入后不再强制锁定，玩家可随时切到其他页面；结束后只有仍停在星图时才回到进入前页面** |
-| 扫描 | 原版第 04 屏三块：离线矿脉理论档案、作业控制矩阵、矿石蓝图对照（37 种矿石 / 1717 项蓝图）；**「读取扫描面板（OCR）」**：4 秒后截屏 / 识别最新游戏截图 / 选择截图文件 / 框选扫描区域 → 本机 RapidOCR 识别 → 可人工校正的质量/抗性/不稳定度/组成 SCU/百分比/品质，显示在左栏并可带入矿头助手；另有「矿头与碎裂建议」离线模型与 UEX 购买地 |
+| 扫描 | 原版第 04 屏三块：**未读取扫描面板时显示 SCMDB 离线矿脉理论档案（明确非实时）**、**官方作业操作**（操作模式来自 `actor.state.operator_mode`，仅就座时上报；飞行/扫描/采矿/打捞模式、触发扫描、切换激光类型、扫描焦距、牵引距离通过官方 `TriggerGameAction` 触发，只在游戏 `ListTriggerableActions` 列出且已就座时可用，否则按钮置灰）、矿石蓝图对照（37 种矿石 / 1717 项蓝图）；**「读取扫描面板（OCR）」**：截屏 / 识别最新游戏截图 / 选择截图文件 / 框选扫描区域 → 本机 RapidOCR 识别 → 可人工校正的质量/抗性/不稳定度/组成 SCU/百分比/品质，显示在左栏并可带入矿头助手；另有「矿头与碎裂建议」离线模型与 UEX 购买地 |
 | 表情 | 34 个带图标的表情按钮（按钮放大），经官方 TriggerGameAction 触发；置灰 = 游戏当前未上报该动作 |
 | 语音 | 独立设置页：启用/试听、系统发音人（SAPI）或自定义本地 TTS 模型命令、语速/音量、**16 条**告警文案逐条自定义并试听（含「导弹来袭」） |
 | 悬浮窗（v1.4.0） | 自定义置顶、默认鼠标穿透的遥测悬浮窗：选择要显示的真实遥测项目，调整屏幕角落、边距、字号和不透明度；v1.5.0 起可用临时拖动开关移动位置，松开自动锁定；不抢焦点，设置全部在主界面完成 |
@@ -97,8 +98,11 @@
   StarCitizenWiki/scunpacked-data 4.10.3-LIVE.13165946 的 ships/*.json，2026-12-10 快照，原始值 ÷1000 = SCU）。
   燃油表显示「当前/容量 SCU」（如 `49.41/54.60 SCU`）；**油箱容量 < 10 SCU 的小油箱保留 3 位小数**（如 C8R：`0.533/1.600 SCU`），大油箱 2 位；SCU 换算使用遥测原始比例，不先按 0.1% 四舍五入；容量未收录的船显示 `— / — SCU`
   并用悬停提示说明容量未收录，不按百分比倒推、不编造容量。燃油液位 **低于 20%** 时，加油机图标亮红灯并带红色光晕。
-- 加力输出：官方遥测只在 `vehicle.state.flight.instruments.boost`（`VehicleThrusterBoost`）里提供当前加力推力输出 `output`、加力余量 `reserves`、是否启用 `engaged`。顶部面板显示 `output×100`（平滑并按整数百分比显示）与 `reserves×100`；**官方协议没有单独的常规主推力百分比字段**，不要把它当作引擎总推力。v1.3.1 起标题为「加力输出」，悬停可看到字段来源；无载具时显示「无加力数据」。
-- 载具余量：右侧「余量」卡只显示护盾/船体百分比；燃油液位用顶部氢/量子表（SCU 在表盘下方），加力余量用顶部「加力输出」面板，不再重复。
+- 加力：官方 `vehicle.state.flight.instruments.boost`（`VehicleThrusterBoost`）定义 `reserves` = 剩余加力燃料（0–1，**游戏 HUD 的加力条**）、`output` = 当前推力输出（0–1）、`engaged` = 是否正在按住加力、`critical` = 余量低于临界。v1.6.1 起顶部面板主读数/主进度条显示 `reserves`（原始比例×100，保留 1 位小数，**不做平滑**），底部显示 `output` 的实时百分比；官方协议没有单独上报常规主推力。旧版把 `output` 当主读数，未按加力时显示 0%，与游戏 HUD 的「加力 100%」不符。无载具时主读数显示「—」。悬停可看到字段来源。
+- 载具余量：右侧「余量」卡只显示护盾/船体百分比；燃油液位用顶部氢/量子表（SCU 在表盘下方），加力余量用顶部「加力余量」面板，不再重复。
+- 对抗措施（v1.6.1）：官方 `WeaponsFrame.countermeasures[]` 为 `Countermeasures { type, amount }`，`CountermeasureType` 为 DECOY=1、NOISE=2（另有 UNSPECIFIED=0）。中文名取游戏 `global.ini`：`hud_countermeasure_decoy=诱饵弹`、`hud_countermeasure_smokescreen=噪声场`；英文用 CIG Telemetry Viewer 的 Decoy / Noise。`core.countermeasure_totals` 按类型汇总多个发射舱的 amount（与官方 Viewer 的 `CountermeasureAmount(DECOY/NOISE)` 一致），页面显示「诱饵弹 60 · 噪声场 30」；旧版自拟的「热焰诱饵/箔条干扰」已全部移除。实测当前 Ironclad 遥测为诱饵弹 60、噪声场 30，游戏 MFD 同时显示 NOISE / DECOY。
+- 操作模式与官方动作（v1.6.1）：`actor.state.operator_mode` 是 proto optional，官方文档说明**只在就座时上报**；枚举为 0 未指定、1 未激活、2 飞行、3 战斗、4 炮塔、5 导弹、6 扫描、7 采矿、8 量子导航、9 加油、11 打捞。`core.normalize` 新增 `operator_mode_present` / `operator_mode_code`。人物页、飞船摘要和扫描页在未上报时显示「未上报（仅就座时）」；扫描页只在遥测明确报告该模式时才高亮对应模式。扫描页按钮通过官方 `ListTriggerableActions` / `TriggerGameAction` 触发：`v_set_flight_mode`、`v_set_scan_mode`、`v_scanning_trigger_scan`、`v_set_mining_mode`、`v_toggle_mining_laser_type`、`v_set_salvage_mode`、`v_inc_scan_focus_level`、`v_dec_scan_focus_level`、`tractor_beam_vehicle_increase_distance`、`tractor_beam_vehicle_decrease_distance`。只有游戏列出该动作且当前就座（存在 `vehicle` 帧）时启用；当前全部为单击（`hold_ms=0`），回执区分「已发送 / 冷却中 / 不支持 / 当前不可用」等；需在游戏内开启 **Game Telemetry Actions**。
+- OCR 的边界（v1.6.1 复核）：官方 `ActorVitals` 只有 health / oxygen / hunger / thirst / body_temperature / heart_rate / gravity / pressure / intoxication_level（0–3 级），**没有药物百分比**；`ActorOperatorMode`、`VehicleFrame`、`WeaponsFrame` 也没有扫描目标、矿石成分或扫描焦距读数。因此人物页药物百分比与扫描面板读数仍需本机 OCR；加力、对抗措施、操作模式、事件等显示全部来自遥测，不使用 OCR。官方 Telemetry API 说明 `TelemetryStream` 默认 20 帧/秒（`stream.interval.ms` 默认 50 ms）；本程序只读取收到的帧，不自行改小/改大游戏上报间隔。
 - 人物体征：身体状态右侧三环依次为水分（`thirst`）、食物（`hunger`）、药物浓度。官方遥测只提供药物浓度等级 `intoxication_level` 0–3，**没有百分比**；v1.6.0 起人物页可点「读取药物浓度（游戏面板）」或勾选「自动（15 秒）」，用本机 OCR 读取游戏人物面板上的百分比（1920×1080 面板布局、游戏在主屏、人物面板可见；按 OCR 原文显示、不四舍五入），未读取时显示遥测等级「0 级」并按 等级/3 填充；这是屏幕 OCR，不是遥测字段。v1.6.0 起生命/血氧/食物/水分百分比取原始 `current/max` 后截断（`core.gauge_floor`）、心率取 `heart_rate_raw` 后截断、气压取 `pressure_raw × 1013` 后截断，与游戏人物面板的整数规则一致，不再四舍五入。右侧 O₂ 环为血氧（`ActorVitals.oxygen`）。遥测没有服装氧气字段；不要按原始 SVG/PNG 素材文件名猜字段。（v1.3.9 的“直接显示原始等级数值”为历史行为。）
 - 护盾：四向弧（前 / 后 / 左 / 右），未开启不显示；开启后弧段随充能从小到大、颜色
   红 `#E83828` → 橙 `#F39800` → 米白 `#F5EFE0`（与星寻者原版算法逐字一致，含自检基准；
@@ -117,7 +121,7 @@
 
 ### 自定义置顶悬浮窗（v1.4.0）
 - **入口**：左侧导航「悬浮窗」。默认关闭；启用并保存后，只有收到真实遥测帧时才显示。回到待机窗口、断流超时、重连或退回主菜单时自动隐藏。
-- **显示项目（16 项）**：人物状态——生命、血氧、食物、水分、药物浓度、心率、体温；载具状态——航速、氢燃料、量子燃料、加力输出、过载 G、船体、护盾；位置与管辖——当前位置、司法管辖。项目可任意勾选，顺序固定。
+- **显示项目（16 项）**：人物状态——生命、血氧、食物、水分、药物浓度、心率、体温；载具状态——航速、氢燃料、量子燃料、加力余量、过载 G、船体、护盾；位置与管辖——当前位置、司法管辖。项目可任意勾选，顺序固定。
 - **外观**：可放在主屏幕的左上 / 右上 / 左下 / 右下，自定义水平 / 垂直边距（0–1000 px）、字号（9–24 px）与整窗不透明度（35–100%）。项目很多或字号较大时会自动排成两列或更多列，避免超出屏幕。
 - **鼠标穿透与置顶**：Windows 上窗口标志使用 `FramelessWindowHint | WindowStaysOnTopHint | Tool | WindowDoesNotAcceptFocus`，并设置 `WA_TranslucentBackground / WA_ShowWithoutActivating`；默认通过 `WA_TransparentForMouseEvents` 与 Win32 `WS_EX_TRANSPARENT | WS_EX_LAYERED | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW | WS_EX_TOPMOST` 保证鼠标穿透、置顶、不抢焦点。每 1.5 秒重新确认置顶与扩展样式，始终使用 `SWP_NOACTIVATE`。游戏中鼠标点击会穿透到游戏。
 - **不可交互（锁定状态）**：悬浮窗采用纯 `QPainter` 自绘，不含任何按钮、菜单或其他可交互子控件；锁定状态下不能在屏幕上点击、拖动或关闭它，所有设置只能在本程序的「悬浮窗」页调整。v1.5.0 的临时拖动模式下允许鼠标拖动，松开后立即重新锁定。
@@ -871,9 +875,56 @@
 
 ---
 
-## 二十七、v1.6.0 新增（2026-12-28，人物面板 OCR 与星图实时跃迁位置）
+## 二十七、v1.6.1 修复（2026-12-29，按 CIG 5.0.0 官方遥测与动作复核）
 
-> 状态：本机已构建、打包、覆盖安装并验证；**尚未上传 GitHub**。GitHub 最新已发布版本仍为 v1.5.1；等收到明确通知后才会 push、打 tag、创建 Release 并上传资产。
+> 状态：本机已构建、打包、覆盖安装并验证；**尚未上传 GitHub**。GitHub 最新已发布版本仍为 v1.5.1。v1.6.0 的本机构建已被本版本取代，从未上传。
+
+| 安装版 v1.6.1 · 飞船页（实机遥测） | 安装版 v1.6.1 · 扫描页（实机遥测） |
+| --- | --- |
+| ![安装版飞船页](docs/screenshots/starhelm_ship_live_v161.png) | ![安装版扫描页](docs/screenshots/starhelm_scan_live_v161.png) |
+| 游戏 HUD：加力 100%（同一时刻遥测 `reserves=100.0`、`output=0.0`） | 游戏 MFD：诱饵弹 60 / 噪声场 30（同一时刻遥测一致） |
+| ![游戏加力 HUD](docs/screenshots/game_hud_boost_live.png) | ![游戏对抗措施 HUD](docs/screenshots/game_hud_countermeasures_live.png) |
+
+### 官方依据（2026-12-29 核对）
+- [CIG Telemetry API 5.0.0](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/)：`TelemetryStream` 默认 **20 帧/秒**（`stream.interval.ms=50`）；另有 `ListTriggerableActions` / `TriggerGameAction`；动作需在游戏内开启 **Game Telemetry Actions**，有频率限制，`hold_ms` 最长 10 秒且只对 `holdable` 动作有效。
+- [sc.game.telemetry.v1 API reference](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/) 与本地官方 proto：`VehicleThrusterBoost` 字段为 `engaged`、`output`（当前推力输出 0–1）、`reserves`（剩余加力燃料 0–1）、`critical`；`Countermeasures.CountermeasureType` 为 `DECOY=1`、`NOISE=2`；`ActorVitals` 只有 health/oxygen/hunger/thirst/body_temperature/heart_rate/gravity/pressure/`intoxication_level`（0–3）；`ActorState.operator_mode` 为 proto optional，**只在就座时上报**。
+- [cig-oss/starcitizen-sdk](https://github.com/cig-oss/starcitizen-sdk)（CIG 官方 SDK / Telemetry Viewer 源码）：`tools/telemetry-viewer/src/dashboard/modules/vehicle-boost.ts` 同时显示 `OUTPUT`（`boost.output`）与 `RESERVES`（`boost.reserves`）；`crates/sc-field-catalog/fields.toml` 把 `reserves` 标为 `BOOST / Boost Reserves`、把 `output` 标为 `BST OUT / Boost Output`；`extract.rs` 的 `CountermeasureAmount(DECOY/NOISE)` 按类型把多个 pod 的 `amount` 求和；`types.rs` 把枚举显示为 `Decoy` / `Noise`。
+- 本机实时核对（2026-12-29）：游戏在 `DRAK Ironclad` 驾驶位，遥测 20 帧/秒；`ListTriggerableActions` 返回 191 个官方动作，扫描页所用的 10 个都在列表中。游戏 HUD 显示「加力 100%」时，同一时刻遥测为 `reserves=100.0`、`output=0.0`、`engaged=false`；随后遥测 `reserves` 变为 95.4，安装版主读数同步为 95.4%。游戏 MFD 显示「诱饵弹 60 / 噪声场 30」，与遥测 `诱饵弹 60、噪声场 30` 一致。
+
+### 修正内容
+- **加力（飞船页 + 悬浮窗）**：`widgets.ThrustPanel` 主读数/主进度条从 `output` 改为 **`reserves`（游戏 HUD 的加力条/加力余量）**，保留 1 位小数、取消平滑以便与 20 Hz 遥测同步；底部显示当前推力输出 `output`。英文面板沿用官方 Viewer 的 `BOOST` / `OUTPUT` 标签。`core.normalize` 新增 `output_raw` / `reserves_raw`（0–1 原始比例）。悬浮窗 `boost` 项改名为「加力余量」并显示 `reserves`，`critical` 红色、`engaged` 金色。旧版把 `output` 当主读数，未按加力时显示 0%，与游戏 HUD 的 100% 不符，已修正。
+- **对抗措施**：`core.ENUM["countermeasure"]` 改为 `DECOY → 诱饵弹`、`NOISE → 噪声场`（中文名取自 `global.ini` 的 `hud_countermeasure_decoy` / `hud_countermeasure_smokescreen`）；新增 `core.countermeasure_totals()` 按类型汇总多个发射舱的 `amount`（与官方 Viewer 的 `CountermeasureAmount` 一致）。飞船页标题改为「武备与对抗措施」，行标签改为「对抗措施」，显示「诱饵弹 60 · 噪声场 30」；旧版「热焰诱饵 / 箔条干扰」及旧英文 Flares/Chaff 条目已从代码与英文字典移除。
+- **扫描页操作模式**：`core.normalize` 新增 `operator_mode_present` / `operator_mode_code`。扫描页、人物页、旧版飞船摘要仅在 `operator_mode` 明确上报时显示模式；步行/EVA（proto 未上报）明确显示「未上报（仅就座时）」/ `Not reported (seated only)`，不再把「采矿模式」按钮的金色描边当作激活态。只有 `operator_mode` 真正等于某模式时才高亮该模式按钮。
+- **扫描页官方动作**：移除了旧版 10 个静态“作业按钮”（它们会让人误以为处于采矿模式，也不能操作）。改为官方动作按钮：`v_set_flight_mode`（飞行模式）、`v_set_scan_mode`（扫描模式）、`v_scanning_trigger_scan`（触发扫描）、`v_set_mining_mode`（采矿模式）、`v_toggle_mining_laser_type`（切换激光类型）、`v_set_salvage_mode`（打捞模式）、`v_inc_scan_focus_level` / `v_dec_scan_focus_level`（扫描焦距 +/-）、`tractor_beam_vehicle_increase_distance` / `tractor_beam_vehicle_decrease_distance`（牵引距离 +/-）。`ListTriggerableActions` 结果同时分发给表情页与扫描页；只有游戏列出该动作且当前存在 `vehicle` 帧（已就座）时按钮可用；单击通过 `TriggerGameAction` 发送（`hold_ms=0`），结果以官方状态回执显示（已发送 / 冷却中 / 不支持 / 当前不可用等）。重连时清空旧动作列表。
+- **扫描面板与 OCR 边界**：`ActorVitals` 没有药物浓度百分比；遥测消息中也没有扫描目标、矿石成分或扫描焦距读数。因此人物页药物百分比与扫描面板读数继续由本机 OCR 读取，并明确标注来源与人工核对要求；其余加力、对抗措施、操作模式、事件等全部来自遥测，不使用 OCR。未读取扫描面板时左栏标题改为「矿脉理论档案」并标注 SCMDB 离线档案；读取后才显示「扫描结果（屏幕 OCR）」。「最近事件」无事件时显示「暂无事件」，不再伪造“未检测到扫描目标”。
+- **英文字典与文案**：更新 `assets/i18n/en.json` 与 `tools/i18n/build_catalog.py` 的术语覆盖：诱饵弹→Decoy、噪声场→Noise、对抗措施→Countermeasures、加力余量→Boost Reserves、加力→Afterburner；补充扫描页官方动作按钮、长提示与回执的英文。旧术语热焰诱饵/Flares、箔条干扰/Chaff 已移除。
+
+### 验证
+- 新增 `build\_test_telemetry_semantics.py`（离线，不触发真实游戏动作）：
+  - 用官方 proto 合成 `TelemetryStreamResponse`：`output=0.625 / reserves=0.8875` → 原始字段正确、百分比 62.5 / 88.7；`countermeasures` 的 DECOY(12)+NOISE(7)+DECOY(5)+UNSPECIFIED(99) → 诱饵弹 17、噪声场 7、未知 99（证明按类型求和）；`operator_mode=MINING` → 「采矿」，`present=True/code=7`。
+  - 同一 proto 不设置 `operator_mode` → `present=False`、显示「—」、无 vehicle/weapons。
+  - `ThrustPanel`：`reserves=100.0 / output=0.0` 捕获到 `100.0`、`加力未启用`、`加力输出 0.0%`；`reserves=88.8 / output=62.5` 捕获到 `88.8`、`加力启用`、`加力输出 62.5%`；`reserves=3.2 / critical=True` 捕获到 `加力临界`；英文捕获到 `BOOST` / `OFF` / `OUTPUT 100.0%`。`ShipPage.update_frame` 断言 `g_thrust._reserves=88.8`、`_output=62.5`。
+  - `ScanPage`：步行帧 →「当前操作模式：未上报（仅就座时）」、所有模式按钮均不激活、10 个动作全部禁用；就座「飞行」→ 仅「飞行模式」高亮、10/10 动作可用；点击只发出 `v_set_mining_mode` / `v_scanning_trigger_scan` 信号（测试不调用真实游戏）；遥测报告「采矿」才高亮采矿；报告「—/未上报」全部熄灭；回执「采矿模式：已发送」；英文按钮标签与动态状态无中文残留。
+  - 输出 `TELEMETRY SEMANTICS / SCAN ACTIONS TEST OK`。
+- 其他回归：`python -m py_compile`（根目录全部 `.py`）、`_verify_ui.py`（深青主题中英文 9 页 + 待机页，截图至 `E:\工作区\sc-ui-preview`）、`build\_verify_i18n.py`、`build\_test_overlay.py`、`build\_test_overlay_integration.py`、`build\_test_weapon_localization.py`、`build\_test_character_live.py` 均通过（最后一项覆盖 v1.6.0 的药物 OCR 与星图跃迁，防止回归）。
+- 安装版 v1.6.1 实测：`v1.6.1 · 非官方社区工具`；启动日志 `2026-12-29 00:03:23,824 INFO === 启动 v1.6.1 pid=22028 ===`；遥测 20 帧/秒；飞船页实际显示「加力余量 95.4% / 加力未启用 / 加力输出 0.0%」「对抗措施 诱饵弹 60 · 噪声场 30」；扫描页实际显示「当前操作模式：量子导航」「官方动作列表：已加载 191 项；本页可用 10/10 项」。无障碍树确认 10 个官方动作按钮存在；窗口恢复为 `1312×875 @ (-1669,107)`（第二屏），游戏未被关闭。
+- 覆盖安装保持用户配置不变：`language=None`（跟随系统中文）、`theme=极光`、`voice=False`、`overlay_enabled=True`、`overlay_corner=bottom_left`、`overlay_margin_x=4`、`overlay_margin_y=426`、`overlay_items=[speed, hydrogen, quantum, hull, shield, location]`；悬浮窗 `StarHelm Overlay` 可见，位置 `(4,443,200,211)`、样式 `0x80800a8`（置顶/分层/鼠标穿透）。
+- 构建哈希（本机，v1.6.1）：主程序 exe **4,028,131 B**，SHA-256 `18a170b61348732b9adf1795b45816edb19493209514f9e65c17d9713fa9a094`；dist 677 文件 / 393.9 MB；`ship_weapon_catalog.json` 89,062 B，SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`；payload **172,289,999 B**，SHA-256 `e740e9a9728530c611bf803a4ea69d160a85c0177122c6729b9d4967180338bc`；安装向导 **1,968,229 B**，SHA-256 `00a602da483aefccfb0fd77b0b9d8487c16e6de2beab5a5fec7eed729abda032`，构建目录 989 文件 / 189.4 MB；静默安装 `INSTALL_OK`，注册表 `DisplayVersion=1.6.1`、`EstimatedSize=403327` KB，安装目录 678 文件，安装副本 exe 哈希与 dist 一致。
+- 本地归档 `StarHelm-v1.6.1-installer-win64.zip`：**183,293,362 B（174.8 MB）**，SHA-256 `65f465368b18fa1e557451e350eb4772a92b2bc0ec310b5396b10a1aac056448`；`release\SHA256SUMS-v1.6.1.txt` 已生成。
+
+### 限制
+- 本轮现场对照覆盖了「未按加力」状态：游戏 HUD「加力 100%」与遥测 `reserves=100.0 / output=0.0` 明确否定了旧版 output 主读数；之后遥测 `reserves=95.4`。持续按住加力时的 `engaged`、余量下降与 `critical` 自动脱开行为尚未逐帧对照游戏 HUD，需玩家实际按住加力时再核。字段语义以官方 proto/API 与 Telemetry Viewer 为准。
+- 加力、对抗措施、操作模式、位置、事件来自遥测；只有药物浓度百分比和扫描面板内部读数使用本机 OCR（官方遥测没有对应字段）。OCR 仍受 1920×1080 面板布局、人物面板可见、游戏在主屏等限制，可能误读，需要人工确认。
+- 扫描页官方动作需要游戏内开启 **Game Telemetry Actions**；未收到动作列表、未就座或游戏未提供该动作时按钮不可用；游戏可因过场、菜单、量子跃迁等当前状态拒绝动作（回执显示「当前不可用」）。当前按钮全部为单击（`hold_ms=0`），未实现按住/蓄力（如 `v_invoke_ping` 的 charged ping）；原版中没有对应官方动作的「调节器 / 牵引光束开关」等按钮不再伪造。
+- 官方 `operator_mode` 只在就座时上报；步行/EVA 显示「未上报（仅就座时）」并不表示任何作业模式。`_verify_ui.py`/`_verify_i18n.py` 使用的是保存的示教帧（非实时），安装版实际画面已在本轮用实时遥测单独核对。
+- 实机观察：量子跃迁期间，游戏右侧 MFD 显示「扫描已就绪」，但同一时刻 `actor.state.operator_mode` 上报的是「量子导航」；MFD 的扫描站就绪状态不是 `operator_mode` 字段。本程序按官方遥测字段显示，不以 MFD 画面文案替代遥测。
+- 本版本尚未上传 GitHub；GitHub 最新已发布仍为 v1.5.1。所有本地归档、哈希和校验文件保留在 `release\`。
+
+---
+
+## 二十八、v1.6.0 新增（2026-12-28，人物面板 OCR 与星图实时跃迁位置）
+
+> 状态：v1.6.0 本机构建、打包、覆盖安装并验证；**已被 v1.6.1 取代，从未上传 GitHub**。GitHub 最新已发布版本仍为 v1.5.1；等收到明确通知后才会 push、打 tag、创建 Release 并上传资产。
 
 | 人物页药物浓度 OCR（测试帧，9%） | 星图跃迁估算位置（合成遥测帧，26.1%） |
 | --- | --- |
@@ -924,18 +975,28 @@
 
 ---
 
-## 二十八、发布、验证与后续更新
+## 二十九、发布、验证与后续更新
 
 ### 仓库与下载
 - GitHub 仓库：<https://github.com/ar-adai/sc-starhelm>
 - 发布页：<https://github.com/ar-adai/sc-starhelm/releases>
 - 当前最新已发布：**v1.5.1（2026-12-28）**；<https://github.com/ar-adai/sc-starhelm/releases/tag/v1.5.1>。
 - 发布物：`StarHelm-v1.5.1-installer-win64.zip`（183,269,501 B / 174.8 MB，SHA-256 `90eb940faa81a43f1d37dd0382d57f91f077ead4396503bfad1f2284e975c550`；解压后运行 `星寻者·星枢安装向导.exe`，内含 OCR 助手与离线语言包）。本地归档位于 `release\StarHelm-v1.5.1-installer-win64.zip`。
-- **v1.6.0（本机已验证，尚未上传 GitHub）**：本地归档 `release\StarHelm-v1.6.0-installer-win64.zip`（183,284,204 B / 174.8 MB，SHA-256 `8b934e2fdb3400ac3029455886357f78201bc3ed1e0c0fdb971ea888377ac15c`），同目录有 `release\SHA256SUMS-v1.6.0.txt`。上传前 GitHub 最新仍为 v1.5.1；等收到明确通知后才会 push / 打 tag / 创建 Release / 上传资产。
+- **v1.6.1（本机已验证，尚未上传 GitHub）**：本地归档 `release\StarHelm-v1.6.1-installer-win64.zip`（183,293,362 B / 174.8 MB，SHA-256 `65f465368b18fa1e557451e350eb4772a92b2bc0ec310b5396b10a1aac056448`），同目录有 `release\SHA256SUMS-v1.6.1.txt`。上传前 GitHub 最新仍为 v1.5.1；等收到明确通知后才会 push / 打 tag / 创建 Release / 上传资产。
+- **v1.6.0（本机已验证，已被 v1.6.1 取代，从未上传）**：本地归档 `release\StarHelm-v1.6.0-installer-win64.zip`（183,284,204 B / 174.8 MB，SHA-256 `8b934e2fdb3400ac3029455886357f78201bc3ed1e0c0fdb971ea888377ac15c`），同目录有 `release\SHA256SUMS-v1.6.0.txt`。保留作本地历史记录，不发布。
 - 上一版：`StarHelm-v1.5.0-installer-win64.zip`（174.8 MB，SHA-256 `9e567122598c82ff5eb767627b72b542d103c635cc8098fec1928e3f471bb09e`）。v1.3.0–v1.3.7、v1.3.10 与 v1.4.0–v1.4.2 Release 继续保留；后续版本使用同一命名规则替换版本号。
 - 当前没有自动更新器：请从 Releases 下载新安装包覆盖安装；本机 `%LOCALAPPDATA%\StarHelm` 下的连接设置、语音与语言配置会保留。
 
-### v1.6.0 构建与安装记录（2026-12-28，本机；尚未上传）
+### v1.6.1 构建与安装记录（2026-12-29，本机；尚未上传）
+- 主程序：`python -m PyInstaller --noconfirm starhelm.spec` → exe **4,028,131 B**，SHA-256 `18a170b61348732b9adf1795b45816edb19493209514f9e65c17d9713fa9a094`；dist 677 文件 / 393.9 MB；`_internal\ocr\ocr_worker\ocr_worker.exe` 存在；`_internal\assets\ship_weapon_catalog.json` 89,062 B，SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`（与源码一致）。
+- payload：`installer\payload.zip` 677 文件 / 164.3 MB，**172,289,999 B**，SHA-256 `e740e9a9728530c611bf803a4ea69d160a85c0177122c6729b9d4967180338bc`，zip 完整性检查通过。
+- 安装向导：`installer\dist_setup\星寻者·星枢安装向导` 989 文件 / 189.4 MB；`星寻者·星枢安装向导.exe` **1,968,229 B**，SHA-256 `00a602da483aefccfb0fd77b0b9d8487c16e6de2beab5a5fec7eed729abda032`。
+- 静默安装 `python installer\setup.py --silent` → `INSTALL_OK`；注册表 `DisplayVersion=1.6.1`、`EstimatedSize=403327` KB；安装目录 678 文件；安装副本 exe 哈希与 dist 一致；启动日志 `2026-12-29 00:03:23,824 INFO === 启动 v1.6.1 pid=22028 ===`；安装版侧栏显示 `v1.6.1 · 非官方社区工具`；实时遥测 20 帧/秒；安装版无障碍树确认飞船页、扫描页与 10 个官方动作按钮存在。
+- 安装版实时画面：飞船页「加力余量 95.4% / 加力未启用 / 加力输出 0.0%」「对抗措施 诱饵弹 60 · 噪声场 30」；扫描页「当前操作模式：量子导航」「官方动作列表：已加载 191 项；本页可用 10/10 项」。应用窗口恢复为 `1312×875 @ (-1669,107)`（第二屏）；游戏保持运行。
+- 用户配置保留：`language=None`（跟随系统中文）、`theme=极光`、`voice=False`、`overlay_enabled=True`、`overlay_corner=bottom_left`、`overlay_margin_x=4`、`overlay_margin_y=426`、`overlay_items=[speed, hydrogen, quantum, hull, shield, location]`；悬浮窗 `StarHelm Overlay` 可见，位置 `(4,443,200,211)`、样式 `0x80800a8`。覆盖安装只替换程序，不改 `%LOCALAPPDATA%\StarHelm` 下的设置。
+- 本地归档 `StarHelm-v1.6.1-installer-win64.zip`：**183,293,362 B**，SHA-256 `65f465368b18fa1e557451e350eb4772a92b2bc0ec310b5396b10a1aac056448`；`release\SHA256SUMS-v1.6.1.txt` 已生成。
+
+### v1.6.0 构建与安装记录（2026-12-28，本机；已被 v1.6.1 取代，未上传）
 - 主程序：`python -m PyInstaller --noconfirm starhelm.spec` → exe **4,020,589 B**，SHA-256 `16320f988b3bb0c0e464cae1ff8eb799af46de701c11f5548f01d427aa80c087`；dist 677 文件 / 393.9 MB；`_internal\ocr\ocr_worker\ocr_worker.exe` 存在；`_internal\assets\ship_weapon_catalog.json` 89,062 B，SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`（与源码一致）。
 - payload：`installer\payload.zip` 677 文件 / 164.3 MB，**172,281,494 B**，SHA-256 `25e73f796db800eed4531a4580a10ee0e83ed97315fc2810d89b7ec4fbe6ffc3`，zip 完整性检查通过。
 - 安装向导：`installer\dist_setup\星寻者·星枢安装向导` 989 文件 / 189.4 MB；`星寻者·星枢安装向导.exe` **1,968,229 B**，SHA-256 `90b3a21cf434a66bb7d546acdff6f6436bca2f85a0324207cdb9bb26f046c679`。
@@ -949,7 +1010,7 @@
 - 每次发布必须：离线 UI/告警回归 → 打包 payload 与安装向导 → 静默安装校验哈希/注册表 → 安装副本启动与 OCR 自检 → 更新本 README、`CHANGELOG.md` 与 Release Notes。
 
 ### 后续更新安排（计划，可能随游戏版本与遥测协议调整）
-- **v1.6.x 维护**：人物面板 OCR 的区域/分辨率适配、读数纠错与悬浮窗接入；星图跃迁现场验证与跨星系显示；悬浮窗拖动、显示项目、布局细节、多显示器与英文翻译修正；英文 SAPI/语音告警实机确认；扫描 OCR 准确率与可校正流程改进。
+- **v1.6.x 维护**：加力按住/消耗/临界状态的逐帧现场核对与更多仪表对齐；官方动作按钮的长按/蓄力支持与动作可用性细化；人物面板 OCR 的区域/分辨率适配、读数纠错与悬浮窗接入；星图跃迁现场验证与跨星系显示；悬浮窗拖动、显示项目、布局细节、多显示器与英文翻译修正；英文 SAPI/语音告警实机确认；扫描 OCR 准确率与可校正流程改进。
 - **v1.7**：按需增加更多语言包（如日语、韩语、德语、法语、西班牙语、俄语等）；扩展官方/社区数据的多语言覆盖。
 - **跟随游戏更新**：CIG 更新遥测协议、星图/星系、舰船或采矿数据时同步刷新离线快照；协议字段缺失时继续显示「未上报」，不编造。
 - 不承诺固定发布日期；以「已验证可安装」为准。每次发布在 Releases 写清新增内容、已知限制与 SHA-256。
@@ -964,11 +1025,12 @@
 - 安装向导：先把 `dist\星寻者·星枢` 打成 `installer\payload.zip`，再在 `installer` 目录运行 PyInstaller 构建 `星寻者星枢安装向导.spec`。
 - 舰载武器目录：`python tools\build_weapon_catalog.py --fetch` 从公开载具 API 刷新 `build\_weapon_audit` 缓存并重新生成 `assets/ship_weapon_catalog.json`（构建期联网；运行时离线）。
 - 人物面板 OCR/星图跃迁专项回归：`python build\_test_character_live.py`。测试需要 `build\user_drug_screenshot.png`（用户提供的 1920×1080 游戏人物面板 9% 截图）、`build\_drug_crop_ocr.json` 与本机 OCR 助手；这些是本地测试输入（被 `.gitignore` 忽略，不在 Git 仓库，公开发行包也不需要）。测试会用截图模拟主屏抓图，不访问真实桌面或遥测。
+- 官方遥测语义/扫描动作专项回归：`python build\_test_telemetry_semantics.py`（离线；不触发真实游戏动作、不访问真实遥测）。覆盖加力 `reserves`/`output`、对抗措施 DECOY/NOISE 汇总、`operator_mode` 未上报语义、扫描页官方动作按钮与回执。
 - 语言词典：编辑 `assets/i18n/en.json`；项目术语覆盖通过 `python tools/i18n/merge_overrides.py` 增量合并（构建期机器翻译完整重建见 `tools/i18n/build_catalog.py`，需要构建时联网）。
 
 ---
 
-## 二十九、许可证、第三方内容与免责声明
+## 三十、许可证、第三方内容与免责声明
 
 - 本项目是《星际公民》的**非官方社区工具**，与 Cloud Imperium Games（CIG）无关联，也未获 CIG 背书。
 - 游戏名称、舰船图标/全息图、游戏本地化文件（`assets/global.ini`）等版权归 CIG 及其关联方所有；本项目只读取本机数据并展示，随发行包分发的游戏素材请遵守 CIG 的粉丝内容政策。

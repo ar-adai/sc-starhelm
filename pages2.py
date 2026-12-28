@@ -1086,12 +1086,16 @@ class CharacterPage(QWidget):
             rad_txt, rad_col = "注意", T.ORANGE
         else:
             rad_txt, rad_col = "超标", T.RED
+        op_mode = st.get("operator_mode") or "—"
+        if op_mode in ("—", "未知") and st.get("operator_mode_present") is False:
+            # 官方文档：operator_mode 只在就座时上报；步行/EVA 时区分“未上报”与“未知”。
+            op_mode = i18n.pick("未上报（仅就座时）", "Not reported (seated only)")
         self.chips1.set_items([
             ("医疗情况", med, med_col),
             ("辐射暴露", rad_txt, rad_col),
             ("可呼吸大气", ("是" if env.get("breathable") else "否") if a else "—",
              T.GREEN if env.get("breathable") else T.ORANGE),
-            ("操作模式", st.get("operator_mode") or "—", T.GOLD),
+            ("操作模式", op_mode, T.GOLD),
         ] if a else [])
         self.chips2.set_items([
             ("当前状态", st.get("locomotion") or "—", T.CYAN_B),
@@ -2161,7 +2165,7 @@ class _LegacyScanPage(QWidget):
         self.rt_grid = MetricGrid([
             ("当前位置", "—", T.TEXT),
             ("司法管辖", "—", T.MUTED),
-            ("最近事件", "未检测到扫描目标", T.MUTED),
+                ("最近事件", "暂无事件", T.MUTED),
         ], cols=1, row_h=30)
         card_rt.body.addWidget(self.rt_grid)
         left.addWidget(card_rt)
@@ -2365,7 +2369,7 @@ class _LegacyScanPage(QWidget):
         evs = d.get("events") or []
         if evs and evs != self._events_seen:
             self._events_seen = list(evs)
-        ev_txt = "、".join(self._events_seen[-3:]) if self._events_seen else "未检测到扫描目标"
+        ev_txt = "、".join(self._events_seen[-3:]) if self._events_seen else "暂无事件"
         self.rt_grid.set_rows([
             ("当前位置", where, T.TEXT),
             ("司法管辖", juris, T.MUTED),

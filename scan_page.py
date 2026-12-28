@@ -2,12 +2,14 @@
 """扫描页 · 按用户原版「桌面端 04 · 作业扫描」重做。
 
 三块内容：
-  1. 左：扫描结果（原版版式；数值取 SCMDB 离线矿脉档案并在页面显著标注非实时）
-  2. 右上：采矿 / 打捞 / 扫描作业控制（只有 operator_mode 模式枚举随遥测高亮）
+  1. 左：扫描面板读数（屏幕 OCR，需人工确认）或 SCMDB 离线矿脉理论档案（显著标注非实时）
+  2. 右上：作业操作。操作模式来自官方 actor.state.operator_mode（仅就座时上报）；
+     可用按钮通过官方 TriggerGameAction 触发（先读取 ListTriggerableActions）。
   3. 右下：矿石蓝图对照（完整可用的离线索引：37 种矿石 / 1717 项蓝图）
 
-官方遥测 SDK 5.0 没有扫描目标、矿石成分、采矿打捞明细、按钮/焦距状态字段。
-本页绝不伪造实时扫描结果或按钮激活态；真实遥测只驱动操作模式、位置、事件。
+官方 SDK 5.0 遥测没有扫描目标、矿石成分、采矿打捞明细或扫描面板读数；
+遥测只能提供 operator_mode。屏幕 OCR 只用于读取游戏扫描面板上这些遥测没有的读数。
+本页不伪造实时扫描结果、按钮可用性或激活态。
 """
 from __future__ import annotations
 
@@ -16,7 +18,7 @@ import re
 import time
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QRectF, QPointF, QSize
+from PySide6.QtCore import Qt, QRectF, QPointF, QSize, Signal, QTimer
 from PySide6.QtGui import QPainter, QColor, QPen, QBrush, QFontMetricsF
 from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QGridLayout, QLabel, QPushButton,
                                QLineEdit, QComboBox, QTableWidget, QTableWidgetItem, QHeaderView,
@@ -29,6 +31,7 @@ from theme import (BG1, BG2, LINE, LINE_HI, CYAN, CYAN_B, GOLD, ORANGE, RED, CRE
 import log
 import ore_blueprints
 import localization
+import core
 
 ASSETS = Path(__file__).resolve().parent / "assets"
 
@@ -85,23 +88,29 @@ class _ScanPanel(QWidget):
         p.end()
 
 
-class _ModeButton(QWidget):
-    """原版作业按钮：纯静态版式；只有扫描 / 采矿 / 打捞三种模式可被 operator_mode 高亮。"""
+class _ModeButton(QPushButton):
+    """官方动作按钮：点击由 ScanPage 发出 TriggerGameAction 请求。
 
-    def __init__(self, label: str, mode_key: str | None = None, parent=None):
-        super().__init__(parent)
-        self._label = label
+    - 只有游戏 ListTriggerableActions 列出且已就座时才启用；
+    - 只有遥测 operator_mode 明确报告为该模式时才高亮；
+    - 未启用/未知模式用中性灰色，不再让“采矿模式”看起来像激活状态。
+    """
+
+    def __init__(self, label: str, action_name: str, mode_key: str | None = None, parent=None):
+        super().__init__(label, parent)
+        self._action_name = action_name
         self._mode_key = mode_key
         self._active = False
         self.setMinimumHeight(42)
         self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
-        if mode_key:
-            self.setToolTip("随官方遥测 actor.state.operator_mode 高亮当前模式；"
-                            "遥测协议不含按钮状态，本控件不可点击、不会向游戏发送指令。")
-        else:
-            self.setToolTip("SDK 5.0 遥测没有该动作 / 焦距的状态字段；此处仅按原版界面静态列示，"
-                            "不可点击，也不伪造激活态。")
+        self.setCursor(Qt.PointingHandCursor)
+        self.setFocusPolicy(Qt.TabFocus)
+        self.setEnabled(False)
+        self.setToolTip("")
         T.register_repaint(self)
+
+    def action_name(self) -> str:
+        return self._action_name
 
     def set_active(self, on: bool):
         on = bool(on)
@@ -117,13 +126,17 @@ class _ModeButton(QWidget):
             p.setPen(QPen(GOLD, 1.4))
             p.setBrush(alpha(GOLD, 32))
             col = GOLD
+        elif not self.isEnabled():
+            p.setPen(QPen(alpha(LINE_HI, 150), 1.0))
+            p.setBrush(QColor("#09141D"))
+            col = DIM
         else:
-            p.setPen(QPen(alpha(GOLD, 70), 1.0))
-            p.setBrush(QColor("#09141D") if not self._mode_key else alpha(GOLD, 12))
-            col = QColor("#B5C6D1") if not self._mode_key else alpha(GOLD, 190)
+            p.setPen(QPen(alpha(CYAN_B, 120), 1.0))
+            p.setBrush(alpha(CYAN_B, 18))
+            col = TEXT
         p.drawRoundedRect(r, 6.0, 6.0)
-        draw_text(p, QRectF(4, 0, self.width() - 8, self.height()), self._label,
-                  font(12.5, 600 if self._active else 500), col, Qt.AlignCenter, elide=False)
+        draw_text(p, QRectF(4, 0, self.width() - 8, self.height()), self.text(),
+                  font(12.5, 600 if self._active else 500), col, Qt.AlignCenter, elide=True)
         p.end()
 
 
@@ -166,7 +179,7 @@ class ScanResultCard(QWidget):
         super().__init__(parent)
         self._info = {}
         self._scan = None
-        self._live = {"mode": "—", "where": "—", "events": "未检测到扫描目标"}
+        self._live = {"mode": "—", "where": "—", "events": "暂无事件"}
         self.setMinimumHeight(420)
         T.register_repaint(self)
 
@@ -176,7 +189,7 @@ class ScanResultCard(QWidget):
 
     def set_live(self, mode: str, where: str, events: str):
         self._live = {"mode": mode or "—", "where": where or "—",
-                      "events": events or "未检测到扫描目标"}
+                      "events": events or i18n.pick("暂无事件", "No events yet")}
         self.update()
 
     def set_scan_reading(self, data):
@@ -274,13 +287,15 @@ class ScanResultCard(QWidget):
                   "遥测实况 · 仅此区随帧更新", font(11.0, 600, spacing=0.5), MUTED)
         live = self._live
         mode = live.get("mode") or "—"
-        mode_col = CYAN_B if mode in ("扫描", "采矿", "打捞", "量子导航", "加油") else TEXT
+        mode_col = CYAN_B if mode in ("扫描", "采矿", "打捞", "量子导航", "加油",
+                                      "Scan", "Mining", "Salvage", "Quantum Nav", "Refuel") else TEXT
         rows = (("操作模式", mode, mode_col), ("当前位置", live.get("where") or "—", TEXT),
-                ("最近事件", live.get("events") or "未检测到扫描目标", MUTED))
+                ("最近事件", live.get("events") or i18n.pick("暂无事件", "No events yet"), MUTED))
         ry = live_y + 32.0
+        label_w = 108.0 if i18n.get_language() == "en" else 80.0
         for label, val, col in rows:
-            draw_text(p, QRectF(x, ry, 80, 22), label, font(11.0, 500), DIM)
-            draw_text(p, QRectF(x + 78, ry, ww - 78, 22), val, font(12.3, 500), col,
+            draw_text(p, QRectF(x, ry, label_w, 22), label, font(11.0, 500), DIM)
+            draw_text(p, QRectF(x + label_w - 2, ry, ww - label_w + 2, 22), val, font(12.3, 500), col,
                       Qt.AlignLeft | Qt.AlignVCenter)
             ry += 25.0
         p.end()
@@ -300,7 +315,10 @@ class ScanResultCard(QWidget):
         paint_card(p, QRectF(0.5, 0.5, w - 1.0, h - 1.0), 14, BG1)
         x, ww = 20.0, w - 40.0
         # 标题 + 金线（原版第 04 屏）
-        draw_text(p, QRectF(x, 12, 260, 26), "扫描结果", font(16.0, 700, spacing=1.2), GOLD)
+        draw_text(p, QRectF(x, 12, 260, 26),
+                  i18n.pick("扫描结果" if self._scan else "矿脉理论档案",
+                            "Scan Result" if self._scan else "Ore Archive"),
+                  font(16.0, 700, spacing=1.2), GOLD)
         draw_text(p, QRectF(w - 190, 14, 170, 24),
                   ("屏幕 OCR · 需人工确认" if self._scan else "SCMDB 离线档案 · 非实时"), font(10.8, 500),
                   DIM, Qt.AlignRight | Qt.AlignVCenter)
@@ -389,13 +407,15 @@ class ScanResultCard(QWidget):
                   "遥测实况 · 仅此区随帧更新", font(11.0, 600, spacing=0.5), MUTED)
         live = self._live
         mode = live.get("mode") or "—"
-        mode_col = CYAN_B if mode in ("扫描", "采矿", "打捞", "量子导航", "加油") else TEXT
+        mode_col = CYAN_B if mode in ("扫描", "采矿", "打捞", "量子导航", "加油",
+                                      "Scan", "Mining", "Salvage", "Quantum Nav", "Refuel") else TEXT
         rows = (("操作模式", mode, mode_col), ("当前位置", live.get("where") or "—", TEXT),
-                ("最近事件", live.get("events") or "未检测到扫描目标", MUTED))
+                ("最近事件", live.get("events") or i18n.pick("暂无事件", "No events yet"), MUTED))
         ry = live_y + 32.0
+        label_w = 108.0 if i18n.get_language() == "en" else 80.0
         for label, val, col in rows:
-            draw_text(p, QRectF(x, ry, 80, 22), label, font(11.0, 500), DIM)
-            draw_text(p, QRectF(x + 78, ry, ww - 78, 22), val, font(12.3, 500), col,
+            draw_text(p, QRectF(x, ry, label_w, 22), label, font(11.0, 500), DIM)
+            draw_text(p, QRectF(x + label_w - 2, ry, ww - label_w + 2, 22), val, font(12.3, 500), col,
                       Qt.AlignLeft | Qt.AlignVCenter)
             ry += 25.0
         p.end()
@@ -403,6 +423,8 @@ class ScanResultCard(QWidget):
 
 class ScanPage(QWidget):
     """原版第 04 屏「作业扫描」：扫描结果 + 作业控制 + 矿石蓝图对照。"""
+
+    action = Signal(str, int)   # 官方动作名、hold_ms（当前全部为单击 0）
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -414,6 +436,11 @@ class ScanPage(QWidget):
         self._current_ore = None
         self._events_seen = []
         self._last_scan = None
+        self._available_actions = set()
+        self._actions_loaded = False
+        self._actor = False
+        self._in_seat = False
+        self._result_seq = 0
         try:
             self._db = json.loads((ASSETS / "scmdb_mining.json").read_text(encoding="utf-8"))
             self._zh = (json.loads((ASSETS / "ore_names_zh.json").read_text(encoding="utf-8"))
@@ -432,9 +459,11 @@ class ScanPage(QWidget):
         root.setSpacing(10)
 
         banner = QLabel(
-            "官方遥测（SDK 5.0）只上报 operator_mode，不提供扫描目标/矿石成分/按钮状态。左栏默认显示 SCMDB "
-            "理论档案；点「读取扫描面板（OCR）」可从屏幕截屏或游戏截图读取扫描面板并显示在左栏（本机 OCR，"
-            "需人工确认，可能误读）。蓝图对照为离线查询。")
+            "官方遥测（SDK 5.0）只上报 operator_mode，不提供扫描目标/矿石成分/扫描面板读数；"
+            "扫描面板读数需点「读取扫描面板（OCR）」从屏幕或游戏截图读取（本机 OCR，需人工确认，可能误读）。"
+            "下方作业按钮通过官方 ListTriggerableActions / TriggerGameAction 触发，"
+            "需在游戏内开启 Game Telemetry Actions；游戏未提供的动作不会显示为可点击。"
+            "未读取扫描面板时左栏为 SCMDB 离线理论档案，不是实时扫描结果。")
         banner.setFont(font(12.5, 600))
         banner.setWordWrap(True)
         banner.setStyleSheet(f"color:{GOLD.name()};background:{BG1.name()};"
@@ -481,35 +510,56 @@ class ScanPage(QWidget):
 
         right = QVBoxLayout()
         right.setSpacing(12)
-        self.work_panel = _ScanPanel("采矿 / 打捞 / 扫描作业控制", "当前模式：—")
+        self.work_panel = _ScanPanel("作业操作 · 官方遥测动作", "操作模式：—")
+        self.lb_mode = QLabel("当前操作模式：—")
+        self.lb_mode.setFont(font(17.0, 700))
+        self.lb_mode.setStyleSheet(f"color:{MUTED.name()};")
+        self.lb_mode.setWordWrap(True)
+        self.work_panel.body.addWidget(self.lb_mode)
+        self.lb_actions = QLabel("官方动作列表：等待游戏上报（需开启 Game Telemetry Actions）")
+        self.lb_actions.setFont(font(10.8))
+        self.lb_actions.setWordWrap(True)
+        self.lb_actions.setStyleSheet(f"color:{DIM.name()};")
+        self.work_panel.body.addWidget(self.lb_actions)
         grid_host = QWidget()
         grid = QGridLayout(grid_host)
         grid.setContentsMargins(0, 0, 0, 0)
         grid.setHorizontalSpacing(8)
         grid.setVerticalSpacing(8)
         self._mode_btns = {}
-        row1 = [("扫描模式", "扫描"), ("扫描", None), ("探测", None), ("采矿模式", "采矿"),
-                ("碎裂 / 提取", None), ("调节器", None)]
-        row2 = [("打捞模式", "打捞"), ("牵引光束", None), ("焦距 +", None), ("焦距 -", None)]
-        for c, (label, key) in enumerate(row1):
-            b = _ModeButton(label, key)
-            grid.addWidget(b, 0, c)
-            grid.setColumnStretch(c, 1)
-            if key:
-                self._mode_btns[key] = b
-        for c, (label, key) in enumerate(row2):
-            b = _ModeButton(label, key)
-            grid.addWidget(b, 1, c)
-            if key:
-                self._mode_btns[key] = b
+        self._action_btns = []
+        # 全部是 5.0.0 实际 ListTriggerableActions 返回的官方动作名；不把没有官方动作的
+        # “调节器 / 牵引光束开关”等原版按钮伪装成可点击按钮。
+        rows = [
+            [("飞行模式", "v_set_flight_mode", "飞行"),
+             ("扫描模式", "v_set_scan_mode", "扫描"),
+             ("触发扫描", "v_scanning_trigger_scan", None),
+             ("采矿模式", "v_set_mining_mode", "采矿"),
+             ("切换激光类型", "v_toggle_mining_laser_type", None)],
+            [("打捞模式", "v_set_salvage_mode", "打捞"),
+             ("扫描焦距 +", "v_inc_scan_focus_level", None),
+             ("扫描焦距 -", "v_dec_scan_focus_level", None),
+             ("牵引距离 +", "tractor_beam_vehicle_increase_distance", None),
+             ("牵引距离 -", "tractor_beam_vehicle_decrease_distance", None)],
+        ]
+        for r, row in enumerate(rows):
+            for c, (label, action_name, key) in enumerate(row):
+                b = _ModeButton(label, action_name, key)
+                b.clicked.connect(lambda _=False, n=action_name: self.action.emit(n, 0))
+                grid.addWidget(b, r, c)
+                grid.setColumnStretch(c, 1)
+                if key:
+                    self._mode_btns[key] = b
+                self._action_btns.append(b)
         self.work_panel.body.addWidget(grid_host)
-        note = QLabel("仅「扫描模式 / 采矿模式 / 打捞模式」由官方遥测 operator_mode 高亮；"
-                      "其余动作与焦距按钮在 SDK 5.0 无对应字段，仅按原版版式静态列出，"
-                      "不可点击，也不伪造激活态。")
+        note = QLabel("点击按钮会通过官方 TriggerGameAction 触发一次（等同按下对应的游戏操作）。"
+                      "只有游戏列出、且当前已就座的飞船动作可点击；未就座或游戏拒绝时按钮置灰/显示回执。"
+                      "遥测没有扫描目标、矿石成分或扫描焦距读数，这些只能由上方 OCR 读取并人工核对。")
         note.setFont(font(10.8))
         note.setWordWrap(True)
         note.setStyleSheet(f"color:{DIM.name()};")
         self.work_panel.body.addWidget(note)
+        self._refresh_action_states()
         right.addWidget(self.work_panel)
 
         source = ""
@@ -820,24 +870,125 @@ class ScanPage(QWidget):
             self.table.scrollToTop()
 
     # ------------------------------------------------------------------
+    def set_actions(self, actions: list):
+        """官方 ListTriggerableActions 的结果；只启用游戏实际提供的动作。"""
+        if actions is None:
+            self._available_actions = set()
+            self._actions_loaded = False
+            self._refresh_action_states()
+            return
+        self._available_actions = {
+            str(a.get("name")) for a in (actions or [])
+            if isinstance(a, dict) and a.get("name")
+        }
+        self._actions_loaded = True
+        self._refresh_action_states()
+
+    def _refresh_action_states(self):
+        if not hasattr(self, "lb_actions"):
+            return
+        usable = self._actor and self._in_seat
+        usable_count = 0
+        for b in self._action_btns:
+            name = b.action_name()
+            avail = name in self._available_actions
+            ok = bool(usable and avail)
+            b.setEnabled(ok)
+            if ok:
+                usable_count += 1
+            if not self._actions_loaded:
+                tip = i18n.pick(
+                    "官方动作列表尚未上报：请在游戏内开启 Game Telemetry Actions 并等待连接。",
+                    "The official action list has not been reported yet. Enable Game Telemetry Actions in the game and wait for the connection.")
+            elif not avail:
+                tip = i18n.pick(
+                    f"游戏当前未提供此动作（{name}）。请确认 Game Telemetry Actions 已开启，或该动作在当前版本不可用。",
+                    f"The game is not providing this action ({name}). Check Game Telemetry Actions or the current game version.")
+            elif not self._actor:
+                tip = i18n.pick("等待玩家遥测；收到实时遥测后才能触发。",
+                                "Waiting for player telemetry; actions require live telemetry.")
+            elif not self._in_seat:
+                tip = i18n.pick("当前未就座，飞船动作不可用；上船就座后可用。",
+                                "Not seated. Ship actions become available when seated.")
+            else:
+                tip = i18n.pick(f"官方动作：{name}。单击通过 TriggerGameAction 触发一次。",
+                                f"Official action: {name}. Click to trigger it once with TriggerGameAction.")
+            b.setToolTip(tip)
+        n = len(self._action_btns)
+        n_all = len(self._available_actions)
+        if not self._actions_loaded:
+            msg = i18n.pick("官方动作列表：等待游戏上报（需开启 Game Telemetry Actions）",
+                            "Official actions: waiting for the game (enable Game Telemetry Actions)")
+            col = DIM
+        elif not self._actor:
+            msg = i18n.pick(f"官方动作列表：已加载 {n_all} 项；等待玩家遥测",
+                            f"Official action list: {n_all} actions loaded; waiting for player telemetry")
+            col = MUTED
+        elif not self._in_seat:
+            msg = i18n.pick(f"官方动作列表：已加载 {n_all} 项；当前未就座，飞船动作已禁用",
+                            f"Official action list: {n_all} actions loaded; not seated, ship actions disabled")
+            col = MUTED
+        else:
+            msg = i18n.pick(f"官方动作列表：已加载 {n_all} 项；本页可用 {usable_count}/{n} 项",
+                            f"Official action list: {n_all} actions loaded; {usable_count}/{n} usable on this page")
+            col = CYAN_B if usable_count else MUTED
+        self.lb_actions.setText(msg)
+        self.lb_actions.setStyleSheet(f"color:{col.name()};")
+
+    def show_action_result(self, action_name: str, text: str, ok: bool):
+        if not hasattr(self, "lb_actions"):
+            return
+        self._result_seq += 1
+        seq = self._result_seq
+        label = i18n.tr(core.ACTION_ZH.get(action_name, action_name))
+        self.lb_actions.setText(i18n.pick(f"{label}：{text}", f"{label}: {text}"))
+        self.lb_actions.setStyleSheet(f"color:{'#33D69F' if ok else '#F39800'};")
+        QTimer.singleShot(3200, lambda: self._clear_result(seq))
+
+    def _clear_result(self, seq: int):
+        if seq == self._result_seq:
+            self._refresh_action_states()
+
+    # ------------------------------------------------------------------
     def update_frame(self, d: dict | None):
         d = d or {}
         self._last_frame = d
         a = d.get("actor") or {}
         st = a.get("state") or {}
         mode = st.get("operator_mode") or "—"
-        for key, btn in self._mode_btns.items():
-            btn.set_active(bool(a) and mode == key)
-        if a:
-            col = GOLD if mode in self._mode_btns else MUTED
-            self.work_panel.set_right(f"当前模式：{mode}", col)
+        present = st.get("operator_mode_present")
+        if present is None:
+            # 兼容较早保存的帧：没有 present 字段时按显示值判断。
+            present = bool(mode and mode not in ("—", "未知"))
         else:
-            self.work_panel.set_right("当前模式：—  等待遥测", MUTED)
+            present = bool(present)
+        self._actor = bool(a)
+        self._in_seat = bool(d.get("vehicle"))
+        if present and mode != "—":
+            mode_zh, mode_en = mode, i18n.tr(mode)
+        elif a:
+            mode_zh, mode_en = "未上报（仅就座时）", "Not reported (seated only)"
+        else:
+            mode_zh = mode_en = "—"
+        for key, btn in self._mode_btns.items():
+            btn.set_active(bool(a) and present and mode == key)
+        mode_txt = i18n.pick(mode_zh, mode_en)
+        active = bool(a) and present and mode in self._mode_btns
+        col = GOLD if active else (CYAN_B if (a and present) else MUTED)
+        self.work_panel.set_right(i18n.pick(f"操作模式：{mode_txt}", f"Operator mode: {mode_txt}"), col)
+        self.lb_mode.setText(i18n.pick(f"当前操作模式：{mode_txt}", f"Current operator mode: {mode_txt}"))
+        self.lb_mode.setStyleSheet(f"color:{col.name()};")
+        key = (self._actor, self._in_seat, self._actions_loaded, len(self._available_actions),
+               i18n.get_language())
+        if key != getattr(self, "_refresh_key", None):
+            self._refresh_key = key
+            self._refresh_action_states()
         loc = st.get("location") or {}
         path = loc.get("path") or []
         where = " / ".join(path) if path else "—"
         evs = d.get("events") or []
         if evs and evs != self._events_seen:
             self._events_seen = list(evs)
-        ev_txt = "、".join(self._events_seen[-3:]) if self._events_seen else "未检测到扫描目标"
-        self.result.set_live(mode if a else "—", where, ev_txt)
+        ev_txt = ("、".join(self._events_seen[-3:]) if self._events_seen
+                  else i18n.pick("暂无事件", "No events yet"))
+        self.result.set_live(mode_txt if a else "—", where, ev_txt)

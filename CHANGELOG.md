@@ -3,7 +3,38 @@
 版本号规则：`MAJOR.MINOR.PATCH`。新增功能升 MINOR，问题修复、文案与数据刷新升 PATCH。
 详细的技术说明、验证记录与限制见 [README.md](README.md)；英文概览见 [README.en.md](README.en.md)。
 
-## [1.6.0] - 2026-12-28
+## [1.6.1] - 2026-12-29
+
+### 按 CIG 5.0.0 官方文档/proto 复核遥测语义
+- 对照 [CIG Telemetry API](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/)、[sc.game.telemetry.v1 API reference](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/) 与 CIG 官方 [cig-oss/starcitizen-sdk](https://github.com/cig-oss/starcitizen-sdk)（Telemetry Viewer / field catalog / proto）：`TelemetryStream` 默认 20 帧/秒（`stream.interval.ms=50`）；`ListTriggerableActions` / `TriggerGameAction` 可触发游戏动作，需开启 Game Telemetry Actions、有频率限制，`hold_ms` 最长 10 秒且仅 holdable 动作有效。
+- 官方 `VehicleThrusterBoost`：`reserves` 是剩余加力燃料（游戏 HUD 的加力条），`output` 是当前推力输出，`engaged` 是是否按住加力，`critical` 是余量临界。官方 Telemetry Viewer 的 `vehicle-boost.ts` 将 `OUTPUT` 与 `RESERVES` 分开展示。
+- 官方 `Countermeasures.CountermeasureType` 为 `DECOY=1`、`NOISE=2`；游戏 `global.ini` 的中文名为 `hud_countermeasure_decoy=诱饵弹`、`hud_countermeasure_smokescreen=噪声场`。官方 Viewer 的 `CountermeasureAmount(DECOY/NOISE)` 会把同类型多个 pod 的 `amount` 求和。
+- 官方 `ActorVitals` 只有 health/oxygen/hunger/thirst/body_temperature/heart_rate/gravity/pressure/`intoxication_level`（0–3），没有药物百分比；遥测也没有扫描目标、矿石成分或扫描焦距读数。`ActorState.operator_mode` 为 proto optional，只在就座时上报。
+
+### 修复
+- **加力**：`widgets.ThrustPanel` 主读数/主进度条改为 `reserves`（游戏 HUD 的加力余量），保留 1 位小数并取消平滑；底部显示 `output` 当前推力输出。英文面板用 `BOOST` / `OUTPUT`。`core.normalize` 新增 `output_raw` / `reserves_raw`。悬浮窗 `boost` 项改名为「加力余量」并使用 `reserves`（critical 红色、engaged 金色）。旧版以 `output` 为主读数，未按加力时显示 0%，与游戏 HUD 的「加力 100%」不符。
+- **对抗措施**：`core.ENUM["countermeasure"]` 改为 `DECOY→诱饵弹`、`NOISE→噪声场`；新增 `core.countermeasure_totals()` 按类型汇总多个发射舱的数量，与官方 Viewer 的 `CountermeasureAmount` 一致。飞船页标题改为「武备与对抗措施」，行标签改为「对抗措施」，显示如「诱饵弹 60 · 噪声场 30」。旧自拟名「热焰诱饵 / 箔条干扰」及英文 Flares/Chaff 词条已移除。
+- **扫描页操作模式**：`core.normalize` 新增 `operator_mode_present` / `operator_mode_code`。扫描页、人物页与旧版飞船摘要在 `operator_mode` 未上报时显示「未上报（仅就座时）」/ `Not reported (seated only)`，不再给“采矿模式”按钮默认金色激活样式；只有遥测明确报告该模式时才高亮。
+- **扫描页官方动作**：移除旧版 10 个静态“作业按钮”，改为官方动作按钮：`v_set_flight_mode`（飞行模式）、`v_set_scan_mode`（扫描模式）、`v_scanning_trigger_scan`（触发扫描）、`v_set_mining_mode`（采矿模式）、`v_toggle_mining_laser_type`（切换激光类型）、`v_set_salvage_mode`（打捞模式）、`v_inc_scan_focus_level` / `v_dec_scan_focus_level`（扫描焦距 +/-）、`tractor_beam_vehicle_increase_distance` / `tractor_beam_vehicle_decrease_distance`（牵引距离 +/-）。`ListTriggerableActions` 结果同时分发给表情页和扫描页；只有游戏列出该动作且当前存在 `vehicle` 帧（已就座）时按钮可用；单击以 `TriggerGameAction` 发送（`hold_ms=0`），回执区分「已发送 / 冷却中 / 不支持 / 当前不可用」等；重连时清空旧动作列表。按钮使用的官方动作名全部来自本机实测的 191 项动作列表。
+- **OCR 边界**：药物百分比与扫描面板内部读数继续由本机 OCR 读取（官方遥测没有字段），其余加力、对抗措施、操作模式、事件等全部来自遥测。未读取扫描面板时左栏标题改为「矿脉理论档案」（SCMDB 离线档案）；有 OCR 后才显示「扫描结果」。无事件时显示「暂无事件」，不再显示“未检测到扫描目标”。
+- **英文字典**：更新 `assets/i18n/en.json` 与 `tools/i18n/build_catalog.py` 覆盖：诱饵弹→Decoy、噪声场→Noise、对抗措施→Countermeasures、加力余量→Boost Reserves、加力→Afterburner；补充扫描页动作按钮、提示与回执英文；移除热焰诱饵/Flares、箔条干扰/Chaff 旧词条。
+
+### 验证
+- 新增 `build\_test_telemetry_semantics.py`（离线，不触发真实游戏动作）：合成官方 proto 校验 `output/reserves` 原始值与百分比、DECOY(12)+NOISE(7)+DECOY(5)+UNSPECIFIED(99) 汇总为 17/7/99、`operator_mode=MINING` 映射和存在性标记、无 `operator_mode` 时的未上报语义；`ThrustPanel` 在 `reserves=100.0/output=0.0` 时捕获 `100.0`、`加力未启用`、`加力输出 0.0%`，在 `88.8/62.5` 时捕获 `88.8`、`加力启用`、`加力输出 62.5%`，`critical` 捕获 `加力临界`，英文捕获 `BOOST`/`OFF`/`OUTPUT 100.0%`；`ShipPage` 断言 `g_thrust._reserves=88.8`、`_output=62.5`；`ScanPage` 验证步行未上报不激活任何模式、动作按钮全部禁用，就座飞行仅飞行模式高亮、10/10 可用，点击只发信号（不调用游戏），采矿才高亮采矿，回执「采矿模式：已发送」，英文按钮/状态无中文。输出 `TELEMETRY SEMANTICS / SCAN ACTIONS TEST OK`。
+- 其他回归：`python -m py_compile`（全部根目录 `.py`）、`_verify_ui.py`、`build\_verify_i18n.py`、`build\_test_overlay.py`、`build\_test_overlay_integration.py`、`build\_test_weapon_localization.py`、`build\_test_character_live.py` 均通过。
+- 安装版 v1.6.1 实机核对（2026-12-29）：游戏在 DRAK Ironclad 驾驶位，遥测 20 帧/秒；游戏 HUD 显示「加力 100%」时同一时刻遥测 `reserves=100.0`、`output=0.0`、`engaged=false`；随后 `reserves` 变为 95.4，安装版主读数同步为 95.4%。游戏 MFD 显示「诱饵弹 60 / 噪声场 30」，遥测同为 60/30。安装版飞船页显示「加力余量 95.4% / 加力未启用 / 加力输出 0.0%」「对抗措施 诱饵弹 60 · 噪声场 30」；扫描页显示「当前操作模式：量子导航」「官方动作列表：已加载 191 项；本页可用 10/10 项」。侧栏 `v1.6.1 · 非官方社区工具`；启动日志 `2026-12-29 00:03:23,824 INFO === 启动 v1.6.1 pid=22028 ===`。
+- 安装 v1.6.1：exe **4,028,131 B**，SHA-256 `18a170b61348732b9adf1795b45816edb19493209514f9e65c17d9713fa9a094`；dist 677 文件 / 393.9 MB；目录文件 `ship_weapon_catalog.json` 89,062 B（SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`）；payload **172,289,999 B**（SHA-256 `e740e9a9728530c611bf803a4ea69d160a85c0177122c6729b9d4967180338bc`）；安装向导 **1,968,229 B**（SHA-256 `00a602da483aefccfb0fd77b0b9d8487c16e6de2beab5a5fec7eed729abda032`），构建目录 989 文件 / 189.4 MB；静默安装 `INSTALL_OK`；注册表 `DisplayVersion=1.6.1`、`EstimatedSize=403327` KB；安装目录 678 文件；安装副本 exe 哈希与 dist 一致。
+- 安装时保持用户配置与悬浮窗：`language=None`、`theme=极光`、`voice=False`、`overlay_enabled=True`、`overlay_corner=bottom_left`、`overlay_margin_x=4`、`overlay_margin_y=426`、`overlay_items=[speed, hydrogen, quantum, hull, shield, location]`；`StarHelm Overlay` 可见，位置 `(4,443,200,211)`、样式 `0x80800a8`。应用窗口恢复 `1312×875 @ (-1669,107)`；游戏未关闭。
+- 本机归档 `release\StarHelm-v1.6.1-installer-win64.zip`：**183,293,362 B**，SHA-256 `65f465368b18fa1e557451e350eb4772a92b2bc0ec310b5396b10a1aac056448`；`release\SHA256SUMS-v1.6.1.txt` 已生成。
+- **尚未上传 GitHub**：未 push、未打 tag、未创建/修改 Release、未上传资产。GitHub 最新已发布仍为 v1.5.1；等用户明确通知后再上传。v1.6.0 本机构建已被本版本取代，从未发布。
+
+### 限制
+- 现场对照覆盖未按加力状态（游戏 HUD「加力 100%」对 `reserves=100.0 / output=0.0`，直接否定旧版 output 主读数）；按住加力时的 `engaged`、余量下降与 `critical` 自动脱开尚未逐帧对照游戏 HUD，需继续实机验证。
+- 官方扫描/采矿/打捞动作需开启 Game Telemetry Actions；动作列表未上报、动作未列出、未就座或游戏因过场/菜单/量子状态拒绝时按钮不可用并显示回执。当前全部为单击（`hold_ms=0`），未实现长按/蓄力；没有官方动作的“调节器 / 牵引光束开关”等旧按钮不再显示。
+- `operator_mode` 只在就座时上报；步行/EVA 的「未上报（仅就座时）」不代表任何作业模式。`_verify_ui.py`/`_verify_i18n.py` 使用保存的非实时示教帧，安装版另用实时遥测核对。
+- OCR 仅用于官方遥测没有的字段（药物百分比、扫描面板读数），分辨率/主屏/面板可见等限制不变，识别结果需人工核对。
+
+## [1.6.0] - 2026-12-28（本机构建，已被 v1.6.1 取代，未发布）
 
 ### 人物页：药物浓度游戏面板 OCR（百分比原样显示）
 - 官方遥测 `ActorVitals.intoxication_level` 只有 0–3 等级、没有百分比。人物页右列顶部新增「读取药物浓度（游戏面板）」按钮、「自动（15 秒）」复选框（默认关闭）和 OCR 状态行。

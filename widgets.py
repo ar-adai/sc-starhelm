@@ -449,48 +449,41 @@ class GForcePanel(QWidget):
 
 
 # ===========================================================================
-# 加力输出 · 数字面板（遥测 boost.output / boost.reserves；按过载 G 的样式）
+# 加力余量 / 加力输出（官方 VehicleThrusterBoost；按过载 G 的样式）
 # ===========================================================================
 class ThrustPanel(QWidget):
-    """加力推力输出读数（%），带平滑、分段条与加力余量；和 G 面板同一套视觉语言。"""
+    """游戏 HUD 的「加力」条 = 剩余加力燃料 reserves；当前推力 output 作次级读数。
+
+    官方 proto（5.0.0）明确：
+      - reserves = Remaining boost fuel reserves (0.0 to 1.0)
+      - output = Current thrust output (0.0 to 1.0)
+      - engaged = whether afterburner is currently engaged
+      - critical = reserves below critical threshold
+    旧版本把 output 当成主“加力”读数，未按加力时显示 0%，与游戏里的加力条（余量）
+    不一致；这里改为主读数/主进度条显示 reserves，底部保留 output 的实时百分比。
+    不做平滑，避免显示值比游戏/遥测滞后。
+    """
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self._raw = None
-        self._shown = None
-        self._engaged = False
+        self._output = None
         self._reserves = None
+        self._engaged = False
         self._critical = False
         self.accent = CYAN_B
         self.setMinimumSize(150, 108)
-        self.setToolTip("加力推力输出：遥测 flight.instruments.boost.output / boost.reserves；"
-                        "官方协议没有单独上报常规主推力。")
+        self.setToolTip(
+            "加力余量（reserves）：剩余加力燃料，即游戏 HUD 的加力条；"
+            "底部为当前加力推力输出（output）。\n"
+            "字段来自官方遥测 vehicle.state.flight.instruments.boost；"
+            "官方协议没有单独上报常规主推力。")
         T.register_repaint(self)
-        self._timer = QTimer(self)
-        self._timer.setInterval(16)
-        self._timer.timeout.connect(self._tick)
-        self._timer.start()
 
     def set_value(self, output, engaged=False, reserves=None, critical=False):
-        self._raw = None if output is None else float(output)
+        self._output = None if output is None else float(output)
+        self._reserves = None if reserves is None else float(reserves)
         self._engaged = bool(engaged)
         self._critical = bool(critical)
-        self._reserves = None if reserves is None else float(reserves)
-        if self._raw is None:
-            self._shown = None
-        elif self._shown is None:
-            self._shown = self._raw
-        self.update()
-
-    def _tick(self):
-        if self._raw is None:
-            return
-        cur = self._shown if self._shown is not None else self._raw
-        d = self._raw - cur
-        if abs(d) < 0.05:
-            self._shown = self._raw
-            return
-        self._shown = cur + d * 0.3
         self.update()
 
     def paintEvent(self, e):
@@ -498,45 +491,43 @@ class ThrustPanel(QWidget):
         p.setRenderHint(QPainter.Antialiasing, True)
         w, h = self.width(), self.height()
         T.paint_card(p, QRectF(0.5, 0.5, w - 1, h - 1), 14, BG1)
-        draw_text(p, QRectF(12, 8, w - 24, 20), "加力输出", font(13.5, 600, spacing=1.2), MUTED)
-        has = self._raw is not None
-        if has:
-            if self._critical:
-                col, state = RED, "加力临界"
-            elif self._engaged:
-                col, state = GOLD, "加力启用"
-            else:
-                col, state = TEXT, "加力未启用"
-            if i18n.get_language() == "en":
-                # 英文窄面板：省略“Reserves”前缀，避免备注被省略号截断。
-                reserves = f"{self._reserves:.0f}%" if self._reserves is not None else "—"
-            else:
-                reserves = f"余量 {self._reserves:.0f}%" if self._reserves is not None else "余量 —"
+        # 中文标题“加力余量”；英文沿用官方 Viewer 的 BOOST，避免窄面板叠字。
+        title = i18n.pick("加力余量", "BOOST")
+        draw_text(p, QRectF(12, 8, w - 24, 20), title, font(13.5, 600, spacing=1.2), MUTED)
+        has_res = self._reserves is not None
+        if self._critical:
+            col, state = RED, i18n.pick("加力临界", "CRITICAL")
+        elif self._engaged:
+            col, state = GOLD, i18n.pick("加力启用", "ENGAGED")
+        elif has_res:
+            col, state = TEXT, i18n.pick("加力未启用", "OFF")
         else:
-            col, state, reserves = DIM, "—", ("—" if i18n.get_language() == "en" else "余量 —")
-        # 状态/余量单独一行，避免窄面板（如飞船页仪表带）与标题重叠。
-        draw_text(p, QRectF(12, 27, w - 24, 18), f"{state} · {reserves}", font(10.5, 500),
-                  col if has else DIM, Qt.AlignRight | Qt.AlignVCenter)
-        val = self._shown if self._shown is not None else self._raw
+            col, state = DIM, "—"
+        draw_text(p, QRectF(12, 27, w - 24, 18), state, font(10.5, 500),
+                  col if has_res else DIM, Qt.AlignRight | Qt.AlignVCenter)
+        val = self._reserves
         f_big = font(min(40.0, max(26.0, h * 0.255)), 700, digit=True)
         bh = QFontMetricsF(f_big).height()
         vy = h * 0.30
-        draw_text(p, QRectF(8, vy, w - 16, bh), f"{val:.0f}" if has else "— —", f_big,
-                  col if has else DIM, Qt.AlignCenter)
+        # 保留 1 位小数，不做平滑或重新取整成整数，直接反映当前遥测帧。
+        draw_text(p, QRectF(8, vy, w - 16, bh), f"{val:.1f}" if has_res else "—", f_big,
+                  col if has_res else DIM, Qt.AlignCenter)
         draw_text(p, QRectF(8, vy + bh - 2, w - 16, 16), "%", font(12, 500), MUTED, Qt.AlignCenter)
         by = h - 38.0
         bw = w - 32.0
-        if has:
+        if has_res:
             frac = max(0.0, min(1.0, float(val) / 100.0))
             paint_bar(p, 16, by, bw, 8, frac * 100.0, self.accent if not self._critical else RED,
                       segments=10)
-            draw_text(p, QRectF(16, by + 10, bw * 0.5, 16), "0", font(10, 500, digit=True), DIM)
-            draw_text(p, QRectF(16 + bw * 0.5, by + 10, bw * 0.5, 16), "100%",
-                      font(10, 500, digit=True), DIM, Qt.AlignRight | Qt.AlignVCenter)
         else:
             paint_bar(p, 16, by, bw, 8, None, DIM)
-            draw_text(p, QRectF(16, by + 10, bw, 16), "无加力数据", font(10, 500), DIM,
-                      Qt.AlignHCenter | Qt.AlignVCenter)
+        if self._output is not None:
+            out_txt = i18n.pick(f"加力输出 {self._output:.1f}%",
+                                f"OUTPUT {self._output:.1f}%")
+        else:
+            out_txt = i18n.pick("加力输出 —", "OUTPUT —")
+        draw_text(p, QRectF(16, by + 10, bw, 16), out_txt, font(10, 500, digit=True),
+                  DIM if not has_res else col, Qt.AlignHCenter | Qt.AlignVCenter)
         p.end()
 
 

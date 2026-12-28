@@ -263,8 +263,10 @@ OVERRIDES = {
     "主引擎": "Engines", "生命维持": "Life Support", "重力发生器": "Gravity Generator",
     "传感器": "Sensors", "护盾发生器": "Shield Generator", "护盾发射器": "Shield Emitter",
     "动力": "Power", "推进": "Thrust", "量子": "Quantum", "近距": "Prox",
-    "受击": "Hit", "加力余量": "Afterburner", "加力": "Afterburner",
-    "热焰诱饵": "Flares", "箔条干扰": "Chaff", "干扰弹": "Countermeasures",
+    "受击": "Hit", "加力余量": "Boost Reserves", "加力": "Afterburner",
+    # 官方 CountermeasureType：DECOY=诱饵弹，NOISE=噪声场（不要用旧自拟“热焰诱饵/箔条干扰”）。
+    "诱饵弹": "Decoy", "噪声场": "Noise", "对抗措施": "Countermeasures",
+    "干扰弹": "Countermeasures", "武备与对抗措施": "Weapons and Countermeasures",
     "在线": "Online", "离线": "Offline", "未上报": "Not reported",
     "启用中": "Active", "待命": "Standby", "就绪": "Ready", "未激活": "Inactive",
     "正常": "Normal", "关机": "Off", "开启": "Open", "已关闭": "Closed",
@@ -287,6 +289,35 @@ OVERRIDES = {
     "加力输出": "Boost Output", "无加力数据": "No afterburner data",
     "加力未启用": "Afterburner off", "加力启用": "Afterburner on",
     "加力临界": "Afterburner critical", "仅近行星上报": "Near planets only",
+    # 扫描页官方动作按钮（SDK 5.0 ListTriggerableActions）
+    "作业操作 · 官方遥测动作": "Operations · Official telemetry actions",
+    "飞行模式": "Flight Mode", "触发扫描": "Trigger Scan",
+    "切换采矿激光类型": "Toggle Mining Laser Type",
+    "暂无事件": "No events yet", "未上报（仅就座时）": "Not reported (seated only)",
+    "矿脉理论档案": "Ore Archive",
+    "切换激光类型": "Laser Type", "扫描焦距 +": "Scan Focus +",
+    "扫描焦距 -": "Scan Focus -", "牵引距离 +": "Tractor Distance +",
+    "牵引距离 -": "Tractor Distance -", "打捞模式": "Salvage mode",
+    "官方遥测（SDK 5.0）只上报 operator_mode，不提供扫描目标/矿石成分/扫描面板读数；"
+    "扫描面板读数需点「读取扫描面板（OCR）」从屏幕或游戏截图读取（本机 OCR，需人工确认，可能误读）。"
+    "下方作业按钮通过官方 ListTriggerableActions / TriggerGameAction 触发，需在游戏内开启 Game Telemetry Actions；"
+    "游戏未提供的动作不会显示为可点击。未读取扫描面板时左栏为 SCMDB 离线理论档案，不是实时扫描结果。":
+        "Official telemetry (SDK 5.0) reports only operator_mode; it does not provide scan targets, "
+        "ore composition or scan-panel readings. Click Read scan panel (OCR) to read the scan panel from "
+        "the screen or a game screenshot (local OCR, requires manual confirmation, can misread). The "
+        "operation buttons below trigger official actions through ListTriggerableActions / "
+        "TriggerGameAction; enable Game Telemetry Actions in the game. Actions the game does not "
+        "provide are not clickable. Until a scan panel is read, the left card is the offline SCMDB "
+        "ore theory archive, not a live scan result.",
+    "点击按钮会通过官方 TriggerGameAction 触发一次（等同按下对应的游戏操作）。"
+    "只有游戏列出、且当前已就座的飞船动作可点击；未就座或游戏拒绝时按钮置灰/显示回执。"
+    "遥测没有扫描目标、矿石成分或扫描焦距读数，这些只能由上方 OCR 读取并人工核对。":
+        "Clicking a button triggers the corresponding official game action once through "
+        "TriggerGameAction (equivalent to pressing that control). Only ship actions listed by the "
+        "game and usable while seated are clickable; when not seated or when the game rejects a "
+        "request, the button is greyed out and a receipt is shown. Telemetry does not include scan "
+        "targets, ore composition or scan focus values; those can only be read by the OCR button "
+        "above and must be manually verified.",
     "语音 开": "Voice On", "语音 关": "Voice Off",
     "语音提示已开启，点击关闭": "Voice prompts are on. Click to turn off.",
     "语音提示已关闭，点击开启": "Voice prompts are off. Click to turn on.",
@@ -309,10 +340,14 @@ OVERRIDES = {
     "未追踪合约": "Untracked Contract", "未命名合约": "Unnamed Contract",
     "RSI Status · 外部官网": "RSI Status · External site",
     "等待游戏上报可触发动作": "Waiting for triggerable actions",
-    "加力推力输出：遥测 flight.instruments.boost.output / boost.reserves；"
+    "加力余量（reserves）：剩余加力燃料，即游戏 HUD 的加力条；"
+    "底部为当前加力推力输出（output）。\n"
+    "字段来自官方遥测 vehicle.state.flight.instruments.boost；"
     "官方协议没有单独上报常规主推力。":
-        "Afterburner thrust output from telemetry flight.instruments.boost.output / boost.reserves. "
-        "The official protocol does not report general main-engine thrust separately.",
+        "Boost reserves: remaining afterburner fuel, i.e. the game HUD's boost bar; the bottom "
+        "readout is the current thrust output (output).\n"
+        "Fields come from official telemetry vehicle.state.flight.instruments.boost. The official "
+        "protocol does not report general main-engine thrust separately.",
     "清醒": "Sober", "轻度": "Mild", "中毒": "Intoxicated", "过量": "Overdosed",
     "「身体状态」右侧三个环从上到下：水分（thirst）、食物（hunger）、"
     "药物浓度（intoxication_level，原始等级数值 0–3）。\n"

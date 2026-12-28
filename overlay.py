@@ -42,7 +42,7 @@ OVERLAY_ITEMS = (
     ("speed", "航速"),
     ("hydrogen", "氢燃料"),
     ("quantum", "量子燃料"),
-    ("boost", "加力输出"),
+    ("boost", "加力余量"),
     ("gforce", "过载 G"),
     ("hull", "船体"),
     ("shield", "护盾"),
@@ -266,10 +266,13 @@ def build_rows(d: dict | None, selected: list[str] | tuple[str, ...] | None = No
             put("quantum", _pct1(qpct), _pct_tone(qpct))
         if "boost" in sel:
             boost = instr.get("boost") or {}
-            out = boost.get("output")
-            if out is not None:
+            # 游戏 HUD 的「加力」是剩余加力燃料 reserves；output 只是当前推力输出。
+            reserves = boost.get("reserves")
+            if reserves is not None:
                 try:
-                    put("boost", _pct1(out), "gold" if boost.get("engaged") else "text")
+                    tone = ("bad" if boost.get("critical")
+                            else ("gold" if boost.get("engaged") else "text"))
+                    put("boost", _pct1(reserves), tone)
                 except Exception:  # noqa: BLE001 - 遥测字段异常时跳过该项
                     pass
         if "gforce" in sel:

@@ -1,4 +1,4 @@
-# StarHelm (星寻者·星枢) v1.6.0
+# StarHelm (星寻者·星枢) v1.6.1
 
 An unofficial live telemetry cockpit for *Star Citizen* on Windows. It is a pure Qt
 desktop application that reads the client's local telemetry service on
@@ -6,10 +6,11 @@ desktop application that reads the client's local telemetry service on
 
 [简体中文](README.md) · [English](README.en.md)
 
-- **Current version:** v1.6.0 (2026-12-28) — **verified locally; not yet uploaded to GitHub**. The latest published GitHub release is still v1.5.1.
+- **Current version:** v1.6.1 (2026-12-29) — **verified locally; not yet uploaded to GitHub**. The latest published GitHub release is still v1.5.1.
 - **Repository:** <https://github.com/ar-adai/sc-starhelm>
 - **Downloads:** <https://github.com/ar-adai/sc-starhelm/releases>
-- **New in v1.6.0 (local build, not yet uploaded):** The Character page can read the in-game **drug concentration** percentage from the game character panel with local OCR — press **Read drug concentration (game panel)** or enable **Auto (15 s)**. When a result is available the OCR text is shown exactly as read, with no rounding; until then the telemetry level is shown (e.g. `0 级` / `Level 0`). Percentages, heart rate and pressure on the Character page/overlay now follow the game panel's integer truncation instead of rounding. The Star Map remembers the quantum destination during idle/aligning, and during travel interpolates a moving **Me (estimated)** marker along the route from remaining distance (or ETA), with a live progress bar/percentage, remaining distance and ETA; gateway targets are paired with their jump point as the origin. OCR and the jump marker are screen/estimated data, not new telemetry fields. See the v1.6.0 notes below.
+- **Fixed in v1.6.1 (2026-12-29, local build, not yet uploaded):** Re-checked telemetry semantics against the CIG SDK 5.0.0 documentation, proto files and Telemetry Viewer source. The Ship page's main **afterburner** reading is now the game HUD's boost bar value, `boost.reserves` (remaining afterburner fuel); `boost.output` (current thrust output) is the secondary readout at the bottom. The old output-primary readout showed 0% when the game HUD showed a full afterburner bar. Countermeasures now use the official `CountermeasureType` names **诱饵弹 / 噪声场 (Decoy / Noise)** and sum multiple pods per type (live Ironclad: Decoy 60, Noise 30). The Scan page now derives the operator mode only from `actor.state.operator_mode` — on foot/EVA it explicitly shows "Not reported (seated only)" instead of highlighting a fake "Mining mode" button. Flight/scan/mining/salvage mode, trigger scan, scan focus and tractor-distance buttons now use official `TriggerGameAction` actions; they are enabled only when the game lists the action in `ListTriggerableActions` and the player is seated. Drug percentage and scan-panel readings still use local OCR because the official telemetry has no such fields. See the v1.6.1 notes below.
+- **New in v1.6.0 (local build, superseded by v1.6.1; never uploaded):** The Character page can read the in-game **drug concentration** percentage from the game character panel with local OCR — press **Read drug concentration (game panel)** or enable **Auto (15 s)**. When a result is available the OCR text is shown exactly as read, with no rounding; until then the telemetry level is shown (e.g. `0 级` / `Level 0`). Percentages, heart rate and pressure on the Character page/overlay now follow the game panel's integer truncation instead of rounding. The Star Map remembers the quantum destination during idle/aligning, and during travel interpolates a moving **Me (estimated)** marker along the route from remaining distance (or ETA), with a live progress bar/percentage, remaining distance and ETA; gateway targets are paired with their jump point as the origin. OCR and the jump marker are screen/estimated data, not new telemetry fields. See the v1.6.0 notes below.
 - **Fixed in v1.5.1:** Some ship weapons still appeared in English in the Chinese UI (for example, the RSI Perseus's S8 main guns). A prebuilt offline ship-weapon catalog now resolves telemetry by current ship → mounted weapon → official localization key, and accepts 1- to 13+-digit instance suffixes, case differences, `_SCItem`, `MOX_` and `EntityClassDefinition.` prefixes. Weapons without an official Chinese entry keep their original class name; no translation is invented. See the v1.5.1 notes below.
 - **New in v1.5.0:** Added a temporary **Allow dragging the overlay (locks automatically after a drag)** switch on the Overlay page. It is available only while the overlay is visible; turning it on temporarily disables click-through so the overlay can be dragged anywhere, then releasing the mouse saves the new position, restores mouse pass-through and turns the switch off. It also auto-locks after 30 seconds without interaction. Normal play remains click-through. See the v1.5.0 notes below.
 - **New in v1.4.2:** Removed the last visible old community source name from the Settings → About card and replaced it with **publicly exported player-community data**. Obsolete translation entries and old references in code comments were removed, the English translation for the About block was regenerated, and the star-map asset was renamed to `assets/starmap_community.json` with loader, spec, README and third-party references updated. See the v1.4.2 notes below.
@@ -38,10 +39,10 @@ upload data.
 | Page | Contents |
 | --- | --- |
 | Systems | Connection state, frame rate, client/network performance, server/shard information, official RSI Status summary, game session. First page after telemetry connects. |
-| Ship | Speed gauge, hydrogen/quantum fuel, afterburner boost output (`boost.output`), G-force, compass, system state, IFCS, ship identity, shield arcs, shield/hull reserves, weapons/countermeasures, two-row annunciator matrix, altitude, location and jurisdiction. |
+| Ship | Speed gauge, hydrogen/quantum fuel, **boost reserves** (the game HUD's afterburner bar, `boost.reserves`; since v1.6.1, with `boost.output` as the secondary bottom readout), G-force, compass, system state, IFCS, ship identity, shield arcs, shield/hull reserves, weapons/countermeasures (Decoy / Noise), two-row annunciator matrix, altitude, location and jurisdiction. |
 | Character | Tracked-contract summary (title, issuer, goal and note wrap to the card width; the card fills the left column above the records), personnel events fixed at the bottom-left, vitals board (health, temperature, water, food, drug concentration, plus a heartbeat ECG tile whose white waveform draws in, holds and wipes out per beat at the real heart rate) and clothing/environment (O₂ blood oxygen, radiation, temperature, breathable atmosphere, pressure, gravity), crime statistics. Since v1.6.0 the drug concentration percentage can be read from the game character panel by local OCR (button or optional 15 s auto; displayed as read, no rounding) and falls back to the telemetry level (`N 级` / `Level N`) when unread; percentages, heart rate and pressure use the game panel's integer truncation. |
 | Star Map | Interactive pan/zoom star map with three systems, search/filter, current location, and quantum destination/ETA. Automatically opens on quantum travel without locking you there. Since v1.6.0 it remembers the destination and pre-jump total distance during idle/aligning, then during travel interpolates a moving **Me (estimated)** marker and progress bar/percentage along the origin → destination route from remaining distance (or ETA); gateway targets are paired with the corresponding jump point as the origin. The marker is an estimate along the route, not continuous game coordinates. |
-| Scan | SCMDB offline ore/blueprint reference, mining/salvage/scan operation state, and local OCR to read the in-game scan panel. OCR results are editable and must be confirmed by the user. |
+| Scan | Three blocks: the SCMDB offline ore theory archive when no scan panel has been read (clearly marked non-live), the official **operator mode** (`actor.state.operator_mode`, reported only while seated) plus official job actions, and the offline ore blueprint reference. Since v1.6.1 the Flight/Scan/Mining/Salvage mode, Trigger Scan, laser-type, scan-focus and tractor-distance buttons use the official `ListTriggerableActions` / `TriggerGameAction` API; they are enabled only when the game lists the action and the player is seated, and otherwise stay greyed out. Local OCR reads the in-game scan panel because official telemetry has no scan-target, composition, or focus readouts; OCR results are editable and must be confirmed. |
 | Emotes | 34 emote actions triggered through the official telemetry action API. A greyed-out button means the game is not currently reporting that action. |
 | Voice | 16 configurable voice alerts, SAPI or custom local TTS command, rate/volume, per-line test, and a quick Voice On/Off switch next to the top-bar connection status. |
 | Overlay (v1.4.0) | Custom always-on-top telemetry overlay: choose the items, screen corner, margins, font size and opacity; it is click-through by default; since v1.5.0 a temporary drag switch lets you move it and auto-locks on release; it takes no focus, and settings are made in the main app. |
@@ -95,7 +96,7 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 ## Custom always-on-top overlay (v1.4.0)
 
 - **Where:** left navigation → **Overlay**. It is disabled by default. After enabling and saving it appears only while real telemetry frames are arriving, and hides when the app returns to standby, telemetry times out, or the game returns to a menu.
-- **Items (16):** character — Health, Oxygen, Food, Water, Drug concentration, Heart rate, Body temperature; vehicle — Speed, Hydrogen, Quantum, Boost Output, G-Force, Hull, Shield; location — Current location, Jurisdiction. The order is fixed.
+- **Items (16):** character — Health, Oxygen, Food, Water, Drug concentration, Heart rate, Body temperature; vehicle — Speed, Hydrogen, Quantum, Boost Reserves, G-Force, Hull, Shield; location — Current location, Jurisdiction. The order is fixed.
 - **Appearance:** primary-screen corner (top left / top right / bottom left / bottom right), horizontal and vertical margins (0–1000 px), font size (9–24 px) and whole-window opacity (35–100%). With many items or a large font, the overlay automatically uses two or more columns to stay on screen.
 - **Click-through and topmost:** on Windows the window uses `FramelessWindowHint | WindowStaysOnTopHint | Tool | WindowDoesNotAcceptFocus` with `WA_TranslucentBackground`, `WA_ShowWithoutActivating` and `WA_TransparentForMouseEvents`; click-through comes from Win32 `WS_EX_TRANSPARENT | WS_EX_LAYERED | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW | WS_EX_TOPMOST`. It re-confirms topmost and the extended styles every 1.5 seconds using `SWP_NOACTIVATE`. It never takes focus, and game clicks pass through to the game. (`Qt.WindowTransparentForInput` is only used on non-Windows platforms because it would make Qt ignore mouse input during drag mode.)
 - **Not interactive (locked):** the overlay is drawn entirely with `QPainter` and contains no buttons, menus or other interactive child widgets. While locked it cannot be clicked, dragged or closed on screen; all options live on the Overlay page. The v1.5.0 drag mode is a temporary exception and re-locks immediately on release.
@@ -174,9 +175,57 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 - Reading the installed Settings → About label confirms it now shows public player-community data wording with no old source name; the existing overlay configuration remains enabled and its visible topmost click-through window is still present.
 - Release archive `StarHelm-v1.4.2-installer-win64.zip`: 183,246,038 B (174.8 MB), SHA-256 `32104e0f1e07e1a3e31300427d18d7ca104f671300e03d4334ffca7b84c95a58`.
 
+## v1.6.1 official telemetry and game-action fixes
+
+> Status: built, packaged, installed and verified locally on 2026-12-29; **not yet uploaded to GitHub**. The latest published GitHub release remains v1.5.1. The earlier local v1.6.0 build is superseded by this version and was never uploaded.
+
+| Installed v1.6.1 Ship page (live telemetry) | Installed v1.6.1 Scan page (live telemetry) |
+| --- | --- |
+| ![Installed Ship page](docs/screenshots/starhelm_ship_live_v161.png) | ![Installed Scan page](docs/screenshots/starhelm_scan_live_v161.png) |
+| Game HUD: afterburner 100% (same frame: telemetry `reserves=100.0`, `output=0.0`) | Game MFD: 诱饵弹 60 / 噪声场 30 (same frame telemetry matches) |
+| ![Game afterburner HUD](docs/screenshots/game_hud_boost_live.png) | ![Game countermeasure HUD](docs/screenshots/game_hud_countermeasures_live.png) |
+
+### Official references checked (2026-12-29)
+
+- [CIG Telemetry API 5.0.0](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/): `TelemetryStream` runs at **20 fps by default** (`stream.interval.ms=50`); `ListTriggerableActions` and `TriggerGameAction` trigger game actions. Actions require **Game Telemetry Actions**, are rate-limited, and accept `hold_ms` up to 10 s only for actions marked holdable.
+- [sc.game.telemetry.v1 API reference](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/) and the local official proto: `VehicleThrusterBoost` has `engaged`, `output` (current thrust output 0–1), `reserves` (remaining afterburner fuel 0–1) and `critical`; `Countermeasures.CountermeasureType` is `DECOY=1` / `NOISE=2`; `ActorVitals` contains only health/oxygen/hunger/thirst/body_temperature/heart_rate/gravity/pressure/`intoxication_level` (0–3); `ActorState.operator_mode` is optional and **reported only while seated**.
+- [cig-oss/starcitizen-sdk](https://github.com/cig-oss/starcitizen-sdk) (CIG's official SDK / Telemetry Viewer): `tools/telemetry-viewer/src/dashboard/modules/vehicle-boost.ts` displays `OUTPUT` (`boost.output`) and `RESERVES` (`boost.reserves`) separately; `crates/sc-field-catalog/fields.toml` labels `reserves` as `BOOST / Boost Reserves` and `output` as `BST OUT / Boost Output`; `extract.rs` sums `CountermeasureAmount(DECOY/NOISE)` over every pod; `types.rs` maps the enum to `Decoy` / `Noise`.
+- Live check: the game was in the pilot seat of a `DRAK Ironclad` streaming at 20 fps; `ListTriggerableActions` returned 191 official actions and all 10 used by the Scan page were present. The game HUD showed 「加力 100%」 while telemetry reported `reserves=100.0`, `output=0.0`, `engaged=false`; reserves later changed to 95.4 and the installed app's main reading followed to 95.4%. The game MFD showed 「诱饵弹 60 / 噪声场 30」, matching the telemetry.
+
+### Changes
+
+- **Afterburner (Ship page + overlay):** `widgets.ThrustPanel` now uses `reserves` as its primary reading and bar (the game HUD's afterburner/boost bar), with 1 decimal and no smoothing so it tracks the 20 Hz telemetry; `output` is the secondary bottom readout. English labels follow the official Viewer (`BOOST` / `OUTPUT`). `core.normalize` now keeps `output_raw` / `reserves_raw` (raw 0–1). The overlay's `boost` item is now **Boost Reserves** and shows `reserves` (red when critical, gold when engaged). The old output-primary display showed 0% when the game HUD showed a full afterburner bar; fixed.
+- **Countermeasures:** `core.ENUM["countermeasure"]` now maps `DECOY → 诱饵弹` and `NOISE → 噪声场` (official Chinese names `hud_countermeasure_decoy` / `hud_countermeasure_smokescreen` in `global.ini`). New `core.countermeasure_totals()` sums the `amount` of multiple pods per type, matching the official `CountermeasureAmount` extractors. The Ship page is titled **Weapons and Countermeasures**, its row is **Countermeasures**, and it shows `诱饵弹 60 · 噪声场 30`. The invented old terms 热焰诱饵/箔条干扰 and Flares/Chaff were removed from code and the English catalog.
+- **Scan page operator mode:** `core.normalize` adds `operator_mode_present` / `operator_mode_code`. The Scan page, Character page and legacy ship summary display a mode only when telemetry reports it; on foot/EVA (field absent) they explicitly show **「未上报（仅就座时）」** / **Not reported (seated only)**. A mode button is highlighted only when `operator_mode` actually equals that mode; the old gold-tinted “Mining mode” button no longer looks active by default.
+- **Official Scan-page actions:** the 10 static fake “operation buttons” were removed. The page now offers official actions: `v_set_flight_mode` (Flight Mode), `v_set_scan_mode` (Scan mode), `v_scanning_trigger_scan` (Trigger Scan), `v_set_mining_mode` (Mining mode), `v_toggle_mining_laser_type` (Laser Type), `v_set_salvage_mode` (Salvage mode), `v_inc_scan_focus_level` / `v_dec_scan_focus_level` (Scan Focus +/-), and `tractor_beam_vehicle_increase_distance` / `tractor_beam_vehicle_decrease_distance` (Tractor Distance +/-). `ListTriggerableActions` is delivered to both the Emotes page and the Scan page; a button is enabled only when the game lists that action and a `vehicle` frame is present (seated). Clicks call `TriggerGameAction` with `hold_ms=0`, and the official status receipt is shown (Sent / Rate-limited / Not supported / Not available now, etc.). The stale action list is cleared on reconnect.
+- **OCR boundary:** `ActorVitals` has no drug percentage and telemetry has no scan-target, composition or scan-focus readings. The Character-page drug percentage and scan-panel readings therefore remain local OCR (clearly labelled, requiring human confirmation); the afterburner, countermeasures, operator mode and events are all telemetry with no OCR. When no scan panel has been read, the left card is titled **Ore Archive** and marked as offline SCMDB reference; after OCR it becomes **Scan Result**. With no events the last-event row says **No events yet**, not “no scan target detected”.
+- **English catalog:** `assets/i18n/en.json` and the overrides in `tools/i18n/build_catalog.py` were updated: 诱饵弹→Decoy, 噪声场→Noise, 对抗措施→Countermeasures, 加力余量→Boost Reserves, 加力→Afterburner; new Scan-page button, banner, note and receipt strings are translated. Old Flares/Chaff keys were removed.
+
+### Verification
+
+- New offline regression `build\_test_telemetry_semantics.py` (does not trigger real game actions):
+  - Synthetic official proto `TelemetryStreamResponse` with `output=0.625 / reserves=0.8875`: raw fields correct, percentages 62.5 / 88.7. Countermeasures `DECOY(12)+NOISE(7)+DECOY(5)+UNSPECIFIED(99)` become 诱饵弹 17, 噪声场 7, 未知 99 (proves per-type summing). `operator_mode=MINING` becomes 采矿 with `present=True, code=7`. Without `operator_mode`, `present=False` and the field displays `—`; no vehicle/weapons.
+  - `ThrustPanel`: `reserves=100.0 / output=0.0` captures `100.0`, `加力未启用`, `加力输出 0.0%`; `reserves=88.8 / output=62.5` captures `88.8`, `加力启用`, `加力输出 62.5%`; `reserves=3.2 / critical=True` captures `加力临界`; English captures `BOOST` / `OFF` / `OUTPUT 100.0%`. `ShipPage.update_frame` asserts `g_thrust._reserves=88.8` and `_output=62.5`.
+  - `ScanPage`: on-foot frame → 「当前操作模式：未上报（仅就座时）」, no mode highlighted, all 10 actions disabled; seated Flight → only Flight Mode highlighted and 10/10 usable; clicks emit only `v_set_mining_mode` / `v_scanning_trigger_scan` signals (no real game call in tests); Mining is highlighted only when telemetry says Mining; absent mode clears all highlights; receipt shows 「采矿模式：已发送」; English labels/dynamic status contain no Chinese.
+  - Output: `TELEMETRY SEMANTICS / SCAN ACTIONS TEST OK`.
+- Other regressions: `python -m py_compile` (all root `.py`), `_verify_ui.py` (Chinese/English 9 pages + standby in the 深青 theme), `build\_verify_i18n.py`, `build\_test_overlay.py`, `build\_test_overlay_integration.py`, `build\_test_weapon_localization.py`, `build\_test_character_live.py` all pass.
+- Installed v1.6.1 live: `v1.6.1 · 非官方社区工具`; startup log `2026-12-29 00:03:23,824 INFO === 启动 v1.6.1 pid=22028 ===`; telemetry at 20 fps; Ship page actually showed 「加力余量 95.4% / 加力未启用 / 加力输出 0.0%」 and 「对抗措施 诱饵弹 60 · 噪声场 30」; Scan page showed 「当前操作模式：量子导航」 and 「官方动作列表：已加载 191 项；本页可用 10/10 项」. The accessibility tree confirms all 10 official action buttons; the app window was restored to `1312×875 @ (-1669,107)` on the secondary screen without closing the game.
+- User configuration preserved: `language=None` (system Chinese), `theme=极光`, `voice=False`, `overlay_enabled=True`, `overlay_corner=bottom_left`, `overlay_margin_x=4`, `overlay_margin_y=426`, `overlay_items=[speed, hydrogen, quantum, hull, shield, location]`; the visible `StarHelm Overlay` window remains at `(4,443,200,211)` with style `0x80800a8` (topmost/layered/click-through).
+- Build (local v1.6.1): executable **4,028,131 B**, SHA-256 `18a170b61348732b9adf1795b45816edb19493209514f9e65c17d9713fa9a094`; dist 677 files / 393.9 MB; `ship_weapon_catalog.json` 89,062 B, SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`; payload **172,289,999 B**, SHA-256 `e740e9a9728530c611bf803a4ea69d160a85c0177122c6729b9d4967180338bc`; installer **1,968,229 B**, SHA-256 `00a602da483aefccfb0fd77b0b9d8487c16e6de2beab5a5fec7eed729abda032`, build folder 989 files / 189.4 MB; silent install `INSTALL_OK`, `DisplayVersion=1.6.1`, `EstimatedSize=403327` KB, installed folder 678 files, installed executable matches dist.
+- Local archive `StarHelm-v1.6.1-installer-win64.zip`: **183,293,362 B (174.8 MB)**, SHA-256 `65f465368b18fa1e557451e350eb4772a92b2bc0ec310b5396b10a1aac056448`; `release\SHA256SUMS-v1.6.1.txt` written.
+
+### Limits
+
+- The live comparison covered the not-engaged state: the game HUD's 「加力 100%」 versus telemetry `reserves=100.0 / output=0.0` directly disproved the old output-primary reading; telemetry later showed `reserves=95.4`. Held afterburner (`engaged`), reserve drain and `critical` auto-disengage were not compared frame by frame against the game HUD; field semantics follow the official proto/API and Telemetry Viewer and still need a held-afterburner live check.
+- Afterburner, countermeasures, operator mode, location and events come from telemetry; only the drug percentage and scan-panel readings use local OCR because official telemetry has no such fields. OCR limits (1920×1080 panel, game on primary screen, visible character panel, possible misreads requiring manual confirmation) still apply.
+- Official Scan-page actions require **Game Telemetry Actions**; buttons are disabled when the action list has not loaded, the action is not listed, or the player is not seated. The game may reject an action in its current state (cutscene/menu/quantum); the receipt shows Not available now. All buttons currently use a tap (`hold_ms=0`); hold/charged actions such as a charged `v_invoke_ping` are not implemented. Original buttons with no official action (modifier / tractor-beam toggle) are no longer faked.
+- `operator_mode` is reported only while seated; showing 「未上报（仅就座时）」 on foot/EVA does not mean any job mode is selected. `_verify_ui.py`/`_verify_i18n.py` use saved non-live sample frames; the installed app was verified separately against live telemetry in this round.
+- Live observation: during quantum travel the game's right MFD showed 「扫描已就绪」 while `actor.state.operator_mode` reported `量子导航` (Quantum Navigation). The MFD's scanner-station readiness is not the `operator_mode` field; the app follows the official telemetry field rather than replacing it with MFD wording.
+- Not yet uploaded to GitHub; the latest published release remains v1.5.1. All local archives, hashes and checksum files remain under `release\`.
+
 ## v1.6.0 character-panel drug OCR and live quantum-jump tracking
 
-> Status: built, packaged, installed and verified locally; **not yet uploaded to GitHub**. The latest published GitHub release remains v1.5.1. Nothing will be pushed, tagged, released or uploaded until explicitly requested.
+> Status: local v1.6.0 build, installed and verified on 2026-12-28; **superseded by v1.6.1** and never uploaded to GitHub. The latest published GitHub release remains v1.5.1.
 
 ### Character page: drug concentration from the game panel (local OCR)
 
@@ -540,10 +589,14 @@ The English column is the official English line from `global.ini`; where the off
 
 ### Known limitations
 
-- The official telemetry API has no scan result fields. The scan page uses an offline SCMDB
-  reference and local OCR of the game screen; OCR can misread numbers or mineral names and must be
+- The official telemetry API has no scan result fields, and `ActorOperatorMode` reports only the
+  current operator mode. The Scan page uses the offline SCMDB archive plus local OCR of the game
+  screen for scan-panel readings; OCR can misread numbers or mineral names and must be
   confirmed/corrected by the user. OCR was tuned mainly against Chinese-language game panels;
-  English-panel OCR is not yet verified.
+  English-panel OCR is not yet verified. Since v1.6.1 the job buttons use official
+  `ListTriggerableActions` / `TriggerGameAction` actions; they require Game Telemetry Actions and
+  are enabled only when the action is listed and the player is seated. Tap (`hold_ms=0`) only;
+  charged/hold actions are not implemented.
 - The large O₂ ring is blood oxygen (`ActorVitals.oxygen`); there is no suit-oxygen field in the
   protocol. Telemetry provides drug concentration only as a 0–3 level, not a percentage. Since
   v1.6.0 the Character page can read the percentage from the visible game character panel with
@@ -561,12 +614,14 @@ The English column is the official English line from `global.ini`; where the off
   the protocol does not expose a separate lock-vs-incoming field. These semantics have not been fully
   re-verified in a live game session by the maintainer.
 - The telemetry protocol exposes only the afterburner `VehicleThrusterBoost` output/reserves, not a
-  general main-engine thrust percentage. The "Boost Output" panel is rounded and visually smoothed;
-  exact in-vehicle comparison with the game HUD is still pending.
+  general main-engine thrust percentage. Since v1.6.1 the Ship page's main reading is the game HUD's
+  afterburner bar, `boost.reserves`, with `boost.output` as the secondary readout. A live comparison
+  on 2026-12-29 confirmed the game HUD's 「加力 100%」 against telemetry `reserves=100.0 / output=0.0`;
+  held afterburner, reserve drain and critical auto-disengage still need a live frame-by-frame check.
 - Windows only. Some custom-painted components still use theme-independent colors.
 - The overlay is fixed to the primary screen, and the game must run in Windowed or Borderless
   Fullscreen mode; exclusive fullscreen cannot be covered by a normal external topmost window.
-- v1.6.0 ships only Simplified Chinese and English. More languages require a dictionary and
+- v1.6.1 ships only Simplified Chinese and English. More languages require a dictionary and
   language registration.
 
 ## Privacy and safety
@@ -604,6 +659,10 @@ The English column is the official English line from `global.ini`; where the off
   inputs are local, git-ignored and not needed in public release packages. The test uses the
   screenshot as a stand-in for the primary-screen capture and does not touch the real desktop or
   telemetry.
+- Official telemetry semantics / Scan-action regression: `python build\_test_telemetry_semantics.py`
+  (offline; does not trigger real game actions or read real telemetry). Covers afterburner
+  `reserves`/`output`, DECOY/NOISE summation, the unreported `operator_mode` case, and the Scan-page
+  official action buttons and receipts.
 - Language catalog: edit `assets/i18n/en.json`, or apply the reviewed terminology overrides with
   `python tools/i18n/merge_overrides.py` (offline). A full rebuild with machine translation is in
   `tools/i18n/build_catalog.py` and needs network access at build time.

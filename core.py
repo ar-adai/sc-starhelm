@@ -37,7 +37,10 @@ ENUM = {
                       6: "扫描", 7: "采矿", 8: "量子导航", 9: "加油", 11: "打捞"},
     "event": {0: "未知事件", 1: "角色生成", 2: "角色死亡", 3: "进入座位",
               4: "离开座位", 5: "重生", 6: "倒地"},
-    "countermeasure": {0: "未知", 1: "热焰诱饵", 2: "箔条干扰"},
+    # 官方 Countermeasures.CountermeasureType：1 = DECOY（诱饵弹），2 = NOISE（噪声场）。
+    # 中文名取自游戏 global.ini 的 hud_countermeasure_decoy / hud_countermeasure_smokescreen；
+    # 不是旧版自拟的“热焰诱饵 / 箔条干扰”。
+    "countermeasure": {0: "未知", 1: "诱饵弹", 2: "噪声场"},
     "power": {
         "powerplants": "反应堆", "engines": "主引擎", "weapons": "武器",
         "coolers": "冷却", "life_support": "生命维持", "gravity_generators": "重力发生器",
@@ -75,6 +78,14 @@ ACTION_ZH = {
     "v_toggle_helmet": "头盔", "v_toggle_landing_lights": "着陆灯",
     "v_set_ifcs_cruise_mode": "巡航控制", "v_set_ifcs_g_safe": "G-Safe",
     "v_set_ifcs_coupled": "耦合/解耦",
+    # 官方 ListTriggerableActions 中与扫描/采矿/打捞作业相关的动作（5.0.0 实测存在）。
+    "v_set_flight_mode": "飞行模式", "v_set_scan_mode": "扫描模式",
+    "v_scanning_trigger_scan": "触发扫描",
+    "v_set_mining_mode": "采矿模式", "v_toggle_mining_laser_type": "切换采矿激光类型",
+    "v_set_salvage_mode": "打捞模式",
+    "v_inc_scan_focus_level": "扫描焦距 +", "v_dec_scan_focus_level": "扫描焦距 -",
+    "tractor_beam_vehicle_increase_distance": "牵引距离 +",
+    "tractor_beam_vehicle_decrease_distance": "牵引距离 -",
 }
 
 # 34 个官方表情动作：中文名与顺序取自社区参考实现（mk2_pages.py / EMOTE_ACTIONS）
@@ -125,6 +136,33 @@ def emote_receipt(action_name, ok, status="", message=""):
     else:
         text, ok = "已发送", True
     return {"action": action_name, "label": label, "text": text, "ok": ok}
+
+
+def action_receipt(action_name, ok, status="", message=""):
+    """通用游戏动作回执（扫描/采矿/打捞等官方 TriggerGameAction 结果）。"""
+    if action_name in EMOTE_ZH:
+        return emote_receipt(action_name, ok, status, message)
+    label = i18n.tr(ACTION_ZH.get(action_name, action_name))
+    s = f"{status or ''} {message or ''}"
+    if ok:
+        zh, en, ok = "已发送", "Sent", True
+    elif "RATE_LIMITED" in s or "限流" in s or "过快" in s or "冷却" in s:
+        zh, en, ok = "冷却中", "Rate-limited", False
+    elif "UNKNOWN_ACTION" in s or "NOT_FOUND" in s or "INVALID_ARGUMENT" in s or "不支持" in s:
+        zh, en, ok = "不支持", "Not supported", False
+    elif "HOLD_NOT_ALLOWED" in s or "长按" in s:
+        zh, en, ok = "该动作不支持长按", "Hold not allowed", False
+    elif "MAP_INACTIVE" in s or "FILTERED" in s or "当前不可用" in s or "阻止" in s:
+        zh, en, ok = "当前不可用", "Not available now", False
+    elif "UNAUTHENTICATED" in s or "未授权" in s or "口令" in s:
+        zh, en, ok = "未授权", "Not authorized", False
+    elif "UNAVAILABLE" in s or "未连接" in s:
+        zh, en, ok = "未连接", "Not connected", False
+    elif "DEADLINE_EXCEEDED" in s or "超时" in s:
+        zh, en, ok = "超时", "Timed out", False
+    else:
+        zh, en, ok = "失败", "Failed", False
+    return {"action": action_name, "label": label, "text": i18n.pick(zh, en), "ok": ok}
 
 CFG_SNIPPET = """# 星寻者·星枢遥测推荐配置 —— 放到 StarCitizen/LIVE/user.cfg（按需自行添加，本程序不修改游戏文件）
 server.game.telemetry.enabled = 1
@@ -485,6 +523,25 @@ def pressure_hpa(atm):
         return None
 
 
+def countermeasure_totals(countermeasures):
+    """按官方 CountermeasureType 汇总对抗措施数量（DECOY=诱饵弹，NOISE=噪声场）。
+
+    CIG 的 Telemetry Viewer 也是把同类型多个发射舱的 amount 求和；不要把每个 pod
+    当成独立条目重复显示，也不要把 DECOY/NOISE 写成“热焰诱饵/箔条干扰”。
+    """
+    totals, order = {}, []
+    for x in countermeasures or []:
+        label = ENUM["countermeasure"].get(x.type, "未知")
+        if label not in totals:
+            totals[label] = 0
+            order.append(label)
+        try:
+            totals[label] += int(x.amount)
+        except (TypeError, ValueError):
+            pass
+    return [{"type": label, "amount": totals[label]} for label in order]
+
+
 def loc(loc_msg):
     if loc_msg is None:
         return None
@@ -610,6 +667,9 @@ def normalize(resp):
                 "crew_role": ENUM["crew_role"].get(s.crew_role, "—"),
                 "seat": s.seat_name, "uec": s.uec_balance,
                 "operator_mode": ENUM["operator_mode"].get(s.operator_mode, "—") if has(s, "operator_mode") else "—",
+                # 官方文档：operator_mode 只在就座时上报（proto optional）。区分“未上报”与“未知”很重要。
+                "operator_mode_present": bool(has(s, "operator_mode")),
+                "operator_mode_code": int(s.operator_mode) if has(s, "operator_mode") else None,
                 "crime_stat": s.crime_stat, "player_name": s.player_name,
                 "location": locinfo, "tracked_contract": contract,
             },
@@ -654,6 +714,9 @@ def normalize(resp):
                     "boost": {
                         "engaged": fi.boost.engaged, "output": _r(fi.boost.output * 100, 1),
                         "reserves": _r(fi.boost.reserves * 100, 1), "critical": fi.boost.critical,
+                        # 官方原始比例（0..1）：output=当前加力推力输出，reserves=剩余加力燃料。
+                        "output_raw": float(fi.boost.output),
+                        "reserves_raw": float(fi.boost.reserves),
                     },
                     "altitude": _r(fi.altitude, 1) if has(fi, "altitude") else None,
                     "radar_altitude": _r(fi.radar_altitude, 1),
@@ -725,10 +788,7 @@ def normalize(resp):
                  "powered": x.is_powered, "ready": x.ready_to_fire,
                  "preset": x.contained_in_preset} for x in w.weapons
             ],
-            "countermeasures": [
-                {"type": ENUM["countermeasure"].get(x.type, "未知"), "amount": x.amount}
-                for x in w.countermeasures
-            ],
+            "countermeasures": countermeasure_totals(w.countermeasures),
         }
     out["events"] = [ENUM["event"].get(e.type, "未知事件") for e in resp.events.events]
     if resp.turret is not None:

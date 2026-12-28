@@ -257,7 +257,7 @@ class FlightPage(QWidget):
             self.g_speed.set_value(spd)
             boost = ins.get("boost") or {}
             thrust = boost.get("output")
-            # 推力输出：数字面板（不再是指针表盘）；显示加力状态与余量。
+            # 加力余量：数字面板主读数/主进度条显示 reserves，底部副读数为 output。
             self.g_thrust.accent = GOLD if boost.get("engaged") else CYAN_B
             self.g_thrust.set_value(thrust, engaged=bool(boost.get("engaged")),
                                     reserves=boost.get("reserves"),
@@ -373,7 +373,10 @@ class FlightPage(QWidget):
         elif actor:
             ast = actor.get("state") or {}
             loc = ast.get("location") or {}
-            items.append(("操作模式", ast.get("operator_mode") or "—", CYAN_B))
+            op_mode = ast.get("operator_mode") or "—"
+            if op_mode in ("—", "未知") and ast.get("operator_mode_present") is False:
+                op_mode = i18n.pick("未上报（仅就座时）", "Not reported (seated only)")
+            items.append(("操作模式", op_mode, CYAN_B))
             items.append(("姿态", ast.get("locomotion") or "—", TEXT))
             items.append(("位置", " / ".join((loc.get("path") or [])[-2:]) or "—", TEXT))
             items.append(("司法管辖", loc.get("jurisdiction") or "—", MUTED))
@@ -465,8 +468,8 @@ class ShipBriefWidget(QWidget):
             draw_text(p, QRectF(xx, yy, cw, 19), lb, fl, MUTED)
             draw_text(p, QRectF(xx, yy, cw - 3, 19), val, fv, col, Qt.AlignRight | Qt.AlignVCenter)
 
-        # 右列：武备与干扰
-        draw_text(p, QRectF(x2, 0, rw, 17), "武备与干扰", fh, MUTED)
+        # 右列：武备与对抗措施（官方枚举 DECOY/NOISE → 诱饵弹/噪声场）
+        draw_text(p, QRectF(x2, 0, rw, 17), "武备与对抗措施", fh, MUTED)
         wdata = d.get("weapons") or {}
         if not wdata:
             draw_text(p, QRectF(x2, 20, rw, 19), "未上报（可能不在驾驶/炮塔位）", fl, DIM)
@@ -480,7 +483,8 @@ class ShipBriefWidget(QWidget):
         cms = wdata.get("countermeasures") or []
         y = 38.0
         if cms:
-            cmt = "干扰弹 " + " · ".join(f"{c.get('type') or '干扰'} {c.get('amount', '—')}" for c in cms)
+            cmt = "对抗措施 " + " · ".join(f"{c.get('type') or '对抗措施'} {c.get('amount', '—')}"
+                                           for c in cms)
             draw_text(p, QRectF(x2, y, rw, 19), cmt, fl,
                       GOLD if min((c.get("amount") or 0) for c in cms) > 3 else RED)
             y += 19.0
@@ -711,14 +715,14 @@ class ShipPage(QWidget):
         right.setContentsMargins(0, 0, 0, 0)
         right.setSpacing(12)
         self.p_bars = Panel("余量", "", pad=14, title_h=34)
-        # 氢/量子燃料已在顶部仪表显示，加力余量已在顶部「加力输出」面板显示；
+        # 氢/量子燃料已在顶部仪表显示，加力余量已在顶部「加力余量」面板显示；
         # 这里只保留未被顶部重复的护盾与船体余量。
         self.bar_rows = [("护盾", CYAN_B), ("船体", GREEN)]
         self._bar_host = _BarPanel(self.bar_rows)
         self.p_bars.body.addWidget(self._bar_host)
         right.addWidget(self.p_bars)
 
-        self.p_wpn = Panel("武备与干扰", "", pad=14, title_h=34)
+        self.p_wpn = Panel("武备与对抗措施", "", pad=14, title_h=34)
         self.wpn_rows = MetricGrid([], cols=1, row_h=24)
         self.p_wpn.body.addWidget(self.wpn_rows)
         right.addWidget(self.p_wpn)
@@ -907,9 +911,9 @@ class ShipPage(QWidget):
             if cms:
                 parts = [f"{c.get('type') or '干扰'} {c.get('amount', '—')}" for c in cms]
                 low = min((c.get("amount") or 0) for c in cms)
-                wrows.append(("干扰弹", " · ".join(parts), GOLD if low > 3 else RED))
+                wrows.append(("对抗措施", " · ".join(parts), GOLD if low > 3 else RED))
             else:
-                wrows.append(("干扰弹", "未上报", DIM))
+                wrows.append(("对抗措施", "未上报", DIM))
             ship_class = ((d.get("vehicle") or {}).get("class_name") or "")
             for x in ws[:3]:
                 short = (localization.weapon_name(x.get("name") or "", ship_class=ship_class)

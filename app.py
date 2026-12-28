@@ -510,6 +510,7 @@ class MainWindow(QMainWindow):
         self.cockpit.pages["voice"].changed.connect(self._on_voice_changed)
         self.cockpit.topbar.voice_toggled.connect(self._on_topbar_voice_toggled)
         self.cockpit.pages["emotes"].emote.connect(self._on_emote)
+        self.cockpit.pages["scan"].action.connect(self._on_scan_action)
         self._apply_prefs()
         # 构造时直接传入文字的 QLabel/QPushButton/QCheckBox 不走 setText 钩子，这里补一次源文案登记与翻译。
         i18n.apply_tree(self)
@@ -752,6 +753,9 @@ class MainWindow(QMainWindow):
         self._qt_return_page = None
         for key in ("ship", "character", "starmap", "scan"):
             self.cockpit.pages[key].update_frame(None)
+        # 旧连接的动作列表不能沿用：重新连接后由 ListTriggerableActions 重新上报。
+        self.cockpit.pages["scan"].set_actions(None)
+        self.cockpit.pages["emotes"].set_actions([])
         self._show_standby()
         self.telemetry.reconfigure(host=self.cfg.get("host") or "127.0.0.1",
                                    port=int(self.cfg.get("port") or 2942),
@@ -761,6 +765,7 @@ class MainWindow(QMainWindow):
 
     def _on_actions(self, acts: list):
         self.cockpit.pages["emotes"].set_actions(acts)
+        self.cockpit.pages["scan"].set_actions(acts)
 
     # -- 遥测回调（主线程）--------------------------------------------------
     def _on_frame(self, d: dict):
@@ -899,21 +904,32 @@ class MainWindow(QMainWindow):
 
     # -- 表情 ---------------------------------------------------------------
     def _on_emote(self, name: str):
+        self._trigger_game_action(name, 0, "emote")
+
+    def _on_scan_action(self, name: str, hold_ms: int = 0):
+        self._trigger_game_action(name, int(hold_ms or 0), "scan")
+
+    def _trigger_game_action(self, name: str, hold_ms: int, source: str):
         import threading
 
         def work():
             try:
-                r = self.telemetry.trigger(name, 0)
+                r = self.telemetry.trigger(name, hold_ms)
             except Exception as ex:  # noqa: BLE001
                 r = {"ok": False, "status": "ERROR", "message": str(ex)}
-            rec = core.emote_receipt(name, r.get("ok"), r.get("status", ""), r.get("message", ""))
-            self.relay.action_result.emit({"name": name, "text": rec["text"], "ok": rec["ok"]})
+            rec = core.action_receipt(name, r.get("ok"), r.get("status", ""), r.get("message", ""))
+            self.relay.action_result.emit({"source": source, "name": name,
+                                           "text": rec["text"], "ok": rec["ok"]})
 
         threading.Thread(target=work, daemon=True).start()
 
     def _on_emote_result(self, res: dict):
-        self.cockpit.pages["emotes"].show_result(res.get("name", ""), res.get("text", ""),
-                                                 bool(res.get("ok")))
+        if res.get("source") == "scan":
+            self.cockpit.pages["scan"].show_action_result(
+                res.get("name", ""), res.get("text", ""), bool(res.get("ok")))
+        else:
+            self.cockpit.pages["emotes"].show_result(res.get("name", ""), res.get("text", ""),
+                                                     bool(res.get("ok")))
 
     def _bring_front(self):
         self.showNormal()
