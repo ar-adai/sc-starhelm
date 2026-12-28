@@ -17,6 +17,8 @@ datas = [
     ("assets/mining_equipment.json", "assets"),
     ("assets/vitals_icons", "assets/vitals_icons"),
     ("assets/ship_atlas", "assets/ship_atlas"),
+    # 自愿赞助窗口的本地收款码（用户提供；只显示，不联网、不参与支付流程）
+    ("assets/sponsor", "assets/sponsor"),
     # 离线界面语言包（i18n.py 运行时只读本地 JSON，不联网）
     ("assets/i18n", "assets/i18n"),
     # OCR 助手（RapidOCR onedir；本机离线识别游戏扫描面板，不联网）

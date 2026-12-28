@@ -1,4 +1,4 @@
-# StarHelm (星寻者·星枢) v1.6.1
+# StarHelm (星寻者·星枢) v1.7.0
 
 An unofficial live telemetry cockpit for *Star Citizen* on Windows. It is a pure Qt
 desktop application that reads the client's local telemetry service on
@@ -6,11 +6,12 @@ desktop application that reads the client's local telemetry service on
 
 [简体中文](README.md) · [English](README.en.md)
 
-- **Current version:** v1.6.1 (2026-12-29) — **verified locally; not yet uploaded to GitHub**. The latest published GitHub release is still v1.5.1.
+- **Current version:** v1.7.0 (2026-12-29) — **verified locally; not yet uploaded to GitHub**. The latest published GitHub release is still v1.5.1.
 - **Repository:** <https://github.com/ar-adai/sc-starhelm>
 - **Downloads:** <https://github.com/ar-adai/sc-starhelm/releases>
-- **Fixed in v1.6.1 (2026-12-29, local build, not yet uploaded):** Re-checked telemetry semantics against the CIG SDK 5.0.0 documentation, proto files and Telemetry Viewer source. The Ship page's main **afterburner** reading is now the game HUD's boost bar value, `boost.reserves` (remaining afterburner fuel); `boost.output` (current thrust output) is the secondary readout at the bottom. The old output-primary readout showed 0% when the game HUD showed a full afterburner bar. Countermeasures now use the official `CountermeasureType` names **诱饵弹 / 噪声场 (Decoy / Noise)** and sum multiple pods per type (live Ironclad: Decoy 60, Noise 30). The Scan page now derives the operator mode only from `actor.state.operator_mode` — on foot/EVA it explicitly shows "Not reported (seated only)" instead of highlighting a fake "Mining mode" button. Flight/scan/mining/salvage mode, trigger scan, scan focus and tractor-distance buttons now use official `TriggerGameAction` actions; they are enabled only when the game lists the action in `ListTriggerableActions` and the player is seated. Drug percentage and scan-panel readings still use local OCR because the official telemetry has no such fields. See the v1.6.1 notes below.
-- **New in v1.6.0 (local build, superseded by v1.6.1; never uploaded):** The Character page can read the in-game **drug concentration** percentage from the game character panel with local OCR — press **Read drug concentration (game panel)** or enable **Auto (15 s)**. When a result is available the OCR text is shown exactly as read, with no rounding; until then the telemetry level is shown (e.g. `0 级` / `Level 0`). Percentages, heart rate and pressure on the Character page/overlay now follow the game panel's integer truncation instead of rounding. The Star Map remembers the quantum destination during idle/aligning, and during travel interpolates a moving **Me (estimated)** marker along the route from remaining distance (or ETA), with a live progress bar/percentage, remaining distance and ETA; gateway targets are paired with their jump point as the origin. OCR and the jump marker are screen/estimated data, not new telemetry fields. See the v1.6.0 notes below.
+- **New in v1.7.0 (2026-12-29, local build, not yet uploaded):** Added a pink heart **Voluntary Support** entry at the bottom-left of the **Personnel Records** card on the Character page. Clicking it opens a modal window with the **Alipay** and **WeChat Pay** QR codes side by side and the text "支持本软件的后续开发 / 本软件是完全免费。自愿赞助，仅用于后续开发,不赞助也能体验全部功能， / 本软件完全免费". Sponsorship is entirely optional; the app does not use the network for it, does not process payments and does not lock or unlock any feature. The two QR cards are cropped from user-supplied images and bundled locally under `assets/sponsor`. See the v1.7.0 notes below.
+- **Fixed in v1.6.1 (local build, superseded by v1.7.0; never uploaded):** Re-checked telemetry semantics against the CIG SDK 5.0.0 documentation, proto files and Telemetry Viewer source. The Ship page's main **afterburner** reading is now the game HUD's boost bar value, `boost.reserves` (remaining afterburner fuel); `boost.output` (current thrust output) is the secondary readout at the bottom. The old output-primary readout showed 0% when the game HUD showed a full afterburner bar. Countermeasures now use the official `CountermeasureType` names **诱饵弹 / 噪声场 (Decoy / Noise)** and sum multiple pods per type (live Ironclad: Decoy 60, Noise 30). The Scan page now derives the operator mode only from `actor.state.operator_mode` — on foot/EVA it explicitly shows "Not reported (seated only)" instead of highlighting a fake "Mining mode" button. Flight/scan/mining/salvage mode, trigger scan, scan focus and tractor-distance buttons now use official `TriggerGameAction` actions; they are enabled only when the game lists the action in `ListTriggerableActions` and the player is seated. Drug percentage and scan-panel readings still use local OCR because the official telemetry has no such fields. See the v1.6.1 notes below.
+- **New in v1.6.0 (local build, superseded by later versions; never uploaded):** The Character page can read the in-game **drug concentration** percentage from the game character panel with local OCR — press **Read drug concentration (game panel)** or enable **Auto (15 s)**. When a result is available the OCR text is shown exactly as read, with no rounding; until then the telemetry level is shown (e.g. `0 级` / `Level 0`). Percentages, heart rate and pressure on the Character page/overlay now follow the game panel's integer truncation instead of rounding. The Star Map remembers the quantum destination during idle/aligning, and during travel interpolates a moving **Me (estimated)** marker along the route from remaining distance (or ETA), with a live progress bar/percentage, remaining distance and ETA; gateway targets are paired with their jump point as the origin. OCR and the jump marker are screen/estimated data, not new telemetry fields. See the v1.6.0 notes below.
 - **Fixed in v1.5.1:** Some ship weapons still appeared in English in the Chinese UI (for example, the RSI Perseus's S8 main guns). A prebuilt offline ship-weapon catalog now resolves telemetry by current ship → mounted weapon → official localization key, and accepts 1- to 13+-digit instance suffixes, case differences, `_SCItem`, `MOX_` and `EntityClassDefinition.` prefixes. Weapons without an official Chinese entry keep their original class name; no translation is invented. See the v1.5.1 notes below.
 - **New in v1.5.0:** Added a temporary **Allow dragging the overlay (locks automatically after a drag)** switch on the Overlay page. It is available only while the overlay is visible; turning it on temporarily disables click-through so the overlay can be dragged anywhere, then releasing the mouse saves the new position, restores mouse pass-through and turns the switch off. It also auto-locks after 30 seconds without interaction. Normal play remains click-through. See the v1.5.0 notes below.
 - **New in v1.4.2:** Removed the last visible old community source name from the Settings → About card and replaced it with **publicly exported player-community data**. Obsolete translation entries and old references in code comments were removed, the English translation for the About block was regenerated, and the star-map asset was renamed to `assets/starmap_community.json` with loader, spec, README and third-party references updated. See the v1.4.2 notes below.
@@ -40,7 +41,7 @@ upload data.
 | --- | --- |
 | Systems | Connection state, frame rate, client/network performance, server/shard information, official RSI Status summary, game session. First page after telemetry connects. |
 | Ship | Speed gauge, hydrogen/quantum fuel, **boost reserves** (the game HUD's afterburner bar, `boost.reserves`; since v1.6.1, with `boost.output` as the secondary bottom readout), G-force, compass, system state, IFCS, ship identity, shield arcs, shield/hull reserves, weapons/countermeasures (Decoy / Noise), two-row annunciator matrix, altitude, location and jurisdiction. |
-| Character | Tracked-contract summary (title, issuer, goal and note wrap to the card width; the card fills the left column above the records), personnel events fixed at the bottom-left, vitals board (health, temperature, water, food, drug concentration, plus a heartbeat ECG tile whose white waveform draws in, holds and wipes out per beat at the real heart rate) and clothing/environment (O₂ blood oxygen, radiation, temperature, breathable atmosphere, pressure, gravity), crime statistics. Since v1.6.0 the drug concentration percentage can be read from the game character panel by local OCR (button or optional 15 s auto; displayed as read, no rounding) and falls back to the telemetry level (`N 级` / `Level N`) when unread; percentages, heart rate and pressure use the game panel's integer truncation. |
+| Character | Tracked-contract summary (title, issuer, goal and note wrap to the card width; the card fills the left column above the records), personnel events fixed at the bottom-left, vitals board (health, temperature, water, food, drug concentration, plus a heartbeat ECG tile whose white waveform draws in, holds and wipes out per beat at the real heart rate) and clothing/environment (O₂ blood oxygen, radiation, temperature, breathable atmosphere, pressure, gravity), crime statistics. Since v1.6.0 the drug concentration percentage can be read from the game character panel by local OCR (button or optional 15 s auto; displayed as read, no rounding) and falls back to the telemetry level (`N 级` / `Level N`) when unread; percentages, heart rate and pressure use the game panel's integer truncation. Since v1.7.0 a pink **Voluntary Support** heart entry at the bottom-left of the Personnel Records card opens a window with Alipay / WeChat Pay QR codes and the free-software notice. |
 | Star Map | Interactive pan/zoom star map with three systems, search/filter, current location, and quantum destination/ETA. Automatically opens on quantum travel without locking you there. Since v1.6.0 it remembers the destination and pre-jump total distance during idle/aligning, then during travel interpolates a moving **Me (estimated)** marker and progress bar/percentage along the origin → destination route from remaining distance (or ETA); gateway targets are paired with the corresponding jump point as the origin. The marker is an estimate along the route, not continuous game coordinates. |
 | Scan | Three blocks: the SCMDB offline ore theory archive when no scan panel has been read (clearly marked non-live), the official **operator mode** (`actor.state.operator_mode`, reported only while seated) plus official job actions, and the offline ore blueprint reference. Since v1.6.1 the Flight/Scan/Mining/Salvage mode, Trigger Scan, laser-type, scan-focus and tractor-distance buttons use the official `ListTriggerableActions` / `TriggerGameAction` API; they are enabled only when the game lists the action and the player is seated, and otherwise stay greyed out. Local OCR reads the in-game scan panel because official telemetry has no scan-target, composition, or focus readouts; OCR results are editable and must be confirmed. |
 | Emotes | 34 emote actions triggered through the official telemetry action API. A greyed-out button means the game is not currently reporting that action. |
@@ -174,6 +175,42 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 - The installed directory, payload and release archive contain no old-named asset.
 - Reading the installed Settings → About label confirms it now shows public player-community data wording with no old source name; the existing overlay configuration remains enabled and its visible topmost click-through window is still present.
 - Release archive `StarHelm-v1.4.2-installer-win64.zip`: 183,246,038 B (174.8 MB), SHA-256 `32104e0f1e07e1a3e31300427d18d7ca104f671300e03d4334ffca7b84c95a58`.
+
+## v1.7.0 voluntary sponsorship entry and QR window
+
+> Status: built, packaged, installed and verified locally on 2026-12-29; **not yet uploaded to GitHub**. The latest published GitHub release remains v1.5.1. The v1.6.1 and v1.6.0 local builds are superseded by this version and were never uploaded.
+
+| Character page: heart entry at the bottom of Personnel Records | Sponsor window: Alipay / WeChat Pay QR codes |
+| --- | --- |
+| ![Character page support entry](docs/screenshots/character_sponsor_zh.png) | ![Voluntary Support window](docs/screenshots/sponsor_dialog_zh.png) |
+
+### Feature and placement
+
+- Added a pink vector heart + **Voluntary Support** entry at the **bottom-left of the Personnel Records card on the Character page** (the location marked by the blue box in the supplied screenshot). No other page or existing feature changes.
+- Clicking it opens a modal window with a heart and **Voluntary Support**, plus the user-specified text:
+  - `支持本软件的后续开发`
+  - `本软件是完全免费。自愿赞助，仅用于后续开发,不赞助也能体验全部功能，`
+  - `本软件完全免费`
+- Two payment QR cards are shown side by side: **Alipay** (blue heading) and **WeChat Pay** (green heading). The cards are `assets/sponsor/alipay_qr.png` and `assets/sponsor/wechat_qr.png`, cropped from the user-supplied payment images and preserving the QR code, avatar/logo and payee name.
+- Sponsorship is entirely voluntary: **no network access, no payment processing, no verification of payment, no stored sponsorship state, and no feature is locked or unlocked**. The QR codes are local static images; the window only displays them.
+- English UI labels: **Voluntary Support**, **Alipay**, **WeChat Pay**, **Close**, with an English translation of the notice. Text inside the original QR images (brand, payee, note) remains as supplied.
+- Window size: 720×577 (Chinese) / 720×592 (English), sized to content; Esc or Close dismisses it.
+
+### Verification
+
+- New offline `build\_test_sponsor.py`: checks both QR assets exist and load; the Character-page button has the pink heart icon and 「自愿赞助」 text at page position `(32,813)`, size `150×34`, inside the bottom-left of the Personnel Records card; QTest clicks it and opens `SponsorDialog`, asserts the title, all three notice lines, Alipay/WeChat labels, two QR pixmaps plus the heart icon, and the English translation; saves `character_sponsor_zh.png`, `sponsor_dialog_zh.png`, `character_sponsor_en.png`, `sponsor_dialog_en.png`. Output: `SPONSOR DIALOG TEST OK`.
+- Installed v1.7.0: startup log `2026-12-29 00:27:12,407 INFO === 启动 v1.7.0 pid=15456 ===`; sidebar `v1.7.0 · 非官方社区工具`; installed folder 680 files; both `_internal\assets\sponsor\alipay_qr.png` and `wechat_qr.png` present. The game had exited during this verification, so a temporary local mock telemetry service (test-only, stopped afterwards) was used to let the installed app enter the Character page. Clicking **自愿赞助** opened the `自愿赞助·星寻者·星枢` window; the accessibility tree showed both 「支付宝收款码」/「微信支付收款码」 image elements and all Chinese text; Close dismissed it. After stopping the mock service the app returned to the waiting window and no test data was left. Installed-window screenshot: [sponsor_dialog_live_v170.png](docs/screenshots/sponsor_dialog_live_v170.png).
+- Other regressions: `python -m py_compile` (all root `.py`), `_verify_ui.py`, `build\_verify_i18n.py`, `build\_test_character_live.py`, `build\_test_telemetry_semantics.py`, `build\_test_overlay.py`, `build\_test_overlay_integration.py`, `build\_test_weapon_localization.py` all pass.
+- Build (local v1.7.0): executable **4,034,633 B**, SHA-256 `8ba1c04cb1596b215f889f3f27984f914d0a2de1c06ee0198499dcc2f51df212`; dist 679 files / 394.2 MB; catalog 89,062 B, SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`; payload **172,614,088 B**, SHA-256 `d5addcdf6cc660ee1494629d9aafc551f70f72fdef088fbdee160c09977b50b3`; installer **1,968,229 B**, SHA-256 `356de03ccba5d2a3e499b5314da6505f009f4bbc976ef63a91e92950fa0669c9`, build folder 989 files / 189.7 MB; silent install `INSTALL_OK`, `DisplayVersion=1.7.0`, `EstimatedSize=403647` KB; installed executable hash matches dist.
+- Local archive `StarHelm-v1.7.0-installer-win64.zip`: **183,616,543 B (175.1 MB)**, SHA-256 `d5dc961a417e586bd629996bfa4e2c9f3a777f0367102512dac52c1826c3e274`; `release\SHA256SUMS-v1.7.0.txt` written.
+- Cover installation did not reset user settings. The current `%LOCALAPPDATA%\StarHelm\config.json` has `language=None`, `theme=极光`, `voice=False`, `overlay_enabled=False` (already turned off by the user before this build), `overlay_corner=bottom_left`, `overlay_margin_x=4`, `overlay_margin_y=426`, `overlay_items=[speed, hydrogen, quantum, hull, shield, location]`; this version left that state untouched.
+
+### Limits
+
+- The sponsorship entry is only on the Character page; other pages do not show it.
+- The QR codes are static images: no dynamic amount, order status or payment verification. The app does not process payment data and does not require sponsorship to use any feature. To replace the codes, replace the two files under `assets\sponsor` and rebuild.
+- English translation covers the interface text only; Chinese brand/payee/note text inside the supplied images is unchanged.
+- Not yet uploaded; the latest published GitHub release remains v1.5.1. Local archives, checksums and hashes remain under `release\`.
 
 ## v1.6.1 official telemetry and game-action fixes
 
@@ -621,7 +658,10 @@ The English column is the official English line from `global.ini`; where the off
 - Windows only. Some custom-painted components still use theme-independent colors.
 - The overlay is fixed to the primary screen, and the game must run in Windowed or Borderless
   Fullscreen mode; exclusive fullscreen cannot be covered by a normal external topmost window.
-- v1.6.1 ships only Simplified Chinese and English. More languages require a dictionary and
+- The Voluntary Support entry is only on the Character page. Its Alipay / WeChat Pay QR codes are
+  static user-supplied images; the app does not process or verify payments and no feature depends
+  on sponsorship.
+- v1.7.0 ships only Simplified Chinese and English. More languages require a dictionary and
   language registration.
 
 ## Privacy and safety
@@ -663,6 +703,10 @@ The English column is the official English line from `global.ini`; where the off
   (offline; does not trigger real game actions or read real telemetry). Covers afterburner
   `reserves`/`output`, DECOY/NOISE summation, the unreported `operator_mode` case, and the Scan-page
   official action buttons and receipts.
+- Sponsor entry / QR window regression: `python build\_test_sponsor.py` (offline; no network or
+  payments). Covers the entry position and heart icon, dialog text, both QR images and English
+  labels. QR assets live under `assets\sponsor` and are bundled by `starhelm.spec`; replace the two
+  images and rebuild to change them.
 - Language catalog: edit `assets/i18n/en.json`, or apply the reviewed terminology overrides with
   `python tools/i18n/merge_overrides.py` (offline). A full rebuild with machine translation is in
   `tools/i18n/build_catalog.py` and needs network access at build time.

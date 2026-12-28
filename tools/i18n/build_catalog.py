@@ -318,6 +318,19 @@ OVERRIDES = {
         "request, the button is greyed out and a receipt is shown. Telemetry does not include scan "
         "targets, ore composition or scan focus values; those can only be read by the OCR button "
         "above and must be manually verified.",
+    # 自愿赞助入口与收款码窗口
+    "自愿赞助": "Voluntary Support",
+    "完全免费；自愿赞助仅用于支持后续开发。点击查看支付宝 / 微信支付收款码。":
+        "Completely free; voluntary sponsorship is used only to support future development. "
+        "Click to view the Alipay / WeChat Pay QR codes.",
+    "支持本软件的后续开发": "Support the continued development of this software",
+    "本软件是完全免费。自愿赞助，仅用于后续开发,不赞助也能体验全部功能，":
+        "This software is completely free. Sponsorship is voluntary and used only for future "
+        "development; all features remain available without sponsoring,",
+    "本软件完全免费": "This software is completely free",
+    "支付宝": "Alipay", "微信支付": "WeChat Pay",
+    "支付宝收款码": "Alipay QR code", "微信支付收款码": "WeChat Pay QR code",
+    "收款码图片缺失": "QR image missing",
     "语音 开": "Voice On", "语音 关": "Voice Off",
     "语音提示已开启，点击关闭": "Voice prompts are on. Click to turn off.",
     "语音提示已关闭，点击开启": "Voice prompts are off. Click to turn on.",

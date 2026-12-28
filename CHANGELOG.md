@@ -3,7 +3,35 @@
 版本号规则：`MAJOR.MINOR.PATCH`。新增功能升 MINOR，问题修复、文案与数据刷新升 PATCH。
 详细的技术说明、验证记录与限制见 [README.md](README.md)；英文概览见 [README.en.md](README.en.md)。
 
-## [1.6.1] - 2026-12-29
+## [1.7.0] - 2026-12-29
+
+### 自愿赞助入口与收款码窗口
+- 人物页左列「人员记录」卡底部左侧新增粉色矢量爱心 +「自愿赞助」入口，位置与用户图三蓝框一致。
+- 点击打开模态窗口：顶部为爱心 +「自愿赞助」，并写入用户指定文案：
+  - `支持本软件的后续开发`
+  - `本软件是完全免费。自愿赞助，仅用于后续开发,不赞助也能体验全部功能，`
+  - `本软件完全免费`
+- 窗口并排显示支付宝（蓝色标题）与微信支付（绿色标题）两张收款码，分别使用 `assets/sponsor/alipay_qr.png`（630×712）与 `assets/sponsor/wechat_qr.png`（613×668）。两张图片裁剪自用户提供的原始收款码图片，保留二维码、头像/标识与收款方名称。
+- 赞助完全自愿：不联网、不参与支付流程、不校验付款、不保存赞助状态、不锁定/解锁任何功能；收款码为本地静态图片。新增 `sponsor.py`（`heart_pixmap`、`SponsorButton`、`SponsorDialog`），`starhelm.spec` 增加 `assets/sponsor` 打包项。
+- 英文界面：Voluntary Support / Alipay / WeChat Pay / Close 与英文说明均有翻译；收款码图片内的中文品牌/收款方/备注属于原图内容，不改动。
+- 窗口尺寸：中文 720×577、英文 720×592；Esc 或「关闭」退出。
+
+### 验证
+- 新增 `build\_test_sponsor.py`（离线）：两张收款码存在且可加载；人物页入口为爱心 +「自愿赞助」，页面位置 `(32,813)`、尺寸 `150×34`，位于人员记录卡底部左侧；`QTest` 点击打开 `SponsorDialog`，核对标题、三行文案、支付宝/微信支付标题、两张收款码贴图（另有 1 个爱心贴图）和英文翻译；输出 `SPONSOR DIALOG TEST OK`。截图 `build\character_sponsor_zh.png`、`build\sponsor_dialog_zh.png`、`build\character_sponsor_en.png`、`build\sponsor_dialog_en.png`。
+- 其他回归：`python -m py_compile`（全部根目录 `.py`）、`_verify_ui.py`、`build\_verify_i18n.py`、`build\_test_character_live.py`、`build\_test_telemetry_semantics.py`、`build\_test_overlay.py`、`build\_test_overlay_integration.py`、`build\_test_weapon_localization.py` 均通过。
+- 安装版 v1.7.0：启动日志 `2026-12-29 00:27:12,407 INFO === 启动 v1.7.0 pid=15456 ===`；侧栏 `v1.7.0 · 非官方社区工具`；安装目录 680 文件；`_internal\assets\sponsor` 下两张收款码均存在。验证时游戏已退出，使用本机临时假遥测服务进入安装版人物页（只作 UI 验证，测试后已停止，应用回到等待窗口，未留下模拟数据）：点击「自愿赞助」成功打开「自愿赞助·星寻者·星枢」窗口，无障碍树确认全部中文文案与「支付宝收款码」「微信支付收款码」两个图像元素，点击「关闭」后窗口消失。
+- 安装 v1.7.0：exe **4,034,633 B**，SHA-256 `8ba1c04cb1596b215f889f3f27984f914d0a2de1c06ee0198499dcc2f51df212`；dist 679 文件 / 394.2 MB；目录文件 `ship_weapon_catalog.json` 89,062 B（SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`）；payload **172,614,088 B**（SHA-256 `d5addcdf6cc660ee1494629d9aafc551f70f72fdef088fbdee160c09977b50b3`）；安装向导 **1,968,229 B**（SHA-256 `356de03ccba5d2a3e499b5314da6505f009f4bbc976ef63a91e92950fa0669c9`），构建目录 989 文件 / 189.7 MB；静默安装 `INSTALL_OK`；注册表 `DisplayVersion=1.7.0`、`EstimatedSize=403647` KB；安装副本 exe 哈希与 dist 一致。
+- 覆盖安装未重置用户配置；当前 `overlay_enabled=False` 是用户此前已关闭悬浮窗，本版本保持现状。
+- 本机归档 `release\StarHelm-v1.7.0-installer-win64.zip`：**183,616,543 B**，SHA-256 `d5dc961a417e586bd629996bfa4e2c9f3a777f0367102512dac52c1826c3e274`；`release\SHA256SUMS-v1.7.0.txt` 已生成。
+- **尚未上传 GitHub**：未 push、未打 tag、未创建/修改 Release、未上传资产。GitHub 最新已发布仍为 v1.5.1。v1.6.1 / v1.6.0 本机构建已被本版本取代，均未发布。
+
+### 限制
+- 赞助入口只放在人物页，其他页面没有入口。
+- 收款码为静态图片，不支持动态金额、订单状态或支付结果校验；本程序不处理付款数据，也不要求赞助才能使用功能。若要更换收款码，替换 `assets\sponsor` 下两张图片并重新构建。
+- 英文只翻译界面文案；图片中的中文品牌/收款方/备注保持原样。
+- 当前游戏已退出、应用处于等待窗口；本次安装版 UI 验证使用了临时假遥测服务并已停止，不属于发行功能。
+
+## [1.6.1] - 2026-12-29（本机构建，已被 v1.7.0 取代，未发布）
 
 ### 按 CIG 5.0.0 官方文档/proto 复核遥测语义
 - 对照 [CIG Telemetry API](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/)、[sc.game.telemetry.v1 API reference](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/) 与 CIG 官方 [cig-oss/starcitizen-sdk](https://github.com/cig-oss/starcitizen-sdk)（Telemetry Viewer / field catalog / proto）：`TelemetryStream` 默认 20 帧/秒（`stream.interval.ms=50`）；`ListTriggerableActions` / `TriggerGameAction` 可触发游戏动作，需开启 Game Telemetry Actions、有频率限制，`hold_ms` 最长 10 秒且仅 holdable 动作有效。
