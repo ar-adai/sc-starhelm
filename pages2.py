@@ -1271,7 +1271,7 @@ class _LegacyStarmapPage(QWidget):
         if self._data:
             first = next(iter(self._data))
             self._select(first)
-        note = QLabel("轨道图为各星系天体相对位置示意图（数据来源：本地 assets/starmap.json 收录的星桥星图坐标），不代表实时位置；金色圆环标记为角色当前所在星系内的匹配地点。")
+        note = QLabel("轨道图为各星系天体相对位置示意图（数据来源：本地 assets/starmap.json 收录的玩家社区公开导出数据），不代表实时位置；金色圆环标记为角色当前所在星系内的匹配地点。")
         note.setFont(font(11.5))
         note.setWordWrap(True)
         note.setStyleSheet("color:#4D6B7A;")

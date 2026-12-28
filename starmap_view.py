@@ -728,7 +728,7 @@ class StarmapPage(QWidget):
         self.detail.setStyleSheet("color:#9FBBC9;")
         self.detail.setWordWrap(True)
         root.addWidget(self.detail)
-        note = QLabel("星图坐标来自星桥公开导出数据（284 节点/3 星系，仅作相对位置示意，非连续实时定位）。"
+        note = QLabel("星图坐标来自玩家社区公开导出的数据（284 节点/3 星系，仅作相对位置示意，非连续实时定位）。"
                       "官方遥测只给层级地点与量子目标，故「我」/起点定位到已收录节点；剩余距离/ETA 为遥测原值。")
         note.setFont(font(11.0))
         note.setWordWrap(True)

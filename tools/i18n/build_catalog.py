@@ -291,6 +291,18 @@ OVERRIDES = {
     "语音提示已开启，点击关闭": "Voice prompts are on. Click to turn off.",
     "语音提示已关闭，点击开启": "Voice prompts are off. Click to turn on.",
     "遥测": "Telemetry",
+    "星图坐标来自玩家社区公开导出的数据（284 节点/3 星系，仅作相对位置示意，非连续实时定位）。"
+    "官方遥测只给层级地点与量子目标，故「我」/起点定位到已收录节点；剩余距离/ETA 为遥测原值。":
+        "The star map coordinates come from publicly exported player-community data "
+        "(284 nodes/3 galaxies, only relative position indication, non-continuous real-time positioning). "
+        "The official telemetry only gives the level location and quantum target, so \"I\"/starting point "
+        "is positioned to the included node; the remaining distance/ETA is the original telemetry value.",
+    "轨道图为各星系天体相对位置示意图（数据来源：本地 assets/starmap.json 收录的玩家社区公开导出数据），"
+    "不代表实时位置；金色圆环标记为角色当前所在星系内的匹配地点。":
+        "The orbit map is a schematic diagram of the relative positions of celestial bodies in each galaxy "
+        "(data source: player-community public export data collected in local assets/starmap.json) "
+        "and does not represent real-time positions; the golden ring marks the matching location in the "
+        "galaxy where the character is currently located.",
     "GPU 耗时": "GPU Time", "主菜单": "Main Menu", "加载中": "Loading",
     "游戏中": "In Game", "暂停菜单": "Pause Menu", "游戏状态": "Game State",
     "游戏模式": "Game Mode", "玩家": "Player",
