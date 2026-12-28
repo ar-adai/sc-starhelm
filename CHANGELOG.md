@@ -3,21 +3,29 @@
 版本号规则：`MAJOR.MINOR.PATCH`。新增功能升 MINOR，问题修复、文案与数据刷新升 PATCH。
 详细的技术说明、验证记录与限制见 [README.md](README.md)；英文概览见 [README.en.md](README.en.md)。
 
-## [1.8.2] - 2026-12-29
+## [1.8.2] - 2026-12-29（含同版本修订；版本号未变）
 
 ### 移除人物页「人员记录」卡中的赞助入口
 - 用户圈出人物页人员记录卡底部的旧入口并说明那不是要求放置的位置。v1.8.1 在新增侧栏入口时错误保留了 v1.7.0 的卡内入口；本版改正为**只在左侧栏底部保留一个「❤ 自愿赞助」入口**（`app.Sidebar.btn_sponsor`，所有页面常驻）。
 - `pages2.RecordsPanel` 不再创建 `SponsorButton`；`CharacterPage` 不再连接 `records.btn_sponsor`，删除 `_open_sponsor()`；`pages2.py` 移除 `from sponsor import SponsorButton`。赞助弹窗仍由 `MainWindow._open_sponsor()` 打开，内容与完全自愿声明不变。
 - 人物页不再有任何赞助按钮或入口；侧栏入口仍是 150×34，位于版本标签上方，最小窗口 1180×720 下完整可见。
 
+### 同版本修订：完全移除人物页药物浓度 OCR（版本号保持 1.8.2）
+- 按用户选择，人物页药物浓度**只显示官方遥测 `intoxication_level` 的 0–3 级**，完全移除 OCR：删除「读取药物浓度（游戏面板）」按钮、「自动（15 秒）」复选框、OCR 状态行，以及 `pages2.py` 中的 `_DRUG_OCR_ROI`、`_DRUG_PCT_RE`、`_DRUG_LABEL_RE`、`_DrugOcrBridge`、`parse_drug_ocr_result()`、`VitalsBoard.set_drug_ocr()` / `_drug_ocr`、`CharacterPage.drug_ocr_changed` 与相关状态、桥接、定时器、读取/自动方法、`showEvent`/`hideEvent` 和草稿语言重译。
+- 保留扫描页的本机 OCR；`QGuiApplication`、`scan_reader` 仅从人物页相关代码移除。版本号按用户要求不变（`theme.py`、`installer\setup.py` 仍为 `1.8.2`）。
+- 更新 `build\_test_character_live.py`（移除 OCR 解析与模拟读取测试，改为断言控件、属性、方法与提示中均无药物 OCR；输出 `CHARACTER / VITALS / STARMAP TRACK TEST OK`）。同版本修订后的完整回归全部通过。
+- 真实游戏实测：安装版 v1.8.2（pid 24248）连接运行中的 `StarCitizen.exe` 真实遥测（约 20 帧/秒），人物页显示真实 85% 生命、59 次/分钟、0 级药物浓度，且没有 OCR 行；实机截图 `docs/screenshots/character_no_ocr_live_v182.png`。
+- 重新构建并覆盖安装（版本号仍为 1.8.2）：exe **4,029,208 B**（SHA-256 `e175b322085cec66b06710959350bcd2194c6ce44d786f4f5034879473399b6c`）、payload **172,608,226 B**（SHA-256 `7ab88f374e94ee48d4e49a6bd9349d94bfdbc7326b565aaf7c383454936e46de`）、安装向导未变（1,968,229 B）、归档 `StarHelm-v1.8.2-installer-win64.zip` **183,609,399 B**（SHA-256 `fd9f9e578da11bb6eb982e263cf95b29456233d00de903c64ee94a06788a6cc0`）。覆盖安装保留用户配置。
+- 教程视频重做：神经语音旁白（`zh-CN-YunxiNeural`，-12%）、8:36、全部实机画面取自本次运行中游戏的真实遥测、去除中段赞助与药物 OCR 讲解、仅片尾保留指定赞助声明。
+
 ### 验证
 - `build\_test_offline_pages.py` 改为断言人物页 `findChildren(sponsor.SponsorButton) == []`、`records` 无 `btn_sponsor`、人物页无 `_open_sponsor`；侧栏入口可见并仍能打开隐藏 `SponsorDialog`；输出 `OFFLINE PAGES TEST OK`。
 - `build\_test_sponsor.py` 重写为隐藏 `MainWindow` 回归：进入离线人物页后验证人物页无赞助入口、侧栏唯一入口打开同一收款码窗口，并核对中英文文案与两张收款码；输出 `SPONSOR DIALOG TEST OK`。
 - 本次实际运行通过：`python -m py_compile`（根目录全部 `.py`）、`build\_test_offline_pages.py`、`build\_test_sponsor.py`、`build\_verify_i18n.py`、`_verify_ui.py`、`build\_test_character_live.py`、`build\_test_telemetry_semantics.py`、`build\_test_weapon_localization.py`。悬浮窗逻辑未改动。
-- 安装版 v1.8.2 实测（游戏未运行、无任何模拟遥测）：启动日志 `2026-12-29 00:51:49,749 INFO === 启动 v1.8.2 pid=12384 ===`；离线人物页无障碍树中只有一个 `Cockpit.Sidebar.SponsorButton`「自愿赞助」、侧栏 `v1.8.2 · 非官方社区工具`；人员记录卡内没有赞助按钮；离线系统页侧栏入口仍在。无假遥测服务。
-- 构建（本机 v1.8.2）：exe **4,037,354 B**，SHA-256 `c002e04d05ac7e59068936b5fee8e49b3523da6deb540cdeef83954bdd649aff`；dist 679 文件 / 394.2 MB；catalog 89,062 B（SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`）；payload **172,616,184 B**（SHA-256 `cfd790955e05aed69866a3d21149330374da19586cd7dd84b17d8f1f9f18fead`）；安装向导 **1,968,229 B**（SHA-256 `3f49f970bb635651411f186242850cddfc01ef051cdf83ded8182fd21754f2e9`）；静默安装 `INSTALL_OK`；注册表 `DisplayVersion=1.8.2`、`EstimatedSize=403650` KB；安装目录 680 文件；安装副本 exe 哈希与 dist 一致。
+- 安装版 v1.8.2 实测（游戏未运行、无任何模拟遥测）：启动日志 `2026-12-29 01:30:22,181 INFO === 启动 v1.8.2 pid=24248 ===`；离线人物页无障碍树中只有一个 `Cockpit.Sidebar.SponsorButton`「自愿赞助」、侧栏 `v1.8.2 · 非官方社区工具`；人员记录卡内没有赞助按钮；离线系统页侧栏入口仍在。无假遥测服务。
+- 构建（本机 v1.8.2）：exe **4,029,208 B**，SHA-256 `e175b322085cec66b06710959350bcd2194c6ce44d786f4f5034879473399b6c`；dist 679 文件 / 394.2 MB；catalog 89,062 B（SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`）；payload **172,608,226 B**（SHA-256 `7ab88f374e94ee48d4e49a6bd9349d94bfdbc7326b565aaf7c383454936e46de`）；安装向导 **1,968,229 B**（SHA-256 `3f49f970bb635651411f186242850cddfc01ef051cdf83ded8182fd21754f2e9`）；静默安装 `INSTALL_OK`；注册表 `DisplayVersion=1.8.2`、`EstimatedSize=403642` KB；安装目录 680 文件；安装副本 exe 哈希与 dist 一致。
 - 覆盖安装未重置用户配置；`overlay_enabled=False` 仍为用户此前自行关闭悬浮窗的状态。
-- 本机归档 `release\StarHelm-v1.8.2-installer-win64.zip`：**183,619,719 B**，SHA-256 `afdbe26114a20b37d38f505d6e401474cc15d4300111ffe7f81588a6bb4072d5`；`release\SHA256SUMS-v1.8.2.txt` 已生成。
+- 本机归档 `release\StarHelm-v1.8.2-installer-win64.zip`：**183,609,399 B**，SHA-256 `fd9f9e578da11bb6eb982e263cf95b29456233d00de903c64ee94a06788a6cc0`；`release\SHA256SUMS-v1.8.2.txt` 已生成。
 - **尚未上传 GitHub**：未 push、未打 tag、未创建/修改 Release、未上传资产；GitHub 最新已发布仍为 v1.5.1。v1.8.1 / v1.8.0 / v1.7.0 / v1.6.1 / v1.6.0 本机构建均已被取代，未发布。
 
 ### 限制
@@ -142,7 +150,7 @@
 - `operator_mode` 只在就座时上报；步行/EVA 的「未上报（仅就座时）」不代表任何作业模式。`_verify_ui.py`/`_verify_i18n.py` 使用保存的非实时示教帧，安装版另用实时遥测核对。
 - OCR 仅用于官方遥测没有的字段（药物百分比、扫描面板读数），分辨率/主屏/面板可见等限制不变，识别结果需人工核对。
 
-## [1.6.0] - 2026-12-28（本机构建，已被后续版本取代，未发布）
+## [1.6.0] - 2026-12-28（本机构建，已被后续版本取代，未发布；人物页药物 OCR 已在 v1.8.2 同版本修订移除）
 
 ### 人物页：药物浓度游戏面板 OCR（百分比原样显示）
 - 官方遥测 `ActorVitals.intoxication_level` 只有 0–3 等级、没有百分比。人物页右列顶部新增「读取药物浓度（游戏面板）」按钮、「自动（15 秒）」复选框（默认关闭）和 OCR 状态行。

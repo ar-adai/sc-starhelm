@@ -10,12 +10,12 @@
 - **当前版本**：v1.8.2（2026-12-29，**本机已验证；尚未上传 GitHub**，GitHub 最新已发布仍为 v1.5.1）
 - **GitHub 仓库**：<https://github.com/ar-adai/sc-starhelm>
 - **下载最新安装包**：<https://github.com/ar-adai/sc-starhelm/releases/latest>
-- **v1.8.2 修复（2026-12-29，本机构建，尚未上传）**：按你圈出的位置，**移除了人物页「人员记录」卡内的赞助入口**；现在只保留左侧导航栏底部常驻的 **「❤ 自愿赞助」** 入口，所有页面（包括离线系统页）可见，点击打开支付宝 / 微信收款码窗口。v1.8.1 曾错误保留 v1.7.0 的卡内旧入口，本版已改正；人物页不再有任何赞助按钮。详见第二十七节。
+- **v1.8.2 修复（2026-12-29，本机构建，尚未上传）**：按你圈出的位置，**移除了人物页「人员记录」卡内的赞助入口**；现在只保留左侧导航栏底部常驻的 **「❤ 自愿赞助」** 入口，所有页面（包括离线系统页）可见，点击打开支付宝 / 微信收款码窗口。v1.8.1 曾错误保留 v1.7.0 的卡内旧入口，本版已改正；人物页不再有任何赞助按钮。详见第二十七节。**同版本修订（版本号保持 v1.8.2）**：按用户选择，已完全移除人物页顶部的药物浓度 OCR 控件（按钮、自动复选框、状态行）；药物浓度只显示官方遥测 0–3 级。
 - **v1.8.1 修复（本机构建，已被 v1.8.2 取代；未发布）**：左侧导航栏底部新增常驻 **「❤ 自愿赞助」** 入口，所有页面（包括离线系统页）均可看到并点击。该版本当时还错误保留了人物页人员记录卡底部的旧入口，v1.8.2 已将其移除。赞助完全自愿，不联网、不参与支付、不锁定功能。另清理测试痕迹：v1.7.0 安装版验证时临时接入的假遥测服务显示过 `sponsor-test`、`123,456 aUEC`，那是测试数据，不是游戏数据；该服务已停止并删除，v1.8.0 / v1.8.1 安装版验证没有使用任何模拟遥测，也不再恢复。详见第二十七节。
 - **v1.8.0 新增（本机构建，已被后续版本取代；未发布）**：等待遥测的窗口新增 **「人物 / 赞助」「设置」「全部页面」** 三个按钮——**不需要遥测**就能直接进入相应页面；离线页面的实时数值一律显示「— / 未上报」占位，不伪造遥测。进入离线页面后，顶栏出现「等待窗口」按钮可随时返回；真实遥测到达后会自动切回正常驾驶舱并隐藏该按钮。「人物 / 赞助」进入人物页后可离线查看；赞助入口位于左侧栏底部。详见第二十七节。同时修正源码测试弹窗：之前源码测试进程弹出的独立人物页（标题为 `python`）不是应用功能，现已改为不显示到桌面（`WA_DontShowOnScreen`）。
 - **v1.7.0 新增（本机构建，已被后续版本取代；未发布）**：人物页左列「人员记录」卡底部左侧新增爱心 **「自愿赞助」** 入口；点击打开自愿赞助窗口，并排显示 **支付宝 / 微信支付** 收款码，并写入「支持本软件的后续开发 / 本软件是完全免费。自愿赞助，仅用于后续开发,不赞助也能体验全部功能， / 本软件完全免费」。赞助完全自愿，不联网、不参与支付流程、不改变任何功能可用性；两张收款码图片随程序本地打包。详见第二十八节。
 - **v1.6.1 修复（本机构建，已被后续版本取代；未发布）**：对照 CIG SDK 5.0.0 官方文档、proto 与 Telemetry Viewer 源码复核遥测语义。飞船页「加力」主读数改为游戏 HUD 的加力余量 `boost.reserves`（剩余加力燃料），当前推力输出 `boost.output` 作为底部次级读数，不再把未按加力时的 `output=0` 当成加力条；对抗措施按官方枚举显示 **诱饵弹（DECOY）/噪声场（NOISE）**，多个发射舱按类型汇总（实测 Ironclad：诱饵弹 60、噪声场 30）；扫描页只按 `actor.state.operator_mode` 显示当前操作模式，步行/EVA 明确显示「未上报（仅就座时）」，不再把“采矿模式”画成激活样式；飞行/扫描/采矿/打捞模式、触发扫描、扫描焦距、牵引距离等按钮改为官方 `TriggerGameAction` 动作，只在 `ListTriggerableActions` 列出且已就座时可用。药物百分比和扫描面板读数仍由本机 OCR 读取——官方遥测确实没有这些字段。详见第二十九节。
-- **v1.6.0 新增（本机构建，已被后续版本取代；未发布）**：人物页「药物浓度」可由本机 OCR 读取游戏人物面板上的百分比——点「读取药物浓度（游戏面板）」或勾选「自动（15 秒）」，有结果时按 OCR 原样显示、不四舍五入，未读取时回退显示遥测等级（如「0 级」）；人物页/悬浮窗的百分比、心率、气压改为与游戏人物面板一致的整数截断规则。星图会在跃迁待机/校准阶段先记住目的地，跃迁中按剩余距离（或 ETA）沿航线插值绘制移动的「我（估算）」，并显示实时进度、剩余距离与 ETA；星门目标自动配对对应的跃迁点作为起点。OCR 与跃迁位置都是屏幕/估算数据，不是新遥测字段。详见第三十节。
+- **v1.6.0 新增（本机构建，已被后续版本取代；未发布）**：人物页「药物浓度」可由本机 OCR 读取游戏人物面板上的百分比——点「读取药物浓度（游戏面板）」或勾选「自动（15 秒）」，有结果时按 OCR 原样显示、不四舍五入，未读取时回退显示遥测等级（如「0 级」）；人物页/悬浮窗的百分比、心率、气压改为与游戏人物面板一致的整数截断规则。星图会在跃迁待机/校准阶段先记住目的地，跃迁中按剩余距离（或 ETA）沿航线插值绘制移动的「我（估算）」，并显示实时进度、剩余距离与 ETA；星门目标自动配对对应的跃迁点作为起点。OCR 与跃迁位置都是屏幕/估算数据，不是新遥测字段。详见第三十节。**人物页药物浓度 OCR 已在 v1.8.2 同版本修订中完全移除，药物浓度只显示遥测 0–3 级。**
 - **v1.5.1 修复**：部分舰载武器在中文界面仍显示英文（例如英仙座的 S8 主炮）。新增离线舰载武器汉化目录，运行时按「当前飞船 → 已装武器 → 官方汉化键」匹配，并兼容 1 位到 13 位以上的实例号后缀、大小写差异、`_SCItem`、`MOX_` 与 `EntityClassDefinition.` 前缀；官方没有中文的武器保留原类名，不猜译。详见第二十六节。
 - **v1.5.0 新增**：「悬浮窗」页新增 **“允许拖动悬浮窗（拖动后自动锁定）”** 开关。悬浮窗显示时可开启，临时解除鼠标穿透，把悬浮窗拖到任意位置；松开鼠标自动恢复穿透并保存新位置，30 秒无操作也会自动锁定。正常游玩默认仍保持鼠标穿透。详见第二十五节。
 - **v1.4.2 修复**：设置页「关于」卡片中残留的旧社区名称已替换为「玩家社区公开导出的数据」；同步清理不再使用的旧翻译词条与代码注释，并把星图数据文件更名为 `assets/starmap_community.json`。界面与公开文档中不再出现该旧名称。详见第二十四节。
@@ -87,7 +87,7 @@
 | --- | --- |
 | 系统（第一页） | 连接遥测后默认显示；连接/帧率/客户端性能/数据流；**服务器与网络（服务器 FPS、帧耗时、卡顿、分片 ID、分片名称、按分片 ID 推断的区域与分片号）**；**官方服务器状态（RSI Status 外部官网：总体/Platform/PU/AC 状态、最近公告、打开官网）**；游戏会话；原「量子航行」面板已由官方服务器状态替代（量子状态仍在飞船页/星图显示） |
 | 飞船 | **恢复 v1.1.2 的完整「飞船综合监控」页**（系统状态、IFCS、舰船识别/护盾四面弧、护盾与船体余量、**武备与对抗措施**、**2 排 × 5 个的告警灯矩阵**、高度、位置与司法管辖），并把仪表盘加到顶部：航速大表、氢/量子小表统一放在同一个卡片框里；**燃油油箱图标和 SCU 读数移到表盘下方（框内底部）**；**加力余量（游戏 HUD 的加力条，遥测 `boost.reserves`；`boost.output` 作底部次级读数，v1.6.1）**、过载 G、**实时航向罗盘**；航速量程按船型极速档案自适应；全部数据来自当前遥测 |
-| 人物 | 合约简报卡（**本机缓存 tracked_contract details，合约不再一闪而过**；标题、发行方、目标、说明按卡片宽度自动折行；占满左列上方）+ **固定在左下角的人员记录**；右侧「身体状况」（X 光骨骼 + 生命 / 心率 / 体温 / 水分 / 食物 / 药物浓度）与「服装与环境状况」（O₂ 大环显示血氧饱和度）；13 张矢量图标；生命环与水分/食物/血氧弧环按真实比例动态填充；药物浓度环在未读取 OCR 时按等级/3 填充、读取后按 OCR 百分比填充，白色端点块随亮弧终点移动；**心跳图标按参考视频重做：白色支架不动，白色心电波形每拍从左到右绘制、短暂完整、再从左边擦除并循环；不渲染粉色扫描带或光晕，速度跟随真实心率（v1.3.5）**；**v1.6.0：药物浓度可由本机 OCR 读取游戏人物面板百分比（按钮或可选 15 秒自动；原样显示不四舍五入），未读取时显示遥测等级「N 级」；百分比/心率/气压按游戏面板整数截断规则显示**；**v1.8.2：人员记录卡内不再放置赞助入口，赞助入口只在左侧栏底部（所有页面常驻）**；**遥测没有服装氧气字段**（O₂ 环是血氧，不是服装氧气） |
+| 人物 | 合约简报卡（**本机缓存 tracked_contract details，合约不再一闪而过**；标题、发行方、目标、说明按卡片宽度自动折行；占满左列上方）+ **固定在左下角的人员记录**；右侧「身体状况」（X 光骨骼 + 生命 / 心率 / 体温 / 水分 / 食物 / 药物浓度）与「服装与环境状况」（O₂ 大环显示血氧饱和度）；13 张矢量图标；生命环与水分/食物/血氧弧环按真实比例动态填充；药物浓度环按遥测等级/3 填充（v1.8.2 同版本修订已移除 OCR 控件）；**心跳图标按参考视频重做：白色支架不动，白色心电波形每拍从左到右绘制、短暂完整、再从左边擦除并循环；不渲染粉色扫描带或光晕，速度跟随真实心率（v1.3.5）**；**v1.6.0 起百分比/心率/气压按游戏面板整数截断规则显示；v1.8.2 同版本修订已移除药物浓度 OCR，只显示遥测 0–3 级**；**v1.8.2：人员记录卡内不再放置赞助入口，赞助入口只在左侧栏底部（所有页面常驻）**；**遥测没有服装氧气字段**（O₂ 环是血氧，不是服装氧气） |
 | 星图 | 可交互星图（参考玩家社区公开数据）：左键拖动平移、滚轮以鼠标为中心缩放、单击选中、双击聚焦、全图/定位、星系切换、搜索、按类型筛选；显示遥测解析出的当前位置「我」；进入量子跃迁时自动切到星图并画出起点 → 目的地、剩余距离与 ETA；**v1.6.0：跃迁待机/校准阶段先记住目的地与总距离，跃迁中按剩余距离（或 ETA）沿航线插值绘制移动的「我（估算）」、进度条与百分比，星门目标自动配对对应跃迁点作为起点**；**进入后不再强制锁定，玩家可随时切到其他页面；结束后只有仍停在星图时才回到进入前页面** |
 | 扫描 | 原版第 04 屏三块：**未读取扫描面板时显示 SCMDB 离线矿脉理论档案（明确非实时）**、**官方作业操作**（操作模式来自 `actor.state.operator_mode`，仅就座时上报；飞行/扫描/采矿/打捞模式、触发扫描、切换激光类型、扫描焦距、牵引距离通过官方 `TriggerGameAction` 触发，只在游戏 `ListTriggerableActions` 列出且已就座时可用，否则按钮置灰）、矿石蓝图对照（37 种矿石 / 1717 项蓝图）；**「读取扫描面板（OCR）」**：截屏 / 识别最新游戏截图 / 选择截图文件 / 框选扫描区域 → 本机 RapidOCR 识别 → 可人工校正的质量/抗性/不稳定度/组成 SCU/百分比/品质，显示在左栏并可带入矿头助手；另有「矿头与碎裂建议」离线模型与 UEX 购买地 |
 | 表情 | 34 个带图标的表情按钮（按钮放大），经官方 TriggerGameAction 触发；置灰 = 游戏当前未上报该动作 |
@@ -108,8 +108,8 @@
 - 载具余量：右侧「余量」卡只显示护盾/船体百分比；燃油液位用顶部氢/量子表（SCU 在表盘下方），加力余量用顶部「加力余量」面板，不再重复。
 - 对抗措施（v1.6.1）：官方 `WeaponsFrame.countermeasures[]` 为 `Countermeasures { type, amount }`，`CountermeasureType` 为 DECOY=1、NOISE=2（另有 UNSPECIFIED=0）。中文名取游戏 `global.ini`：`hud_countermeasure_decoy=诱饵弹`、`hud_countermeasure_smokescreen=噪声场`；英文用 CIG Telemetry Viewer 的 Decoy / Noise。`core.countermeasure_totals` 按类型汇总多个发射舱的 amount（与官方 Viewer 的 `CountermeasureAmount(DECOY/NOISE)` 一致），页面显示「诱饵弹 60 · 噪声场 30」；旧版自拟的「热焰诱饵/箔条干扰」已全部移除。实测当前 Ironclad 遥测为诱饵弹 60、噪声场 30，游戏 MFD 同时显示 NOISE / DECOY。
 - 操作模式与官方动作（v1.6.1）：`actor.state.operator_mode` 是 proto optional，官方文档说明**只在就座时上报**；枚举为 0 未指定、1 未激活、2 飞行、3 战斗、4 炮塔、5 导弹、6 扫描、7 采矿、8 量子导航、9 加油、11 打捞。`core.normalize` 新增 `operator_mode_present` / `operator_mode_code`。人物页、飞船摘要和扫描页在未上报时显示「未上报（仅就座时）」；扫描页只在遥测明确报告该模式时才高亮对应模式。扫描页按钮通过官方 `ListTriggerableActions` / `TriggerGameAction` 触发：`v_set_flight_mode`、`v_set_scan_mode`、`v_scanning_trigger_scan`、`v_set_mining_mode`、`v_toggle_mining_laser_type`、`v_set_salvage_mode`、`v_inc_scan_focus_level`、`v_dec_scan_focus_level`、`tractor_beam_vehicle_increase_distance`、`tractor_beam_vehicle_decrease_distance`。只有游戏列出该动作且当前就座（存在 `vehicle` 帧）时启用；当前全部为单击（`hold_ms=0`），回执区分「已发送 / 冷却中 / 不支持 / 当前不可用」等；需在游戏内开启 **Game Telemetry Actions**。
-- OCR 的边界（v1.6.1 复核）：官方 `ActorVitals` 只有 health / oxygen / hunger / thirst / body_temperature / heart_rate / gravity / pressure / intoxication_level（0–3 级），**没有药物百分比**；`ActorOperatorMode`、`VehicleFrame`、`WeaponsFrame` 也没有扫描目标、矿石成分或扫描焦距读数。因此人物页药物百分比与扫描面板读数仍需本机 OCR；加力、对抗措施、操作模式、事件等显示全部来自遥测，不使用 OCR。官方 Telemetry API 说明 `TelemetryStream` 默认 20 帧/秒（`stream.interval.ms` 默认 50 ms）；本程序只读取收到的帧，不自行改小/改大游戏上报间隔。
-- 人物体征：身体状态右侧三环依次为水分（`thirst`）、食物（`hunger`）、药物浓度。官方遥测只提供药物浓度等级 `intoxication_level` 0–3，**没有百分比**；v1.6.0 起人物页可点「读取药物浓度（游戏面板）」或勾选「自动（15 秒）」，用本机 OCR 读取游戏人物面板上的百分比（1920×1080 面板布局、游戏在主屏、人物面板可见；按 OCR 原文显示、不四舍五入），未读取时显示遥测等级「0 级」并按 等级/3 填充；这是屏幕 OCR，不是遥测字段。v1.6.0 起生命/血氧/食物/水分百分比取原始 `current/max` 后截断（`core.gauge_floor`）、心率取 `heart_rate_raw` 后截断、气压取 `pressure_raw × 1013` 后截断，与游戏人物面板的整数规则一致，不再四舍五入。右侧 O₂ 环为血氧（`ActorVitals.oxygen`）。遥测没有服装氧气字段；不要按原始 SVG/PNG 素材文件名猜字段。（v1.3.9 的“直接显示原始等级数值”为历史行为。）
+- OCR 的边界（v1.6.1 复核）：官方 `ActorVitals` 只有 health / oxygen / hunger / thirst / body_temperature / heart_rate / gravity / pressure / intoxication_level（0–3 级），**没有药物百分比**；`ActorOperatorMode`、`VehicleFrame`、`WeaponsFrame` 也没有扫描目标、矿石成分或扫描焦距读数。因此扫描面板读数仍需本机 OCR（人物页药物浓度 OCR 已在 v1.8.2 同版本修订中移除，只显示 0–3 级）；加力、对抗措施、操作模式、事件等显示全部来自遥测，不使用 OCR。官方 Telemetry API 说明 `TelemetryStream` 默认 20 帧/秒（`stream.interval.ms` 默认 50 ms）；本程序只读取收到的帧，不自行改小/改大游戏上报间隔。
+- 人物体征：身体状态右侧三环依次为水分（`thirst`）、食物（`hunger`）、药物浓度。官方遥测只提供药物浓度等级 `intoxication_level` 0–3，**没有百分比**；v1.8.2 同版本修订已移除人物页药物浓度 OCR 控件；药物浓度只显示官方遥测等级「0 级」并按 等级/3 填充。v1.6.0 起生命/血氧/食物/水分百分比取原始 `current/max` 后截断（`core.gauge_floor`）、心率取 `heart_rate_raw` 后截断、气压取 `pressure_raw × 1013` 后截断，与游戏人物面板的整数规则一致，不再四舍五入。右侧 O₂ 环为血氧（`ActorVitals.oxygen`）。遥测没有服装氧气字段；不要按原始 SVG/PNG 素材文件名猜字段。（v1.3.9 的“直接显示原始等级数值”为历史行为。）
 - 护盾：四向弧（前 / 后 / 左 / 右），未开启不显示；开启后弧段随充能从小到大、颜色
   红 `#E83828` → 橙 `#F39800` → 米白 `#F5EFE0`（与星寻者原版算法逐字一致，含自检基准；
   按用户说明，星寻者这段实现本身是按 CIG 游戏内弧形护盾开发的）。
@@ -121,7 +121,7 @@
 - 星图：`assets/starmap_community.json`（玩家社区公开导出数据，284 节点 / 3 星系，字段含 id/kind/zh/en/xyz/code/parent）。坐标是星图节点坐标，**不是连续实时坐标**；遥测只提供 `actor.state.location.hierarchy` 层级地点与 `quantum_travel` 目标/剩余距离/ETA（待机/校准阶段可能已有目标但距离为 0），因此「我」和起点定位到已收录节点，剩余距离/ETA 为遥测原值。v1.6.0 起在待机/校准阶段先记住目的地和跃迁前总距离（若有）；跃迁中按 `1 − 剩余距离/总距离`（距离缺失时用 ETA 比例）计算进度，并把「我（估算）」插值画在起点→目的地航线上，同时显示进度条、百分比、剩余距离与 ETA；总距离缺失时以跃迁第一帧剩余距离为基准并标注「（自本次跟踪）」，无可用数据时不绘制、不伪造。星门类目的地会配对同 `code` 的跃迁点作为起点（如尼克斯星门 ↔ 斯坦顿—尼克斯跃迁点）；跨星系或未捕获目的地时只显示进度文字。估算标记只表示航线进度，**不是游戏连续坐标**。
 - 矿头助手：`assets/mining_equipment.json` 来自 StarCitizenWiki API（属性）与 UEX 购买缓存（价格/地点/日期）。属性与 UEX 快照的 `game_version` 仍标注 4.10.3-LIVE.13165946（UEX 日期 2026-08～2026-12），仅供离线参考；碎裂公式 `所需功率 = 质量 × 0.2 ÷ (1 − 有效抗性)`、`可用功率 = 矿头功率 × Π 模块倍率` 是社区拟合模型，不是 CIG 官方数据，不保证游戏内结果。
 - **扫描 OCR（v1.2.1）**：官方 SDK 5.0 遥测与 Game.log 仍不提供扫描目标/成分/质量/抗性/当前矿头/采矿读数。扫描页现在用随程序附带的 RapidOCR（本机离线，`ocr_worker` 助手）读取屏幕截屏或游戏截图（游戏内截图键通常保存到 `StarCitizen\LIVE\screenshots`）；截屏功能对独占全屏可能无效，此时用游戏截图。识别是机器 OCR，可能读错数字/小数点/中文矿物名，**所有字段必须在对话框核对/校正后才用于矿头建议**。OCR 不使用/上传网络；不读取游戏内存。`operator_mode` 仅作模式提示且并非每次上报。
-- **药物浓度 OCR（v1.6.0）**：官方遥测没有药物浓度百分比。人物页按游戏人物面板的固定相对区域（1920×1080 下约为 (1120,470)–(1320,680)，包含相邻格上方的 100%、标签「药物浓度」和下方百分比）从主屏截图裁剪，存入 `%LOCALAPPDATA%\StarHelm\ocr_cache` 后调用随包的 RapidOCR `ocr_worker`（本机离线，不上传）。解析时只接受「药物浓度」标签**下方**带 `%` 的数字，忽略上方的 100%；紧裁剪会把 9% 误读成 996，因此使用包含标签的宽区域。手动按钮或勾选「自动（15 秒）」（默认关，仅人物页可见时运行）；读不到时如实提示未读取/失败，不猜数值。不读取游戏内存、不联网、不上传。
+- **药物浓度 OCR（v1.6.0 引入，v1.8.2 同版本修订已完全移除）**：人物页不再显示 OCR 百分比、读取按钮或自动读取。现在只有扫描页使用随包的 RapidOCR `ocr_worker` 读取扫描面板，截图只在本机处理、不上传；药物浓度只显示官方遥测 `intoxication_level` 0–3 级。本机 OCR 不读取游戏内存、不联网。
 - **服务器/分片**：分片 ID 与名称来自 `GameDebugInfo.shard_id/shard_name`（名称游戏可能不上报）；分片区域由 ID 推断（Google Cloud 区域命名，如 `pub_euw1b` → europe-west1-b），不是官方字段。官方状态来自公开状态页 `https://status.robertsspaceindustries.com/` 的 `index.json`（Cachet，非 RSI 正式 API），显示抓取时间；它只代表平台/PU/AC 总体状态，不代表当前分片负载或人数。
 - **追踪合约**：`tracked_contract.details` 协议规定每个 revision 只发送一次，后续帧只带 revision；v1.2.1 客户端缓存最后一次 details，字段整体缺席（不再追踪）时清除。
 
@@ -898,13 +898,25 @@
   - `build\_test_sponsor.py` 重写为隐藏 `MainWindow` 测试：进入离线人物页后验证“人物页无入口、侧栏唯一入口可打开同一弹窗”，并核对中英文文案与两张收款码；
   - 通过输出仍为 `OFFLINE PAGES TEST OK` 与 `SPONSOR DIALOG TEST OK`。
 - 本次 v1.8.2 回归实际运行并通过：`python -m py_compile`（根目录全部 `.py`）、`build\_test_offline_pages.py`、`build\_test_sponsor.py`、`build\_verify_i18n.py`、`_verify_ui.py`、`build\_test_character_live.py`、`build\_test_telemetry_semantics.py`、`build\_test_weapon_localization.py`。悬浮窗逻辑未改动。
-- 安装版 v1.8.2 实测（游戏未运行、无任何模拟遥测）：启动日志 `2026-12-29 00:51:49,749 INFO === 启动 v1.8.2 pid=12384 ===`；等待窗口进入离线人物页后，无障碍树中**只有** `Cockpit.Sidebar.SponsorButton`「自愿赞助」一个赞助入口，`v1.8.2 · 非官方社区工具`；人员记录卡内没有赞助按钮（见上方截图）。切到离线系统页后侧栏入口仍可见。应用已返回等待窗口。
-- 构建（本机 v1.8.2）：exe **4,037,354 B**，SHA-256 `c002e04d05ac7e59068936b5fee8e49b3523da6deb540cdeef83954bdd649aff`；dist 679 文件 / 394.2 MB；`ocr_worker.exe` 存在；`ship_weapon_catalog.json` 89,062 B，SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`；两张赞助收款码仍在。
-- payload：`installer\payload.zip` 679 文件 / 164.6 MB，**172,616,184 B**，SHA-256 `cfd790955e05aed69866a3d21149330374da19586cd7dd84b17d8f1f9f18fead`，zip 完整性检查通过。
+- 安装版 v1.8.2 实测（游戏未运行、无任何模拟遥测）：启动日志 `2026-12-29 01:30:22,181 INFO === 启动 v1.8.2 pid=24248 ===`；等待窗口进入离线人物页后，无障碍树中**只有** `Cockpit.Sidebar.SponsorButton`「自愿赞助」一个赞助入口，`v1.8.2 · 非官方社区工具`；人员记录卡内没有赞助按钮（见上方截图）。切到离线系统页后侧栏入口仍可见。应用已返回等待窗口。
+- 构建（本机 v1.8.2）：exe **4,029,208 B**，SHA-256 `e175b322085cec66b06710959350bcd2194c6ce44d786f4f5034879473399b6c`；dist 679 文件 / 394.2 MB；`ocr_worker.exe` 存在；`ship_weapon_catalog.json` 89,062 B，SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`；两张赞助收款码仍在。
+- payload：`installer\payload.zip` 679 文件 / 164.6 MB，**172,608,226 B**，SHA-256 `7ab88f374e94ee48d4e49a6bd9349d94bfdbc7326b565aaf7c383454936e46de`，zip 完整性检查通过。
 - 安装向导：`installer\dist_setup\星寻者·星枢安装向导` 989 文件 / 189.7 MB；`星寻者·星枢安装向导.exe` **1,968,229 B**，SHA-256 `3f49f970bb635651411f186242850cddfc01ef051cdf83ded8182fd21754f2e9`。
-- 静默安装 `python installer\setup.py --silent` → `INSTALL_OK`；注册表 `DisplayVersion=1.8.2`、`EstimatedSize=403650` KB；安装目录 680 文件；安装副本 exe 哈希与 dist 一致。
-- 本地归档：`release\StarHelm-v1.8.2-installer-win64.zip` **183,619,719 B（175.1 MB）**，SHA-256 `afdbe26114a20b37d38f505d6e401474cc15d4300111ffe7f81588a6bb4072d5`；`release\SHA256SUMS-v1.8.2.txt` 已生成。
+- 静默安装 `python installer\setup.py --silent` → `INSTALL_OK`；注册表 `DisplayVersion=1.8.2`、`EstimatedSize=403642` KB；安装目录 680 文件；安装副本 exe 哈希与 dist 一致。
+- 本地归档：`release\StarHelm-v1.8.2-installer-win64.zip` **183,609,399 B（175.1 MB）**，SHA-256 `fd9f9e578da11bb6eb982e263cf95b29456233d00de903c64ee94a06788a6cc0`；`release\SHA256SUMS-v1.8.2.txt` 已生成。
 - 覆盖安装未重置用户配置；`language=None`、`theme=极光`、`voice=False`、`overlay_enabled=False`（用户此前自行关闭悬浮窗）保持原样。
+
+### v1.8.2 同版本修订：移除人物页药物浓度 OCR（2026-12-29，版本号仍为 v1.8.2）
+- 按用户选择，**完全移除人物页的药物浓度 OCR 功能**：人物页右列顶部的「读取药物浓度（游戏面板）」按钮、「自动（15 秒）」复选框和 OCR 状态行全部删除；药物浓度只显示官方遥测 `intoxication_level` 的 0–3 级（如「0 级」），不再显示 OCR 百分比。
+- `pages2.py` 清理：移除 `QGuiApplication` 与 `scan_reader` 导入；`VitalsBoard` 移除 `_drug_ocr`、`set_drug_ocr()`、OCR 提示文案与百分比显示分支；删除 `_DRUG_OCR_ROI`、`_DRUG_PCT_RE`、`_DRUG_LABEL_RE`、`_DrugOcrBridge`、`parse_drug_ocr_result()`；`CharacterPage` 移除 `drug_ocr_changed`、OCR 行与全部状态、桥接、定时器、读取/自动方法以及 `showEvent`/`hideEvent` 和草稿语言的 OCR 重译。扫描页的本机 OCR 不受影响。
+- 版本号**未改变**：`theme.py` 与 `installer\setup.py` 仍为 `1.8.2`；这是同版本修订，安装包与归档文件名不变、内容与校验值更新。
+- 测试更新并通过：`build\_test_character_live.py` 移除 OCR 解析与模拟截图流程，改为断言人物页没有 `btn_drug_ocr`、`chk_drug_auto`、`lb_drug_ocr`、`_read_drug_ocr`、`_drug_ocr`、`_drug_ocr_busy`、`_drug_timer`、`drug_ocr_changed`，`VitalsBoard` 没有 `set_drug_ocr`，`pages2` 没有 `parse_drug_ocr_result`，提示中不含 OCR；输出 `CHARACTER / VITALS / STARMAP TRACK TEST OK`。
+- 同版本修订后完整回归实际运行并通过：`python -m py_compile`（根目录全部 `.py`）、`build\_test_offline_pages.py`、`build\_test_sponsor.py`、`build\_verify_i18n.py`、`_verify_ui.py`、`build\_test_character_live.py`、`build\_test_telemetry_semantics.py`、`build\_test_weapon_localization.py`。
+- 真实游戏实测：游戏 `StarCitizen.exe` 运行中，安装版 v1.8.2（pid 24248）连接真实遥测（约 20 帧/秒）；人物页显示真实的 85% 生命、59 次/分钟、0 级药物浓度，**没有 OCR 行**。实机截图见 [character_no_ocr_live_v182.png](docs/screenshots/character_no_ocr_live_v182.png)。
+- 新画面采集：源码窗口以隐藏方式连接真实遥测（127.0.0.1:2942），采集 9 个页面；角色已就座、操作模式为扫描，载具为 `RSI_Perseus`（001 - RSI 英仙座），1440×900。未写入用户配置、未启动任何模拟遥测。
+- 教程视频同步重做：改用 `zh-CN-YunxiNeural` 神经网络旁白（语速 -12%，非系统默认 SAPI 语音），全长 **8:36**；实机画面全部改用本次运行中游戏的真实遥测；中段赞助内容与药物 OCR 讲解已删除，仅片尾保留指定声明「本软件免费；自愿赞助完全自愿，不联网、不参与支付、不锁定任何功能。」。本地文件位于 `release\tutorial\`（MP4 23,045,202 B，SHA-256 `731543f07ee55f3be56780e8a83e6f6ee4f64c9001c1fcf0da2dae51f3933292`；封面 SHA-256 `b08d87c3a3eee990cf15befdf628d770f4794aa9488729031c02608e3eed8d55`；字幕 SHA-256 `d42bcb1c263c34bfb66d575be6d575366e94bfd421bff0883ae16889bd4f89b9`）。B 站上传状态见 `release\tutorial\Bilibili-publish-record.md`。
+- 构建（本机 v1.8.2 同版本修订后）：exe **4,029,208 B**，SHA-256 `e175b322085cec66b06710959350bcd2194c6ce44d786f4f5034879473399b6c`；dist 679 文件 / 394.2 MB；catalog 不变（SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`）；payload **172,608,226 B**（SHA-256 `7ab88f374e94ee48d4e49a6bd9349d94bfdbc7326b565aaf7c383454936e46de`）；安装向导 **1,968,229 B**（未变，SHA-256 `3f49f970bb635651411f186242850cddfc01ef051cdf83ded8182fd21754f2e9`）；静默安装 `INSTALL_OK`；注册表 `DisplayVersion=1.8.2`、`EstimatedSize=403642` KB；安装目录 680 文件；安装副本 exe 哈希与 dist 一致；启动日志 `2026-12-29 01:30:22,181 INFO === 启动 v1.8.2 pid=24248 ===`。
+- 归档 `release\StarHelm-v1.8.2-installer-win64.zip` 已用同版本修订后的构建覆盖：**183,609,399 B**，SHA-256 `fd9f9e578da11bb6eb982e263cf95b29456233d00de903c64ee94a06788a6cc0`；`release\SHA256SUMS-v1.8.2.txt` 已重写。覆盖安装未重置用户配置。**仍未上传 GitHub**（未 push、未打 tag、未创建 Release）。
 
 ### v1.8.1（历史）：侧栏底部常驻赞助入口
 - 左侧导航栏底部（版本标签上方）新增粉色爱心 **「❤ 自愿赞助」** 按钮（`app.Sidebar.btn_sponsor`，`SponsorButton`，尺寸 150×34）。这是**所有页面常驻**入口：飞船、系统、人物、星图、扫描、表情、语音、悬浮窗、设置以及等待窗口进入的离线页面都可见。
@@ -1002,7 +1014,7 @@
 
 ---
 
-## 二十九、v1.6.1 修复（2026-12-29，按 CIG 5.0.0 官方遥测与动作复核）
+## 二十九、v1.6.1 修复（2026-12-29，按 CIG 5.0.0 官方遥测与动作复核；人物页药物 OCR 已在 v1.8.2 同版本修订移除）
 
 > 状态：本机已构建、打包、覆盖安装并验证；**尚未上传 GitHub**。GitHub 最新已发布版本仍为 v1.5.1。v1.6.0 的本机构建已被本版本取代，从未上传。
 
@@ -1023,7 +1035,7 @@
 - **对抗措施**：`core.ENUM["countermeasure"]` 改为 `DECOY → 诱饵弹`、`NOISE → 噪声场`（中文名取自 `global.ini` 的 `hud_countermeasure_decoy` / `hud_countermeasure_smokescreen`）；新增 `core.countermeasure_totals()` 按类型汇总多个发射舱的 `amount`（与官方 Viewer 的 `CountermeasureAmount` 一致）。飞船页标题改为「武备与对抗措施」，行标签改为「对抗措施」，显示「诱饵弹 60 · 噪声场 30」；旧版「热焰诱饵 / 箔条干扰」及旧英文 Flares/Chaff 条目已从代码与英文字典移除。
 - **扫描页操作模式**：`core.normalize` 新增 `operator_mode_present` / `operator_mode_code`。扫描页、人物页、旧版飞船摘要仅在 `operator_mode` 明确上报时显示模式；步行/EVA（proto 未上报）明确显示「未上报（仅就座时）」/ `Not reported (seated only)`，不再把「采矿模式」按钮的金色描边当作激活态。只有 `operator_mode` 真正等于某模式时才高亮该模式按钮。
 - **扫描页官方动作**：移除了旧版 10 个静态“作业按钮”（它们会让人误以为处于采矿模式，也不能操作）。改为官方动作按钮：`v_set_flight_mode`（飞行模式）、`v_set_scan_mode`（扫描模式）、`v_scanning_trigger_scan`（触发扫描）、`v_set_mining_mode`（采矿模式）、`v_toggle_mining_laser_type`（切换激光类型）、`v_set_salvage_mode`（打捞模式）、`v_inc_scan_focus_level` / `v_dec_scan_focus_level`（扫描焦距 +/-）、`tractor_beam_vehicle_increase_distance` / `tractor_beam_vehicle_decrease_distance`（牵引距离 +/-）。`ListTriggerableActions` 结果同时分发给表情页与扫描页；只有游戏列出该动作且当前存在 `vehicle` 帧（已就座）时按钮可用；单击通过 `TriggerGameAction` 发送（`hold_ms=0`），结果以官方状态回执显示（已发送 / 冷却中 / 不支持 / 当前不可用等）。重连时清空旧动作列表。
-- **扫描面板与 OCR 边界**：`ActorVitals` 没有药物浓度百分比；遥测消息中也没有扫描目标、矿石成分或扫描焦距读数。因此人物页药物百分比与扫描面板读数继续由本机 OCR 读取，并明确标注来源与人工核对要求；其余加力、对抗措施、操作模式、事件等全部来自遥测，不使用 OCR。未读取扫描面板时左栏标题改为「矿脉理论档案」并标注 SCMDB 离线档案；读取后才显示「扫描结果（屏幕 OCR）」。「最近事件」无事件时显示「暂无事件」，不再伪造“未检测到扫描目标”。
+- **扫描面板与 OCR 边界**：`ActorVitals` 没有药物浓度百分比；遥测消息中也没有扫描目标、矿石成分或扫描焦距读数。因此当时人物页药物百分比与扫描面板读数继续由本机 OCR 读取，并明确标注来源与人工核对要求（人物页药物 OCR 已在 v1.8.2 同版本修订中完全移除，现在只有扫描面板使用本机 OCR）；其余加力、对抗措施、操作模式、事件等全部来自遥测，不使用 OCR。未读取扫描面板时左栏标题改为「矿脉理论档案」并标注 SCMDB 离线档案；读取后才显示「扫描结果（屏幕 OCR）」。「最近事件」无事件时显示「暂无事件」，不再伪造“未检测到扫描目标”。
 - **英文字典与文案**：更新 `assets/i18n/en.json` 与 `tools/i18n/build_catalog.py` 的术语覆盖：诱饵弹→Decoy、噪声场→Noise、对抗措施→Countermeasures、加力余量→Boost Reserves、加力→Afterburner；补充扫描页官方动作按钮、长提示与回执的英文。旧术语热焰诱饵/Flares、箔条干扰/Chaff 已移除。
 
 ### 验证
@@ -1033,7 +1045,7 @@
   - `ThrustPanel`：`reserves=100.0 / output=0.0` 捕获到 `100.0`、`加力未启用`、`加力输出 0.0%`；`reserves=88.8 / output=62.5` 捕获到 `88.8`、`加力启用`、`加力输出 62.5%`；`reserves=3.2 / critical=True` 捕获到 `加力临界`；英文捕获到 `BOOST` / `OFF` / `OUTPUT 100.0%`。`ShipPage.update_frame` 断言 `g_thrust._reserves=88.8`、`_output=62.5`。
   - `ScanPage`：步行帧 →「当前操作模式：未上报（仅就座时）」、所有模式按钮均不激活、10 个动作全部禁用；就座「飞行」→ 仅「飞行模式」高亮、10/10 动作可用；点击只发出 `v_set_mining_mode` / `v_scanning_trigger_scan` 信号（测试不调用真实游戏）；遥测报告「采矿」才高亮采矿；报告「—/未上报」全部熄灭；回执「采矿模式：已发送」；英文按钮标签与动态状态无中文残留。
   - 输出 `TELEMETRY SEMANTICS / SCAN ACTIONS TEST OK`。
-- 其他回归：`python -m py_compile`（根目录全部 `.py`）、`_verify_ui.py`（深青主题中英文 9 页 + 待机页，截图至 `E:\工作区\sc-ui-preview`）、`build\_verify_i18n.py`、`build\_test_overlay.py`、`build\_test_overlay_integration.py`、`build\_test_weapon_localization.py`、`build\_test_character_live.py` 均通过（最后一项覆盖 v1.6.0 的药物 OCR 与星图跃迁，防止回归）。
+- 其他回归：`python -m py_compile`（根目录全部 `.py`）、`_verify_ui.py`（深青主题中英文 9 页 + 待机页，截图至 `E:\工作区\sc-ui-preview`）、`build\_verify_i18n.py`、`build\_test_overlay.py`、`build\_test_overlay_integration.py`、`build\_test_weapon_localization.py`、`build\_test_character_live.py` 均通过（最后一项当时覆盖 v1.6.0 的药物 OCR 与星图跃迁；药物 OCR 已在 v1.8.2 同版本修订移除，现在覆盖人物体征、无 OCR 断言与星图）。
 - 安装版 v1.6.1 实测：`v1.6.1 · 非官方社区工具`；启动日志 `2026-12-29 00:03:23,824 INFO === 启动 v1.6.1 pid=22028 ===`；遥测 20 帧/秒；飞船页实际显示「加力余量 95.4% / 加力未启用 / 加力输出 0.0%」「对抗措施 诱饵弹 60 · 噪声场 30」；扫描页实际显示「当前操作模式：量子导航」「官方动作列表：已加载 191 项；本页可用 10/10 项」。无障碍树确认 10 个官方动作按钮存在；窗口恢复为 `1312×875 @ (-1669,107)`（第二屏），游戏未被关闭。
 - 覆盖安装保持用户配置不变：`language=None`（跟随系统中文）、`theme=极光`、`voice=False`、`overlay_enabled=True`、`overlay_corner=bottom_left`、`overlay_margin_x=4`、`overlay_margin_y=426`、`overlay_items=[speed, hydrogen, quantum, hull, shield, location]`；悬浮窗 `StarHelm Overlay` 可见，位置 `(4,443,200,211)`、样式 `0x80800a8`（置顶/分层/鼠标穿透）。
 - 构建哈希（本机，v1.6.1）：主程序 exe **4,028,131 B**，SHA-256 `18a170b61348732b9adf1795b45816edb19493209514f9e65c17d9713fa9a094`；dist 677 文件 / 393.9 MB；`ship_weapon_catalog.json` 89,062 B，SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`；payload **172,289,999 B**，SHA-256 `e740e9a9728530c611bf803a4ea69d160a85c0177122c6729b9d4967180338bc`；安装向导 **1,968,229 B**，SHA-256 `00a602da483aefccfb0fd77b0b9d8487c16e6de2beab5a5fec7eed729abda032`，构建目录 989 文件 / 189.4 MB；静默安装 `INSTALL_OK`，注册表 `DisplayVersion=1.6.1`、`EstimatedSize=403327` KB，安装目录 678 文件，安装副本 exe 哈希与 dist 一致。
@@ -1041,7 +1053,7 @@
 
 ### 限制
 - 本轮现场对照覆盖了「未按加力」状态：游戏 HUD「加力 100%」与遥测 `reserves=100.0 / output=0.0` 明确否定了旧版 output 主读数；之后遥测 `reserves=95.4`。持续按住加力时的 `engaged`、余量下降与 `critical` 自动脱开行为尚未逐帧对照游戏 HUD，需玩家实际按住加力时再核。字段语义以官方 proto/API 与 Telemetry Viewer 为准。
-- 加力、对抗措施、操作模式、位置、事件来自遥测；只有药物浓度百分比和扫描面板内部读数使用本机 OCR（官方遥测没有对应字段）。OCR 仍受 1920×1080 面板布局、人物面板可见、游戏在主屏等限制，可能误读，需要人工确认。
+- 加力、对抗措施、操作模式、位置、事件来自遥测；只有药物浓度百分比和扫描面板内部读数使用本机 OCR（官方遥测没有对应字段）。OCR 仍受 1920×1080 面板布局、人物面板可见、游戏在主屏等限制，可能误读，需要人工确认。（历史说明；人物页药物浓度 OCR 已在 v1.8.2 同版本修订中完全移除，现在只有扫描面板使用本机 OCR。）
 - 扫描页官方动作需要游戏内开启 **Game Telemetry Actions**；未收到动作列表、未就座或游戏未提供该动作时按钮不可用；游戏可因过场、菜单、量子跃迁等当前状态拒绝动作（回执显示「当前不可用」）。当前按钮全部为单击（`hold_ms=0`），未实现按住/蓄力（如 `v_invoke_ping` 的 charged ping）；原版中没有对应官方动作的「调节器 / 牵引光束开关」等按钮不再伪造。
 - 官方 `operator_mode` 只在就座时上报；步行/EVA 显示「未上报（仅就座时）」并不表示任何作业模式。`_verify_ui.py`/`_verify_i18n.py` 使用的是保存的示教帧（非实时），安装版实际画面已在本轮用实时遥测单独核对。
 - 实机观察：量子跃迁期间，游戏右侧 MFD 显示「扫描已就绪」，但同一时刻 `actor.state.operator_mode` 上报的是「量子导航」；MFD 的扫描站就绪状态不是 `operator_mode` 字段。本程序按官方遥测字段显示，不以 MFD 画面文案替代遥测。
@@ -1049,9 +1061,11 @@
 
 ---
 
-## 三十、v1.6.0 新增（2026-12-28，人物面板 OCR 与星图实时跃迁位置）
+## 三十、v1.6.0 新增（2026-12-28，人物面板 OCR 与星图实时跃迁位置；药物 OCR 已在 v1.8.2 同版本修订移除）
 
 > 状态：v1.6.0 本机构建、打包、覆盖安装并验证；**已被 v1.6.1 取代，从未上传 GitHub**。GitHub 最新已发布版本仍为 v1.5.1；等收到明确通知后才会 push、打 tag、创建 Release 并上传资产。
+
+> 注：本节记录 v1.6.0 当时的功能。**人物页药物浓度 OCR 已在 v1.8.2 同版本修订中完全移除**，当前药物浓度只显示官方遥测 0–3 级；下方 OCR 说明仅作历史记录。
 
 | 人物页药物浓度 OCR（测试帧，9%） | 星图跃迁估算位置（合成遥测帧，26.1%） |
 | --- | --- |
@@ -1109,7 +1123,7 @@
 - 发布页：<https://github.com/ar-adai/sc-starhelm/releases>
 - 当前最新已发布：**v1.5.1（2026-12-28）**；<https://github.com/ar-adai/sc-starhelm/releases/tag/v1.5.1>。
 - 发布物：`StarHelm-v1.5.1-installer-win64.zip`（183,269,501 B / 174.8 MB，SHA-256 `90eb940faa81a43f1d37dd0382d57f91f077ead4396503bfad1f2284e975c550`；解压后运行 `星寻者·星枢安装向导.exe`，内含 OCR 助手与离线语言包）。本地归档位于 `release\StarHelm-v1.5.1-installer-win64.zip`。
-- **v1.8.2（本机已验证，尚未上传 GitHub）**：本地归档 `release\StarHelm-v1.8.2-installer-win64.zip`（183,619,719 B / 175.1 MB，SHA-256 `afdbe26114a20b37d38f505d6e401474cc15d4300111ffe7f81588a6bb4072d5`），同目录有 `release\SHA256SUMS-v1.8.2.txt`。上传前 GitHub 最新仍为 v1.5.1；等收到明确通知后才会 push / 打 tag / 创建 Release / 上传资产。
+- **v1.8.2（2026-12-29 同版本修订；本机已验证，尚未上传 GitHub）**：本地归档 `release\StarHelm-v1.8.2-installer-win64.zip`（183,609,399 B / 175.1 MB，SHA-256 `fd9f9e578da11bb6eb982e263cf95b29456233d00de903c64ee94a06788a6cc0`），同目录有 `release\SHA256SUMS-v1.8.2.txt`。上传前 GitHub 最新仍为 v1.5.1；等收到明确通知后才会 push / 打 tag / 创建 Release / 上传资产。
 - **v1.8.1（本机构建，已被 v1.8.2 取代，未上传）**：本地归档 `release\StarHelm-v1.8.1-installer-win64.zip`（183,619,092 B / 175.1 MB，SHA-256 `77b73c092d6887544480e650e0be857ccb9fc885fc81a565ce22f8390e1cfc91`），同目录有 `release\SHA256SUMS-v1.8.1.txt`。保留作本地历史记录，不发布。
 - **v1.8.0（本机构建，已被后续版本取代，未上传）**：本地归档 `release\StarHelm-v1.8.0-installer-win64.zip`（183,619,609 B / 175.1 MB，SHA-256 `109cb44272b1e4ea4c1646e8ebe92d0d02db79565b011320ac982c3bd29076d2`），同目录有 `release\SHA256SUMS-v1.8.0.txt`。保留作本地历史记录，不发布。
 - **v1.7.0（本机构建，已被后续版本取代，未上传）**：本地归档 `release\StarHelm-v1.7.0-installer-win64.zip`（183,616,543 B / 175.1 MB，SHA-256 `d5dc961a417e586bd629996bfa4e2c9f3a777f0367102512dac52c1826c3e274`），同目录有 `release\SHA256SUMS-v1.7.0.txt`。保留作本地历史记录，不发布。
@@ -1118,14 +1132,14 @@
 - 上一版：`StarHelm-v1.5.0-installer-win64.zip`（174.8 MB，SHA-256 `9e567122598c82ff5eb767627b72b542d103c635cc8098fec1928e3f471bb09e`）。v1.3.0–v1.3.7、v1.3.10 与 v1.4.0–v1.4.2 Release 继续保留；后续版本使用同一命名规则替换版本号。
 - 当前没有自动更新器：请从 Releases 下载新安装包覆盖安装；本机 `%LOCALAPPDATA%\StarHelm` 下的连接设置、语音与语言配置会保留。
 
-### v1.8.2 构建与安装记录（2026-12-29，本机；尚未上传）
-- 主程序：`python -m PyInstaller --noconfirm starhelm.spec` → exe **4,037,354 B**，SHA-256 `c002e04d05ac7e59068936b5fee8e49b3523da6deb540cdeef83954bdd649aff`；dist 679 文件 / 394.2 MB；`_internal\ocr\ocr_worker\ocr_worker.exe` 存在；`_internal\assets\ship_weapon_catalog.json` 89,062 B，SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`；两张赞助收款码仍在。
-- payload：`installer\payload.zip` 679 文件 / 164.6 MB，**172,616,184 B**，SHA-256 `cfd790955e05aed69866a3d21149330374da19586cd7dd84b17d8f1f9f18fead`，zip 完整性检查通过。
+### v1.8.2 构建与安装记录（2026-12-29 同版本修订后，本机；尚未上传）
+- 主程序：`python -m PyInstaller --noconfirm starhelm.spec` → exe **4,029,208 B**，SHA-256 `e175b322085cec66b06710959350bcd2194c6ce44d786f4f5034879473399b6c`；dist 679 文件 / 394.2 MB；`_internal\ocr\ocr_worker\ocr_worker.exe` 存在；`_internal\assets\ship_weapon_catalog.json` 89,062 B，SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`；两张赞助收款码仍在。
+- payload：`installer\payload.zip` 679 文件 / 164.6 MB，**172,608,226 B**，SHA-256 `7ab88f374e94ee48d4e49a6bd9349d94bfdbc7326b565aaf7c383454936e46de`，zip 完整性检查通过。
 - 安装向导：`installer\dist_setup\星寻者·星枢安装向导` 989 文件 / 189.7 MB；`星寻者·星枢安装向导.exe` **1,968,229 B**，SHA-256 `3f49f970bb635651411f186242850cddfc01ef051cdf83ded8182fd21754f2e9`。
-- 静默安装 `python installer\setup.py --silent` → `INSTALL_OK`；注册表 `DisplayVersion=1.8.2`、`EstimatedSize=403650` KB；安装目录 680 文件；安装副本 exe 哈希与 dist 一致；启动日志 `2026-12-29 00:51:49,749 INFO === 启动 v1.8.2 pid=12384 ===`。
+- 静默安装 `python installer\setup.py --silent` → `INSTALL_OK`；注册表 `DisplayVersion=1.8.2`、`EstimatedSize=403642` KB；安装目录 680 文件；安装副本 exe 哈希与 dist 一致；启动日志 `2026-12-29 01:30:22,181 INFO === 启动 v1.8.2 pid=24248 ===`。
 - 安装版实测（游戏未运行、无任何模拟遥测）：离线人物页无障碍树中只有一个 `Cockpit.Sidebar.SponsorButton`「自愿赞助」，人员记录卡内没有赞助按钮；离线系统页侧栏入口仍在；窗口截图见 [offline_character_sidebar_only_v182.png](docs/screenshots/offline_character_sidebar_only_v182.png) 与 [offline_system_sidebar_sponsor_v182.png](docs/screenshots/offline_system_sidebar_sponsor_v182.png)。无假遥测服务。
 - 覆盖安装保留当前用户配置（`language=None`、`theme=极光`、`voice=False`、`overlay_enabled=False`）。
-- 本地归档 `StarHelm-v1.8.2-installer-win64.zip`：**183,619,719 B**，SHA-256 `afdbe26114a20b37d38f505d6e401474cc15d4300111ffe7f81588a6bb4072d5`；`release\SHA256SUMS-v1.8.2.txt` 已生成。
+- 本地归档 `StarHelm-v1.8.2-installer-win64.zip`：**183,609,399 B**，SHA-256 `fd9f9e578da11bb6eb982e263cf95b29456233d00de903c64ee94a06788a6cc0`；`release\SHA256SUMS-v1.8.2.txt` 已生成。
 
 ### v1.8.1 构建与安装记录（2026-12-29，本机；已被 v1.8.2 取代，未上传）
 - 主程序：`python -m PyInstaller --noconfirm starhelm.spec` → exe **4,037,902 B**，SHA-256 `450fea83a030af12211f09e5bde1a12f910e5182f355f4e826f860e86a67e3c4`；dist 679 文件 / 394.2 MB；`_internal\ocr\ocr_worker\ocr_worker.exe` 存在；`_internal\assets\ship_weapon_catalog.json` 89,062 B，SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`；两张赞助收款码仍在。
@@ -1177,7 +1191,7 @@
 - 每次发布必须：离线 UI/告警回归 → 打包 payload 与安装向导 → 静默安装校验哈希/注册表 → 安装副本启动与 OCR 自检 → 更新本 README、`CHANGELOG.md` 与 Release Notes。
 
 ### 后续更新安排（计划，可能随游戏版本与遥测协议调整）
-- **v1.8.x 维护**：离线页面入口的布局/快捷键与更多离线内容；赞助窗口的文案/收款码替换与主题适配；加力按住/消耗/临界状态的逐帧现场核对与更多仪表对齐；官方动作按钮的长按/蓄力支持与动作可用性细化；人物面板 OCR 的区域/分辨率适配、读数纠错与悬浮窗接入；星图跃迁现场验证与跨星系显示；悬浮窗拖动、显示项目、布局细节、多显示器与英文翻译修正；英文 SAPI/语音告警实机确认；扫描 OCR 准确率与可校正流程改进。
+- **v1.8.x 维护**：离线页面入口的布局/快捷键与更多离线内容；赞助窗口的文案/收款码替换与主题适配；加力按住/消耗/临界状态的逐帧现场核对与更多仪表对齐；官方动作按钮的长按/蓄力支持与动作可用性细化；星图跃迁现场验证与跨星系显示；悬浮窗拖动、显示项目、布局细节、多显示器与英文翻译修正；英文 SAPI/语音告警实机确认；扫描 OCR 准确率与可校正流程改进。
 - **v1.9**：按需增加更多语言包（如日语、韩语、德语、法语、西班牙语、俄语等）；扩展官方/社区数据的多语言覆盖。
 - **跟随游戏更新**：CIG 更新遥测协议、星图/星系、舰船或采矿数据时同步刷新离线快照；协议字段缺失时继续显示「未上报」，不编造。
 - 不承诺固定发布日期；以「已验证可安装」为准。每次发布在 Releases 写清新增内容、已知限制与 SHA-256。
@@ -1191,7 +1205,7 @@
 - 主程序打包：`python -m PyInstaller starhelm.spec`（需 `pyinstaller==6.15.0`）。
 - 安装向导：先把 `dist\星寻者·星枢` 打成 `installer\payload.zip`，再在 `installer` 目录运行 PyInstaller 构建 `星寻者星枢安装向导.spec`。
 - 舰载武器目录：`python tools\build_weapon_catalog.py --fetch` 从公开载具 API 刷新 `build\_weapon_audit` 缓存并重新生成 `assets/ship_weapon_catalog.json`（构建期联网；运行时离线）。
-- 人物面板 OCR/星图跃迁专项回归：`python build\_test_character_live.py`。测试需要 `build\user_drug_screenshot.png`（用户提供的 1920×1080 游戏人物面板 9% 截图）、`build\_drug_crop_ocr.json` 与本机 OCR 助手；这些是本地测试输入（被 `.gitignore` 忽略，不在 Git 仓库，公开发行包也不需要）。测试会用截图模拟主屏抓图，不访问真实桌面或遥测。
+- 人物体征/星图跃迁专项回归：`python build\_test_character_live.py`。v1.8.2 同版本修订后不再需要药物 OCR 截图或本机 OCR 助手；测试在隐藏窗口中用合成帧检查人物页没有药物 OCR 控件/属性/方法、药物浓度只显示遥测等级，以及星图跃迁跟踪，不访问真实桌面或遥测。
 - 官方遥测语义/扫描动作专项回归：`python build\_test_telemetry_semantics.py`（离线；不触发真实游戏动作、不访问真实遥测）。覆盖加力 `reserves`/`output`、对抗措施 DECOY/NOISE 汇总、`operator_mode` 未上报语义、扫描页官方动作按钮与回执。
 - 自愿赞助入口/收款码窗口专项回归：`python build\_test_sponsor.py`（离线；不联网、不发起支付）。覆盖入口位置/爱心图标、弹窗文案、两张收款码与中英文。
 - 等待窗口离线页面与侧栏赞助专项回归：`python build\_test_offline_pages.py`（离线；不依赖遥测）。覆盖等待窗口三按钮、栈页切换、占位数据、顶栏返回、设置/全部页面；v1.8.1 增加侧栏 `btn_sponsor` 可见性/几何、点击打开隐藏 `SponsorDialog`、最小 1180×720、英文 `Voluntary Support`。**v1.8.2 起还断言人物页内没有任何 `SponsorButton`、`records.btn_sponsor` 或 `_open_sponsor`，只保留侧栏唯一入口。** 所有页面类源码测试窗口使用 `WA_DontShowOnScreen`，不会在桌面弹出 `python` 测试窗口。
