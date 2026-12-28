@@ -40,6 +40,7 @@ from pages2 import (CharacterPage, SystemsPage, StarmapPage, EmotesPage, Setting
                     StandbyContent, ScanPage)  # noqa: E402
 from voice_page import VoicePage  # noqa: E402
 from overlay import OverlayWindow, OverlayPage  # noqa: E402
+from sponsor import SponsorButton  # noqa: E402
 
 CONFIG_PATH = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "StarHelm" / "config.json"
 NO_DATA_TIMEOUT = 4.0        # 超过该秒数没有新帧 → 回到待机窗口
@@ -120,6 +121,8 @@ class NavButton(QPushButton):
 
 
 class Sidebar(QWidget):
+    sponsor_clicked = Signal()
+
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setFixedWidth(176)
@@ -166,6 +169,14 @@ class Sidebar(QWidget):
         self.link.setStyleSheet("color:#4D6B7A;font-size:11px;padding:0 16px;")
         self.link.setWordWrap(True)
         lay.addWidget(self.link)
+        # 常驻的自愿赞助入口（所有页面可见；用户在图二左下蓝框处要求）。
+        self.btn_sponsor = SponsorButton()
+        self.btn_sponsor.setFixedWidth(150)
+        self.btn_sponsor.clicked.connect(self.sponsor_clicked.emit)
+        sponsor_row = QHBoxLayout()
+        sponsor_row.setContentsMargins(12, 2, 12, 4)
+        sponsor_row.addWidget(self.btn_sponsor)
+        lay.addLayout(sponsor_row)
         ver = QLabel(f"v{T.VERSION} · 非官方社区工具")
         ver.setWordWrap(True)
         ver.setStyleSheet("color:#3D5A69;font-size:10.5px;padding:0 16px;")
@@ -541,6 +552,7 @@ class MainWindow(QMainWindow):
         self.cockpit.pages["voice"].changed.connect(self._on_voice_changed)
         self.cockpit.topbar.voice_toggled.connect(self._on_topbar_voice_toggled)
         self.cockpit.topbar.back_to_wait.connect(self._show_standby)
+        self.cockpit.sidebar.sponsor_clicked.connect(self._open_sponsor)
         self.cockpit.pages["emotes"].emote.connect(self._on_emote)
         self.cockpit.pages["scan"].action.connect(self._on_scan_action)
         self._apply_prefs()
@@ -954,6 +966,14 @@ class MainWindow(QMainWindow):
             "StarHelm · Star Citizen · Offline Pages (waiting for telemetry)"))
         self.raise_()
         self.activateWindow()
+
+    def _open_sponsor(self):
+        """左侧栏底部的常驻自愿赞助入口：任意页面（含离线）均可打开。"""
+        try:
+            from sponsor import SponsorDialog
+            SponsorDialog(self).exec()
+        except Exception as ex:  # noqa: BLE001
+            log.get_logger().error("打开自愿赞助窗口失败: %s", ex)
 
     def _on_tick(self):
         # 数据流中断超时 → 回到待机窗口（保持原有窗口，不显示过期数据）

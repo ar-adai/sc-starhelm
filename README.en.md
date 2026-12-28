@@ -1,4 +1,4 @@
-# StarHelm (星寻者·星枢) v1.8.0
+# StarHelm (星寻者·星枢) v1.8.1
 
 An unofficial live telemetry cockpit for *Star Citizen* on Windows. It is a pure Qt
 desktop application that reads the client's local telemetry service on
@@ -6,10 +6,11 @@ desktop application that reads the client's local telemetry service on
 
 [简体中文](README.md) · [English](README.en.md)
 
-- **Current version:** v1.8.0 (2026-12-29) — **verified locally; not yet uploaded to GitHub**. The latest published GitHub release is still v1.5.1.
+- **Current version:** v1.8.1 (2026-12-29) — **verified locally; not yet uploaded to GitHub**. The latest published GitHub release is still v1.5.1.
 - **Repository:** <https://github.com/ar-adai/sc-starhelm>
 - **Downloads:** <https://github.com/ar-adai/sc-starhelm/releases>
-- **New in v1.8.0 (2026-12-29, local build, not yet uploaded):** The waiting window now has three buttons — **Character / Support**, **Settings** and **All Pages** — that open pages **without any telemetry**. Live values on offline pages are placeholders (`— / Not reported`), never invented data. Once inside offline pages, a **Waiting Window** button in the top bar returns to the waiting window. When real telemetry arrives the app switches back to the live cockpit and hides that button. Character / Support opens the Character page, where the heart **Voluntary Support** entry opens the QR window. This also fixes a stray `python` Character window that appeared from the source test harness (it was never part of the installed app); page tests now use hidden windows.
+- **Fixed in v1.8.1 (2026-12-29, local build, not yet uploaded):** Added a persistent pink-heart **Voluntary Support** entry at the bottom of the left sidebar (above the version label). It is visible on **all pages**, including the offline Systems page, and opens the same Alipay / WeChat Pay QR window as the Character page. The original entry at the bottom-left of the Personnel Records card remains. Sponsorship is still completely optional — no network, payment processing or feature locking. Also cleaned up a test artifact: the temporary local mock telemetry service used during v1.7.0 verification displayed `sponsor-test` / `123,456 aUEC` in the installed app's top bar; that was fabricated test data, not game telemetry. The service has been stopped and its script deleted; v1.8.0 / v1.8.1 checks used no mock telemetry and will not restore it.
+- **New in v1.8.0 (local build, superseded by v1.8.1; never uploaded):** The waiting window has three buttons — **Character / Support**, **Settings** and **All Pages** — that open pages **without any telemetry**. Live values on offline pages are placeholders (`— / Not reported`), never invented data. Once inside offline pages, a **Waiting Window** button in the top bar returns to the waiting window. When real telemetry arrives the app switches back to the live cockpit and hides that button. Character / Support opens the Character page, where the heart **Voluntary Support** entry opens the QR window. This also fixes a stray `python` Character window that appeared from the source test harness (it was never part of the installed app); page tests now use hidden windows.
 - **New in v1.7.0 (local build, superseded by v1.8.0; never uploaded):** Added a pink heart **Voluntary Support** entry at the bottom-left of the **Personnel Records** card on the Character page. Clicking it opens a modal window with the **Alipay** and **WeChat Pay** QR codes side by side and the text "支持本软件的后续开发 / 本软件是完全免费。自愿赞助，仅用于后续开发,不赞助也能体验全部功能， / 本软件完全免费". Sponsorship is entirely optional; the app does not use the network for it, does not process payments and does not lock or unlock any feature. The two QR cards are cropped from user-supplied images and bundled locally under `assets/sponsor`. See the v1.7.0 notes below.
 - **Fixed in v1.6.1 (local build, superseded by later versions; never uploaded):** Re-checked telemetry semantics against the CIG SDK 5.0.0 documentation, proto files and Telemetry Viewer source. The Ship page's main **afterburner** reading is now the game HUD's boost bar value, `boost.reserves` (remaining afterburner fuel); `boost.output` (current thrust output) is the secondary readout at the bottom. The old output-primary readout showed 0% when the game HUD showed a full afterburner bar. Countermeasures now use the official `CountermeasureType` names **诱饵弹 / 噪声场 (Decoy / Noise)** and sum multiple pods per type (live Ironclad: Decoy 60, Noise 30). The Scan page now derives the operator mode only from `actor.state.operator_mode` — on foot/EVA it explicitly shows "Not reported (seated only)" instead of highlighting a fake "Mining mode" button. Flight/scan/mining/salvage mode, trigger scan, scan focus and tractor-distance buttons now use official `TriggerGameAction` actions; they are enabled only when the game lists the action in `ListTriggerableActions` and the player is seated. Drug percentage and scan-panel readings still use local OCR because the official telemetry has no such fields. See the v1.6.1 notes below.
 - **New in v1.6.0 (local build, superseded by later versions; never uploaded):** The Character page can read the in-game **drug concentration** percentage from the game character panel with local OCR — press **Read drug concentration (game panel)** or enable **Auto (15 s)**. When a result is available the OCR text is shown exactly as read, with no rounding; until then the telemetry level is shown (e.g. `0 级` / `Level 0`). Percentages, heart rate and pressure on the Character page/overlay now follow the game panel's integer truncation instead of rounding. The Star Map remembers the quantum destination during idle/aligning, and during travel interpolates a moving **Me (estimated)** marker along the route from remaining distance (or ETA), with a live progress bar/percentage, remaining distance and ETA; gateway targets are paired with their jump point as the origin. OCR and the jump marker are screen/estimated data, not new telemetry fields. See the v1.6.0 notes below.
@@ -49,6 +50,7 @@ upload data.
 | Voice | 16 configurable voice alerts, SAPI or custom local TTS command, rate/volume, per-line test, and a quick Voice On/Off switch next to the top-bar connection status. |
 | Overlay (v1.4.0) | Custom always-on-top telemetry overlay: choose the items, screen corner, margins, font size and opacity; it is click-through by default; since v1.5.0 a temporary drag switch lets you move it and auto-locks on release; it takes no focus, and settings are made in the main app. |
 | Settings | Telemetry connection, themes/accent color, **interface language**, logs and diagnostics export. |
+| Sidebar (v1.8.1) | A persistent pink-heart **Voluntary Support** entry at the bottom of the left navigation sidebar, visible on **all pages including the offline Systems page**. It opens the same Alipay / WeChat Pay QR window as the Character page. The original entry at the bottom of the Personnel Records card remains; sponsorship is optional, offline and never locks a feature. |
 | Waiting window (v1.8.0) | The window shown while no real telemetry is available (560×410). Besides connection/passphrase checks it has **Character / Support**, **Settings** and **All Pages** buttons that open pages **without telemetry**; live values are shown as `— / Not reported` placeholders, with no fake data. A top-bar **Waiting Window** button appears only in offline pages and returns to the waiting window; real telemetry later switches back to the live cockpit and hides it. |
 
 ## Installation
@@ -178,15 +180,42 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 - Reading the installed Settings → About label confirms it now shows public player-community data wording with no old source name; the existing overlay configuration remains enabled and its visible topmost click-through window is still present.
 - Release archive `StarHelm-v1.4.2-installer-win64.zip`: 183,246,038 B (174.8 MB), SHA-256 `32104e0f1e07e1a3e31300427d18d7ca104f671300e03d4334ffca7b84c95a58`.
 
-## v1.8.0 offline pages from the waiting window
+## v1.8.0–v1.8.1 offline pages and persistent sidebar sponsor entry
 
-> Status: built, packaged, installed and verified locally on 2026-12-29; **not yet uploaded to GitHub**. The latest published GitHub release remains v1.5.1. The v1.7.0, v1.6.1 and v1.6.0 local builds are superseded by this version and were never uploaded.
+> Status: **v1.8.1** built, packaged, installed and verified locally on 2026-12-29; **not yet uploaded to GitHub**. The latest published GitHub release remains v1.5.1. The v1.8.0, v1.7.0, v1.6.1 and v1.6.0 local builds are superseded by this version and were never uploaded.
 
-| Waiting window: Character / Support, Settings, All Pages | Character page opened without telemetry (placeholders only) |
+| Offline Systems page: persistent sidebar sponsor entry | Installed v1.8.1: offline Character page with both sponsor entries |
 | --- | --- |
-| ![Waiting window offline entry](docs/screenshots/standby_offline_live_v180.png) | ![Offline Character page](docs/screenshots/offline_character_live_v180.png) |
+| ![Sidebar sponsor entry](docs/screenshots/offline_system_sidebar_sponsor_zh.png) | ![Installed v1.8.1 Character page](docs/screenshots/offline_character_live_v181.png) |
 
-### Feature
+### v1.8.1 patch: persistent sidebar sponsor entry
+
+- `app.Sidebar` now owns `sponsor_clicked` and a `SponsorButton` at the bottom of the navigation column (`btn_sponsor`, pink vector heart + **Voluntary Support**, 150×34, above the version label). It is visible on **every page** — Ship, Systems, Character, Star Map, Scan, Emotes, Voice, Overlay, Settings and the offline pages opened from the waiting window.
+- Clicking it emits `Sidebar.sponsor_clicked` → `MainWindow._open_sponsor()` and opens the same modal `SponsorDialog` as the Character page (Alipay / WeChat Pay QR codes and the free-software notice). The original entry at the bottom-left of the Character page's Personnel Records card remains; both entries open the same window.
+- Sponsorship remains entirely optional: no network use, payment handling, payment verification, saved sponsorship state or feature locking.
+- Button geometry: `(13,834,150,34)` at 1440×900; `(13,654,150,34)` at the minimum 1180×720, fully inside the sidebar and clear of the version label.
+- English label: **Voluntary Support**; the dialog keeps **Alipay / WeChat Pay / Close**.
+
+### v1.8.1: test-data cleanup
+
+- The `sponsor-test` / `123,456 aUEC` values in the supplied screenshot were **not game data and not an app feature**. They came from a temporary local mock telemetry service (`build\_mock_telemetry_server.py`) started during v1.7.0 installed-app verification; it put a test user name and a fictional currency balance into telemetry frames. Using it alongside the installed app was a test-method mistake that disturbed the user, and we apologize.
+- The service has been **stopped**, the script has been **deleted**, port 2942 is confirmed not listening and no `sponsor-test` remains in the configuration or logs. v1.8.0 / v1.8.1 installed-app checks used only the waiting window and telemetry-free offline pages, with **no mock telemetry injected**. We will not inject test data into the installed app again: use real game telemetry, or source-mode offline tests that never show on the desktop.
+- Source page tests set `Qt.WA_DontShowOnScreen` before `show()`, and the sponsor-dialog test uses a hidden subclass, so no `python` test window appears on the desktop.
+
+### v1.8.1 verification and build
+
+- `build\_test_offline_pages.py` was extended and passes:
+  - on the offline Systems page, `w.cockpit.sidebar.btn_sponsor` is visible, has a non-null icon and the text 「自愿赞助」; a `QTest` click opens `SponsorDialog` (hidden test subclass), which opens and closes successfully;
+  - geometry is `(13,834,150,34)` at 1440×900 and `(13,654,150,34)` at 1180×720, fully inside the sidebar; English label is `Voluntary Support`; output `OFFLINE PAGES TEST OK`.
+- Regressions actually run and passed for v1.8.1: `python -m py_compile` (all root `.py` files), `build\_test_offline_pages.py`, `build\_test_sponsor.py`, `build\_verify_i18n.py`, `_verify_ui.py`, `build\_test_character_live.py`, `build\_test_telemetry_semantics.py` and `build\_test_weapon_localization.py`. Overlay logic was not changed in this patch; its v1.8.0 regression had passed.
+- Installed v1.8.1 check (game not running, **no mock telemetry**): startup log `2026-12-29 00:44:17,288 INFO === 启动 v1.8.1 pid=24148 ===`; the waiting window showed v1.8.1 and the three offline-page buttons; on the offline Systems page the accessibility tree contained `Cockpit.Sidebar.SponsorButton` 「自愿赞助」, `v1.8.1 · 非官方社区工具` and the top-bar 「等待窗口」; clicking the sidebar entry opened 「自愿赞助 · 星寻者·星枢」, with both Alipay/WeChat Pay QR images and all text verified; Close returned to the offline page; finally the top-bar button returned the app to the waiting window. No mock telemetry service was started.
+- Build (local v1.8.1): executable **4,037,902 B**, SHA-256 `450fea83a030af12211f09e5bde1a12f910e5182f355f4e826f860e86a67e3c4`; dist 679 files / 394.2 MB; bundled `ocr_worker.exe` present; `ship_weapon_catalog.json` 89,062 B, SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`; both sponsor QR images present.
+- Payload `installer\payload.zip`: 679 files / 164.6 MB, **172,616,219 B**, SHA-256 `e3db64485e57d38ecd1d820b40c077dfa5abe92d9b9d05b3d9e83cc93d41ad3d`; zip integrity check passed.
+- Installer folder: 989 files / 189.7 MB; `星寻者·星枢安装向导.exe` **1,968,229 B**, SHA-256 `c57d109c020d6ca9c5622a5c69a05f1e7ec210a58f0f3653a426b46a5732ba78`. Silent install `INSTALL_OK`; `DisplayVersion=1.8.1`, `EstimatedSize=403651` KB; installed folder 680 files; installed executable hash matches dist.
+- Local archive `release\StarHelm-v1.8.1-installer-win64.zip`: **183,619,092 B (175.1 MB)**, SHA-256 `77b73c092d6887544480e650e0be857ccb9fc885fc81a565ce22f8390e1cfc91`; `release\SHA256SUMS-v1.8.1.txt` written.
+- The cover install preserved the user's settings: `language=None`, `theme=极光`, `voice=False`, `overlay_enabled=False` (the user's earlier choice to turn off the overlay).
+
+### v1.8.0 feature: offline pages from the waiting window
 
 - The waiting window grew from 560×360 to 560×410 (outer window about 562×442) and adds **Character / Support**, **Settings** and **All Pages** buttons under a “No telemetry needed — open a page directly:” heading.
   - **Character / Support** opens the Character page offline; the heart **Voluntary Support** entry at the bottom-left still opens the QR window.
@@ -201,7 +230,7 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 - It was **not** an installed-app feature or a second application window. It was the Python source-test process (`build\_test_*.py`) calling `CharacterPage.show()`, which produced a separate test window titled `python` with no sidebar. It used the same page code, so the sponsor entry appeared there too.
 - The tests now set `Qt.WA_DontShowOnScreen` before showing page windows, and the sponsor-dialog test uses a hidden test subclass; assertions are unchanged. No leftover python window or process remains. The installed app opens only its main window, and a modal sponsor window when the entry is clicked.
 
-### Verification
+### v1.8.0 verification (historical)
 
 - New `build\_test_offline_pages.py` (hidden source-mode page test):
   - waiting window 560×410, three buttons present/visible; clicking Character / Support switches the stack to the cockpit, the Character page's `records.btn_sponsor` is visible, `_last_frame is None`, `_data_live=False`, the top-bar Waiting Window button is visible and the title contains 「离线页面（等待遥测）」;
@@ -214,8 +243,9 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 - Local archive `StarHelm-v1.8.0-installer-win64.zip`: **183,619,609 B (175.1 MB)**, SHA-256 `109cb44272b1e4ea4c1646e8ebe92d0d02db79565b011320ac982c3bd29076d2`; `release\SHA256SUMS-v1.8.0.txt` written.
 - Cover installation did not reset the user's settings; `overlay_enabled=False` remains the user's earlier choice to turn off the overlay. The app is left on the waiting window; the game is not running.
 
-### Limits
+### Limits (v1.8.0 and v1.8.1)
 
+- Both sponsor entries only display local QR images. There is no dynamic amount, order state, payment verification or saved sponsorship state; sponsorship is optional and never affects a feature.
 - Offline pages provide the interface, offline archives, Settings and the sponsor entry only. Live readings are placeholders; emote and Scan-action buttons are unavailable because there is no live game action list. No telemetry is connected or fabricated. When real telemetry arrives the app switches to the live cockpit (Systems) and does not preserve the offline page position.
 - The waiting window is now about 562×442; double-clicking empty waiting-window space still triggers reconnect.
 - `WA_DontShowOnScreen` is used only by the source tests; it does not affect the installed app's normal waiting window, cockpit or sponsor dialog.
@@ -223,7 +253,7 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 
 ## v1.7.0 voluntary sponsorship entry and QR window
 
-> Status: local v1.7.0 build, installed and verified on 2026-12-29; **superseded by v1.8.0** and never uploaded to GitHub. The latest published GitHub release remains v1.5.1.
+> Status: local v1.7.0 build, installed and verified on 2026-12-29; **superseded by later versions** (currently v1.8.1) and never uploaded to GitHub. The latest published GitHub release remains v1.5.1.
 
 | Character page: heart entry at the bottom of Personnel Records | Sponsor window: Alipay / WeChat Pay QR codes |
 | --- | --- |
@@ -244,7 +274,7 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 ### Verification
 
 - New offline `build\_test_sponsor.py`: checks both QR assets exist and load; the Character-page button has the pink heart icon and 「自愿赞助」 text at page position `(32,813)`, size `150×34`, inside the bottom-left of the Personnel Records card; QTest clicks it and opens `SponsorDialog`, asserts the title, all three notice lines, Alipay/WeChat labels, two QR pixmaps plus the heart icon, and the English translation; saves `character_sponsor_zh.png`, `sponsor_dialog_zh.png`, `character_sponsor_en.png`, `sponsor_dialog_en.png`. Output: `SPONSOR DIALOG TEST OK`.
-- Installed v1.7.0: startup log `2026-12-29 00:27:12,407 INFO === 启动 v1.7.0 pid=15456 ===`; sidebar `v1.7.0 · 非官方社区工具`; installed folder 680 files; both `_internal\assets\sponsor\alipay_qr.png` and `wechat_qr.png` present. The game had exited during this verification, so a temporary local mock telemetry service (test-only, stopped afterwards) was used to let the installed app enter the Character page. Clicking **自愿赞助** opened the `自愿赞助·星寻者·星枢` window; the accessibility tree showed both 「支付宝收款码」/「微信支付收款码」 image elements and all Chinese text; Close dismissed it. After stopping the mock service the app returned to the waiting window and no test data was left. Installed-window screenshot: [sponsor_dialog_live_v170.png](docs/screenshots/sponsor_dialog_live_v170.png).
+- Installed v1.7.0 (including a cleaned-up test-data incident): startup log `2026-12-29 00:27:12,407 INFO === 启动 v1.7.0 pid=15456 ===`; sidebar `v1.7.0 · 非官方社区工具`; installed folder 680 files; both `_internal\assets\sponsor\alipay_qr.png` and `wechat_qr.png` present. The game had exited, so a temporary local mock telemetry service was started to let the installed app enter the Character page. It displayed fabricated values `sponsor-test` / `123,456 aUEC` — **not game telemetry or product data** — in the user's actual installed app. That test method was wrong and caused confusion; we apologize. The service has been stopped, its script deleted, and port 2942 is not listening; v1.8.0 / v1.8.1 no longer use mock telemetry. During that verification, clicking **自愿赞助** opened the `自愿赞助·星寻者·星枢` window; the accessibility tree showed both 「支付宝收款码」/「微信支付收款码」 image elements and all Chinese text; Close dismissed it. After stopping the mock service the app returned to the waiting window. Installed-window screenshot: [sponsor_dialog_live_v170.png](docs/screenshots/sponsor_dialog_live_v170.png).
 - Other regressions: `python -m py_compile` (all root `.py`), `_verify_ui.py`, `build\_verify_i18n.py`, `build\_test_character_live.py`, `build\_test_telemetry_semantics.py`, `build\_test_overlay.py`, `build\_test_overlay_integration.py`, `build\_test_weapon_localization.py` all pass.
 - Build (local v1.7.0): executable **4,034,633 B**, SHA-256 `8ba1c04cb1596b215f889f3f27984f914d0a2de1c06ee0198499dcc2f51df212`; dist 679 files / 394.2 MB; catalog 89,062 B, SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`; payload **172,614,088 B**, SHA-256 `d5addcdf6cc660ee1494629d9aafc551f70f72fdef088fbdee160c09977b50b3`; installer **1,968,229 B**, SHA-256 `356de03ccba5d2a3e499b5314da6505f009f4bbc976ef63a91e92950fa0669c9`, build folder 989 files / 189.7 MB; silent install `INSTALL_OK`, `DisplayVersion=1.7.0`, `EstimatedSize=403647` KB; installed executable hash matches dist.
 - Local archive `StarHelm-v1.7.0-installer-win64.zip`: **183,616,543 B (175.1 MB)**, SHA-256 `d5dc961a417e586bd629996bfa4e2c9f3a777f0367102512dac52c1826c3e274`; `release\SHA256SUMS-v1.7.0.txt` written.
@@ -252,14 +282,14 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 
 ### Limits
 
-- The sponsorship entry is only on the Character page; other pages do not show it.
+- In v1.7.0 the sponsorship entry was only on the Character page; since v1.8.1 a persistent sidebar entry is available on every page as well.
 - The QR codes are static images: no dynamic amount, order status or payment verification. The app does not process payment data and does not require sponsorship to use any feature. To replace the codes, replace the two files under `assets\sponsor` and rebuild.
 - English translation covers the interface text only; Chinese brand/payee/note text inside the supplied images is unchanged.
 - Not yet uploaded; the latest published GitHub release remains v1.5.1. Local archives, checksums and hashes remain under `release\`.
 
 ## v1.6.1 official telemetry and game-action fixes
 
-> Status: local v1.6.1 build, installed and verified on 2026-12-29; **superseded by v1.8.0** and never uploaded to GitHub. The latest published GitHub release remains v1.5.1.
+> Status: local v1.6.1 build, installed and verified on 2026-12-29; **superseded by later versions** (currently v1.8.1) and never uploaded to GitHub. The latest published GitHub release remains v1.5.1.
 
 | Installed v1.6.1 Ship page (live telemetry) | Installed v1.6.1 Scan page (live telemetry) |
 | --- | --- |
@@ -703,13 +733,14 @@ The English column is the official English line from `global.ini`; where the off
 - Windows only. Some custom-painted components still use theme-independent colors.
 - The overlay is fixed to the primary screen, and the game must run in Windowed or Borderless
   Fullscreen mode; exclusive fullscreen cannot be covered by a normal external topmost window.
-- The Voluntary Support entry is only on the Character page. Its Alipay / WeChat Pay QR codes are
+- The Voluntary Support entry is persistent at the bottom of the sidebar on every page, and is still
+  available at the bottom-left of the Personnel Records card. Its Alipay / WeChat Pay QR codes are
   static user-supplied images; the app does not process or verify payments and no feature depends
   on sponsorship.
 - The waiting window's Character / Support, Settings and All Pages buttons open offline pages
   without telemetry. Values on those pages are placeholders; real telemetry later returns to the
   live cockpit. Offline mode is not persisted.
-- v1.8.0 ships only Simplified Chinese and English. More languages require a dictionary and
+- v1.8.1 ships only Simplified Chinese and English. More languages require a dictionary and
   language registration.
 
 ## Privacy and safety
@@ -756,10 +787,12 @@ The English column is the official English line from `global.ini`; where the off
   payments). Covers the entry position and heart icon, dialog text, both QR images and English
   labels. QR assets live under `assets\sponsor` and are bundled by `starhelm.spec`; replace the two
   images and rebuild to change them.
-- Offline waiting-window navigation regression: `python build\_test_offline_pages.py` (offline; no
-  telemetry). Covers the three waiting-window buttons, page switching, placeholder data, the
-  top-bar Waiting Window button, Settings/All Pages and English labels. Page-class source tests use
-  `WA_DontShowOnScreen`, so no `python` test window appears on the desktop.
+- Offline waiting-window and sidebar-sponsor regression: `python build\_test_offline_pages.py`
+  (offline; no telemetry). Covers the three waiting-window buttons, page switching, placeholder
+  data, the top-bar Waiting Window button, Settings/All Pages and English labels. Since v1.8.1 it
+  also asserts `sidebar.btn_sponsor` visibility/geometry, clicking it opens a hidden `SponsorDialog`,
+  the 1180×720 minimum-window layout and the English `Voluntary Support` label. Page-class source
+  tests use `WA_DontShowOnScreen`, so no `python` test window appears on the desktop.
 - Language catalog: edit `assets/i18n/en.json`, or apply the reviewed terminology overrides with
   `python tools/i18n/merge_overrides.py` (offline). A full rebuild with machine translation is in
   `tools/i18n/build_catalog.py` and needs network access at build time.

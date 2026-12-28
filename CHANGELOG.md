@@ -3,7 +3,35 @@
 版本号规则：`MAJOR.MINOR.PATCH`。新增功能升 MINOR，问题修复、文案与数据刷新升 PATCH。
 详细的技术说明、验证记录与限制见 [README.md](README.md)；英文概览见 [README.en.md](README.en.md)。
 
-## [1.8.0] - 2026-12-29
+## [1.8.1] - 2026-12-29
+
+### 左侧栏底部常驻「❤ 自愿赞助」
+- `app.Sidebar` 新增 `sponsor_clicked = Signal()` 与底部 `SponsorButton`（`btn_sponsor`，粉色矢量爱心 +「自愿赞助」，150×34，位于版本标签上方）。**所有页面**（飞船、系统、人物、星图、扫描、表情、语音、悬浮窗、设置及等待窗口进入的离线页面）都可见，不再只有人物页能打开赞助。
+- 点击侧栏入口经 `MainWindow._open_sponsor()` 打开与人物页相同的模态 `SponsorDialog`（支付宝 / 微信支付收款码、完全免费声明）；人物页人员记录卡底部原入口保留，两处打开同一窗口。
+- 1440×900 下按钮几何 `(13,834,150,34)`；最小窗口 1180×720 下为 `(13,654,150,34)`，仍在侧栏内且不遮挡版本标签。
+- 英文标签为 `Voluntary Support`。赞助仍完全自愿：不联网、不参与支付、不校验付款、不保存赞助状态、不锁定任何功能。
+
+### 清理假遥测测试痕迹（图一 `sponsor-test` / `123,456 aUEC`）
+- 之前 v1.7.0 安装版验证时，为了让游戏关闭的安装版进入人物页，临时启动过本机假遥测服务 `build\_mock_telemetry_server.py`。该服务把测试用户名 `sponsor-test` 与虚构余额 `123,456 aUEC` 写进遥测帧，结果出现在用户实际运行的安装版顶栏；这不是游戏遥测或产品数据。测试方式不当，给用户造成干扰，抱歉。
+- 该服务已停止，脚本已删除，端口 2942 已确认没有监听，配置中没有 `sponsor-test` 残留。v1.8.0 / v1.8.1 的安装版验证只使用等待窗口和无需遥测的离线页面，**没有注入假遥测**。以后不再向安装版注入测试数据；只用真实游戏遥测，或运行不会显示到桌面的源码离线测试。
+- 源码页面测试继续在 `show()` 前设置 `Qt.WA_DontShowOnScreen`；赞助弹窗测试使用隐藏子类，不在桌面弹出 `python` 测试窗口。
+
+### 验证
+- `build\_test_offline_pages.py` 扩展并通过：
+  - 离线系统页 `w.cockpit.sidebar.btn_sponsor` 可见、有图标、文本「自愿赞助」；`QTest` 点击打开 `SponsorDialog`（隐藏测试子类），确认能打开并关闭；
+  - 1440×900 几何 `(13,834,150,34)`；1180×720 几何 `(13,654,150,34)`，完整位于侧栏内；英文为 `Voluntary Support`；输出 `OFFLINE PAGES TEST OK`。
+- v1.8.1 实际运行通过：`python -m py_compile`（根目录全部 `.py`）、`build\_test_offline_pages.py`、`build\_test_sponsor.py`、`build\_verify_i18n.py`、`_verify_ui.py`、`build\_test_character_live.py`、`build\_test_telemetry_semantics.py`、`build\_test_weapon_localization.py`。悬浮窗逻辑本次未改动（v1.8.0 已通过其专项回归）。
+- 安装版 v1.8.1 实测（游戏未运行、无任何模拟遥测）：启动日志 `2026-12-29 00:44:17,288 INFO === 启动 v1.8.1 pid=24148 ===`；等待窗口显示 v1.8.1 与三个离线页面按钮；离线系统页无障碍树可见侧栏 `SponsorButton`「自愿赞助」、`v1.8.1 · 非官方社区工具` 与顶栏「等待窗口」；点击侧栏入口成功打开「自愿赞助 · 星寻者·星枢」，无障碍树确认支付宝/微信支付收款码与文案，点「关闭」返回。全程没有启动假遥测服务。
+- 构建（本机 v1.8.1）：exe **4,037,902 B**，SHA-256 `450fea83a030af12211f09e5bde1a12f910e5182f355f4e826f860e86a67e3c4`；dist 679 文件 / 394.2 MB；`ship_weapon_catalog.json` 89,062 B（SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`）；payload **172,616,219 B**（SHA-256 `e3db64485e57d38ecd1d820b40c077dfa5abe92d9b9d05b3d9e83cc93d41ad3d`）；安装向导 **1,968,229 B**（SHA-256 `c57d109c020d6ca9c5622a5c69a05f1e7ec210a58f0f3653a426b46a5732ba78`），构建目录 989 文件 / 189.7 MB；静默安装 `INSTALL_OK`；注册表 `DisplayVersion=1.8.1`、`EstimatedSize=403651` KB；安装目录 680 文件；安装副本 exe 哈希与 dist 一致。
+- 覆盖安装未重置用户配置；`overlay_enabled=False` 仍为用户此前自行关闭悬浮窗的状态。
+- 本机归档 `release\StarHelm-v1.8.1-installer-win64.zip`：**183,619,092 B**，SHA-256 `77b73c092d6887544480e650e0be857ccb9fc885fc81a565ce22f8390e1cfc91`；`release\SHA256SUMS-v1.8.1.txt` 已生成。
+- **尚未上传 GitHub**：未 push、未打 tag、未创建/修改 Release、未上传资产；GitHub 最新已发布仍为 v1.5.1。v1.8.0 / v1.7.0 / v1.6.1 / v1.6.0 本机构建均已被取代，未发布。
+
+### 限制
+- 侧栏入口与人物页入口都只显示本地收款码图片；不支持动态金额、订单状态、支付结果校验或赞助状态保存，完全自愿且不影响任何功能。
+- 离线页面仍只提供界面、离线档案、设置与赞助，实时数值是占位符；真实遥测到达会自动切回在线驾驶舱（系统页），不保留离线页面停留位置。
+
+## [1.8.0] - 2026-12-29（本机构建，已被 v1.8.1 取代，未发布）
 
 ### 等待遥测窗口：无需遥测直接打开页面
 - 等待遥测窗口内容高度 360→410（窗口约 562×442），新增「无需遥测，可直接打开页面：」标题和三个按钮：**人物 / 赞助**、**设置**、**全部页面**。`StandbyContent` 新增 `open_page = Signal(str)`，`MainWindow._show_offline_pages(key)` 负责离线切换：
@@ -34,7 +62,7 @@
 - 等待窗口变大到约 562×442；双击等待窗口空白处仍可重新连接。
 - 页面类测试的 `WA_DontShowOnScreen` 仅用于源码验证，不影响安装版显示；安装版等待窗口、驾驶舱、赞助弹窗正常显示。
 
-## [1.7.0] - 2026-12-29（本机构建，已被 v1.8.0 取代，未发布）
+## [1.7.0] - 2026-12-29（本机构建，已被后续版本取代，未发布）
 
 ### 自愿赞助入口与收款码窗口
 - 人物页左列「人员记录」卡底部左侧新增粉色矢量爱心 +「自愿赞助」入口，位置与用户图三蓝框一致。
@@ -50,19 +78,19 @@
 ### 验证
 - 新增 `build\_test_sponsor.py`（离线）：两张收款码存在且可加载；人物页入口为爱心 +「自愿赞助」，页面位置 `(32,813)`、尺寸 `150×34`，位于人员记录卡底部左侧；`QTest` 点击打开 `SponsorDialog`，核对标题、三行文案、支付宝/微信支付标题、两张收款码贴图（另有 1 个爱心贴图）和英文翻译；输出 `SPONSOR DIALOG TEST OK`。截图 `build\character_sponsor_zh.png`、`build\sponsor_dialog_zh.png`、`build\character_sponsor_en.png`、`build\sponsor_dialog_en.png`。
 - 其他回归：`python -m py_compile`（全部根目录 `.py`）、`_verify_ui.py`、`build\_verify_i18n.py`、`build\_test_character_live.py`、`build\_test_telemetry_semantics.py`、`build\_test_overlay.py`、`build\_test_overlay_integration.py`、`build\_test_weapon_localization.py` 均通过。
-- 安装版 v1.7.0：启动日志 `2026-12-29 00:27:12,407 INFO === 启动 v1.7.0 pid=15456 ===`；侧栏 `v1.7.0 · 非官方社区工具`；安装目录 680 文件；`_internal\assets\sponsor` 下两张收款码均存在。验证时游戏已退出，使用本机临时假遥测服务进入安装版人物页（只作 UI 验证，测试后已停止，应用回到等待窗口，未留下模拟数据）：点击「自愿赞助」成功打开「自愿赞助·星寻者·星枢」窗口，无障碍树确认全部中文文案与「支付宝收款码」「微信支付收款码」两个图像元素，点击「关闭」后窗口消失。
+- 安装版 v1.7.0：启动日志 `2026-12-29 00:27:12,407 INFO === 启动 v1.7.0 pid=15456 ===`；侧栏 `v1.7.0 · 非官方社区工具`；安装目录 680 文件；`_internal\assets\sponsor` 下两张收款码均存在。验证时游戏已退出，使用本机临时假遥测服务进入安装版人物页（只作 UI 验证，测试后已停止并删除，应用回到等待窗口）：点击「自愿赞助」成功打开「自愿赞助·星寻者·星枢」窗口，无障碍树确认全部中文文案与「支付宝收款码」「微信支付收款码」两个图像元素，点击「关闭」后窗口消失。该服务显示过 `sponsor-test` / `123,456 aUEC` 测试数据；这是已清理的测试事故，不是游戏数据，v1.8.0 / v1.8.1 不再使用假遥测。
 - 安装 v1.7.0：exe **4,034,633 B**，SHA-256 `8ba1c04cb1596b215f889f3f27984f914d0a2de1c06ee0198499dcc2f51df212`；dist 679 文件 / 394.2 MB；目录文件 `ship_weapon_catalog.json` 89,062 B（SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`）；payload **172,614,088 B**（SHA-256 `d5addcdf6cc660ee1494629d9aafc551f70f72fdef088fbdee160c09977b50b3`）；安装向导 **1,968,229 B**（SHA-256 `356de03ccba5d2a3e499b5314da6505f009f4bbc976ef63a91e92950fa0669c9`），构建目录 989 文件 / 189.7 MB；静默安装 `INSTALL_OK`；注册表 `DisplayVersion=1.7.0`、`EstimatedSize=403647` KB；安装副本 exe 哈希与 dist 一致。
 - 覆盖安装未重置用户配置；当前 `overlay_enabled=False` 是用户此前已关闭悬浮窗，本版本保持现状。
 - 本机归档 `release\StarHelm-v1.7.0-installer-win64.zip`：**183,616,543 B**，SHA-256 `d5dc961a417e586bd629996bfa4e2c9f3a777f0367102512dac52c1826c3e274`；`release\SHA256SUMS-v1.7.0.txt` 已生成。
 - **尚未上传 GitHub**：未 push、未打 tag、未创建/修改 Release、未上传资产。GitHub 最新已发布仍为 v1.5.1。v1.6.1 / v1.6.0 本机构建已被本版本取代，均未发布。
 
 ### 限制
-- 赞助入口只放在人物页，其他页面没有入口。
+- v1.7.0 时赞助入口只放在人物页，其他页面没有入口；v1.8.1 起侧栏底部已有所有页面常驻的入口。
 - 收款码为静态图片，不支持动态金额、订单状态或支付结果校验；本程序不处理付款数据，也不要求赞助才能使用功能。若要更换收款码，替换 `assets\sponsor` 下两张图片并重新构建。
 - 英文只翻译界面文案；图片中的中文品牌/收款方/备注保持原样。
-- 当前游戏已退出、应用处于等待窗口；本次安装版 UI 验证使用了临时假遥测服务并已停止，不属于发行功能。
+- 当次安装版 UI 验证使用了临时假遥测服务并已停止/删除，不属于发行功能；它显示的 `sponsor-test` / `123,456 aUEC` 是测试数据，不是游戏数据。v1.8.0 / v1.8.1 不再使用假遥测。
 
-## [1.6.1] - 2026-12-29（本机构建，已被 v1.7.0 取代，未发布）
+## [1.6.1] - 2026-12-29（本机构建，已被后续版本取代，未发布）
 
 ### 按 CIG 5.0.0 官方文档/proto 复核遥测语义
 - 对照 [CIG Telemetry API](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/)、[sc.game.telemetry.v1 API reference](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/) 与 CIG 官方 [cig-oss/starcitizen-sdk](https://github.com/cig-oss/starcitizen-sdk)（Telemetry Viewer / field catalog / proto）：`TelemetryStream` 默认 20 帧/秒（`stream.interval.ms=50`）；`ListTriggerableActions` / `TriggerGameAction` 可触发游戏动作，需开启 Game Telemetry Actions、有频率限制，`hold_ms` 最长 10 秒且仅 holdable 动作有效。
@@ -93,7 +121,7 @@
 - `operator_mode` 只在就座时上报；步行/EVA 的「未上报（仅就座时）」不代表任何作业模式。`_verify_ui.py`/`_verify_i18n.py` 使用保存的非实时示教帧，安装版另用实时遥测核对。
 - OCR 仅用于官方遥测没有的字段（药物百分比、扫描面板读数），分辨率/主屏/面板可见等限制不变，识别结果需人工核对。
 
-## [1.6.0] - 2026-12-28（本机构建，已被 v1.6.1 取代，未发布）
+## [1.6.0] - 2026-12-28（本机构建，已被后续版本取代，未发布）
 
 ### 人物页：药物浓度游戏面板 OCR（百分比原样显示）
 - 官方遥测 `ActorVitals.intoxication_level` 只有 0–3 等级、没有百分比。人物页右列顶部新增「读取药物浓度（游戏面板）」按钮、「自动（15 秒）」复选框（默认关闭）和 OCR 状态行。
