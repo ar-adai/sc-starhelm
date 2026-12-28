@@ -340,6 +340,37 @@ OVERRIDES = {
     "可触发 {0} / {1} 个表情动作": "Can trigger {0} / {1} emotes",
     "{0} · {1} 个地点 · 当前位置：{2}": "{0} · {1} locations · Current: {2}",
     "ETA {0} 秒": "ETA {0} s",
+    # ---- 自定义置顶悬浮窗 ----
+    "悬浮窗": "Overlay", "置顶悬浮窗": "Always-on-top overlay",
+    "实时遥测": "Live Telemetry", "鼠标穿透 · 置顶": "Click-through · Always on top",
+    "启用置顶悬浮窗（仅在实时遥测时显示）":
+        "Enable always-on-top overlay (shown only with live telemetry)",
+    "悬浮窗只显示当前真实遥测里已上报的项目；没有数据的项目自动跳过，"
+    "所有选中项目都无数据时自动隐藏。\n"
+    "为保证游玩时鼠标无法点到它，悬浮窗不接收任何鼠标事件，也不能在屏幕上拖动或点击；"
+    "所有设置均在此页调整。\n"
+    "提示：游戏请使用「窗口化」或「无边框全屏」。独占全屏模式下 Windows 不允许"
+    "外部置顶窗口覆盖游戏。":
+        "The overlay shows only items reported by the current live telemetry. Items without "
+        "data are skipped automatically, and the overlay hides when none of the selected "
+        "items has data.\n"
+        "To keep it unclickable during play, the overlay accepts no mouse events and cannot "
+        "be dragged or clicked on screen; all settings are adjusted on this page.\n"
+        "Tip: run the game in Windowed or Borderless Fullscreen mode. Windows does not allow "
+        "an external always-on-top window to cover exclusive fullscreen.",
+    "显示项目": "Items to show",
+    "人物状态": "Character", "载具状态": "Vehicle", "位置与管辖": "Location & jurisdiction",
+    "生命": "Health", "血氧": "Oxygen", "食物": "Food", "水分": "Water",
+    "药物浓度": "Drug concentration", "心率": "Heart rate", "体温": "Body temperature",
+    "外观与位置": "Appearance & position", "屏幕角落": "Screen corner",
+    "左上": "Top left", "右上": "Top right", "左下": "Bottom left", "右下": "Bottom right",
+    "水平边距": "Horizontal margin", "垂直边距": "Vertical margin",
+    "字体大小": "Font size", "不透明度": "Opacity", "主屏幕": "Primary screen",
+    "边距以主屏幕像素为单位，从所选角落向内计算。":
+        "Margins are in primary-screen pixels, measured inward from the selected corner.",
+    "保存并应用悬浮窗设置": "Save and apply overlay settings",
+    "至少选择一项要显示的内容": "Select at least one item to show",
+    "已恢复默认并应用": "Defaults restored and applied",
 }
 
 

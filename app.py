@@ -38,6 +38,7 @@ from pages import ShipPage  # noqa: E402
 from pages2 import (CharacterPage, SystemsPage, StarmapPage, EmotesPage, SettingsPage,
                     StandbyContent, ScanPage)  # noqa: E402
 from voice_page import VoicePage  # noqa: E402
+from overlay import OverlayWindow, OverlayPage  # noqa: E402
 
 CONFIG_PATH = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "StarHelm" / "config.json"
 NO_DATA_TIMEOUT = 4.0        # 超过该秒数没有新帧 → 回到待机窗口
@@ -99,6 +100,7 @@ NAV_ITEMS = [
     ("scan", "扫描"),
     ("emotes", "表情"),
     ("voice", "语音"),
+    ("overlay", "悬浮窗"),
     ("settings", "设置"),
 ]
 
@@ -391,6 +393,7 @@ class Cockpit(QWidget):
         self.pages["scan"] = ScanPage()
         self.pages["emotes"] = EmotesPage(core.EMOTE_ACTIONS, core.EMOTE_ZH)
         self.pages["voice"] = VoicePage()
+        self.pages["overlay"] = OverlayPage()
         self.pages["settings"] = SettingsPage(T.VERSION)
         for k, w in self.pages.items():
             self.stack.addWidget(w)
@@ -488,6 +491,11 @@ class MainWindow(QMainWindow):
         self.setMaximumSize(560, 360)
         self.setWindowTitle(f"{T.APP_NAME} · 等待遥测数据")
 
+        # 独立的置顶、鼠标穿透遥测悬浮窗；显示内容完全由「悬浮窗」页控制。
+        self.overlay = OverlayWindow()
+        self.overlay.apply_config(self.cfg)
+        self.cockpit.pages["overlay"].load(self.cfg)
+        self.cockpit.pages["overlay"].changed.connect(self._on_overlay_changed)
         self.cockpit.pages["settings"].load(self.cfg)
         self.cockpit.pages["settings"].reconnect.connect(self._on_reconnect)
         self.cockpit.pages["settings"].appearance.connect(self._on_appearance_changed)
@@ -566,6 +574,11 @@ class MainWindow(QMainWindow):
                     f"QPushButton:checked{{color:{T.CYAN_B.name()};"
                     f"border-left:3px solid {T.CYAN_B.name()};"
                     f"background:rgba({T.CYAN.red()},{T.CYAN.green()},{T.CYAN.blue()},40);}}")
+        if hasattr(self, "overlay"):
+            try:
+                self.overlay.update()
+            except Exception:
+                pass
 
     def _apply_voice_prefs(self):
         self.cfg.setdefault("voice", True)
@@ -603,6 +616,16 @@ class MainWindow(QMainWindow):
         voice.reset_debounce()
         self._apply_voice_prefs()
         log.get_logger().info("语音提示：%s", "开启" if on else "关闭")
+
+    def _on_overlay_changed(self, cfg: dict):
+        """悬浮窗页保存/恢复默认：立即写入配置；有实时帧时马上更新并显示。"""
+        self.cfg.update(cfg or {})
+        save_config(self.cfg)
+        self.overlay.apply_config(self.cfg)
+        if self._data_live and self._last_frame is not None:
+            self.overlay.update_frame(self._last_frame)
+        else:
+            self.overlay.clear()
 
     def _on_appearance_changed(self, theme_name: str, accent: str):
         self.cfg["theme"] = theme_name or "深青"
@@ -648,6 +671,14 @@ class MainWindow(QMainWindow):
                 self.cockpit.apply_frame(self._last_frame, self._fps(), 0.0)
             except Exception:
                 pass
+        if hasattr(self, "overlay"):
+            if self._data_live and self._last_frame is not None:
+                try:
+                    self.overlay.update_frame(self._last_frame)
+                except Exception:
+                    pass
+            else:
+                self.overlay.clear()
         self.update()
 
     def _refresh_window_title(self):
@@ -712,6 +743,10 @@ class MainWindow(QMainWindow):
             self._data_live = False
             self._show_standby()
         self.cockpit.apply_frame(d, fps, 0.0)
+        if self._data_live:
+            self.overlay.update_frame(d)
+        else:
+            self.overlay.clear()
 
     def _voice_alerts(self, prev: dict | None, d: dict):
         """真实遥测告警状态机：误报过滤 + 可自定义文案。关闭语音也更新状态，避免开启时突发播报。"""
@@ -774,6 +809,7 @@ class MainWindow(QMainWindow):
         self._scene_vehicle = None
         self._qt_active = False
         self._qt_return_page = None
+        self.overlay.clear()
         self.stack.setCurrentIndex(0)
         self.setWindowTitle(f"{T.APP_NAME} · 等待遥测数据")
         self.setMinimumSize(560, 360)
@@ -835,6 +871,11 @@ class MainWindow(QMainWindow):
         try:
             self.telemetry.stop()
             self._tray.hide()
+        except Exception:
+            pass
+        try:
+            self.overlay.clear()
+            self.overlay.close()
         except Exception:
             pass
         try:

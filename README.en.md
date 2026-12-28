@@ -1,4 +1,4 @@
-# StarHelm (星寻者·星枢) v1.3.10
+# StarHelm (星寻者·星枢) v1.4.0
 
 An unofficial live telemetry cockpit for *Star Citizen* on Windows. It is a pure Qt
 desktop application that reads the client's local telemetry service on
@@ -6,9 +6,10 @@ desktop application that reads the client's local telemetry service on
 
 [简体中文](README.md) · [English](README.en.md)
 
-- **Current version:** v1.3.10 (2026-12-28)
+- **Current version:** v1.4.0 (2026-12-28)
 - **Repository:** <https://github.com/ar-adai/sc-starhelm>
 - **Downloads:** <https://github.com/ar-adai/sc-starhelm/releases>
+- **New in v1.4.0:** Added an **Overlay** page where the player selects which of **16 live telemetry items** appear above the game, plus screen corner, horizontal/vertical margins, font size (9–24 px) and opacity (35–100%). The overlay is **always on top, completely click-through and never takes focus**: during play, mouse clicks pass straight to the game, and the overlay cannot be clicked, dragged or closed. All settings are changed from the main app. It appears only with live telemetry and hides when none of the selected items has data. See the new overlay section below.
 - **New in v1.3.10:** Cumulative fixes from v1.3.8–v1.3.10: displayed temperatures are truncated to whole degrees like the game panel; zero radiation shows Normal; the location caption is Current location; the top-bar frame rate is explicitly labelled telemetry frame rate; drug concentration shows the raw 0–3 level number instead of words; and the star-map/orbit-map notes now say publicly exported player-community data instead of naming a specific community.
 - **New in v1.3.7:** Re-laid out the Character page's left column: **Personnel Records is fixed at the bottom-left**, and **the contract card fills the remaining space above it**. Contract title, issuer, goal and note now wrap by width (English at word boundaries), so contract text is no longer clipped.
 - **New in v1.3.6:** Added a **voice quick switch** immediately left of the connection status in the top bar (`Voice On` / `Voice Off` in English). Clicking it applies and saves the setting immediately, without restarting, and the switch stays in sync with the master voice checkbox on the Voice page.
@@ -38,11 +39,12 @@ upload data.
 | Scan | SCMDB offline ore/blueprint reference, mining/salvage/scan operation state, and local OCR to read the in-game scan panel. OCR results are editable and must be confirmed by the user. |
 | Emotes | 34 emote actions triggered through the official telemetry action API. A greyed-out button means the game is not currently reporting that action. |
 | Voice | 16 configurable voice alerts, SAPI or custom local TTS command, rate/volume, per-line test, and a quick Voice On/Off switch next to the top-bar connection status. |
+| Overlay (v1.4.0) | Custom always-on-top, click-through telemetry overlay: choose the items, screen corner, margins, font size and opacity; it takes no mouse input and no focus, and all settings are made in the main app. |
 | Settings | Telemetry connection, themes/accent color, **interface language**, logs and diagnostics export. |
 
 ## Installation
 
-1. Download `StarHelm-v1.3.10-installer-win64.zip` from Releases and extract it.
+1. Download `StarHelm-v1.4.0-installer-win64.zip` from Releases and extract it.
 2. Run `星寻者·星枢安装向导.exe` and follow the installer.
 3. The default install path is `%LOCALAPPDATA%\Programs\星寻者·星枢`.
 
@@ -82,6 +84,29 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 - Voice alerts: the default alert templates follow the UI language; your custom lines are preserved.
   SAPI auto-selection prefers a voice matching the UI language and reselects on the next utterance
   after switching.
+
+## Custom always-on-top overlay (v1.4.0)
+
+- **Where:** left navigation → **Overlay**. It is disabled by default. After enabling and saving it appears only while real telemetry frames are arriving, and hides when the app returns to standby, telemetry times out, or the game returns to a menu.
+- **Items (16):** character — Health, Oxygen, Food, Water, Drug concentration, Heart rate, Body temperature; vehicle — Speed, Hydrogen, Quantum, Boost Output, G-Force, Hull, Shield; location — Current location, Jurisdiction. The order is fixed.
+- **Appearance:** primary-screen corner (top left / top right / bottom left / bottom right), horizontal and vertical margins (0–1000 px), font size (9–24 px) and whole-window opacity (35–100%). With many items or a large font, the overlay automatically uses two or more columns to stay on screen.
+- **Click-through and topmost:** the window combines `FramelessWindowHint | WindowStaysOnTopHint | Tool | WindowTransparentForInput | WindowDoesNotAcceptFocus` with `WA_TranslucentBackground`, `WA_ShowWithoutActivating` and `WA_TransparentForMouseEvents`. Once shown, it also applies Win32 `WS_EX_TRANSPARENT | WS_EX_LAYERED | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW | WS_EX_TOPMOST`, and re-confirms topmost and the extended styles every 1.5 seconds using `SWP_NOACTIVATE`. It never takes focus, and game clicks pass through to the game.
+- **Not interactive:** the overlay is drawn entirely with `QPainter` and contains no buttons, menus or other interactive child widgets. It cannot be clicked, dragged or closed on screen; all options live on the Overlay page.
+- **Data rules:** only values reported by the current telemetry frame are shown. `core.normalize` now carries message-level and Gauge-level presence markers, so missing vitals, instruments or vehicle fields are skipped instead of being shown as `0%` or `0`. If none of the selected items has data, the overlay hides.
+- **Limits:** it displays on the primary screen. Run the game in Windowed or Borderless Fullscreen mode; Windows does not allow a normal external topmost window to cover exclusive fullscreen. The overlay only reads local official telemetry; it does not inject into the game or modify game files.
+
+![Overlay settings page](docs/screenshots/overlay_en.png)
+
+![Overlay render example (real sample frame)](docs/screenshots/overlay_preview_en.png)
+
+### v1.4.0 verification
+
+- `py_compile` and the Chinese/English UI regressions pass across 9 pages plus the standby window.
+- Overlay-specific tests passed: native extended styles include transparent, layered, no-activate, tool-window and topmost; the foreground window does not change when the overlay appears; there are no interactive child widgets; `WindowFromPoint` returns the window below the overlay; empty data, disabled state, recovery, language switching, theme switching and automatic multi-column layout all pass.
+- Main-window integration with a temporary `%LOCALAPPDATA%` verified: hidden by default; shown on live frames; saving immediately updates corner, margins, font size, opacity, items and configuration; an enabled overlay with no selected items is rejected; Reset Defaults disables it; timeout/empty frames hide it and it returns with new data; closing the main window closes the overlay.
+- Installed v1.4.0: executable **3,992,449 B**, SHA-256 `349389ba4b429be2486f755ebd5d481d8acba582715a1e84ca18b1c00d98a2f1`; dist 676 files / 393.7 MB; payload 172,240,278 B (SHA-256 `40fa2c4a6c7ecb76a00fc871286808cc769052f713883163297741e00f408932`); installer 1,968,229 B (SHA-256 `586730487be12d5d011ac5e0dc67330777aca1e86f6e3d2e9fb62867d52bae1b`); installed folder 989 files / 189.4 MB; `DisplayVersion=1.4.0`; installed executable hash matches dist; startup log `启动 v1.4.0 pid=19684`; frozen English cockpit title; OCR self-test about 5.2 s.
+- Frozen live check: with live game telemetry, the default overlay was temporarily enabled through the installed UI and verified on screen. The enumerated window style was `0x080800a8`, including `WS_EX_TRANSPARENT | WS_EX_LAYERED | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW | WS_EX_TOPMOST`; it was visible, was not the foreground window, and `WindowFromPoint` in the overlay area returned the window below. The overlay was then disabled through the UI and the default items were restored.
+- Release archive `StarHelm-v1.4.0-installer-win64.zip`: 183,243,408 B (174.8 MB), SHA-256 `b687ffb6a6b70cb8dbf144ca64fcb9926fca60f80558657c5fde7087b196f06a`.
 
 ## v1.3.8–v1.3.10 fixes
 
@@ -289,8 +314,8 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
   English-panel OCR is not yet verified.
 - The large O₂ ring is blood oxygen (`ActorVitals.oxygen`); there is no suit-oxygen field in the
   protocol. Drug concentration is available only as a 0–3 level, not a percentage; the UI shows the
-  level text and fills the ring by level/3. Reading the exact in-game drug percentage would require
-  OCR of the character panel.
+  raw level number (v1.3.9) and fills the ring by level/3. Reading the exact in-game drug percentage
+  would require OCR of the character panel.
 - Shield alerts require the game's hit annunciator. "Missile incoming" uses the missile annunciator;
   the protocol does not expose a separate lock-vs-incoming field. These semantics have not been fully
   re-verified in a live game session by the maintainer.
@@ -298,7 +323,9 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
   general main-engine thrust percentage. The "Boost Output" panel is rounded and visually smoothed;
   exact in-vehicle comparison with the game HUD is still pending.
 - Windows only. Some custom-painted components still use theme-independent colors.
-- v1.3.10 ships only Simplified Chinese and English. More languages require a dictionary and
+- The overlay is fixed to the primary screen, and the game must run in Windowed or Borderless
+  Fullscreen mode; exclusive fullscreen cannot be covered by a normal external topmost window.
+- v1.4.0 ships only Simplified Chinese and English. More languages require a dictionary and
   language registration.
 
 ## Privacy and safety
@@ -313,10 +340,9 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 
 ## Roadmap and update policy
 
-- **v1.3.x** maintenance: English wording/layout fixes, live English voice confirmation,
-  English-panel OCR tuning and bug fixes.
-- **v1.4**: more language packs after English stabilizes; broader localization of community data;
-  OCR accuracy and correction workflow improvements.
+- **v1.4.x** maintenance: overlay items/layout details, multi-monitor support and English wording
+  fixes; live English voice confirmation; OCR accuracy and correction workflow improvements.
+- **v1.5**: more language packs after English stabilizes; broader localization of community data.
 - Follows *Star Citizen* updates: refresh offline snapshots when CIG updates telemetry, star maps,
   ships or mining data. Missing protocol fields are shown as "not reported", never fabricated.
 - No fixed release dates. Each release is built, installed, smoke-tested and published with version,

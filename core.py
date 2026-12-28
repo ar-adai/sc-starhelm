@@ -526,6 +526,11 @@ def normalize(resp):
     a = resp.actor
     if a is not None and (a.HasField("vitals") or a.HasField("state")):
         v, s, e = a.vitals, a.state, a.environment
+        # 保留消息级存在性，供只读界面区分「真实 0」与「未上报」。
+        # 旧版归一化样本没有这些标记时，调用方按已上报处理以保持兼容。
+        v_reported = a.HasField("vitals")
+        s_reported = a.HasField("state")
+        e_reported = a.HasField("environment")
         locinfo = None
         if has(s, "location"):
             locinfo = {
@@ -561,10 +566,18 @@ def normalize(resp):
                 _contract_cache["revision"] = None
                 _contract_cache["details"] = None
         out["actor"] = {
+            "reported": {"vitals": v_reported, "state": s_reported,
+                         "environment": e_reported},
             "vitals": {
                 "health": ring_gauge(v.health), "oxygen": ring_gauge(v.oxygen),
                 "hunger": ring_gauge(v.hunger), "thirst": ring_gauge(v.thirst),
                 "body_temperature": gauge(v.body_temperature),
+                # 每个 Gauge 都是 proto optional；未上报时不要显示成 0%。
+                "gauge_present": {
+                    "health": has(v, "health"), "oxygen": has(v, "oxygen"),
+                    "hunger": has(v, "hunger"), "thirst": has(v, "thirst"),
+                    "body_temperature": has(v, "body_temperature"),
+                },
                 # 原始摄氏度用于按游戏面板规则截断显示（36.5→36）；gauge 仅保留 3 位小数。
                 "body_temperature_raw": float(v.body_temperature.current),
                 "heart_rate": _r(v.heart_rate, 0), "gravity": _r(v.gravity, 2),
@@ -600,6 +613,7 @@ def normalize(resp):
                 if av is not None:
                     settings[label] = {"enabled": av.enabled, "active": av.active}
             flight = {
+                "instruments_reported": has(f, "instruments"),
                 "state": {
                     "landed": fs.is_landed,
                     "gear": ENUM["deployment"].get(fs.gear, "—") if has(fs, "gear") else "—",

@@ -3,6 +3,23 @@
 版本号规则：`MAJOR.MINOR.PATCH`。新增功能升 MINOR，问题修复、文案与数据刷新升 PATCH。
 详细的技术说明、验证记录与限制见 [README.md](README.md)；英文概览见 [README.en.md](README.en.md)。
 
+## [1.4.0] - 2026-12-28
+
+### 自定义置顶、鼠标穿透的遥测悬浮窗
+- 左侧导航新增「悬浮窗」页，默认关闭；玩家可从 16 项真实遥测中勾选显示内容，并设置主屏幕角落、水平/垂直边距、字号（9–24 px）与不透明度（35–100%）。
+- 可选项：生命、血氧、食物、水分、药物浓度、心率、体温；航速、氢燃料、量子燃料、加力输出、过载 G、船体、护盾；当前位置、司法管辖。项目较多或字号较大时自动使用 2–4 列布局。
+- 悬浮窗使用 Qt 透明输入/置顶标志与 Win32 `WS_EX_TRANSPARENT | WS_EX_LAYERED | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW | WS_EX_TOPMOST`，定时重新确认置顶，始终不抢焦点；纯自绘、没有可交互子控件，游戏中鼠标点击直接穿透到游戏。
+- 仅在实时遥测帧到达时显示；待机、超时、重连、空帧时自动隐藏。缺数据的项目逐项跳过，全部选中项目无数据时整窗隐藏。
+- `core.normalize` 增加 `actor.reported`、`actor.vitals.gauge_present`、`vehicle.flight.instruments_reported`，区分真实 0 与未上报，避免把缺失字段显示为 0 或 0.0。
+- 同步中英文界面词典、README/README.en、截图、Release Notes；版本号 1.4.0。
+
+### 验证
+- `python -m py_compile`、`_verify_ui.py`、`build\_verify_i18n.py` 通过；中文与英文 9 页 + 待机页。
+- 悬浮窗专项与主窗口接入（临时 `%LOCALAPPDATA%`）验证通过：置顶样式、不抢焦点、鼠标命中穿透、空数据/禁用隐藏、保存与恢复默认、语言/主题切换、多列布局。
+- 安装 v1.4.0：exe 3,992,449 B，SHA-256 `349389ba4b429be2486f755ebd5d481d8acba582715a1e84ca18b1c00d98a2f1`；dist 676 文件 / 393.7 MB；payload 172,240,278 B；安装向导文件夹 989 文件 / 189.4 MB；注册表 `DisplayVersion=1.4.0`。
+- 安装版冻结实时验证：真实遥测下悬浮窗显示，扩展样式 `0x080800a8`，`WindowFromPoint` 命中下方窗口；通过界面关闭后窗口隐藏。启动日志 `启动 v1.4.0 pid=19684`；OCR 自检约 5.2 秒。
+- Release `StarHelm-v1.4.0-installer-win64.zip`：183,243,408 B（174.8 MB），SHA-256 `b687ffb6a6b70cb8dbf144ca64fcb9926fca60f80558657c5fde7087b196f06a`。
+
 ## [1.3.10] - 2026-12-28
 
 ### 来源说明改为通用表述（并合并发布 v1.3.8–v1.3.10）
