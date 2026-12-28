@@ -183,6 +183,7 @@ class TopBar(QWidget):
     """顶栏：页面标题 + 连接状态 + 帧率 + 玩家/载具。"""
 
     voice_toggled = Signal(bool)
+    back_to_wait = Signal()
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -193,6 +194,7 @@ class TopBar(QWidget):
         self._fps = 0.0
         self._frame = None
         self._voice_on = bool(voice.is_enabled())
+        self._offline = False
         self.btn_voice = QPushButton(self)
         self.btn_voice.setCheckable(True)
         self.btn_voice.setCursor(Qt.PointingHandCursor)
@@ -200,6 +202,27 @@ class TopBar(QWidget):
         self.btn_voice.setFixedHeight(28)
         self.btn_voice.clicked.connect(self._on_voice_clicked)
         self.set_voice_enabled(self._voice_on)
+        # 仅在“无遥测离线页面”模式出现，用来回到等待遥测窗口。
+        self.btn_wait = QPushButton("等待窗口", self)
+        self.btn_wait.setCursor(Qt.PointingHandCursor)
+        self.btn_wait.setFocusPolicy(Qt.TabFocus)
+        self.btn_wait.setFixedSize(112, 28)
+        self.btn_wait.setFont(font(11.5, 600))
+        self.btn_wait.setToolTip("返回等待遥测窗口，不需要关闭游戏")
+        self.btn_wait.setStyleSheet(
+            f"QPushButton{{background:transparent;border:1px solid {LINE_HI.name()};"
+            f"border-radius:14px;color:{MUTED.name()};padding:0 8px;}}"
+            f"QPushButton:hover{{border-color:{CYAN_B.name()};color:{TEXT.name()};}}")
+        self.btn_wait.clicked.connect(self.back_to_wait.emit)
+        self.btn_wait.setVisible(False)
+
+    def set_offline(self, on: bool):
+        """显示/隐藏“等待窗口”按钮；只有离线页面模式为 True。"""
+        on = bool(on)
+        if on != self._offline:
+            self._offline = on
+            self.btn_wait.setVisible(on)
+            self.update()
 
     def _on_voice_clicked(self, checked: bool):
         self.set_voice_enabled(checked)
@@ -279,7 +302,9 @@ class TopBar(QWidget):
         fps_w = T.text_w(f_status, fps_text) if fps_text else 0.0
         voice_w = float(self.btn_voice.width())
         voice_gap = 16.0
-        status_w = conn_w + voice_w + voice_gap + (24.0 + fps_w if fps_text else 0.0)
+        wait_w = float(self.btn_wait.width()) if self._offline else 0.0
+        wait_gap = 10.0 if self._offline else 0.0
+        status_w = conn_w + voice_w + voice_gap + wait_w + wait_gap + (24.0 + fps_w if fps_text else 0.0)
 
         # 玩家名与 aUEC 是两个独立右对齐栏：中间固定留 16px + 竖线 + 16px。
         # 金额栏预留在最右侧（按 999,999,999,999 aUEC 约 130px 固定槽位右对齐），
@@ -302,7 +327,7 @@ class TopBar(QWidget):
         show_fps = bool(fps_text)
         if pname and _name_room(slot_w) < min(nw, 72.0) and show_fps:
             show_fps = False
-            status_w = conn_w + voice_w + voice_gap
+            status_w = conn_w + voice_w + voice_gap + wait_w + wait_gap
         # 极端情况下（超长金额 + 最小窗口）缩小金额字号，始终保证完整显示和玩家名空间。
         if money:
             sz = 13.5
@@ -350,6 +375,10 @@ class TopBar(QWidget):
         vy = int(round((self.height() - self.btn_voice.height()) / 2.0))
         if self.btn_voice.x() != vx or self.btn_voice.y() != vy:
             self.btn_voice.move(vx, vy)
+        wx = int(round(vx - wait_gap - wait_w))
+        wy = int(round((self.height() - self.btn_wait.height()) / 2.0))
+        if self.btn_wait.x() != wx or self.btn_wait.y() != wy:
+            self.btn_wait.move(wx, wy)
         p.end()
 
 
@@ -470,6 +499,7 @@ class MainWindow(QMainWindow):
         self._last_status = {"connected": False, "error": "", "passphrase_source": ""}
         self._has_data = False
         self._data_live = False
+        self._offline_pages = False
         self._scene_vehicle = None
         self._qt_active = False
         self._qt_return_page = None
@@ -484,14 +514,15 @@ class MainWindow(QMainWindow):
         self.stack = QStackedWidget()
         self.standby = StandbyContent()
         self.standby.reconnect.connect(self.force_reconnect)
+        self.standby.open_page.connect(self._show_offline_pages)
         self.cockpit = Cockpit()
         self.stack.addWidget(self.standby)
         self.stack.addWidget(self.cockpit)
         rl.addWidget(self.stack)
         self.setCentralWidget(self.root)
         self.stack.setCurrentIndex(0)
-        self.setMinimumSize(560, 360)
-        self.setMaximumSize(560, 360)
+        self.setMinimumSize(560, 410)
+        self.setMaximumSize(560, 410)
         self.setWindowTitle(f"{T.APP_NAME} · 等待遥测数据")
 
         # 独立的置顶、鼠标穿透遥测悬浮窗；显示内容完全由「悬浮窗」页控制。
@@ -509,6 +540,7 @@ class MainWindow(QMainWindow):
         self.cockpit.pages["voice"].load(self.cfg)
         self.cockpit.pages["voice"].changed.connect(self._on_voice_changed)
         self.cockpit.topbar.voice_toggled.connect(self._on_topbar_voice_toggled)
+        self.cockpit.topbar.back_to_wait.connect(self._show_standby)
         self.cockpit.pages["emotes"].emote.connect(self._on_emote)
         self.cockpit.pages["scan"].action.connect(self._on_scan_action)
         self._apply_prefs()
@@ -707,6 +739,10 @@ class MainWindow(QMainWindow):
             pass
         if hasattr(self, "cockpit"):
             self.cockpit.topbar.set_voice_enabled(bool(self.cfg.get("voice", True)))
+            if getattr(self, "_offline_pages", False):
+                self.setWindowTitle(i18n.pick(
+                    f"{T.APP_NAME} · {T.APP_SUB} · 离线页面（等待遥测）",
+                    "StarHelm · Star Citizen · Offline Pages (waiting for telemetry)"))
         try:
             self._tray_open_action.setText(i18n.tr("打开主窗口"))
             self._tray_quit_action.setText(i18n.tr("退出"))
@@ -864,20 +900,25 @@ class MainWindow(QMainWindow):
         self._scene_vehicle = None
         self._qt_active = False
         self._qt_return_page = None
+        self._offline_pages = False
+        if hasattr(self, "cockpit"):
+            self.cockpit.topbar.set_offline(False)
         if hasattr(self, "overlay"):
             self.overlay.clear()
             self._sync_overlay_status()
         self.stack.setCurrentIndex(0)
         self.setWindowTitle(f"{T.APP_NAME} · 等待遥测数据")
-        self.setMinimumSize(560, 360)
-        self.setMaximumSize(560, 360)
-        self.resize(560, 360)
+        self.setMinimumSize(560, 410)
+        self.setMaximumSize(560, 410)
+        self.resize(560, 410)
         st = dict(self._last_status)
         if st.get("connected"):
             st["error"] = ""
         self.standby.set_status(st, "starting")
 
     def _show_cockpit(self, d: dict):
+        self._offline_pages = False
+        self.cockpit.topbar.set_offline(False)
         self.cockpit.apply_frame(d, self._fps(), 0.0)
         # 用户要求：连接到遥测后第一页固定显示「系统」。
         self.cockpit.show_page("systems")
@@ -886,6 +927,31 @@ class MainWindow(QMainWindow):
         self.setMaximumSize(16777215, 16777215)
         self.resize(1440, 900)
         self.setWindowTitle(f"{T.APP_NAME} · {T.APP_SUB}")
+        self.raise_()
+        self.activateWindow()
+
+    def _show_offline_pages(self, key: str = ""):
+        """不依赖遥测直接打开页面（settings / character / 全部页面）。"""
+        self._data_live = False
+        self._offline_pages = True
+        self._scene_vehicle = None
+        self._qt_active = False
+        self._qt_return_page = None
+        self._last_frame = None
+        self._frame_times = []
+        if hasattr(self, "overlay"):
+            self.overlay.clear()
+        self.cockpit.apply_frame({}, 0.0, 0.0)
+        self.cockpit.apply_status(self._last_status, 0.0)
+        self.cockpit.show_page(key if key in self.cockpit.pages else "systems")
+        self.cockpit.topbar.set_offline(True)
+        self.stack.setCurrentIndex(1)
+        self.setMinimumSize(1180, 720)
+        self.setMaximumSize(16777215, 16777215)
+        self.resize(1440, 900)
+        self.setWindowTitle(i18n.pick(
+            f"{T.APP_NAME} · {T.APP_SUB} · 离线页面（等待遥测）",
+            "StarHelm · Star Citizen · Offline Pages (waiting for telemetry)"))
         self.raise_()
         self.activateWindow()
 

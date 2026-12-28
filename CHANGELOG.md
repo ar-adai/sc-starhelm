@@ -3,7 +3,38 @@
 版本号规则：`MAJOR.MINOR.PATCH`。新增功能升 MINOR，问题修复、文案与数据刷新升 PATCH。
 详细的技术说明、验证记录与限制见 [README.md](README.md)；英文概览见 [README.en.md](README.en.md)。
 
-## [1.7.0] - 2026-12-29
+## [1.8.0] - 2026-12-29
+
+### 等待遥测窗口：无需遥测直接打开页面
+- 等待遥测窗口内容高度 360→410（窗口约 562×442），新增「无需遥测，可直接打开页面：」标题和三个按钮：**人物 / 赞助**、**设置**、**全部页面**。`StandbyContent` 新增 `open_page = Signal(str)`，`MainWindow._show_offline_pages(key)` 负责离线切换：
+  - `character` → 人物页（离线），人员记录卡底部「❤ 自愿赞助」仍可打开收款码窗口；
+  - `settings` → 设置页（离线）；
+  - `""` → 进入完整驾驶舱外壳（默认系统页），侧栏全部页面可切换；表情/扫描动作因没有实时动作列表而不可用。
+- 离线进入前清空 `_last_frame`、`_frame_times`、悬浮窗和旧状态；以空数据刷新所有页面，实时数值显示「— / 未上报」，不显示旧帧、模拟数据或编造数值。
+- 离线页面模式下，顶栏新增 **「等待窗口」** 按钮（`TopBar.set_offline(True)`，仅离线模式可见），点击返回等待窗口；真实遥测到达时 `_show_cockpit` 隐藏该按钮并恢复在线驾驶舱。离线模式不持久化、不写配置。
+- 英文：`Character / Support`、`All Pages`、`Waiting Window` 等已翻译；离线页面标题为 `Offline Pages (waiting for telemetry)`。
+- 新增/调整：`pages2.StandbyContent` 按钮与 `open_page` 信号、`app.TopBar.back_to_wait` 信号与 `set_offline()`、`MainWindow._show_offline_pages()`；等待窗口尺寸在 `MainWindow` 初始化 / 待机切换中统一为 560×410。
+
+### 修正源码测试弹出的 `python` 独立人物页
+- 用户看到的标题为 `python`、没有侧栏的独立人物页，是源码验证脚本 `CharacterPage.show()` 弹出的测试窗口，不是安装版功能或第二个应用窗口。现已把所有页面类源码测试改为在 `show()` 前设置 `Qt.WA_DontShowOnScreen`，赞助弹窗测试使用隐藏的测试子类，不再出现在桌面；安装版正常只显示主窗口，点击赞助时才打开模态收款码窗口。
+
+### 验证
+- 新增 `build\_test_offline_pages.py`（隐藏窗口的源码页面测试）：
+  - 等待窗口 560×410、三个按钮存在且可见；点击「人物 / 赞助」进入驾驶舱栈页，人物页 `records.btn_sponsor` 可见，`_last_frame is None`、`_data_live=False`，顶栏「等待窗口」按钮可见，标题含「离线页面（等待遥测）」；
+  - 顶栏「等待窗口」返回等待窗口；「设置」进入离线设置页；「全部页面」进入系统页且侧栏全部按钮可见；英文按钮为 `Character / Support / Settings / All Pages`、顶栏为 `Waiting Window`；输出 `OFFLINE PAGES TEST OK`。
+- 安装版 v1.8.0 实测（游戏已退出、无遥测）：启动日志 `2026-12-29 00:37:43,472 INFO === 启动 v1.8.0 pid=24852 ===`；等待窗口显示 v1.8.0 与三个按钮；「人物 / 赞助」进入离线人物页（顶栏「等待窗口」、实时值为占位、底部「自愿赞助」可用）；点「自愿赞助」成功打开收款码窗口；关闭后点顶栏「等待窗口」返回；「设置」进入离线设置页；全程没有游戏或模拟遥测。
+- 其他回归：`python -m py_compile`、`_verify_ui.py`、`build\_verify_i18n.py`、`build\_test_character_live.py`、`build\_test_telemetry_semantics.py`、`build\_test_sponsor.py`、`build\_test_overlay.py`、`build\_test_overlay_integration.py`、`build\_test_weapon_localization.py` 均通过；页面类测试不再弹窗。
+- 构建（本机 v1.8.0）：exe **4,037,384 B**，SHA-256 `f6c62d0fd1e5cf100e6fcd0d65ae563d58d4754d53b349601ef3834879f928dc`；dist 679 文件 / 394.2 MB；`ship_weapon_catalog.json` 89,062 B（SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`）；payload **172,616,552 B**（SHA-256 `64a0e279c3ae65dba11d0c3cea15182dddd73ef37e005b2ffb7b25eb3506ebb7`）；安装向导 **1,968,229 B**（SHA-256 `d920db77a2172623f032aa3d45148630bad4181c3ec64d07efa9134943e0c228`），构建目录 989 文件 / 189.7 MB；静默安装 `INSTALL_OK`；注册表 `DisplayVersion=1.8.0`、`EstimatedSize=403650` KB；安装目录 680 文件；安装副本 exe 哈希与 dist 一致；两张赞助收款码仍在。
+- 覆盖安装未重置用户配置；`overlay_enabled=False` 仍为用户此前自行关闭悬浮窗的状态。应用当前停在等待窗口，游戏未运行。
+- 本机归档 `release\StarHelm-v1.8.0-installer-win64.zip`：**183,619,609 B**，SHA-256 `109cb44272b1e4ea4c1646e8ebe92d0d02db79565b011320ac982c3bd29076d2`；`release\SHA256SUMS-v1.8.0.txt` 已生成。
+- **尚未上传 GitHub**：未 push、未打 tag、未创建/修改 Release、未上传资产；GitHub 最新已发布仍为 v1.5.1。v1.7.0 / v1.6.1 / v1.6.0 本机构建均已被取代，未发布。
+
+### 限制
+- 离线页面只提供界面、离线档案、设置和赞助入口；实时数值是占位符，表情/扫描动作因没有实时动作列表而不可用。真实遥测到达时会自动切回在线驾驶舱（系统页），不会保留离线页面的停留位置。
+- 等待窗口变大到约 562×442；双击等待窗口空白处仍可重新连接。
+- 页面类测试的 `WA_DontShowOnScreen` 仅用于源码验证，不影响安装版显示；安装版等待窗口、驾驶舱、赞助弹窗正常显示。
+
+## [1.7.0] - 2026-12-29（本机构建，已被 v1.8.0 取代，未发布）
 
 ### 自愿赞助入口与收款码窗口
 - 人物页左列「人员记录」卡底部左侧新增粉色矢量爱心 +「自愿赞助」入口，位置与用户图三蓝框一致。

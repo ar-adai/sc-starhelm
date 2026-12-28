@@ -331,6 +331,14 @@ OVERRIDES = {
     "支付宝": "Alipay", "微信支付": "WeChat Pay",
     "支付宝收款码": "Alipay QR code", "微信支付收款码": "WeChat Pay QR code",
     "收款码图片缺失": "QR image missing",
+    # 等待遥测窗口：无需遥测直接打开页面
+    "人物 / 赞助": "Character / Support",
+    "全部页面": "All Pages",
+    "无需遥测，可直接打开页面：": "No telemetry needed — open a page directly:",
+    "不需要遥测连接，直接打开该页面；实时数值显示为「未上报」。":
+        "Open this page without a telemetry connection; live values are shown as Not reported.",
+    "等待窗口": "Waiting Window",
+    "返回等待遥测窗口，不需要关闭游戏": "Return to the waiting window; no need to close the game.",
     "语音 开": "Voice On", "语音 关": "Voice Off",
     "语音提示已开启，点击关闭": "Voice prompts are on. Click to turn off.",
     "语音提示已关闭，点击开启": "Voice prompts are off. Click to turn on.",

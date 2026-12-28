@@ -1,4 +1,4 @@
-# StarHelm (星寻者·星枢) v1.7.0
+# StarHelm (星寻者·星枢) v1.8.0
 
 An unofficial live telemetry cockpit for *Star Citizen* on Windows. It is a pure Qt
 desktop application that reads the client's local telemetry service on
@@ -6,11 +6,12 @@ desktop application that reads the client's local telemetry service on
 
 [简体中文](README.md) · [English](README.en.md)
 
-- **Current version:** v1.7.0 (2026-12-29) — **verified locally; not yet uploaded to GitHub**. The latest published GitHub release is still v1.5.1.
+- **Current version:** v1.8.0 (2026-12-29) — **verified locally; not yet uploaded to GitHub**. The latest published GitHub release is still v1.5.1.
 - **Repository:** <https://github.com/ar-adai/sc-starhelm>
 - **Downloads:** <https://github.com/ar-adai/sc-starhelm/releases>
-- **New in v1.7.0 (2026-12-29, local build, not yet uploaded):** Added a pink heart **Voluntary Support** entry at the bottom-left of the **Personnel Records** card on the Character page. Clicking it opens a modal window with the **Alipay** and **WeChat Pay** QR codes side by side and the text "支持本软件的后续开发 / 本软件是完全免费。自愿赞助，仅用于后续开发,不赞助也能体验全部功能， / 本软件完全免费". Sponsorship is entirely optional; the app does not use the network for it, does not process payments and does not lock or unlock any feature. The two QR cards are cropped from user-supplied images and bundled locally under `assets/sponsor`. See the v1.7.0 notes below.
-- **Fixed in v1.6.1 (local build, superseded by v1.7.0; never uploaded):** Re-checked telemetry semantics against the CIG SDK 5.0.0 documentation, proto files and Telemetry Viewer source. The Ship page's main **afterburner** reading is now the game HUD's boost bar value, `boost.reserves` (remaining afterburner fuel); `boost.output` (current thrust output) is the secondary readout at the bottom. The old output-primary readout showed 0% when the game HUD showed a full afterburner bar. Countermeasures now use the official `CountermeasureType` names **诱饵弹 / 噪声场 (Decoy / Noise)** and sum multiple pods per type (live Ironclad: Decoy 60, Noise 30). The Scan page now derives the operator mode only from `actor.state.operator_mode` — on foot/EVA it explicitly shows "Not reported (seated only)" instead of highlighting a fake "Mining mode" button. Flight/scan/mining/salvage mode, trigger scan, scan focus and tractor-distance buttons now use official `TriggerGameAction` actions; they are enabled only when the game lists the action in `ListTriggerableActions` and the player is seated. Drug percentage and scan-panel readings still use local OCR because the official telemetry has no such fields. See the v1.6.1 notes below.
+- **New in v1.8.0 (2026-12-29, local build, not yet uploaded):** The waiting window now has three buttons — **Character / Support**, **Settings** and **All Pages** — that open pages **without any telemetry**. Live values on offline pages are placeholders (`— / Not reported`), never invented data. Once inside offline pages, a **Waiting Window** button in the top bar returns to the waiting window. When real telemetry arrives the app switches back to the live cockpit and hides that button. Character / Support opens the Character page, where the heart **Voluntary Support** entry opens the QR window. This also fixes a stray `python` Character window that appeared from the source test harness (it was never part of the installed app); page tests now use hidden windows.
+- **New in v1.7.0 (local build, superseded by v1.8.0; never uploaded):** Added a pink heart **Voluntary Support** entry at the bottom-left of the **Personnel Records** card on the Character page. Clicking it opens a modal window with the **Alipay** and **WeChat Pay** QR codes side by side and the text "支持本软件的后续开发 / 本软件是完全免费。自愿赞助，仅用于后续开发,不赞助也能体验全部功能， / 本软件完全免费". Sponsorship is entirely optional; the app does not use the network for it, does not process payments and does not lock or unlock any feature. The two QR cards are cropped from user-supplied images and bundled locally under `assets/sponsor`. See the v1.7.0 notes below.
+- **Fixed in v1.6.1 (local build, superseded by later versions; never uploaded):** Re-checked telemetry semantics against the CIG SDK 5.0.0 documentation, proto files and Telemetry Viewer source. The Ship page's main **afterburner** reading is now the game HUD's boost bar value, `boost.reserves` (remaining afterburner fuel); `boost.output` (current thrust output) is the secondary readout at the bottom. The old output-primary readout showed 0% when the game HUD showed a full afterburner bar. Countermeasures now use the official `CountermeasureType` names **诱饵弹 / 噪声场 (Decoy / Noise)** and sum multiple pods per type (live Ironclad: Decoy 60, Noise 30). The Scan page now derives the operator mode only from `actor.state.operator_mode` — on foot/EVA it explicitly shows "Not reported (seated only)" instead of highlighting a fake "Mining mode" button. Flight/scan/mining/salvage mode, trigger scan, scan focus and tractor-distance buttons now use official `TriggerGameAction` actions; they are enabled only when the game lists the action in `ListTriggerableActions` and the player is seated. Drug percentage and scan-panel readings still use local OCR because the official telemetry has no such fields. See the v1.6.1 notes below.
 - **New in v1.6.0 (local build, superseded by later versions; never uploaded):** The Character page can read the in-game **drug concentration** percentage from the game character panel with local OCR — press **Read drug concentration (game panel)** or enable **Auto (15 s)**. When a result is available the OCR text is shown exactly as read, with no rounding; until then the telemetry level is shown (e.g. `0 级` / `Level 0`). Percentages, heart rate and pressure on the Character page/overlay now follow the game panel's integer truncation instead of rounding. The Star Map remembers the quantum destination during idle/aligning, and during travel interpolates a moving **Me (estimated)** marker along the route from remaining distance (or ETA), with a live progress bar/percentage, remaining distance and ETA; gateway targets are paired with their jump point as the origin. OCR and the jump marker are screen/estimated data, not new telemetry fields. See the v1.6.0 notes below.
 - **Fixed in v1.5.1:** Some ship weapons still appeared in English in the Chinese UI (for example, the RSI Perseus's S8 main guns). A prebuilt offline ship-weapon catalog now resolves telemetry by current ship → mounted weapon → official localization key, and accepts 1- to 13+-digit instance suffixes, case differences, `_SCItem`, `MOX_` and `EntityClassDefinition.` prefixes. Weapons without an official Chinese entry keep their original class name; no translation is invented. See the v1.5.1 notes below.
 - **New in v1.5.0:** Added a temporary **Allow dragging the overlay (locks automatically after a drag)** switch on the Overlay page. It is available only while the overlay is visible; turning it on temporarily disables click-through so the overlay can be dragged anywhere, then releasing the mouse saves the new position, restores mouse pass-through and turns the switch off. It also auto-locks after 30 seconds without interaction. Normal play remains click-through. See the v1.5.0 notes below.
@@ -48,6 +49,7 @@ upload data.
 | Voice | 16 configurable voice alerts, SAPI or custom local TTS command, rate/volume, per-line test, and a quick Voice On/Off switch next to the top-bar connection status. |
 | Overlay (v1.4.0) | Custom always-on-top telemetry overlay: choose the items, screen corner, margins, font size and opacity; it is click-through by default; since v1.5.0 a temporary drag switch lets you move it and auto-locks on release; it takes no focus, and settings are made in the main app. |
 | Settings | Telemetry connection, themes/accent color, **interface language**, logs and diagnostics export. |
+| Waiting window (v1.8.0) | The window shown while no real telemetry is available (560×410). Besides connection/passphrase checks it has **Character / Support**, **Settings** and **All Pages** buttons that open pages **without telemetry**; live values are shown as `— / Not reported` placeholders, with no fake data. A top-bar **Waiting Window** button appears only in offline pages and returns to the waiting window; real telemetry later switches back to the live cockpit and hides it. |
 
 ## Installation
 
@@ -176,9 +178,52 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 - Reading the installed Settings → About label confirms it now shows public player-community data wording with no old source name; the existing overlay configuration remains enabled and its visible topmost click-through window is still present.
 - Release archive `StarHelm-v1.4.2-installer-win64.zip`: 183,246,038 B (174.8 MB), SHA-256 `32104e0f1e07e1a3e31300427d18d7ca104f671300e03d4334ffca7b84c95a58`.
 
+## v1.8.0 offline pages from the waiting window
+
+> Status: built, packaged, installed and verified locally on 2026-12-29; **not yet uploaded to GitHub**. The latest published GitHub release remains v1.5.1. The v1.7.0, v1.6.1 and v1.6.0 local builds are superseded by this version and were never uploaded.
+
+| Waiting window: Character / Support, Settings, All Pages | Character page opened without telemetry (placeholders only) |
+| --- | --- |
+| ![Waiting window offline entry](docs/screenshots/standby_offline_live_v180.png) | ![Offline Character page](docs/screenshots/offline_character_live_v180.png) |
+
+### Feature
+
+- The waiting window grew from 560×360 to 560×410 (outer window about 562×442) and adds **Character / Support**, **Settings** and **All Pages** buttons under a “No telemetry needed — open a page directly:” heading.
+  - **Character / Support** opens the Character page offline; the heart **Voluntary Support** entry at the bottom-left still opens the QR window.
+  - **Settings** opens the Settings page offline (connection, theme, language, logs/diagnostics).
+  - **All Pages** enters the full cockpit shell (Systems page by default); every sidebar page can be opened, including offline scan archives and the Star Map. Emote and Scan action buttons are unavailable while no live action list exists.
+- These buttons do **not** require the telemetry service. Entering offline pages clears the last frame, frame-rate history and overlay, then refreshes pages with empty data. All live values show `— / Not reported`; no stale frame, simulated data or invented value is displayed.
+- In offline-page mode only, the top bar shows a **Waiting Window** button (`等待窗口` / `Waiting Window`); clicking it returns to the waiting window. When real telemetry later arrives, the app switches back to the live cockpit (Systems page), hides that button and shows telemetry normally, with no restart. Offline mode is not persisted.
+- English labels: **Character / Support**, **Settings**, **All Pages**, **Waiting Window**.
+
+### About the stray `python` Character window
+
+- It was **not** an installed-app feature or a second application window. It was the Python source-test process (`build\_test_*.py`) calling `CharacterPage.show()`, which produced a separate test window titled `python` with no sidebar. It used the same page code, so the sponsor entry appeared there too.
+- The tests now set `Qt.WA_DontShowOnScreen` before showing page windows, and the sponsor-dialog test uses a hidden test subclass; assertions are unchanged. No leftover python window or process remains. The installed app opens only its main window, and a modal sponsor window when the entry is clicked.
+
+### Verification
+
+- New `build\_test_offline_pages.py` (hidden source-mode page test):
+  - waiting window 560×410, three buttons present/visible; clicking Character / Support switches the stack to the cockpit, the Character page's `records.btn_sponsor` is visible, `_last_frame is None`, `_data_live=False`, the top-bar Waiting Window button is visible and the title contains 「离线页面（等待遥测）」;
+  - clicking the top-bar button returns to 560×410 waiting window; Settings opens offline; All Pages opens Systems with every sidebar button visible;
+  - English labels are `Character / Support`, `Settings`, `All Pages` and `Waiting Window`;
+  - output `OFFLINE PAGES TEST OK`.
+- Installed v1.8.0 with the game exited (no telemetry at all): startup log `2026-12-29 00:37:43,472 INFO === 启动 v1.8.0 pid=24852 ===`; waiting window showed v1.8.0 and the three buttons; Character / Support opened the offline Character page (top-bar Waiting Window, all live values placeholders, Volunteer Support entry usable); Volunteer Support opened the QR window; after Close, the top-bar Waiting Window returned; Settings opened offline Settings; finally returned to the waiting window. No game or mock telemetry was used.
+- Other regressions: `python -m py_compile`, `_verify_ui.py`, `build\_verify_i18n.py`, `build\_test_character_live.py`, `build\_test_telemetry_semantics.py`, `build\_test_sponsor.py`, `build\_test_overlay.py`, `build\_test_overlay_integration.py`, `build\_test_weapon_localization.py` all pass. Page-class source tests no longer pop up on the desktop.
+- Build (local v1.8.0): executable **4,037,384 B**, SHA-256 `f6c62d0fd1e5cf100e6fcd0d65ae563d58d4754d53b349601ef3834879f928dc`; dist 679 files / 394.2 MB; `ship_weapon_catalog.json` 89,062 B, SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`; payload **172,616,552 B**, SHA-256 `64a0e279c3ae65dba11d0c3cea15182dddd73ef37e005b2ffb7b25eb3506ebb7`; installer **1,968,229 B**, SHA-256 `d920db77a2172623f032aa3d45148630bad4181c3ec64d07efa9134943e0c228`, build folder 989 files / 189.7 MB; silent install `INSTALL_OK`, `DisplayVersion=1.8.0`, `EstimatedSize=403650` KB; installed folder 680 files; installed executable hash matches dist; both sponsor QR assets remain under `_internal\assets\sponsor`.
+- Local archive `StarHelm-v1.8.0-installer-win64.zip`: **183,619,609 B (175.1 MB)**, SHA-256 `109cb44272b1e4ea4c1646e8ebe92d0d02db79565b011320ac982c3bd29076d2`; `release\SHA256SUMS-v1.8.0.txt` written.
+- Cover installation did not reset the user's settings; `overlay_enabled=False` remains the user's earlier choice to turn off the overlay. The app is left on the waiting window; the game is not running.
+
+### Limits
+
+- Offline pages provide the interface, offline archives, Settings and the sponsor entry only. Live readings are placeholders; emote and Scan-action buttons are unavailable because there is no live game action list. No telemetry is connected or fabricated. When real telemetry arrives the app switches to the live cockpit (Systems) and does not preserve the offline page position.
+- The waiting window is now about 562×442; double-clicking empty waiting-window space still triggers reconnect.
+- `WA_DontShowOnScreen` is used only by the source tests; it does not affect the installed app's normal waiting window, cockpit or sponsor dialog.
+- Not yet uploaded; the latest published GitHub release remains v1.5.1. Local archives, checksums and hashes remain under `release\`.
+
 ## v1.7.0 voluntary sponsorship entry and QR window
 
-> Status: built, packaged, installed and verified locally on 2026-12-29; **not yet uploaded to GitHub**. The latest published GitHub release remains v1.5.1. The v1.6.1 and v1.6.0 local builds are superseded by this version and were never uploaded.
+> Status: local v1.7.0 build, installed and verified on 2026-12-29; **superseded by v1.8.0** and never uploaded to GitHub. The latest published GitHub release remains v1.5.1.
 
 | Character page: heart entry at the bottom of Personnel Records | Sponsor window: Alipay / WeChat Pay QR codes |
 | --- | --- |
@@ -214,7 +259,7 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 
 ## v1.6.1 official telemetry and game-action fixes
 
-> Status: built, packaged, installed and verified locally on 2026-12-29; **not yet uploaded to GitHub**. The latest published GitHub release remains v1.5.1. The earlier local v1.6.0 build is superseded by this version and was never uploaded.
+> Status: local v1.6.1 build, installed and verified on 2026-12-29; **superseded by v1.8.0** and never uploaded to GitHub. The latest published GitHub release remains v1.5.1.
 
 | Installed v1.6.1 Ship page (live telemetry) | Installed v1.6.1 Scan page (live telemetry) |
 | --- | --- |
@@ -262,7 +307,7 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 
 ## v1.6.0 character-panel drug OCR and live quantum-jump tracking
 
-> Status: local v1.6.0 build, installed and verified on 2026-12-28; **superseded by v1.6.1** and never uploaded to GitHub. The latest published GitHub release remains v1.5.1.
+> Status: local v1.6.0 build, installed and verified on 2026-12-28; **superseded by later versions** and never uploaded to GitHub. The latest published GitHub release remains v1.5.1.
 
 ### Character page: drug concentration from the game panel (local OCR)
 
@@ -661,7 +706,10 @@ The English column is the official English line from `global.ini`; where the off
 - The Voluntary Support entry is only on the Character page. Its Alipay / WeChat Pay QR codes are
   static user-supplied images; the app does not process or verify payments and no feature depends
   on sponsorship.
-- v1.7.0 ships only Simplified Chinese and English. More languages require a dictionary and
+- The waiting window's Character / Support, Settings and All Pages buttons open offline pages
+  without telemetry. Values on those pages are placeholders; real telemetry later returns to the
+  live cockpit. Offline mode is not persisted.
+- v1.8.0 ships only Simplified Chinese and English. More languages require a dictionary and
   language registration.
 
 ## Privacy and safety
@@ -676,11 +724,12 @@ The English column is the official English line from `global.ini`; where the off
 
 ## Roadmap and update policy
 
-- **v1.6.x** maintenance: character-panel OCR region/resolution tuning, misread correction and overlay
-  integration; live quantum-tracking validation and cross-system display; overlay drag/items/layout
-  details, multi-monitor support and English wording fixes; live English voice confirmation; OCR
-  accuracy and correction workflow improvements.
-- **v1.7**: more language packs after English stabilizes; broader localization of community data.
+- **v1.8.x** maintenance: offline-page entry layout/shortcuts and more offline content; Voluntary
+  Support text/QR replacement and theme adaptation; character-panel OCR region/resolution tuning,
+  misread correction and overlay integration; live quantum-tracking validation and cross-system
+  display; overlay drag/items/layout details, multi-monitor support and English wording fixes;
+  live English voice confirmation; OCR accuracy and correction workflow improvements.
+- **v1.9**: more language packs after English stabilizes; broader localization of community data.
 - Follows *Star Citizen* updates: refresh offline snapshots when CIG updates telemetry, star maps,
   ships or mining data. Missing protocol fields are shown as "not reported", never fabricated.
 - No fixed release dates. Each release is built, installed, smoke-tested and published with version,
@@ -707,6 +756,10 @@ The English column is the official English line from `global.ini`; where the off
   payments). Covers the entry position and heart icon, dialog text, both QR images and English
   labels. QR assets live under `assets\sponsor` and are bundled by `starhelm.spec`; replace the two
   images and rebuild to change them.
+- Offline waiting-window navigation regression: `python build\_test_offline_pages.py` (offline; no
+  telemetry). Covers the three waiting-window buttons, page switching, placeholder data, the
+  top-bar Waiting Window button, Settings/All Pages and English labels. Page-class source tests use
+  `WA_DontShowOnScreen`, so no `python` test window appears on the desktop.
 - Language catalog: edit `assets/i18n/en.json`, or apply the reviewed terminology overrides with
   `python tools/i18n/merge_overrides.py` (offline). A full rebuild with machine translation is in
   `tools/i18n/build_catalog.py` and needs network access at build time.

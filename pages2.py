@@ -2036,16 +2036,37 @@ class StandbyContent(QWidget):
 
     reconnect = Signal()
     quit_app = Signal()
+    open_page = Signal(str)   # 不依赖遥测直接打开页面：character / settings / ""（全部页面）
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setFixedSize(560, 360)
+        self.setFixedSize(560, 410)
         self.setWindowTitle(f"{T.APP_NAME} · 等待遥测数据")
         self._logo = QPixmap(str(ASSETS / "app_icon.png"))
         if self._logo.isNull():
             self._logo = None
         self._status = {"connected": False, "error": "", "passphrase_source": ""}
         self._phase = "starting"
+        # 等待遥测时也能直接进入页面（尤其人物页的「自愿赞助」和设置页）。
+        self.btn_open_character = QPushButton("人物 / 赞助", self)
+        self.btn_open_settings = QPushButton("设置", self)
+        self.btn_open_all = QPushButton("全部页面", self)
+        style = (
+            f"QPushButton{{background:{BG2.name()};border:1px solid {LINE_HI.name()};"
+            f"border-radius:7px;color:{T.TEXT.name()};padding:0 8px;}}"
+            f"QPushButton:hover{{background:{BG3.name()};border-color:{CYAN_B.name()};}}"
+            f"QPushButton:focus{{border-color:{CYAN_B.name()};}}")
+        for i, b in enumerate((self.btn_open_character, self.btn_open_settings, self.btn_open_all)):
+            b.setCursor(Qt.PointingHandCursor)
+            b.setFocusPolicy(Qt.TabFocus)
+            b.setFixedSize(150, 30)
+            b.move(45 + i * 160, 366)
+            b.setFont(font(11.5, 600))
+            b.setStyleSheet(style)
+            b.setToolTip("不需要遥测连接，直接打开该页面；实时数值显示为「未上报」。")
+        self.btn_open_character.clicked.connect(lambda: self.open_page.emit("character"))
+        self.btn_open_settings.clicked.connect(lambda: self.open_page.emit("settings"))
+        self.btn_open_all.clicked.connect(lambda: self.open_page.emit(""))
 
     def set_status(self, st: dict, phase: str):
         self._status = dict(st or {})
@@ -2117,11 +2138,13 @@ class StandbyContent(QWidget):
             draw_text(p, QRectF(150, y, w - 182, 22), v, font(12.5, 500), c)
 
         # 底部提示
-        draw_text(p, QRectF(32, 292, w - 64, 20),
-                  "未检测到遥测数据前不显示任何仪表数值，也不会生成模拟数据。", font(11.5), DIM)
-        draw_text(p, QRectF(32, 312, w - 64, 20),
-                  "请启动星际公民并开启 Game Telemetry（设置页有步骤说明）。", font(11.5), DIM)
-        p.end()
+            draw_text(p, QRectF(32, 292, w - 64, 20),
+                      "未检测到遥测数据前不显示任何仪表数值，也不会生成模拟数据。", font(11.5), DIM)
+            draw_text(p, QRectF(32, 312, w - 64, 20),
+                      "请启动星际公民并开启 Game Telemetry（设置页有步骤说明）。", font(11.5), DIM)
+            draw_text(p, QRectF(32, 338, w - 64, 20),
+                      "无需遥测，可直接打开页面：", font(11.0, 600), CYAN_B)
+            p.end()
 
     def mouseDoubleClickEvent(self, e):
         self.reconnect.emit()
