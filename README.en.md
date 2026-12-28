@@ -6,10 +6,10 @@ desktop application that reads the client's local telemetry service on
 
 [简体中文](README.md) · [English](README.en.md)
 
-- **Current version:** v1.8.2 (2026-12-29) — **verified locally; not yet uploaded to GitHub**. The latest published GitHub release is still v1.5.1.
+- **Current version:** v1.8.2 (2026-12-29) — **released**. [GitHub Release](https://github.com/ar-adai/sc-starhelm/releases/tag/v1.8.2)
 - **Repository:** <https://github.com/ar-adai/sc-starhelm>
 - **Downloads:** <https://github.com/ar-adai/sc-starhelm/releases>
-- **Fixed in v1.8.2 (2026-12-29, local build, not yet uploaded):** Removed the sponsor entry from the Character page's **Personnel Records** card, the area the user circled. The only sponsor entry is now the persistent pink-heart **Voluntary Support** button at the bottom of the left sidebar (all pages, including offline pages). v1.8.1 wrongly kept the old v1.7.0 card entry; this release removes it completely and leaves no sponsor button on the Character page. Sponsorship remains optional — no network, payment processing or feature locking. See the v1.8.0–v1.8.2 notes below. **Same-version revision (still v1.8.2):** the Character-page drug-concentration OCR row was fully removed; drug concentration now shows only telemetry levels 0–3.
+- **Fixed in v1.8.2 (2026-12-29, released):** Removed the sponsor entry from the Character page's **Personnel Records** card, the area the user circled. The only sponsor entry is now the persistent pink-heart **Voluntary Support** button at the bottom of the left sidebar (all pages, including offline pages). v1.8.1 wrongly kept the old v1.7.0 card entry; this release removes it completely and leaves no sponsor button on the Character page. Sponsorship remains optional — no network, payment processing or feature locking. See the v1.8.0–v1.8.2 notes below. **Same-version revision (still v1.8.2):** the Character-page drug-concentration OCR row was fully removed; drug concentration now shows only telemetry levels 0–3.
 - **Fixed in v1.8.1 (local build, superseded by v1.8.2; never uploaded):** Added the persistent sidebar **Voluntary Support** entry and cleaned up a test artifact: the temporary local mock telemetry service used during v1.7.0 verification displayed `sponsor-test` / `123,456 aUEC` in the installed app's top bar; that was fabricated test data, not game telemetry. The service has been stopped and its script deleted; v1.8.0 / v1.8.1 checks used no mock telemetry and will not restore it. v1.8.1 also wrongly kept the old Personnel Records entry, which v1.8.2 removed.
 - **New in v1.8.0 (local build, superseded by later versions; never uploaded):** The waiting window has three buttons — **Character / Support**, **Settings** and **All Pages** — that open pages **without any telemetry**. Live values on offline pages are placeholders (`— / Not reported`), never invented data. Once inside offline pages, a **Waiting Window** button in the top bar returns to the waiting window. When real telemetry arrives the app switches back to the live cockpit and hides that button. Character / Support opens the Character page offline; the sidebar sponsor entry opens the QR window (the old Character-page entry was removed in v1.8.2). This also fixes a stray `python` Character window that appeared from the source test harness (it was never part of the installed app); page tests now use hidden windows.
 - **New in v1.7.0 (local build, superseded by v1.8.0; never uploaded):** Added a pink heart **Voluntary Support** entry at the bottom-left of the **Personnel Records** card on the Character page. Clicking it opens a modal window with the **Alipay** and **WeChat Pay** QR codes side by side and the text "支持本软件的后续开发 / 本软件是完全免费。自愿赞助，仅用于后续开发,不赞助也能体验全部功能， / 本软件完全免费". Sponsorship is entirely optional; the app does not use the network for it, does not process payments and does not lock or unlock any feature. The two QR cards are cropped from user-supplied images and bundled locally under `assets/sponsor`. See the v1.7.0 notes below.
@@ -183,7 +183,7 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 
 ## v1.8.0–v1.8.2 offline pages, persistent sidebar sponsor, and removal of the old Character entry
 
-> Status: **v1.8.2** built, packaged, installed and verified locally on 2026-12-29; **not yet uploaded to GitHub**. The latest published GitHub release remains v1.5.1. The v1.8.1, v1.8.0, v1.7.0, v1.6.1 and v1.6.0 local builds are superseded by this version and were never uploaded.
+> Status: **v1.8.2** built, packaged, installed, verified and **released on GitHub** (tag `v1.8.2`) on 2026-12-29: <https://github.com/ar-adai/sc-starhelm/releases/tag/v1.8.2>. The v1.8.1, v1.8.0, v1.7.0, v1.6.1 and v1.6.0 local builds are superseded by this version and were never uploaded.
 
 | Offline Systems page: v1.8.2 sidebar sponsor entry | Installed v1.8.2: offline Character page with no sponsor entry in Personnel Records |
 | --- | --- |
@@ -212,7 +212,7 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 - Real-game check: with `StarCitizen.exe` running, the installed v1.8.2 (pid 24248) connected to real telemetry at about 20 fps; the Character page showed real 85% health, 59 bpm and drug level 0, with **no OCR row**. Screenshot: [character_no_ocr_live_v182.png](docs/screenshots/character_no_ocr_live_v182.png).
 - Fresh captures: a hidden source window connected to real telemetry (127.0.0.1:2942) and captured nine pages at 1440×900; the actor was seated in operator mode **Scan** and the vehicle was `RSI_Perseus` (`001 - RSI 英仙座`). No user configuration was written and no mock telemetry was started.
 - Tutorial video redone: the narrator is now the `zh-CN-YunxiNeural` neural voice at rate `-12%` (not the Windows-default SAPI voice), total length **8:36**; all live-demo scenes use real telemetry from this running game session; mid-video sponsor content and drug-OCR narration were removed, and only the exact sponsor sentence is kept at the very end. Local files are in `release\tutorial\` (MP4 23,045,202 B, SHA-256 `731543f07ee55f3be56780e8a83e6f6ee4f64c9001c1fcf0da2dae51f3933292`; cover SHA-256 `b08d87c3a3eee990cf15befdf628d770f4794aa9488729031c02608e3eed8d55`; subtitles SHA-256 `d42bcb1c263c34bfb66d575be6d575366e94bfd421bff0883ae16889bd4f89b9`). **Published on Bilibili:** <https://www.bilibili.com/video/BV1822czXEiR> (BV1822czXEiR, 2026-12-29 01:53:23); the old upload was deleted. See `release\tutorial\Bilibili-publish-record.md` for details.
-- Rebuilt locally with the same version: executable **4,029,208 B**, SHA-256 `e175b322085cec66b06710959350bcd2194c6ce44d786f4f5034879473399b6c`; dist 679 files / 394.2 MB; catalog unchanged (SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`); payload **172,608,226 B** (SHA-256 `7ab88f374e94ee48d4e49a6bd9349d94bfdbc7326b565aaf7c383454936e46de`); installer **1,968,229 B**, unchanged (SHA-256 `3f49f970bb635651411f186242850cddfc01ef051cdf83ded8182fd21754f2e9`); silent install `INSTALL_OK`; `DisplayVersion=1.8.2`, `EstimatedSize=403642` KB; installed folder 680 files; installed executable hash matches dist; startup log `启动 v1.8.2 pid=24248`. Archive `release\StarHelm-v1.8.2-installer-win64.zip` overwritten with the revised build: **183,609,399 B**, SHA-256 `fd9f9e578da11bb6eb982e263cf95b29456233d00de903c64ee94a06788a6cc0`; `release\SHA256SUMS-v1.8.2.txt` rewritten. User configuration was preserved. **Still not uploaded to GitHub** (no push, tag or Release).
+- Rebuilt locally with the same version: executable **4,029,208 B**, SHA-256 `e175b322085cec66b06710959350bcd2194c6ce44d786f4f5034879473399b6c`; dist 679 files / 394.2 MB; catalog unchanged (SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`); payload **172,608,226 B** (SHA-256 `7ab88f374e94ee48d4e49a6bd9349d94bfdbc7326b565aaf7c383454936e46de`); installer **1,968,229 B**, unchanged (SHA-256 `3f49f970bb635651411f186242850cddfc01ef051cdf83ded8182fd21754f2e9`); silent install `INSTALL_OK`; `DisplayVersion=1.8.2`, `EstimatedSize=403642` KB; installed folder 680 files; installed executable hash matches dist; startup log `启动 v1.8.2 pid=24248`. Archive `release\StarHelm-v1.8.2-installer-win64.zip` overwritten with the revised build: **183,609,399 B**, SHA-256 `fd9f9e578da11bb6eb982e263cf95b29456233d00de903c64ee94a06788a6cc0`; `release\SHA256SUMS-v1.8.2.txt` rewritten. User configuration was preserved. **Released on GitHub:** tag `v1.8.2`, <https://github.com/ar-adai/sc-starhelm/releases/tag/v1.8.2>; the installer archive and `SHA256SUMS-v1.8.2.txt` are attached.
 
 ### v1.8.1 patch (historical): persistent sidebar sponsor entry
 
@@ -275,11 +275,11 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 - Offline pages provide the interface, offline archives, Settings and the sponsor entry only. Live readings are placeholders; emote and Scan-action buttons are unavailable because there is no live game action list. No telemetry is connected or fabricated. When real telemetry arrives the app switches to the live cockpit (Systems) and does not preserve the offline page position.
 - The waiting window is now about 562×442; double-clicking empty waiting-window space still triggers reconnect.
 - `WA_DontShowOnScreen` is used only by the source tests; it does not affect the installed app's normal waiting window, cockpit or sponsor dialog.
-- Not yet uploaded; the latest published GitHub release remains v1.5.1. Local archives, checksums and hashes remain under `release\`.
+- Not yet uploaded; the latest published GitHub release is v1.8.2. Local archives, checksums and hashes remain under `release\`.
 
 ## v1.7.0 voluntary sponsorship entry and QR window
 
-> Status: local v1.7.0 build, installed and verified on 2026-12-29; **superseded by later versions** (currently v1.8.2) and never uploaded to GitHub. The latest published GitHub release remains v1.5.1.
+> Status: local v1.7.0 build, installed and verified on 2026-12-29; **superseded by later versions** (currently v1.8.2) and never uploaded to GitHub. The latest published GitHub release is v1.8.2.
 
 | Character page: heart entry at the bottom of Personnel Records | Sponsor window: Alipay / WeChat Pay QR codes |
 | --- | --- |
@@ -311,11 +311,11 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 - In v1.7.0 the sponsorship entry was only on the Character page. Since v1.8.2 the only entry is the persistent sidebar button; the old Character-page card entry has been removed.
 - The QR codes are static images: no dynamic amount, order status or payment verification. The app does not process payment data and does not require sponsorship to use any feature. To replace the codes, replace the two files under `assets\sponsor` and rebuild.
 - English translation covers the interface text only; Chinese brand/payee/note text inside the supplied images is unchanged.
-- Not yet uploaded; the latest published GitHub release remains v1.5.1. Local archives, checksums and hashes remain under `release\`.
+- Not yet uploaded; the latest published GitHub release is v1.8.2. Local archives, checksums and hashes remain under `release\`.
 
 ## v1.6.1 official telemetry and game-action fixes
 
-> Status: local v1.6.1 build, installed and verified on 2026-12-29; **superseded by later versions** (currently v1.8.2) and never uploaded to GitHub. The latest published GitHub release remains v1.5.1.
+> Status: local v1.6.1 build, installed and verified on 2026-12-29; **superseded by later versions** (currently v1.8.2) and never uploaded to GitHub. The latest published GitHub release is v1.8.2.
 
 | Installed v1.6.1 Ship page (live telemetry) | Installed v1.6.1 Scan page (live telemetry) |
 | --- | --- |
@@ -359,11 +359,11 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 - Official Scan-page actions require **Game Telemetry Actions**; buttons are disabled when the action list has not loaded, the action is not listed, or the player is not seated. The game may reject an action in its current state (cutscene/menu/quantum); the receipt shows Not available now. All buttons currently use a tap (`hold_ms=0`); hold/charged actions such as a charged `v_invoke_ping` are not implemented. Original buttons with no official action (modifier / tractor-beam toggle) are no longer faked.
 - `operator_mode` is reported only while seated; showing 「未上报（仅就座时）」 on foot/EVA does not mean any job mode is selected. `_verify_ui.py`/`_verify_i18n.py` use saved non-live sample frames; the installed app was verified separately against live telemetry in this round.
 - Live observation: during quantum travel the game's right MFD showed 「扫描已就绪」 while `actor.state.operator_mode` reported `量子导航` (Quantum Navigation). The MFD's scanner-station readiness is not the `operator_mode` field; the app follows the official telemetry field rather than replacing it with MFD wording.
-- Not yet uploaded to GitHub; the latest published release remains v1.5.1. All local archives, hashes and checksum files remain under `release\`.
+- Not yet uploaded to GitHub; the latest published release is v1.8.2. All local archives, hashes and checksum files remain under `release\`.
 
 ## v1.6.0 character-panel drug OCR and live quantum-jump tracking (OCR removed in the v1.8.2 revision)
 
-> Status: local v1.6.0 build, installed and verified on 2026-12-28; **superseded by later versions** and never uploaded to GitHub. The latest published GitHub release remains v1.5.1.
+> Status: local v1.6.0 build, installed and verified on 2026-12-28; **superseded by later versions** and never uploaded to GitHub. The latest published GitHub release is v1.8.2.
 
 > Note: this section records the v1.6.0 feature set. **The Character-page drug-concentration OCR was removed completely in the v1.8.2 same-version revision**; drug concentration now shows only the official telemetry 0–3 level. The OCR text below is historical.
 

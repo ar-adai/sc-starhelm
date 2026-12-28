@@ -26,7 +26,7 @@
 - 构建（本机 v1.8.2）：exe **4,029,208 B**，SHA-256 `e175b322085cec66b06710959350bcd2194c6ce44d786f4f5034879473399b6c`；dist 679 文件 / 394.2 MB；catalog 89,062 B（SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`）；payload **172,608,226 B**（SHA-256 `7ab88f374e94ee48d4e49a6bd9349d94bfdbc7326b565aaf7c383454936e46de`）；安装向导 **1,968,229 B**（SHA-256 `3f49f970bb635651411f186242850cddfc01ef051cdf83ded8182fd21754f2e9`）；静默安装 `INSTALL_OK`；注册表 `DisplayVersion=1.8.2`、`EstimatedSize=403642` KB；安装目录 680 文件；安装副本 exe 哈希与 dist 一致。
 - 覆盖安装未重置用户配置；`overlay_enabled=False` 仍为用户此前自行关闭悬浮窗的状态。
 - 本机归档 `release\StarHelm-v1.8.2-installer-win64.zip`：**183,609,399 B**，SHA-256 `fd9f9e578da11bb6eb982e263cf95b29456233d00de903c64ee94a06788a6cc0`；`release\SHA256SUMS-v1.8.2.txt` 已生成。
-- **尚未上传 GitHub**：未 push、未打 tag、未创建/修改 Release、未上传资产；GitHub 最新已发布仍为 v1.5.1。v1.8.1 / v1.8.0 / v1.7.0 / v1.6.1 / v1.6.0 本机构建均已被取代，未发布。
+- **已发布到 GitHub**：tag `v1.8.2`，Release <https://github.com/ar-adai/sc-starhelm/releases/tag/v1.8.2>，附件 `StarHelm-v1.8.2-installer-win64.zip` 与 `SHA256SUMS-v1.8.2.txt`。v1.8.1 / v1.8.0 / v1.7.0 / v1.6.1 / v1.6.0 本机构建均已被取代，未发布。
 
 ### 限制
 - 赞助只有左侧栏底部一个入口，只显示本地收款码图片；不支持动态金额、订单状态、支付结果校验或赞助状态保存，完全自愿且不影响任何功能。
@@ -54,7 +54,7 @@
 - 构建（本机 v1.8.1）：exe **4,037,902 B**，SHA-256 `450fea83a030af12211f09e5bde1a12f910e5182f355f4e826f860e86a67e3c4`；dist 679 文件 / 394.2 MB；`ship_weapon_catalog.json` 89,062 B（SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`）；payload **172,616,219 B**（SHA-256 `e3db64485e57d38ecd1d820b40c077dfa5abe92d9b9d05b3d9e83cc93d41ad3d`）；安装向导 **1,968,229 B**（SHA-256 `c57d109c020d6ca9c5622a5c69a05f1e7ec210a58f0f3653a426b46a5732ba78`），构建目录 989 文件 / 189.7 MB；静默安装 `INSTALL_OK`；注册表 `DisplayVersion=1.8.1`、`EstimatedSize=403651` KB；安装目录 680 文件；安装副本 exe 哈希与 dist 一致。
 - 覆盖安装未重置用户配置；`overlay_enabled=False` 仍为用户此前自行关闭悬浮窗的状态。
 - 本机归档 `release\StarHelm-v1.8.1-installer-win64.zip`：**183,619,092 B**，SHA-256 `77b73c092d6887544480e650e0be857ccb9fc885fc81a565ce22f8390e1cfc91`；`release\SHA256SUMS-v1.8.1.txt` 已生成。
-- **尚未上传 GitHub**：未 push、未打 tag、未创建/修改 Release、未上传资产；GitHub 最新已发布仍为 v1.5.1。v1.8.0 / v1.7.0 / v1.6.1 / v1.6.0 本机构建均已被取代，未发布。
+- **尚未上传 GitHub**：未 push、未打 tag、未创建/修改 Release、未上传资产；GitHub 最新已发布为 v1.8.2。v1.8.0 / v1.7.0 / v1.6.1 / v1.6.0 本机构建均已被取代，未发布。
 
 ### 限制
 - 该版本曾同时存在侧栏入口与人物页入口；v1.8.2 已移除人物页旧入口。两个入口原本都只显示本地收款码图片，完全自愿且不影响任何功能。
@@ -84,7 +84,7 @@
 - 构建（本机 v1.8.0）：exe **4,037,384 B**，SHA-256 `f6c62d0fd1e5cf100e6fcd0d65ae563d58d4754d53b349601ef3834879f928dc`；dist 679 文件 / 394.2 MB；`ship_weapon_catalog.json` 89,062 B（SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`）；payload **172,616,552 B**（SHA-256 `64a0e279c3ae65dba11d0c3cea15182dddd73ef37e005b2ffb7b25eb3506ebb7`）；安装向导 **1,968,229 B**（SHA-256 `d920db77a2172623f032aa3d45148630bad4181c3ec64d07efa9134943e0c228`），构建目录 989 文件 / 189.7 MB；静默安装 `INSTALL_OK`；注册表 `DisplayVersion=1.8.0`、`EstimatedSize=403650` KB；安装目录 680 文件；安装副本 exe 哈希与 dist 一致；两张赞助收款码仍在。
 - 覆盖安装未重置用户配置；`overlay_enabled=False` 仍为用户此前自行关闭悬浮窗的状态。应用当前停在等待窗口，游戏未运行。
 - 本机归档 `release\StarHelm-v1.8.0-installer-win64.zip`：**183,619,609 B**，SHA-256 `109cb44272b1e4ea4c1646e8ebe92d0d02db79565b011320ac982c3bd29076d2`；`release\SHA256SUMS-v1.8.0.txt` 已生成。
-- **尚未上传 GitHub**：未 push、未打 tag、未创建/修改 Release、未上传资产；GitHub 最新已发布仍为 v1.5.1。v1.7.0 / v1.6.1 / v1.6.0 本机构建均已被取代，未发布。
+- **尚未上传 GitHub**：未 push、未打 tag、未创建/修改 Release、未上传资产；GitHub 最新已发布为 v1.8.2。v1.7.0 / v1.6.1 / v1.6.0 本机构建均已被取代，未发布。
 
 ### 限制
 - 离线页面只提供界面、离线档案、设置和赞助入口；实时数值是占位符，表情/扫描动作因没有实时动作列表而不可用。真实遥测到达时会自动切回在线驾驶舱（系统页），不会保留离线页面的停留位置。
@@ -111,7 +111,7 @@
 - 安装 v1.7.0：exe **4,034,633 B**，SHA-256 `8ba1c04cb1596b215f889f3f27984f914d0a2de1c06ee0198499dcc2f51df212`；dist 679 文件 / 394.2 MB；目录文件 `ship_weapon_catalog.json` 89,062 B（SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`）；payload **172,614,088 B**（SHA-256 `d5addcdf6cc660ee1494629d9aafc551f70f72fdef088fbdee160c09977b50b3`）；安装向导 **1,968,229 B**（SHA-256 `356de03ccba5d2a3e499b5314da6505f009f4bbc976ef63a91e92950fa0669c9`），构建目录 989 文件 / 189.7 MB；静默安装 `INSTALL_OK`；注册表 `DisplayVersion=1.7.0`、`EstimatedSize=403647` KB；安装副本 exe 哈希与 dist 一致。
 - 覆盖安装未重置用户配置；当前 `overlay_enabled=False` 是用户此前已关闭悬浮窗，本版本保持现状。
 - 本机归档 `release\StarHelm-v1.7.0-installer-win64.zip`：**183,616,543 B**，SHA-256 `d5dc961a417e586bd629996bfa4e2c9f3a777f0367102512dac52c1826c3e274`；`release\SHA256SUMS-v1.7.0.txt` 已生成。
-- **尚未上传 GitHub**：未 push、未打 tag、未创建/修改 Release、未上传资产。GitHub 最新已发布仍为 v1.5.1。v1.6.1 / v1.6.0 本机构建已被本版本取代，均未发布。
+- **尚未上传 GitHub**：未 push、未打 tag、未创建/修改 Release、未上传资产。GitHub 最新已发布为 v1.8.2。v1.6.1 / v1.6.0 本机构建已被本版本取代，均未发布。
 
 ### 限制
 - v1.7.0 时赞助入口只放在人物页，其他页面没有入口；v1.8.2 起只有左侧栏底部一个所有页面常驻的入口，人物页旧入口已移除。
@@ -142,7 +142,7 @@
 - 安装 v1.6.1：exe **4,028,131 B**，SHA-256 `18a170b61348732b9adf1795b45816edb19493209514f9e65c17d9713fa9a094`；dist 677 文件 / 393.9 MB；目录文件 `ship_weapon_catalog.json` 89,062 B（SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`）；payload **172,289,999 B**（SHA-256 `e740e9a9728530c611bf803a4ea69d160a85c0177122c6729b9d4967180338bc`）；安装向导 **1,968,229 B**（SHA-256 `00a602da483aefccfb0fd77b0b9d8487c16e6de2beab5a5fec7eed729abda032`），构建目录 989 文件 / 189.4 MB；静默安装 `INSTALL_OK`；注册表 `DisplayVersion=1.6.1`、`EstimatedSize=403327` KB；安装目录 678 文件；安装副本 exe 哈希与 dist 一致。
 - 安装时保持用户配置与悬浮窗：`language=None`、`theme=极光`、`voice=False`、`overlay_enabled=True`、`overlay_corner=bottom_left`、`overlay_margin_x=4`、`overlay_margin_y=426`、`overlay_items=[speed, hydrogen, quantum, hull, shield, location]`；`StarHelm Overlay` 可见，位置 `(4,443,200,211)`、样式 `0x80800a8`。应用窗口恢复 `1312×875 @ (-1669,107)`；游戏未关闭。
 - 本机归档 `release\StarHelm-v1.6.1-installer-win64.zip`：**183,293,362 B**，SHA-256 `65f465368b18fa1e557451e350eb4772a92b2bc0ec310b5396b10a1aac056448`；`release\SHA256SUMS-v1.6.1.txt` 已生成。
-- **尚未上传 GitHub**：未 push、未打 tag、未创建/修改 Release、未上传资产。GitHub 最新已发布仍为 v1.5.1；等用户明确通知后再上传。v1.6.0 本机构建已被本版本取代，从未发布。
+- **尚未上传 GitHub**：未 push、未打 tag、未创建/修改 Release、未上传资产。GitHub 最新已发布为 v1.8.2；等用户明确通知后再上传。v1.6.0 本机构建已被本版本取代，从未发布。
 
 ### 限制
 - 现场对照覆盖未按加力状态（游戏 HUD「加力 100%」对 `reserves=100.0 / output=0.0`，直接否定旧版 output 主读数）；按住加力时的 `engaged`、余量下降与 `critical` 自动脱开尚未逐帧对照游戏 HUD，需继续实机验证。
@@ -178,7 +178,7 @@
 - 渲染：人物页 1312×875 / 1180×700、中英文布局正常；星图合成帧标签不重叠。截图 `build\character_drug_ocr_zh.png`、`build\character_zh_min.png`、`build\character_en_normal.png`、`build\character_en_min.png`、`build\starmap_quantum_track_zh.png`；其中人物 OCR 与星图跃迁两张已复制到 `docs\screenshots`。
 - 安装版 v1.6.0：主程序 exe 4,020,589 B，SHA-256 `16320f988b3bb0c0e464cae1ff8eb799af46de701c11f5548f01d427aa80c087`；dist 677 文件 / 393.9 MB；payload 172,281,494 B（SHA-256 `25e73f796db800eed4531a4580a10ee0e83ed97315fc2810d89b7ec4fbe6ffc3`）；安装向导 1,968,229 B（SHA-256 `90b3a21cf434a66bb7d546acdff6f6436bca2f85a0324207cdb9bb26f046c679`），构建目录 989 文件 / 189.4 MB；`python installer\setup.py --silent` → `INSTALL_OK`；`DisplayVersion=1.6.0`；安装目录 678 文件；安装副本 exe 哈希与 dist 一致；启动日志 `启动 v1.6.0 pid=19396`；安装版 OCR 助手对 9% 裁剪图输出 `9%` 并解析为 9%；安装版侧栏 `v1.6.0 · 非官方社区工具`；人物页 OCR 按钮/复选框/状态行可见；用户配置与悬浮窗保持不变。
 - 本机归档 `release\StarHelm-v1.6.0-installer-win64.zip`：183,284,204 B，SHA-256 `8b934e2fdb3400ac3029455886357f78201bc3ed1e0c0fdb971ea888377ac15c`；`release\SHA256SUMS-v1.6.0.txt` 已生成。
-- **尚未上传 GitHub**：未 push、未打 tag、未创建/修改 Release、未上传资产。GitHub 最新已发布仍为 v1.5.1。等到用户明确通知后再上传。
+- **尚未上传 GitHub**：未 push、未打 tag、未创建/修改 Release、未上传资产。GitHub 最新已发布为 v1.8.2。等到用户明确通知后再上传。
 
 ### 限制
 - OCR 区域按 1920×1080 人物面板布局硬编码；其他分辨率/HUD 缩放/布局可能读不到；失败会提示；不支持自定义区域；OCR 可能读错数字，以游戏面板为准。
