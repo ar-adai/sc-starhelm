@@ -496,6 +496,9 @@ class MainWindow(QMainWindow):
         self.overlay.apply_config(self.cfg)
         self.cockpit.pages["overlay"].load(self.cfg)
         self.cockpit.pages["overlay"].changed.connect(self._on_overlay_changed)
+        self.cockpit.pages["overlay"].drag_requested.connect(self._on_overlay_drag_requested)
+        self.overlay.position_changed.connect(self._on_overlay_position_changed)
+        self.overlay.drag_mode_changed.connect(self._on_overlay_drag_mode_changed)
         self.cockpit.pages["settings"].load(self.cfg)
         self.cockpit.pages["settings"].reconnect.connect(self._on_reconnect)
         self.cockpit.pages["settings"].appearance.connect(self._on_appearance_changed)
@@ -637,9 +640,37 @@ class MainWindow(QMainWindow):
                 page.set_overlay_status(bool(self.cfg.get("overlay_enabled")),
                                         bool(self.overlay.isVisible()),
                                         self.overlay.shown_count(),
-                                        bool(self._data_live))
+                                        bool(self._data_live),
+                                        self.overlay.is_draggable())
         except Exception:
             pass
+
+    def _on_overlay_drag_requested(self, on: bool):
+        """悬浮窗页拖动开关：只对当前可见的悬浮窗生效。"""
+        if on and not self.overlay.isVisible():
+            self._sync_overlay_status()
+            return
+        self.overlay.set_draggable(bool(on))
+        self._sync_overlay_status()
+
+    def _on_overlay_drag_mode_changed(self, on: bool):
+        self._sync_overlay_status()
+
+    def _on_overlay_position_changed(self, pos: dict):
+        """拖动结束后持久化新位置；同时回填角落/边距输入框。"""
+        pos = pos or {}
+        for key in ("overlay_corner", "overlay_margin_x", "overlay_margin_y"):
+            if key in pos:
+                self.cfg[key] = pos[key]
+        save_config(self.cfg)
+        try:
+            self.cockpit.pages["overlay"].set_position_values(
+                self.cfg.get("overlay_corner") or "top_right",
+                self.cfg.get("overlay_margin_x", 28),
+                self.cfg.get("overlay_margin_y", 110))
+        except Exception:
+            pass
+        self._sync_overlay_status()
 
     def _on_appearance_changed(self, theme_name: str, accent: str):
         self.cfg["theme"] = theme_name or "深青"

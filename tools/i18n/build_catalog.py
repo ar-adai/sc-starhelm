@@ -376,6 +376,31 @@ OVERRIDES = {
         "Current status: enabled, waiting for live telemetry",
     "当前状态：已启用，但当前没有可显示的已选遥测":
         "Current status: enabled, but none of the selected items currently has telemetry data",
+    "悬浮窗只显示当前真实遥测里已上报的项目；没有数据的项目自动跳过，"
+    "所有选中项目都无数据时自动隐藏。\n"
+    "正常游玩时悬浮窗不接收鼠标事件，点击会穿透到游戏；需要移动时，在上方打开"
+    "「允许拖动悬浮窗」，拖到想要的位置后松开鼠标会自动锁定并恢复穿透。\n"
+    "提示：游戏请使用「窗口化」或「无边框全屏」。独占全屏模式下 Windows 不允许"
+    "外部置顶窗口覆盖游戏。":
+        "The overlay shows only items reported by the current live telemetry. Items without "
+        "data are skipped automatically, and the overlay hides when none of the selected "
+        "items has data.\n"
+        "During normal play the overlay accepts no mouse events, so clicks pass through to "
+        "the game. To move it, turn on Allow dragging the overlay above, drag it to the "
+        "desired position, and release the mouse; it locks again and restores click-through "
+        "automatically.\n"
+        "Tip: run the game in Windowed or Borderless Fullscreen mode. Windows does not allow "
+        "an external always-on-top window to cover exclusive fullscreen.",
+    "允许拖动悬浮窗（拖动后自动锁定）":
+        "Allow dragging the overlay (locks automatically after a drag)",
+    "拖动模式：请拖动悬浮窗，松开鼠标后自动锁定":
+        "Drag mode: drag the overlay; it locks automatically when you release the mouse",
+    "拖动模式 · 松开后自动锁定": "Drag mode · locks on release",
+    "悬浮窗显示时可勾选：临时解除鼠标穿透，拖到目标位置后松开鼠标即自动锁定；"
+    "30 秒无操作也会自动锁定。":
+        "Available while the overlay is visible: temporarily disables click-through so you "
+        "can drag it, then locks again on mouse release; it also locks after 30 seconds "
+        "without interaction.",
 }
 
 

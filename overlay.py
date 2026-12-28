@@ -412,18 +412,27 @@ if _WIN32:
     _SWP_NOSIZE = 0x0001
     _SWP_NOMOVE = 0x0002
     _SWP_NOACTIVATE = 0x0010
+    _SWP_FRAMECHANGED = 0x0020
     _SWP_NOOWNERZORDER = 0x0200
     _SWP_NOSENDCHANGING = 0x0400
-    _CLICKTHROUGH_STYLE = (_WS_EX_TRANSPARENT | _WS_EX_LAYERED | _WS_EX_NOACTIVATE
+    _BASE_OVERLAY_STYLE = (_WS_EX_LAYERED | _WS_EX_NOACTIVATE
                            | _WS_EX_TOOLWINDOW | _WS_EX_TOPMOST)
 
 
 class OverlayWindow(QWidget):
-    """无边框、置顶、完全鼠标穿透的遥测信息窗。绝不放可交互子控件。"""
+    """无边框、置顶的遥测信息窗；默认完全鼠标穿透，拖动模式临时接收鼠标。"""
+
+    position_changed = Signal(dict)
+    drag_mode_changed = Signal(bool)
 
     def __init__(self, parent=None):
         flags = (Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool
-                 | Qt.WindowTransparentForInput | Qt.WindowDoesNotAcceptFocus)
+                 | Qt.WindowDoesNotAcceptFocus)
+        # Windows 下不使用 Qt.WindowTransparentForInput：它会继续屏蔽鼠标事件，
+        # 使“临时拖动”无法接收鼠标。Windows 默认穿透完全由 Win32
+        # WS_EX_TRANSPARENT 负责，拖动模式再临时移除该样式。
+        if sys.platform != "win32":
+            flags |= Qt.WindowTransparentForInput
         super().__init__(parent, flags)
         self.setObjectName("starhelmOverlay")
         self.setAttribute(Qt.WA_TranslucentBackground, True)
@@ -446,10 +455,19 @@ class OverlayWindow(QWidget):
         self._rows: list[tuple] = []
         self._layout: dict = {}
         self._screen_rect = QRect()
+        self._draggable = False
+        self._dragging = False
+        self._drag_moved = False
+        self._drag_offset = QPoint()
+        self._drag_start = QPoint()
 
         self._top_timer = QTimer(self)
         self._top_timer.setInterval(1500)
         self._top_timer.timeout.connect(self._reassert_topmost)
+        self._drag_timer = QTimer(self)
+        self._drag_timer.setSingleShot(True)
+        self._drag_timer.setInterval(30000)
+        self._drag_timer.timeout.connect(self._auto_lock_drag)
 
         T.register_repaint(self)
 
@@ -489,6 +507,7 @@ class OverlayWindow(QWidget):
         self._relayout()
         self.update()
         if not self.isVisible():
+            self._apply_native_style()
             self.show()
 
     def clear(self):
@@ -500,19 +519,132 @@ class OverlayWindow(QWidget):
     def shown_count(self) -> int:
         return len(self._rows)
 
+    # -- 临时拖动模式 -------------------------------------------------------
+    def is_draggable(self) -> bool:
+        return bool(self._draggable)
+
+    def set_draggable(self, on: bool):
+        """临时解锁/锁定拖动。
+
+        解锁期间移除 WS_EX_TRANSPARENT 并允许鼠标事件；松开拖动或 30 秒无操作后
+        自动重新锁定，避免玩家忘记关闭而挡住游戏点击。
+        """
+        on = bool(on)
+        if on and not self.isVisible():
+            on = False
+        if on == self._draggable:
+            if on:
+                self._drag_timer.start()
+            return
+        self._draggable = on
+        self._dragging = False
+        self._drag_moved = False
+        self.setAttribute(Qt.WA_TransparentForMouseEvents, not on)
+        self.setCursor(Qt.SizeAllCursor if on else Qt.ArrowCursor)
+        if on:
+            self._drag_timer.start()
+        else:
+            self._drag_timer.stop()
+        self._apply_native_style()
+        self.update()
+        if self.isVisible() and self._rows:
+            self._relayout()
+        self.drag_mode_changed.emit(on)
+
+    def _auto_lock_drag(self):
+        if self._draggable and not self._dragging:
+            self.set_draggable(False)
+
+    def _position_to_corner(self) -> dict | None:
+        scr = QGuiApplication.primaryScreen()
+        if scr is None:
+            return None
+        rect = scr.geometry()
+        if not rect.isValid():
+            return None
+        w, h = self.width(), self.height()
+        cx, cy = self.x() + w / 2.0, self.y() + h / 2.0
+        left = cx < rect.left() + rect.width() / 2.0
+        top = cy < rect.top() + rect.height() / 2.0
+        corner = ("top_" if top else "bottom_") + ("left" if left else "right")
+        if left:
+            mx = self.x() - rect.left()
+        else:
+            mx = rect.right() - (self.x() + w) + 1
+        if top:
+            my = self.y() - rect.top()
+        else:
+            my = rect.bottom() - (self.y() + h) + 1
+        mx = max(MARGIN_MIN, min(MARGIN_MAX, int(round(mx))))
+        my = max(MARGIN_MIN, min(MARGIN_MAX, int(round(my))))
+        return {
+            "overlay_corner": corner,
+            "overlay_margin_x": mx,
+            "overlay_margin_y": my,
+        }
+
     # -- 鼠标 ---------------------------------------------------------------
-    # 这些覆盖是最后一道保险；实际穿透由 Win32 扩展样式与 Qt 标志共同保证。
+    # 默认穿透由 Win32 WS_EX_TRANSPARENT 保证；只有临时拖动模式接收鼠标。
     def mousePressEvent(self, e):  # noqa: N802
-        e.ignore()
+        if not self._draggable or e.button() != Qt.LeftButton:
+            e.ignore()
+            return
+        self._dragging = True
+        self._drag_moved = False
+        self._drag_start = e.globalPosition().toPoint()
+        self._drag_offset = self._drag_start - self.pos()
+        self._drag_timer.stop()
+        self.setCursor(Qt.ClosedHandCursor)
+        e.accept()
 
     def mouseReleaseEvent(self, e):  # noqa: N802
-        e.ignore()
+        if not self._draggable or not self._dragging or e.button() != Qt.LeftButton:
+            e.ignore()
+            return
+        self._dragging = False
+        if self._drag_moved:
+            self._drag_moved = False
+            fields = self._position_to_corner()
+            if fields:
+                self._corner = fields["overlay_corner"]
+                self._margin_x = fields["overlay_margin_x"]
+                self._margin_y = fields["overlay_margin_y"]
+            self.set_draggable(False)
+            if fields:
+                self.position_changed.emit(fields)
+        else:
+            self._drag_moved = False
+            self.setCursor(Qt.SizeAllCursor)
+            self._drag_timer.start()
+        e.accept()
 
     def mouseDoubleClickEvent(self, e):  # noqa: N802
-        e.ignore()
+        if self._draggable and e.button() == Qt.LeftButton:
+            self.mousePressEvent(e)
+        else:
+            e.ignore()
 
     def mouseMoveEvent(self, e):  # noqa: N802
-        e.ignore()
+        if not self._draggable or not self._dragging:
+            e.ignore()
+            return
+        gp = e.globalPosition().toPoint()
+        if not self._drag_moved:
+            if (gp - self._drag_start).manhattanLength() < 4:
+                e.accept()
+                return
+            self._drag_moved = True
+        scr = QGuiApplication.primaryScreen()
+        if scr is None:
+            e.accept()
+            return
+        rect = scr.geometry()
+        target = gp - self._drag_offset
+        x = max(rect.left(), min(target.x(), rect.right() - self.width() + 1))
+        y = max(rect.top(), min(target.y(), rect.bottom() - self.height() + 1))
+        if self.pos() != QPoint(x, y):
+            self.move(x, y)
+        e.accept()
 
     def wheelEvent(self, e):  # noqa: N802
         e.ignore()
@@ -550,13 +682,20 @@ class OverlayWindow(QWidget):
             return False
         hptr = ctypes.c_void_p(hwnd)
         style = int(_GET_LONG(hptr, _GWL_EXSTYLE))
-        new_style = ((style | _CLICKTHROUGH_STYLE) & ~_WS_EX_APPWINDOW)
+        new_style = (style | _BASE_OVERLAY_STYLE) & ~_WS_EX_APPWINDOW
+        if self._draggable:
+            new_style &= ~_WS_EX_TRANSPARENT
+        else:
+            new_style |= _WS_EX_TRANSPARENT
         if new_style != style:
             ctypes.set_last_error(0)
             _SET_LONG(hptr, _GWL_EXSTYLE, new_style)
         # SetWindowPos 设置 HWND_TOPMOST，SWP_NOACTIVATE 保证绝不抢焦点。
+        # 切换穿透样式时必须 SWP_FRAMECHANGED，否则命中测试可能使用缓存样式。
         flags = (_SWP_NOMOVE | _SWP_NOSIZE | _SWP_NOACTIVATE
                  | _SWP_NOOWNERZORDER | _SWP_NOSENDCHANGING)
+        if new_style != style:
+            flags |= _SWP_FRAMECHANGED
         ok = bool(_USER32.SetWindowPos(hptr, _HWND_TOPMOST, 0, 0, 0, 0, flags))
         return ok
 
@@ -592,6 +731,8 @@ class OverlayWindow(QWidget):
     def hideEvent(self, e):  # noqa: N802
         self._top_timer.stop()
         super().hideEvent(e)
+        if self._draggable:
+            self.set_draggable(False)
 
     # -- 布局与绘制 ---------------------------------------------------------
     @staticmethod
@@ -614,6 +755,9 @@ class OverlayWindow(QWidget):
             "footer_font": font(max(8, fs - 4.0), 400),
         }
 
+    def _footer_text(self) -> str:
+        return "拖动模式 · 松开后自动锁定" if self._draggable else "鼠标穿透 · 置顶"
+
     def _measure(self, rows: list[tuple], cols: int) -> dict:
         m = self._metrics()
         n = len(rows)
@@ -631,7 +775,7 @@ class OverlayWindow(QWidget):
         content_w = (sum(col_widths) + m["col_gap"] * max(0, cols_n - 1)
                      if cols_n else 0.0)
         title_w = self._text_w(m["title_font"], "实时遥测") + 16.0
-        footer_w = self._text_w(m["footer_font"], "鼠标穿透 · 置顶")
+        footer_w = self._text_w(m["footer_font"], self._footer_text())
         max_rows = max((len(c) for c in chunks), default=0)
         w = max(176.0, title_w, footer_w, content_w) + m["pad"] * 2
         h = (m["pad"] * 2 + m["title_h"] + m["sep"] * 2
@@ -677,6 +821,10 @@ class OverlayWindow(QWidget):
         h = min(h, max(80, rect.height()))
         if self.size() != QSize(w, h):
             self.setFixedSize(w, h)
+        m["width"], m["height"] = w, h
+        if self._dragging:
+            # 拖动中不要被每秒 20 帧的遥测更新拉回锚点。
+            return
 
         mx, my = self._margin_x, self._margin_y
         if self._corner in ("top_left", "bottom_left"):
@@ -692,7 +840,6 @@ class OverlayWindow(QWidget):
         y = max(rect.top(), min(y, rect.bottom() - h + 1))
         if self.pos() != QPoint(x, y):
             self.move(x, y)
-        m["width"], m["height"] = w, h
 
     def _tone_color(self, tone: str) -> QColor:
         return {
@@ -714,7 +861,8 @@ class OverlayWindow(QWidget):
         path = QPainterPath()
         path.addRoundedRect(rect, 12.0, 12.0)
         p.fillPath(path, T.alpha(T.BG0, 242))
-        p.setPen(QPen(T.alpha(T.CYAN_B, 105), 1.0))
+        border_color = T.alpha(T.GOLD, 225) if self._draggable else T.alpha(T.CYAN_B, 105)
+        p.setPen(QPen(border_color, 1.4 if self._draggable else 1.0))
         p.setBrush(Qt.NoBrush)
         p.drawPath(path)
 
@@ -724,7 +872,8 @@ class OverlayWindow(QWidget):
 
         # 标题与实时指示点
         title_y = y + (m["title_h"] - m["title_font"].pixelSize()) / 2.0
-        T.paint_led(p, x + 3.5, y + m["title_h"] / 2.0, 3.0, T.CYAN_B, True, True)
+        led_color = T.GOLD if self._draggable else T.CYAN_B
+        T.paint_led(p, x + 3.5, y + m["title_h"] / 2.0, 3.0, led_color, True, True)
         T.draw_text(p, QRectF(x + 13.0, y, w - x * 2 - 13.0, m["title_h"]),
                     "实时遥测", m["title_font"], T.MUTED)
 
@@ -758,7 +907,8 @@ class OverlayWindow(QWidget):
         p.drawLine(QPoint(pad, int(round(foot_y))), QPoint(w - pad, int(round(foot_y))))
         foot_y += m["sep"] * 0.55
         T.draw_text(p, QRectF(pad, foot_y, w - pad * 2, m["footer_h"]),
-                    "鼠标穿透 · 置顶", m["footer_font"], T.alpha(T.DIM, 235),
+                    self._footer_text(), m["footer_font"],
+                    T.alpha(T.GOLD, 235) if self._draggable else T.alpha(T.DIM, 235),
                     Qt.AlignHCenter | Qt.AlignVCenter)
         p.end()
 
@@ -768,6 +918,7 @@ class OverlayWindow(QWidget):
 # ---------------------------------------------------------------------------
 class OverlayPage(QWidget):
     changed = Signal(dict)
+    drag_requested = Signal(bool)
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -825,11 +976,20 @@ class OverlayPage(QWidget):
         self.lb_status.setFont(font(12.5, 500))
         self.lb_status.setStyleSheet(f"color:{T.MUTED.name()};")
         card.body.addWidget(self.lb_status)
+        self.chk_drag = OverlayCheckBox("允许拖动悬浮窗（拖动后自动锁定）", box_size=18)
+        self.chk_drag.setFont(font(13.0, 500))
+        self.chk_drag.setMinimumHeight(30)
+        self.chk_drag.setEnabled(False)
+        self.chk_drag.setToolTip(
+            "悬浮窗显示时可勾选：临时解除鼠标穿透，拖到目标位置后松开鼠标即自动锁定；"
+            "30 秒无操作也会自动锁定。")
+        self.chk_drag.toggled.connect(self._on_drag_toggled)
+        card.body.addWidget(self.chk_drag)
         self.lb_tip = QLabel(
             "悬浮窗只显示当前真实遥测里已上报的项目；没有数据的项目自动跳过，"
             "所有选中项目都无数据时自动隐藏。\n"
-            "为保证游玩时鼠标无法点到它，悬浮窗不接收任何鼠标事件，也不能在屏幕上拖动或点击；"
-            "所有设置均在此页调整。\n"
+            "正常游玩时悬浮窗不接收鼠标事件，点击会穿透到游戏；需要移动时，在上方打开"
+            "「允许拖动悬浮窗」，拖到想要的位置后松开鼠标会自动锁定并恢复穿透。\n"
             "提示：游戏请使用「窗口化」或「无边框全屏」。独占全屏模式下 Windows 不允许"
             "外部置顶窗口覆盖游戏。")
         self.lb_tip.setFont(font(11.5))
@@ -962,18 +1122,24 @@ class OverlayPage(QWidget):
         actions.addWidget(self.msg)
         outer.addWidget(action_bar)
 
-    def set_overlay_status(self, enabled: bool, visible: bool, count: int, live: bool):
-        """更新顶部状态，让玩家知道是未启用、等待遥测、无数据还是已显示。"""
+    def set_overlay_status(self, enabled: bool, visible: bool, count: int, live: bool,
+                           draggable: bool = False):
+        """更新顶部状态与拖动开关；只有悬浮窗已显示时才允许临时拖动。"""
         enabled, visible, live = bool(enabled), bool(visible), bool(live)
+        draggable = bool(draggable)
         try:
             count = int(count)
         except (TypeError, ValueError):
             count = 0
-        sig = (enabled, visible, count, live, i18n.get_language(), T.CURRENT_THEME)
+        sig = (enabled, visible, count, live, draggable,
+               i18n.get_language(), T.CURRENT_THEME)
         if sig == self._status_sig:
             return
         self._status_sig = sig
-        if not enabled:
+        if draggable:
+            txt = i18n.tr("拖动模式：请拖动悬浮窗，松开鼠标后自动锁定")
+            color = T.GOLD
+        elif not enabled:
             txt = i18n.tr("当前状态：未启用")
             color = T.MUTED
         elif visible:
@@ -988,6 +1154,15 @@ class OverlayPage(QWidget):
             color = T.GOLD
         self.lb_status.setText(txt)
         self.lb_status.setStyleSheet(f"color:{color.name()};")
+        available = visible or draggable
+        self.chk_drag.blockSignals(True)
+        if not available:
+            self.chk_drag.setChecked(False)
+        else:
+            self.chk_drag.setChecked(draggable)
+        self.chk_drag.blockSignals(False)
+        self.chk_drag.setEnabled(available)
+        self.chk_drag.setCursor(Qt.PointingHandCursor if available else Qt.ArrowCursor)
 
     # -- 配置读写 -----------------------------------------------------------
     def load(self, cfg: dict | None):
@@ -1017,6 +1192,18 @@ class OverlayPage(QWidget):
             "overlay_font_size": int(self.spn_font.value()),
             "overlay_opacity": int(self.spn_opacity.value()),
         }
+
+    def _on_drag_toggled(self, checked: bool):
+        if self._loading:
+            return
+        self.drag_requested.emit(bool(checked))
+
+    def set_position_values(self, corner: str, margin_x: int, margin_y: int):
+        """拖动结束后把新位置回填到角落/边距控件。"""
+        i = self.cmb_corner.findData(corner)
+        self.cmb_corner.setCurrentIndex(i if i >= 0 else 0)
+        self.spn_margin_x.setValue(max(MARGIN_MIN, min(MARGIN_MAX, int(margin_x))))
+        self.spn_margin_y.setValue(max(MARGIN_MIN, min(MARGIN_MAX, int(margin_y))))
 
     def _save(self):
         cfg = self._collect()

@@ -1,4 +1,4 @@
-# StarHelm (星寻者·星枢) v1.4.2
+# StarHelm (星寻者·星枢) v1.5.0
 
 An unofficial live telemetry cockpit for *Star Citizen* on Windows. It is a pure Qt
 desktop application that reads the client's local telemetry service on
@@ -6,12 +6,13 @@ desktop application that reads the client's local telemetry service on
 
 [简体中文](README.md) · [English](README.en.md)
 
-- **Current version:** v1.4.2 (2026-12-28)
+- **Current version:** v1.5.0 (2026-12-28)
 - **Repository:** <https://github.com/ar-adai/sc-starhelm>
 - **Downloads:** <https://github.com/ar-adai/sc-starhelm/releases>
+- **New in v1.5.0:** Added a temporary **Allow dragging the overlay (locks automatically after a drag)** switch on the Overlay page. It is available only while the overlay is visible; turning it on temporarily disables click-through so the overlay can be dragged anywhere, then releasing the mouse saves the new position, restores mouse pass-through and turns the switch off. It also auto-locks after 30 seconds without interaction. Normal play remains click-through. See the v1.5.0 notes below.
 - **New in v1.4.2:** Removed the last visible old community source name from the Settings → About card and replaced it with **publicly exported player-community data**. Obsolete translation entries and old references in code comments were removed, the English translation for the About block was regenerated, and the star-map asset was renamed to `assets/starmap_community.json` with loader, spec, README and third-party references updated. See the v1.4.2 notes below.
 - **New in v1.4.1:** Fixed the Overlay page's checkbox controls. Unchecked boxes now use high-contrast square indicators, the whole row is clickable, a live status line explains whether the overlay is disabled, waiting for telemetry, showing N items, or has no selected data, and the Save/Reset bar is fixed at the bottom. This resolves the case where the controls looked like plain text, the saved configuration stayed disabled, and no overlay appeared. See the v1.4.1 notes below.
-- **New in v1.4.0:** Added an **Overlay** page where the player selects which of **16 live telemetry items** appear above the game, plus screen corner, horizontal/vertical margins, font size (9–24 px) and opacity (35–100%). The overlay is **always on top, completely click-through and never takes focus**: during play, mouse clicks pass straight to the game, and the overlay cannot be clicked, dragged or closed. All settings are changed from the main app. It appears only with live telemetry and hides when none of the selected items has data. See the new overlay section below.
+- **New in v1.4.0:** Added an **Overlay** page where the player selects which of **16 live telemetry items** appear above the game, plus screen corner, horizontal/vertical margins, font size (9–24 px) and opacity (35–100%). The overlay is **always on top, click-through by default and never takes focus**: during normal play, mouse clicks pass straight to the game, and all settings are changed from the main app. It appears only with live telemetry and hides when none of the selected items has data. Since v1.5.0 it can be dragged after temporarily enabling drag mode.
 - **New in v1.3.10:** Cumulative fixes from v1.3.8–v1.3.10: displayed temperatures are truncated to whole degrees like the game panel; zero radiation shows Normal; the location caption is Current location; the top-bar frame rate is explicitly labelled telemetry frame rate; drug concentration shows the raw 0–3 level number instead of words; and the star-map/orbit-map notes now say publicly exported player-community data instead of naming a specific community.
 - **New in v1.3.7:** Re-laid out the Character page's left column: **Personnel Records is fixed at the bottom-left**, and **the contract card fills the remaining space above it**. Contract title, issuer, goal and note now wrap by width (English at word boundaries), so contract text is no longer clipped.
 - **New in v1.3.6:** Added a **voice quick switch** immediately left of the connection status in the top bar (`Voice On` / `Voice Off` in English). Clicking it applies and saves the setting immediately, without restarting, and the switch stays in sync with the master voice checkbox on the Voice page.
@@ -41,7 +42,7 @@ upload data.
 | Scan | SCMDB offline ore/blueprint reference, mining/salvage/scan operation state, and local OCR to read the in-game scan panel. OCR results are editable and must be confirmed by the user. |
 | Emotes | 34 emote actions triggered through the official telemetry action API. A greyed-out button means the game is not currently reporting that action. |
 | Voice | 16 configurable voice alerts, SAPI or custom local TTS command, rate/volume, per-line test, and a quick Voice On/Off switch next to the top-bar connection status. |
-| Overlay (v1.4.0) | Custom always-on-top, click-through telemetry overlay: choose the items, screen corner, margins, font size and opacity; it takes no mouse input and no focus, and all settings are made in the main app. |
+| Overlay (v1.4.0) | Custom always-on-top telemetry overlay: choose the items, screen corner, margins, font size and opacity; it is click-through by default; since v1.5.0 a temporary drag switch lets you move it and auto-locks on release; it takes no focus, and settings are made in the main app. |
 | Settings | Telemetry connection, themes/accent color, **interface language**, logs and diagnostics export. |
 
 ## Installation
@@ -92,8 +93,9 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 - **Where:** left navigation → **Overlay**. It is disabled by default. After enabling and saving it appears only while real telemetry frames are arriving, and hides when the app returns to standby, telemetry times out, or the game returns to a menu.
 - **Items (16):** character — Health, Oxygen, Food, Water, Drug concentration, Heart rate, Body temperature; vehicle — Speed, Hydrogen, Quantum, Boost Output, G-Force, Hull, Shield; location — Current location, Jurisdiction. The order is fixed.
 - **Appearance:** primary-screen corner (top left / top right / bottom left / bottom right), horizontal and vertical margins (0–1000 px), font size (9–24 px) and whole-window opacity (35–100%). With many items or a large font, the overlay automatically uses two or more columns to stay on screen.
-- **Click-through and topmost:** the window combines `FramelessWindowHint | WindowStaysOnTopHint | Tool | WindowTransparentForInput | WindowDoesNotAcceptFocus` with `WA_TranslucentBackground`, `WA_ShowWithoutActivating` and `WA_TransparentForMouseEvents`. Once shown, it also applies Win32 `WS_EX_TRANSPARENT | WS_EX_LAYERED | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW | WS_EX_TOPMOST`, and re-confirms topmost and the extended styles every 1.5 seconds using `SWP_NOACTIVATE`. It never takes focus, and game clicks pass through to the game.
-- **Not interactive:** the overlay is drawn entirely with `QPainter` and contains no buttons, menus or other interactive child widgets. It cannot be clicked, dragged or closed on screen; all options live on the Overlay page.
+- **Click-through and topmost:** on Windows the window uses `FramelessWindowHint | WindowStaysOnTopHint | Tool | WindowDoesNotAcceptFocus` with `WA_TranslucentBackground`, `WA_ShowWithoutActivating` and `WA_TransparentForMouseEvents`; click-through comes from Win32 `WS_EX_TRANSPARENT | WS_EX_LAYERED | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW | WS_EX_TOPMOST`. It re-confirms topmost and the extended styles every 1.5 seconds using `SWP_NOACTIVATE`. It never takes focus, and game clicks pass through to the game. (`Qt.WindowTransparentForInput` is only used on non-Windows platforms because it would make Qt ignore mouse input during drag mode.)
+- **Not interactive (locked):** the overlay is drawn entirely with `QPainter` and contains no buttons, menus or other interactive child widgets. While locked it cannot be clicked, dragged or closed on screen; all options live on the Overlay page. The v1.5.0 drag mode is a temporary exception and re-locks immediately on release.
+- **Drag position (v1.5.0):** turning on **Allow dragging the overlay (locks automatically after a drag)** removes `WS_EX_TRANSPARENT` and enables mouse dragging while keeping the window topmost, layered and non-activating. On release it converts the position to the nearest screen corner and margins, updates the page fields, saves the configuration, turns the switch off and restores click-through. The border and footer turn gold while unlocked. The switch is available only while the overlay is visible and also auto-locks after 30 seconds without interaction.
 - **Controls:** the Overlay page uses high-contrast checkbox squares with full-row click targets, a live status line, and a Save/Reset bar fixed to the bottom of the page.
 - **Data rules:** only values reported by the current telemetry frame are shown. `core.normalize` now carries message-level and Gauge-level presence markers, so missing vitals, instruments or vehicle fields are skipped instead of being shown as `0%` or `0`. If none of the selected items has data, the overlay hides.
 - **Limits:** it displays on the primary screen. Run the game in Windowed or Borderless Fullscreen mode; Windows does not allow a normal external topmost window to cover exclusive fullscreen. The overlay only reads local official telemetry; it does not inject into the game or modify game files.
@@ -101,6 +103,8 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 ![Overlay settings page](docs/screenshots/overlay_en.png)
 
 ![Overlay render example (real sample frame)](docs/screenshots/overlay_preview_en.png)
+
+![Overlay drag mode: gold border and auto-lock footer](docs/screenshots/overlay_drag_mode_en.png)
 
 ### v1.4.0 verification
 
@@ -165,6 +169,29 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 - The installed directory, payload and release archive contain no old-named asset.
 - Reading the installed Settings → About label confirms it now shows public player-community data wording with no old source name; the existing overlay configuration remains enabled and its visible topmost click-through window is still present.
 - Release archive `StarHelm-v1.4.2-installer-win64.zip`: 183,246,038 B (174.8 MB), SHA-256 `32104e0f1e07e1a3e31300427d18d7ca104f671300e03d4334ffca7b84c95a58`.
+
+## v1.5.0 temporary drag mode and verification
+
+### Feature
+
+- Added **Allow dragging the overlay (locks automatically after a drag)** to the top card of the Overlay page. It is enabled only while the overlay is currently visible and has no persisted on-state.
+- While unlocked, the overlay removes `WS_EX_TRANSPARENT`, temporarily accepts mouse drags and shows a gold border and **Drag mode · locks on release** footer. It remains topmost, layered, tool-window and non-activating, so it does not steal game focus.
+- Releasing a drag computes the nearest screen corner plus horizontal/vertical margins, updates the page controls and config, then automatically turns the switch off and restores mouse pass-through. A press without movement does not end drag mode; 30 seconds without interaction also locks it.
+- Normal gameplay remains click-through by default. Locked overlays have no interactive child widgets.
+
+### Verification
+
+- Source: drag mode switched native style `0x080800a8` → `0x08080088`; a mouse drag moved the overlay from `(1692,110)` to `(1622,150)`; releasing restored `0x080800a8` and wrote `top_right / 98 / 150`; focus was not taken and there were no child widgets.
+- Installed v1.5.0: after enabling the switch with live telemetry, the overlay's native style switched to `0x08080088`; Windows mouse down/move/up messages moved it from `(1616,110)` to `(1346,15)`, and release immediately restored `0x080800a8` and saved `overlay_corner=top_right`, `overlay_margin_x=298`, `overlay_margin_y=15`. The test position was then restored to the original `28 / 110`.
+- Chinese and English 9-page + standby regressions pass, including the new drag switch and status translations.
+- Installed v1.5.0: executable **4,001,599 B**, SHA-256 `e26716ac2c657313c82a5d1ce0c55eb1e5a841640bf1d558e759ff4a4a69d4ac`; dist 676 files / 393.8 MB; payload 172,253,302 B (SHA-256 `6f2019f73fa6e3888a311f6966db85cafcb48002fb00cd7647d5e183526b37d7`); installer 1,968,229 B (SHA-256 `77e7bad2b15bc8b3da50c63a0a393da8894ea20f9c16667dec095e07bbbdd433`); installed folder 989 files / 189.4 MB; `DisplayVersion=1.5.0`; startup log `启动 v1.5.0 pid=20556`; OCR self-test about 5.6 s.
+- Release archive `StarHelm-v1.5.0-installer-win64.zip`: 183,256,993 B (174.8 MB), SHA-256 `9e567122598c82ff5eb767627b72b542d103c635cc8098fec1928e3f471bb09e`.
+
+### Limits
+
+- The dragged position is stored as the nearest screen corner plus margins; if overlay content size changes later, it expands toward the opposite side from that corner.
+- The overlay remains fixed to the primary screen, and the game must use Windowed or Borderless Fullscreen mode.
+- Drag mode is available only while the overlay is visible and auto-locks on release; this intentionally preserves the game-click pass-through guarantee.
 
 ## v1.3.8–v1.3.10 fixes
 
@@ -383,7 +410,7 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 - Windows only. Some custom-painted components still use theme-independent colors.
 - The overlay is fixed to the primary screen, and the game must run in Windowed or Borderless
   Fullscreen mode; exclusive fullscreen cannot be covered by a normal external topmost window.
-- v1.4.2 ships only Simplified Chinese and English. More languages require a dictionary and
+- v1.5.0 ships only Simplified Chinese and English. More languages require a dictionary and
   language registration.
 
 ## Privacy and safety
@@ -398,9 +425,9 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 
 ## Roadmap and update policy
 
-- **v1.4.x** maintenance: overlay items/layout details, multi-monitor support and English wording
+- **v1.5.x** maintenance: overlay drag/items/layout details, multi-monitor support and English wording
   fixes; live English voice confirmation; OCR accuracy and correction workflow improvements.
-- **v1.5**: more language packs after English stabilizes; broader localization of community data.
+- **v1.6**: more language packs after English stabilizes; broader localization of community data.
 - Follows *Star Citizen* updates: refresh offline snapshots when CIG updates telemetry, star maps,
   ships or mining data. Missing protocol fields are shown as "not reported", never fabricated.
 - No fixed release dates. Each release is built, installed, smoke-tested and published with version,
