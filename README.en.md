@@ -39,6 +39,7 @@ upload data.
 | ![Ship page Chinese](docs/screenshots/ship_zh.png) | ![Ship page English](docs/screenshots/ship_en.png) |
 
 ## What it does
+Contact information: QQ group: 1136648128/oopz: 203931
 
 | Page | Contents |
 | --- | --- |
