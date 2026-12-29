@@ -38,6 +38,7 @@
 | ![飞船页中文](docs/screenshots/ship_zh.png) | ![Ship page English](docs/screenshots/ship_en.png) |
 
 ---
+联系方式：QQ群：1136648128 / oopz:203931
 
 ## 一、安装与卸载
 
