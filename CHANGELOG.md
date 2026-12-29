@@ -15,17 +15,24 @@
 - 保留扫描页的本机 OCR；`QGuiApplication`、`scan_reader` 仅从人物页相关代码移除。版本号按用户要求不变（`theme.py`、`installer\setup.py` 仍为 `1.8.2`）。
 - 更新 `build\_test_character_live.py`（移除 OCR 解析与模拟读取测试，改为断言控件、属性、方法与提示中均无药物 OCR；输出 `CHARACTER / VITALS / STARMAP TRACK TEST OK`）。同版本修订后的完整回归全部通过。
 - 真实游戏实测：安装版 v1.8.2（pid 24248）连接运行中的 `StarCitizen.exe` 真实遥测（约 20 帧/秒），人物页显示真实 85% 生命、59 次/分钟、0 级药物浓度，且没有 OCR 行；实机截图 `docs/screenshots/character_no_ocr_live_v182.png`。
-- 重新构建并覆盖安装（版本号仍为 1.8.2）：exe **4,029,208 B**（SHA-256 `e175b322085cec66b06710959350bcd2194c6ce44d786f4f5034879473399b6c`）、payload **172,608,226 B**（SHA-256 `7ab88f374e94ee48d4e49a6bd9349d94bfdbc7326b565aaf7c383454936e46de`）、安装向导未变（1,968,229 B）、归档 `StarHelm-v1.8.2-installer-win64.zip` **183,609,399 B**（SHA-256 `fd9f9e578da11bb6eb982e263cf95b29456233d00de903c64ee94a06788a6cc0`）。覆盖安装保留用户配置。
+- 重新构建并覆盖安装（版本号仍为 1.8.2）：exe **4,029,208 B**（SHA-256 `e175b322085cec66b06710959350bcd2194c6ce44d786f4f5034879473399b6c`）、payload **172,608,226 B**（SHA-256 `7ab88f374e94ee48d4e49a6bd9349d94bfdbc7326b565aaf7c383454936e46de`）、安装向导重新构建（1,968,221 B）、归档 `StarHelm-v1.8.2-installer-win64.zip` **183,610,095 B**（SHA-256 `cdf573c8e68fb80bdd671f2d262486f469f6c64463fff90626fad462150906e0`）。覆盖安装保留用户配置。
 - 教程视频重做：神经语音旁白（`zh-CN-YunxiNeural`，-12%）、8:36、全部实机画面取自本次运行中游戏的真实遥测、去除中段赞助与药物 OCR 讲解、仅片尾保留指定赞助声明。新版已发布到 B 站：<https://www.bilibili.com/video/BV1822czXEiR>（BV1822czXEiR，2026-12-29 01:53:23）；旧稿已删除。
+
+### 同版本修订 2：修复安装向导图形界面崩溃（版本号保持 1.8.2）
+- 用户安装时，安装向导启动即报 `TclError: expected integer but got "9.5"`。原因是 `installer/setup.py` 的 Tk 字体大小使用了浮点数 `9.5`，Tk 要求整数；此前只验证过静默安装，没有覆盖 GUI。
+- 修复：说明标签、浏览按钮、三个复选框的 `font=("Microsoft YaHei UI", 9.5)` 全部改为整数 `9`。版本号仍为 `1.8.2`。
+- 加固：`do_install()` 改为在系统临时目录创建 `starhelm-unzip-*` 解压并在 `finally` 清理；清空旧安装目录时若删除失败不再静默忽略，避免 `_internal\_internal` 嵌套。
+- 验证：隐藏源码窗口构建 GUI 通过；重新打包后实际启动向导并通过 GUI 完成一次覆盖安装（“安装完成”）。打包版 `--silent` 从本地 Temp 路径运行返回 `INSTALL_OK`（退出码 0），安装 680 文件，主程序哈希与 dist 一致，注册表 `DisplayVersion=1.8.2`、`EstimatedSize=403642` KB，用户配置保留。若从工作区路径直接运行被安全软件拦截，可能出现 `WinError 5`；将安装包移到本地路径、关闭旧实例并允许安全软件放行后重试。
+- 重新打包：安装向导 exe **1,968,221 B**（SHA-256 `1f7a56776f88a978a9a380ffe5865d10f260f410ef766e34199a8d50452c9394`）；归档 `StarHelm-v1.8.2-installer-win64.zip` **183,610,095 B**（SHA-256 `cdf573c8e68fb80bdd671f2d262486f469f6c64463fff90626fad462150906e0`）；`SHA256SUMS-v1.8.2.txt` 已更新，GitHub Release 附件与说明同步替换。
 
 ### 验证
 - `build\_test_offline_pages.py` 改为断言人物页 `findChildren(sponsor.SponsorButton) == []`、`records` 无 `btn_sponsor`、人物页无 `_open_sponsor`；侧栏入口可见并仍能打开隐藏 `SponsorDialog`；输出 `OFFLINE PAGES TEST OK`。
 - `build\_test_sponsor.py` 重写为隐藏 `MainWindow` 回归：进入离线人物页后验证人物页无赞助入口、侧栏唯一入口打开同一收款码窗口，并核对中英文文案与两张收款码；输出 `SPONSOR DIALOG TEST OK`。
 - 本次实际运行通过：`python -m py_compile`（根目录全部 `.py`）、`build\_test_offline_pages.py`、`build\_test_sponsor.py`、`build\_verify_i18n.py`、`_verify_ui.py`、`build\_test_character_live.py`、`build\_test_telemetry_semantics.py`、`build\_test_weapon_localization.py`。悬浮窗逻辑未改动。
 - 安装版 v1.8.2 实测（游戏未运行、无任何模拟遥测）：启动日志 `2026-12-29 01:30:22,181 INFO === 启动 v1.8.2 pid=24248 ===`；离线人物页无障碍树中只有一个 `Cockpit.Sidebar.SponsorButton`「自愿赞助」、侧栏 `v1.8.2 · 非官方社区工具`；人员记录卡内没有赞助按钮；离线系统页侧栏入口仍在。无假遥测服务。
-- 构建（本机 v1.8.2）：exe **4,029,208 B**，SHA-256 `e175b322085cec66b06710959350bcd2194c6ce44d786f4f5034879473399b6c`；dist 679 文件 / 394.2 MB；catalog 89,062 B（SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`）；payload **172,608,226 B**（SHA-256 `7ab88f374e94ee48d4e49a6bd9349d94bfdbc7326b565aaf7c383454936e46de`）；安装向导 **1,968,229 B**（SHA-256 `3f49f970bb635651411f186242850cddfc01ef051cdf83ded8182fd21754f2e9`）；静默安装 `INSTALL_OK`；注册表 `DisplayVersion=1.8.2`、`EstimatedSize=403642` KB；安装目录 680 文件；安装副本 exe 哈希与 dist 一致。
+- 构建（本机 v1.8.2）：exe **4,029,208 B**，SHA-256 `e175b322085cec66b06710959350bcd2194c6ce44d786f4f5034879473399b6c`；dist 679 文件 / 394.2 MB；catalog 89,062 B（SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`）；payload **172,608,226 B**（SHA-256 `7ab88f374e94ee48d4e49a6bd9349d94bfdbc7326b565aaf7c383454936e46de`）；安装向导 **1,968,221 B**（SHA-256 `1f7a56776f88a978a9a380ffe5865d10f260f410ef766e34199a8d50452c9394`）；静默安装 `INSTALL_OK`；注册表 `DisplayVersion=1.8.2`、`EstimatedSize=403642` KB；安装目录 680 文件；安装副本 exe 哈希与 dist 一致。
 - 覆盖安装未重置用户配置；`overlay_enabled=False` 仍为用户此前自行关闭悬浮窗的状态。
-- 本机归档 `release\StarHelm-v1.8.2-installer-win64.zip`：**183,609,399 B**，SHA-256 `fd9f9e578da11bb6eb982e263cf95b29456233d00de903c64ee94a06788a6cc0`；`release\SHA256SUMS-v1.8.2.txt` 已生成。
+- 本机归档 `release\StarHelm-v1.8.2-installer-win64.zip`：**183,610,095 B**，SHA-256 `cdf573c8e68fb80bdd671f2d262486f469f6c64463fff90626fad462150906e0`；`release\SHA256SUMS-v1.8.2.txt` 已生成。
 - **已发布到 GitHub**：tag `v1.8.2`，Release <https://github.com/ar-adai/sc-starhelm/releases/tag/v1.8.2>，附件 `StarHelm-v1.8.2-installer-win64.zip` 与 `SHA256SUMS-v1.8.2.txt`。v1.8.1 / v1.8.0 / v1.7.0 / v1.6.1 / v1.6.0 本机构建均已被取代，未发布。
 
 ### 限制

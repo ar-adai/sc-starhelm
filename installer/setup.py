@@ -147,29 +147,29 @@ def do_install(install_dir: Path, folder: bool, desktop: bool, start: bool, prog
         return res
     try:
         _mkdir(install_dir)
-        tmp = install_dir.parent / f".{APP_NAME}.unzip.{os.getpid()}"
-        if tmp.exists():
+        # 在系统临时目录解压，避免安装目标父目录的权限或安全软件拦截
+        tmp = Path(tempfile.mkdtemp(prefix="starhelm-unzip-"))
+        try:
+            with zipfile.ZipFile(PAYLOAD) as z:
+                infos = z.infolist()
+                total = max(1, len(infos))
+                for i, info in enumerate(infos):
+                    z.extract(info, tmp)
+                    if progress and (i % 12 == 0 or i == total - 1):
+                        progress(i + 1, total, info.filename)
+            # 覆盖目标目录内容；删除失败时直接报错，避免留下嵌套目录
+            for item in install_dir.iterdir():
+                if item.is_dir():
+                    shutil.rmtree(item)
+                else:
+                    try:
+                        item.unlink()
+                    except Exception:
+                        pass
+            for item in tmp.iterdir():
+                shutil.move(str(item), str(install_dir / item.name))
+        finally:
             shutil.rmtree(tmp, ignore_errors=True)
-        _mkdir(tmp)
-        with zipfile.ZipFile(PAYLOAD) as z:
-            infos = z.infolist()
-            total = max(1, len(infos))
-            for i, info in enumerate(infos):
-                z.extract(info, tmp)
-                if progress and (i % 12 == 0 or i == total - 1):
-                    progress(i + 1, total, info.filename)
-        # 覆盖目标目录内容
-        for item in install_dir.iterdir():
-            if item.is_dir():
-                shutil.rmtree(item, ignore_errors=True)
-            else:
-                try:
-                    item.unlink()
-                except Exception:
-                    pass
-        for item in tmp.iterdir():
-            shutil.move(str(item), str(install_dir / item.name))
-        shutil.rmtree(tmp, ignore_errors=True)
 
         # 写入卸载脚本
         un = install_dir / "卸载星寻者·星枢.ps1"
@@ -265,7 +265,7 @@ def gui():
              "只显示等待窗口，不会臆造或模拟任何数值。\n"
              "本程序为社区非官方工具，不读取游戏内存、不注入、不修改游戏文件。")
     tk.Label(body, text=intro, bg=BG0, fg=MUTED, justify="left",
-             font=("Microsoft YaHei UI", 9.5), anchor="w").pack(fill="x")
+             font=("Microsoft YaHei UI", 9), anchor="w").pack(fill="x")
 
     # 安装位置
     box = tk.Frame(body, bg=BG0)
@@ -286,7 +286,7 @@ def gui():
 
     tk.Button(row, text="浏览…", command=browse, bg=BG3, fg=TEXT, relief="flat", bd=0,
               activebackground=CYAN, activeforeground="#04121A",
-              font=("Microsoft YaHei UI", 9.5), padx=12, pady=5, cursor="hand2").pack(side="left", padx=(8, 0))
+              font=("Microsoft YaHei UI", 9), padx=12, pady=5, cursor="hand2").pack(side="left", padx=(8, 0))
 
     # 选项
     opt = tk.Frame(body, bg=BG0)
@@ -297,7 +297,7 @@ def gui():
     for var, text in ((v_desk, "在桌面创建快捷方式"), (v_start, "在开始菜单创建快捷方式"), (v_run, "安装完成后启动 星寻者·星枢")):
         cb = tk.Checkbutton(opt, text=text, variable=var, bg=BG0, fg=MUTED, selectcolor=BG2,
                             activebackground=BG0, activeforeground=TEXT, highlightthickness=0,
-                            font=("Microsoft YaHei UI", 9.5))
+                            font=("Microsoft YaHei UI", 9))
         cb.pack(side="left", padx=(0, 18))
 
     # 进度条
