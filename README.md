@@ -39,7 +39,8 @@
 
 ---
 联系方式：QQ群：1136648128 / oopz:203931
-
+网盘下载方式：通过网盘分享的文件：StarHelm-v1.8.2-installer-win64.zip
+链接: https://pan.baidu.com/s/1C-tNxIs8b8MpYOy7lN7pTg?pwd=p57s 提取码: p57s
 ## 一、安装与卸载
 
 ### 安装
