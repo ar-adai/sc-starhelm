@@ -10,10 +10,10 @@ Signs each *.exe found in -Path (files or directories recursively), adds an RFC
 remove SmartScreen or Chinese security-software warnings for other players.
 
 .EXAMPLE
-.\tools\sign_release.ps1 -Path 'build\batch_dist\星寻者·星枢' -PfxPath 'C:\secure\starhelm.pfx'
+.\tools\sign_release.ps1 -Path 'build\batch_dist\星巡者·星枢' -PfxPath 'C:\secure\starhelm.pfx'
 
 .EXAMPLE
-.\tools\sign_release.ps1 -Thumbprint 'ABC...' -Path 'build\batch_dist\星寻者·星枢\星寻者·星枢.exe','installer\dist_setup\星寻者·星枢安装向导\星寻者·星枢安装向导.exe'
+.\tools\sign_release.ps1 -Thumbprint 'ABC...' -Path 'build\batch_dist\星巡者·星枢\星巡者·星枢.exe','installer\dist_setup\星巡者·星枢安装向导\星巡者·星枢安装向导.exe'
 #>
 [CmdletBinding()]
 param(

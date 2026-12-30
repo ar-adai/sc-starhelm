@@ -1,5 +1,5 @@
 # UTF-8
-# Windows version resource embedded into 星寻者·星枢.exe by PyInstaller.
+# Windows version resource embedded into 星巡者·星枢.exe by PyInstaller.
 # Keep the numeric version in sync with theme.VERSION when releasing.
 VSVersionInfo(
   ffi=FixedFileInfo(
@@ -21,7 +21,7 @@ VSVersionInfo(
          StringStruct('FileVersion', '1.9.0'),
          StringStruct('InternalName', 'StarHelm'),
          StringStruct('LegalCopyright', 'StarHelm Community Project. Unofficial community tool.'),
-         StringStruct('OriginalFilename', '星寻者·星枢.exe'),
+         StringStruct('OriginalFilename', '星巡者·星枢.exe'),
          StringStruct('ProductName', 'StarHelm'),
          StringStruct('ProductVersion', '1.9.0')])
     ]),

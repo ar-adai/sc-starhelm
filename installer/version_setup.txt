@@ -1,5 +1,5 @@
 # UTF-8
-# Windows version resource embedded into 星寻者·星枢安装向导.exe.
+# Windows version resource embedded into 星巡者·星枢安装向导.exe.
 VSVersionInfo(
   ffi=FixedFileInfo(
     filevers=(1, 8, 2, 0),
@@ -20,7 +20,7 @@ VSVersionInfo(
          StringStruct('FileVersion', '1.9.0'),
          StringStruct('InternalName', 'StarHelmSetup'),
          StringStruct('LegalCopyright', 'StarHelm Community Project. Unofficial community tool.'),
-         StringStruct('OriginalFilename', '星寻者·星枢安装向导.exe'),
+         StringStruct('OriginalFilename', '星巡者·星枢安装向导.exe'),
          StringStruct('ProductName', 'StarHelm'),
          StringStruct('ProductVersion', '1.9.0')])
     ]),

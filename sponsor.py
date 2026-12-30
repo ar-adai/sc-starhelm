@@ -86,7 +86,7 @@ class SponsorDialog(QDialog):
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setWindowTitle(i18n.pick("自愿赞助 · 星寻者·星枢", "Voluntary Support · StarHelm"))
+        self.setWindowTitle(i18n.pick("自愿赞助 · 星巡者·星枢", "Voluntary Support · StarHelm"))
         self.setModal(True)
         self.setStyleSheet(f"QDialog{{background:{BG0.name()};}}")
 

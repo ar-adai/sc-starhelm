@@ -165,7 +165,7 @@ def action_receipt(action_name, ok, status="", message=""):
         zh, en, ok = "失败", "Failed", False
     return {"action": action_name, "label": label, "text": i18n.pick(zh, en), "ok": ok}
 
-CFG_SNIPPET = """# 星寻者·星枢遥测推荐配置 —— 放到 StarCitizen/LIVE/user.cfg（按需自行添加，本程序不修改游戏文件）
+CFG_SNIPPET = """# 星巡者·星枢遥测推荐配置 —— 放到 StarCitizen/LIVE/user.cfg（按需自行添加，本程序不修改游戏文件）
 server.game.telemetry.enabled = 1
 server.game.telemetry.stream.interval.ms = 50
 server.game.telemetry.debug.displayinfo = 1

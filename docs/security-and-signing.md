@@ -7,9 +7,9 @@
 - **没有哪个客户端能通过改代码“让 360 一定把软件列为安全”**。安全软件是否拦截由厂商的云端规则、文件哈希信誉、
   数字签名、行为启发式和用户举报决定；只有安全厂商能解除误报或给文件加白。
 - 当前仓库里没有代码签名证书，也**没有对任何公开安装包做数字签名**。本机检查结果（2026-12-30）：
-  - `build\batch_dist\星寻者·星枢\星寻者·星枢.exe`：`NotSigned`
-  - `installer\dist_setup\星寻者·星枢安装向导\星寻者·星枢安装向导.exe`：`NotSigned`
-  - `dist\星寻者·星枢\星寻者·星枢.exe`：`NotSigned`
+  - `build\batch_dist\星巡者·星枢\星巡者·星枢.exe`：`NotSigned`
+  - `installer\dist_setup\星巡者·星枢安装向导\星巡者·星枢安装向导.exe`：`NotSigned`
+  - `dist\星巡者·星枢\星巡者·星枢.exe`：`NotSigned`
   - `Cert:\CurrentUser\My`、`Cert:\LocalMachine\My` 的 CodeSigning 证书：空。
 - 本机 Windows Defender 服务不可用，命令行扫描返回 `0x80004005`，因此本轮**没有**得到任何“杀毒全绿”的结论。
   360 在本机也不是可命令行调用的状态。不能把“源码没恶意行为”当作“360 不会误报”。
@@ -45,8 +45,8 @@ StarHelm 是 PyInstaller 打包的 Python/Qt 桌面程序，安装向导也是 P
 # 只签名主程序和安装向导（路径按实际构建调整）
 .\tools\sign_release.ps1 `
   -PfxPath 'C:\secure\starhelm-codesign.pfx' `
-  -Path 'build\batch_dist\星寻者·星枢\星寻者·星枢.exe',
-        'installer\dist_setup\星寻者·星枢安装向导\星寻者·星枢安装向导.exe'
+  -Path 'build\batch_dist\星巡者·星枢\星巡者·星枢.exe',
+        'installer\dist_setup\星巡者·星枢安装向导\星巡者·星枢安装向导.exe'
 ```
 
 如果证书已安装到证书库，可改用 `-Thumbprint`。脚本会遍历目录里的 EXE、调用
@@ -59,8 +59,8 @@ StarHelm 是 PyInstaller 打包的 Python/Qt 桌面程序，安装向导也是 P
 
 ```powershell
 .\tools\check_release_security.ps1 -RequireSigned `
-  -Path 'build\batch_dist\星寻者·星枢',
-        'installer\dist_setup\星寻者·星枢安装向导',
+  -Path 'build\batch_dist\星巡者·星枢',
+        'installer\dist_setup\星巡者·星枢安装向导',
         'release\StarHelm-vX.Y.Z-installer-win64.zip',
         'release\SHA256SUMS-vX.Y.Z.txt',
         'release\update-manifest.json'

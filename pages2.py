@@ -1721,7 +1721,7 @@ class SettingsPage(QWidget):
             "本程序只读本机回环端口，不读取游戏内存、不注入、不修改游戏文件、不上传任何数据。\n"
             "界面为纯 Qt 自绘；舰影图鉴与星图坐标来自本地已收录资源，未收录的舰船不显示舰影。\n"
             "扫描页矿脉档案来自 SCMDB（scmdb.net，已获作者书面授权），为离线参考数据，非实时扫描结果。\n"
-            "感谢社区参考：玩家社区公开导出的数据（面板信息架构）、星寻者（弧形护盾视觉）、SCMDB（采矿数据）。")
+            "感谢社区参考：玩家社区公开导出的数据（面板信息架构）、星巡者（弧形护盾视觉）、SCMDB（采矿数据）。")
         about.setFont(font(13.0))
         about.setStyleSheet("color:#9FBBC9; line-height:150%;")
         about.setWordWrap(True)

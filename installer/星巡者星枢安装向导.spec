@@ -1,5 +1,5 @@
 # -*- mode: python ; coding: utf-8 -*-
-"""星寻者·星枢 安装向导打包配置（onedir：整文件夹分发，双击向导 exe 即安装）。"""
+"""星巡者·星枢 安装向导打包配置（onedir：整文件夹分发，双击向导 exe 即安装）。"""
 
 a = Analysis(
     ['setup.py'],
@@ -21,7 +21,7 @@ exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name='星寻者·星枢安装向导',
+    name='星巡者·星枢安装向导',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -45,5 +45,5 @@ coll = COLLECT(
     strip=False,
     upx=False,
     upx_exclude=[],
-    name='星寻者·星枢安装向导',
+    name='星巡者·星枢安装向导',
 )

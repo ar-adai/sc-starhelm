@@ -18,7 +18,7 @@ subject to their respective rights holders' terms.
   used for this unofficial fan tool. Their rights remain with CIG and the
   respective authors.
 - The curved shield arc layout, colour interpolation and arc-scale rules follow
-  the community "星寻者" reference implementation. According to the reference's
+  the community "星巡者" reference implementation. According to the reference's
   provenance note, that implementation was itself developed from CIG's in-game
   curved shield. Rights in the original in-game design and visuals remain with
   CIG; this project does not claim authorship of the original design.

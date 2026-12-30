@@ -9,10 +9,10 @@ executable is unsigned/invalid; use that as a release gate.  It does NOT scan
 with antivirus engines and cannot prove that 360 or SmartScreen will not warn.
 
 .EXAMPLE
-.\tools\check_release_security.ps1 -Path 'build\batch_dist\星寻者·星枢\星寻者·星枢.exe'
+.\tools\check_release_security.ps1 -Path 'build\batch_dist\星巡者·星枢\星巡者·星枢.exe'
 
 .EXAMPLE
-.\tools\check_release_security.ps1 -RequireSigned -Path 'build\batch_dist\星寻者·星枢','installer\dist_setup\星寻者·星枢安装向导'
+.\tools\check_release_security.ps1 -RequireSigned -Path 'build\batch_dist\星巡者·星枢','installer\dist_setup\星巡者·星枢安装向导'
 #>
 [CmdletBinding()]
 param(

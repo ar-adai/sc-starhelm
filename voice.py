@@ -278,7 +278,7 @@ def reset_voice_choice():
 
 
 def test(text: str | None = None):
-    msg = text or i18n.tr("语音提示测试。星寻者·星枢，实时遥测驾驶舱。")
+    msg = text or i18n.tr("语音提示测试。星巡者·星枢，实时遥测驾驶舱。")
     speak(msg, "__test__", force=True)
 
 
@@ -293,7 +293,7 @@ def probe_command(template: str | None = None, text: str | None = None,
     tpl = str(template if template is not None else _CFG.get("command") or "").strip()
     if not tpl:
         return False, i18n.pick("自定义命令模板为空，请先填写。", "The custom command template is empty.")
-    message = str(text or i18n.pick("这是星寻者·星枢的语音测试。",
+    message = str(text or i18n.pick("这是星巡者·星枢的语音测试。",
                                     "This is a StarHelm voice test."))
     has_out = "{out}" in tpl
     out_path = os.path.join(tempfile.gettempdir(), f"starhelm_probe_{os.getpid()}.wav") if has_out else ""

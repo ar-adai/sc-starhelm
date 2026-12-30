@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""星寻者·星枢 · 安装向导（tkinter 自绘，无第三方依赖）。
+"""星巡者·星枢 · 安装向导（tkinter 自绘，无第三方依赖）。
 
 用法：
   python setup.py            启动图形安装向导
-  python setup.py --silent   静默安装到默认目录（%LOCALAPPDATA%\\Programs\\星寻者·星枢）
+  python setup.py --silent   静默安装到默认目录（%LOCALAPPDATA%\\Programs\\星巡者·星枢）
   python setup.py --uninstall 启动卸载
 """
 from __future__ import annotations
@@ -18,12 +18,12 @@ import time
 import zipfile
 from pathlib import Path
 
-APP_NAME = "星寻者·星枢"
+APP_NAME = "星巡者·星枢"
 APP_SUB = "星际公民 · 实时遥测驾驶舱"
 APP_ID = "SCStarHelm"
-APP_EXE = "星寻者·星枢.exe"
+APP_EXE = "星巡者·星枢.exe"
 VERSION = "1.9.0"
-PUBLISHER = "星寻者·星枢 社区项目"
+PUBLISHER = "星巡者·星枢 社区项目"
 
 HERE = Path(__file__).resolve().parent
 PAYLOAD = HERE / "payload.zip"
@@ -172,7 +172,7 @@ def do_install(install_dir: Path, folder: bool, desktop: bool, start: bool, prog
             shutil.rmtree(tmp, ignore_errors=True)
 
         # 写入卸载脚本
-        un = install_dir / "卸载星寻者·星枢.ps1"
+        un = install_dir / "卸载星巡者·星枢.ps1"
         if UNINSTALLER.is_file():
             # Windows PowerShell 5.1 按 ANSI 读取无 BOM 脚本会乱码，必须写 UTF-8 BOM
             un.write_bytes(b"\xef\xbb\xbf" + UNINSTALLER.read_bytes().lstrip(b"\xef\xbb\xbf"))
@@ -210,7 +210,7 @@ def do_install(install_dir: Path, folder: bool, desktop: bool, start: bool, prog
 def run_uninstall(install_dir: Path | None = None):
     if install_dir is None:
         install_dir = DEFAULT_DIR
-    ps1 = install_dir / "卸载星寻者·星枢.ps1"
+    ps1 = install_dir / "卸载星巡者·星枢.ps1"
     if not ps1.is_file() and UNINSTALLER.is_file():
         ps1 = UNINSTALLER
     if ps1.is_file():
@@ -260,7 +260,7 @@ def gui():
     body.pack(fill="both", expand=True, padx=28, pady=16)
 
     # 说明
-    intro = ("星寻者·星枢读取《星际公民》客户端在本机回环端口（127.0.0.1:2942）提供的官方遥测数据，\n"
+    intro = ("星巡者·星枢读取《星际公民》客户端在本机回环端口（127.0.0.1:2942）提供的官方遥测数据，\n"
              "实时显示飞行仪表、飞船状态、护盾、人物状态与星图。未检测到真实遥测数据前\n"
              "只显示等待窗口，不会臆造或模拟任何数值。\n"
              "本程序为社区非官方工具，不读取游戏内存、不注入、不修改游戏文件。")
@@ -294,7 +294,7 @@ def gui():
     v_desk = tk.BooleanVar(value=True)
     v_start = tk.BooleanVar(value=True)
     v_run = tk.BooleanVar(value=True)
-    for var, text in ((v_desk, "在桌面创建快捷方式"), (v_start, "在开始菜单创建快捷方式"), (v_run, "安装完成后启动 星寻者·星枢")):
+    for var, text in ((v_desk, "在桌面创建快捷方式"), (v_start, "在开始菜单创建快捷方式"), (v_run, "安装完成后启动 星巡者·星枢")):
         cb = tk.Checkbutton(opt, text=text, variable=var, bg=BG0, fg=MUTED, selectcolor=BG2,
                             activebackground=BG0, activeforeground=TEXT, highlightthickness=0,
                             font=("Microsoft YaHei UI", 9))
@@ -380,7 +380,7 @@ def gui():
             return
         # 已安装旧版时确认覆盖
         if (d / APP_EXE).is_file():
-            if not messagebox.askyesno("覆盖安装", f"{d} 中已有 星寻者·星枢，继续将替换现有程序文件。", parent=root):
+            if not messagebox.askyesno("覆盖安装", f"{d} 中已有 星巡者·星枢，继续将替换现有程序文件。", parent=root):
                 return
         state["busy"] = True
         btn_install.config(state="disabled", text="正在安装…")

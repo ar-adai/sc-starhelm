@@ -24,7 +24,7 @@ from PySide6.QtCore import QObject, Signal
 import i18n
 import ship_actions
 
-DEFAULT_WAKE = "星寻者"
+DEFAULT_WAKE = "星巡者"
 DEFAULT_MODE = "off"
 DEFAULT_TRIGGER = "wake"
 DEFAULT_THRESHOLD = 82

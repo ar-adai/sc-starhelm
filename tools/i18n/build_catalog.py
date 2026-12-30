@@ -104,10 +104,10 @@ def translate_many(items, batch=24):
 
 
 OVERRIDES = {
-    "星寻者·星枢": "StarHelm",
+    "星巡者·星枢": "StarHelm",
     "实时遥测驾驶舱": "Telemetry Cockpit",
-    "星寻者·星枢 · 实时遥测驾驶舱": "StarHelm · Live Telemetry Cockpit",
-    "星寻者·星枢 · 等待遥测数据": "StarHelm · Waiting for Telemetry",
+    "星巡者·星枢 · 实时遥测驾驶舱": "StarHelm · Live Telemetry Cockpit",
+    "星巡者·星枢 · 等待遥测数据": "StarHelm · Waiting for Telemetry",
     "系统": "Systems",
     "飞船": "Ship",
     "人物": "Character",
@@ -163,7 +163,7 @@ OVERRIDES = {
         "offline translation built into the app and never uses the network. Some in-game "
         "proper nouns, player names and community data names may remain in Chinese.",
     "自动（优先当前界面语言的发音人）": "Auto (prefer a voice matching the UI language)",
-    "语音提示测试。星寻者·星枢，实时遥测驾驶舱。":
+    "语音提示测试。星巡者·星枢，实时遥测驾驶舱。":
         "Voice prompt test. StarHelm, live telemetry cockpit.",
     "ZIP 压缩包 (*.zip)": "ZIP archive (*.zip)",
     # 常用界面术语与告警文案（游戏术语按 Star Citizen 英文习惯）
@@ -463,10 +463,10 @@ OVERRIDES = {
 # 由 f-string 拼出的完整窗口标题不会作为常量出现在源码里，这里显式补入词典，
 # 保证 setWindowTitle 存下的中文源串能在英文界面被完整替换。
 EXTRA_EXACT = {
-    "星寻者·星枢": "StarHelm",
-    "星寻者·星枢 · 实时遥测驾驶舱": "StarHelm · Live Telemetry Cockpit",
-    "星寻者·星枢 · 星际公民 · 实时遥测驾驶舱": "StarHelm · Star Citizen · Live Telemetry Cockpit",
-    "星寻者·星枢 · 等待遥测数据": "StarHelm · Waiting for Telemetry",
+    "星巡者·星枢": "StarHelm",
+    "星巡者·星枢 · 实时遥测驾驶舱": "StarHelm · Live Telemetry Cockpit",
+    "星巡者·星枢 · 星际公民 · 实时遥测驾驶舱": "StarHelm · Star Citizen · Live Telemetry Cockpit",
+    "星巡者·星枢 · 等待遥测数据": "StarHelm · Waiting for Telemetry",
 }
 
 

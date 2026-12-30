@@ -1,4 +1,4 @@
-# 星寻者·星枢 v1.9.0
+# 星巡者·星枢 v1.9.0
 
 星际公民 · 实时遥测驾驶舱（非官方社区工具）。纯 Qt 自绘桌面端，读取《星际公民》客户端在本机回环端口
 `127.0.0.1:2942` 提供的官方遥测服务（gRPC，SDK 5.0 协议 `sc.game.telemetry.v1`）。
@@ -47,16 +47,16 @@
 ## 一、安装与卸载
 
 ### 安装
-1. 解压本安装包，进入 `星寻者·星枢安装向导` 文件夹。
-2. 双击 `星寻者·星枢安装向导.exe`。
-3. 选择安装位置（默认 `%LOCALAPPDATA%\Programs\星寻者·星枢`），勾选桌面 / 开始菜单快捷方式，点击「安装」。
+1. 解压本安装包，进入 `星巡者·星枢安装向导` 文件夹。
+2. 双击 `星巡者·星枢安装向导.exe`。
+3. 选择安装位置（默认 `%LOCALAPPDATA%\Programs\星巡者·星枢`），勾选桌面 / 开始菜单快捷方式，点击「安装」。
 4. 安装完成后可直接启动；程序已登记到 Windows「设置 → 应用 → 已安装的应用」。
 
-静默安装（命令行）：`星寻者·星枢安装向导.exe --silent`
+静默安装（命令行）：`星巡者·星枢安装向导.exe --silent`
 
 ### 卸载
-- 方式一：Windows「设置 → 应用 → 已安装的应用」中找到 **星寻者·星枢**，点击卸载。
-- 方式二：运行安装目录内的 `卸载星寻者·星枢.ps1`（右键 → 使用 PowerShell 运行）。
+- 方式一：Windows「设置 → 应用 → 已安装的应用」中找到 **星巡者·星枢**，点击卸载。
+- 方式二：运行安装目录内的 `卸载星巡者·星枢.ps1`（右键 → 使用 PowerShell 运行）。
 - 卸载向导会停止正在运行的程序、移除快捷方式与卸载登记，并可选删除本地配置
   （`%LOCALAPPDATA%\StarHelm`，含连接设置与已保存口令）。
 
@@ -116,8 +116,8 @@
 - OCR 的边界（v1.6.1 复核）：官方 `ActorVitals` 只有 health / oxygen / hunger / thirst / body_temperature / heart_rate / gravity / pressure / intoxication_level（0–3 级），**没有药物百分比**；`ActorOperatorMode`、`VehicleFrame`、`WeaponsFrame` 也没有扫描目标、矿石成分或扫描焦距读数。因此扫描面板读数仍需本机 OCR（人物页药物浓度 OCR 已在 v1.8.2 同版本修订中移除，只显示 0–3 级）；加力、对抗措施、操作模式、事件等显示全部来自遥测，不使用 OCR。官方 Telemetry API 说明 `TelemetryStream` 默认 20 帧/秒（`stream.interval.ms` 默认 50 ms）；本程序只读取收到的帧，不自行改小/改大游戏上报间隔。
 - 人物体征：身体状态右侧三环依次为水分（`thirst`）、食物（`hunger`）、药物浓度。官方遥测只提供药物浓度等级 `intoxication_level` 0–3，**没有百分比**；v1.8.2 同版本修订已移除人物页药物浓度 OCR 控件；药物浓度只显示官方遥测等级「0 级」并按 等级/3 填充。v1.6.0 起生命/血氧/食物/水分百分比取原始 `current/max` 后截断（`core.gauge_floor`）、心率取 `heart_rate_raw` 后截断、气压取 `pressure_raw × 1013` 后截断，与游戏人物面板的整数规则一致，不再四舍五入。右侧 O₂ 环为血氧（`ActorVitals.oxygen`）。遥测没有服装氧气字段；不要按原始 SVG/PNG 素材文件名猜字段。（v1.3.9 的“直接显示原始等级数值”为历史行为。）
 - 护盾：四向弧（前 / 后 / 左 / 右），未开启不显示；开启后弧段随充能从小到大、颜色
-  红 `#E83828` → 橙 `#F39800` → 米白 `#F5EFE0`（与星寻者原版算法逐字一致，含自检基准；
-  按用户说明，星寻者这段实现本身是按 CIG 游戏内弧形护盾开发的）。
+  红 `#E83828` → 橙 `#F39800` → 米白 `#F5EFE0`（与星巡者原版算法逐字一致，含自检基准；
+  按用户说明，星巡者这段实现本身是按 CIG 游戏内弧形护盾开发的）。
 - 舰影：本地全息图鉴 1106 条类名映射；未收录不显示舰影。
 - 矿船识别：遥测上报 `vehicle.state.class_name`；已收录的矿船类名包括 `ARGO_MOLE*`（含 MOLE Teach）、`MISC_Prospector*`、`DRAK_Golem*`，界面会正常显示对应船名与舰影。协议没有「这是矿船」布尔量，也没有「正在采矿 / 当前矿头」字段；矿船身份只能按离线船型名单判断，不等同于正在采矿。`MISC_Fortune` 是打捞船，不属于矿船。
 - 扫描页矿脉数据：SCMDB（scmdb.net），游戏版本 5.0.0-live.13468618，离线参考。
@@ -185,7 +185,7 @@
 - 玩家社区公开导出的星图数据（`starmap_community.json`）与星图交互参考。
 - 官方 `global.ini` 汉化文本：舰船/厂商/武器/地点名称本地化。
 - StarCitizenWiki API（items 属性）与 UEX（购买地点/价格，保留条目日期）：矿头/模块离线参考。
-- 星寻者：弧形护盾视觉与算法（本页护盾实现与其原文逐字一致）；按用户说明，星寻者这段实现本身是按 CIG 游戏内弧形护盾开发的。
+- 星巡者：弧形护盾视觉与算法（本页护盾实现与其原文逐字一致）；按用户说明，星巡者这段实现本身是按 CIG 游戏内弧形护盾开发的。
 - SCMDB（scmdb.net，作者书面授权 2026-12-01）：采矿矿脉离线数据。
 - StarCitizenWiki / scunpacked-data、Tarik-INC sc-telemetry-hud：舰船极速快照；scunpacked-data（commit 997c6a2e221c）同时提供 317 船氢/量子油箱容量。
 - 用户原版第 02 屏「身体状况」矢量图标（vitals_icons，13 个 SVG）：人物页生命体征面板布局与图形来自用户提供素材，PNG 由原始 SVG 用 resvg 离线栅格化。
@@ -731,7 +731,7 @@
 - 一些不再使用的旧翻译词条、代码注释，以及星图数据文件名也仍带同一旧来源名。
 
 ### 修复
-- 「设置 → 关于」改为：**「感谢社区参考：玩家社区公开导出的数据（面板信息架构）、星寻者（弧形护盾视觉）、SCMDB（采矿数据）。」**
+- 「设置 → 关于」改为：**「感谢社区参考：玩家社区公开导出的数据（面板信息架构）、星巡者（弧形护盾视觉）、SCMDB（采矿数据）。」**
 - 删除 2 条不再使用的旧来源词条及其英文翻译；更新「关于」段落的英文翻译正则，确保英文界面完整翻译。
 - 代码注释统一改用「社区参考」等通用表述；不再在说明中引用该旧名称。
 - 星图数据文件更名为 **`assets/starmap_community.json`**，同步更新 `starmap_view.py` 加载器、`starhelm.spec` 打包清单、README 与 `THIRD_PARTY_NOTICES.md`。安装器会在覆盖安装时清理旧安装目录，因此不会留下旧文件名。
@@ -906,7 +906,7 @@
 - 安装版 v1.8.2 实测（游戏未运行、无任何模拟遥测）：启动日志 `2026-12-29 01:30:22,181 INFO === 启动 v1.8.2 pid=24248 ===`；等待窗口进入离线人物页后，无障碍树中**只有** `Cockpit.Sidebar.SponsorButton`「自愿赞助」一个赞助入口，`v1.8.2 · 非官方社区工具`；人员记录卡内没有赞助按钮（见上方截图）。切到离线系统页后侧栏入口仍可见。应用已返回等待窗口。
 - 构建（本机 v1.8.2）：exe **4,029,208 B**，SHA-256 `e175b322085cec66b06710959350bcd2194c6ce44d786f4f5034879473399b6c`；dist 679 文件 / 394.2 MB；`ocr_worker.exe` 存在；`ship_weapon_catalog.json` 89,062 B，SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`；两张赞助收款码仍在。
 - payload：`installer\payload.zip` 679 文件 / 164.6 MB，**172,608,226 B**，SHA-256 `7ab88f374e94ee48d4e49a6bd9349d94bfdbc7326b565aaf7c383454936e46de`，zip 完整性检查通过。
-- 安装向导：`installer\dist_setup\星寻者·星枢安装向导` 989 文件 / 189.7 MB；`星寻者·星枢安装向导.exe` **1,968,221 B**，SHA-256 `1f7a56776f88a978a9a380ffe5865d10f260f410ef766e34199a8d50452c9394`。
+- 安装向导：`installer\dist_setup\星巡者·星枢安装向导` 989 文件 / 189.7 MB；`星巡者·星枢安装向导.exe` **1,968,221 B**，SHA-256 `1f7a56776f88a978a9a380ffe5865d10f260f410ef766e34199a8d50452c9394`。
 - 静默安装 `python installer\setup.py --silent` → `INSTALL_OK`；注册表 `DisplayVersion=1.8.2`、`EstimatedSize=403642` KB；安装目录 680 文件；安装副本 exe 哈希与 dist 一致。
 - 本地归档：`release\StarHelm-v1.8.2-installer-win64.zip` **183,610,095 B（175.1 MB）**，SHA-256 `cdf573c8e68fb80bdd671f2d262486f469f6c64463fff90626fad462150906e0`；`release\SHA256SUMS-v1.8.2.txt` 已生成。
 - 覆盖安装未重置用户配置；`language=None`、`theme=极光`、`voice=False`、`overlay_enabled=False`（用户此前自行关闭悬浮窗）保持原样。
@@ -948,10 +948,10 @@
   - 1440×900 下按钮几何 `(13,834,150,34)`；缩到最小 1180×720 后为 `(13,654,150,34)`，位于侧栏内且不遮挡版本标签；对应截图为 [offline_system_sidebar_sponsor_zh.png](docs/screenshots/offline_system_sidebar_sponsor_zh.png) 与 [offline_system_min_zh.png](docs/screenshots/offline_system_min_zh.png)；
   - 英文界面侧栏按钮为 `Voluntary Support`；输出 `OFFLINE PAGES TEST OK`。
 - 本次 v1.8.1 回归实际运行并通过：`python -m py_compile`（根目录全部 `.py`）、`build\_test_offline_pages.py`、`build\_test_sponsor.py`、`build\_verify_i18n.py`、`_verify_ui.py`、`build\_test_character_live.py`、`build\_test_telemetry_semantics.py`、`build\_test_weapon_localization.py`。悬浮窗逻辑本次未改动（v1.8.0 已通过其专项回归）。v1.8.2 已把“人物页记录卡赞助入口可见”的旧断言改为“人物页无任何赞助入口”。
-- 安装版 v1.8.1 实测（游戏未运行、**无任何模拟遥测**）：启动日志 `2026-12-29 00:44:17,288 INFO === 启动 v1.8.1 pid=24148 ===`；等待窗口显示 v1.8.1 与三个离线页面按钮；进入离线系统页后，无障碍树可见 `Cockpit.Sidebar.SponsorButton`「自愿赞助」、侧栏 `v1.8.1 · 非官方社区工具` 与顶栏「等待窗口」；点击侧栏按钮成功打开「自愿赞助 · 星寻者·星枢」窗口，确认支付宝/微信支付两张收款码与全部文案，点「关闭」后回到离线页面。全程没有启动假遥测服务。
+- 安装版 v1.8.1 实测（游戏未运行、**无任何模拟遥测**）：启动日志 `2026-12-29 00:44:17,288 INFO === 启动 v1.8.1 pid=24148 ===`；等待窗口显示 v1.8.1 与三个离线页面按钮；进入离线系统页后，无障碍树可见 `Cockpit.Sidebar.SponsorButton`「自愿赞助」、侧栏 `v1.8.1 · 非官方社区工具` 与顶栏「等待窗口」；点击侧栏按钮成功打开「自愿赞助 · 星巡者·星枢」窗口，确认支付宝/微信支付两张收款码与全部文案，点「关闭」后回到离线页面。全程没有启动假遥测服务。
 - 构建（本机 v1.8.1）：exe **4,037,902 B**，SHA-256 `450fea83a030af12211f09e5bde1a12f910e5182f355f4e826f860e86a67e3c4`；dist 679 文件 / 394.2 MB；`_internal\ocr\ocr_worker\ocr_worker.exe` 存在；`ship_weapon_catalog.json` 89,062 B，SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`；两张赞助收款码仍在。
 - payload：`installer\payload.zip` 679 文件 / 164.6 MB，**172,616,219 B**，SHA-256 `e3db64485e57d38ecd1d820b40c077dfa5abe92d9b9d05b3d9e83cc93d41ad3d`，zip 完整性检查通过。
-- 安装向导：`installer\dist_setup\星寻者·星枢安装向导` 989 文件 / 189.7 MB；`星寻者·星枢安装向导.exe` **1,968,229 B**，SHA-256 `c57d109c020d6ca9c5622a5c69a05f1e7ec210a58f0f3653a426b46a5732ba78`。
+- 安装向导：`installer\dist_setup\星巡者·星枢安装向导` 989 文件 / 189.7 MB；`星巡者·星枢安装向导.exe` **1,968,229 B**，SHA-256 `c57d109c020d6ca9c5622a5c69a05f1e7ec210a58f0f3653a426b46a5732ba78`。
 - 静默安装 `python installer\setup.py --silent` → `INSTALL_OK`；注册表 `DisplayVersion=1.8.1`、`EstimatedSize=403651` KB；安装目录 680 文件；安装副本 exe 哈希与 dist 一致。
 - 本地归档：`release\StarHelm-v1.8.1-installer-win64.zip` **183,619,092 B（175.1 MB）**，SHA-256 `77b73c092d6887544480e650e0be857ccb9fc885fc81a565ce22f8390e1cfc91`；`release\SHA256SUMS-v1.8.1.txt` 已生成。
 - 覆盖安装未重置用户配置；`language=None`、`theme=极光`、`voice=False`、`overlay_enabled=False`（用户此前自行关闭悬浮窗）保持原样。
@@ -967,7 +967,7 @@
 - 英文界面：`Character / Support`、`Settings`、`All Pages`、`Waiting Window` 以及提示均有翻译。
 
 ### 关于之前单独出现的 `python` 人物页
-- 该窗口不是安装版功能，也不是第二个星寻者窗口；它是我们做源码验证时 `build\_test_*.py` 调用 `CharacterPage.show()` 弹出的 **Python 测试进程窗口**（标题因此是 `python`）。它与安装版共用同一套页面代码，所以你看到了一个没有侧栏的独立人物页。
+- 该窗口不是安装版功能，也不是第二个星巡者窗口；它是我们做源码验证时 `build\_test_*.py` 调用 `CharacterPage.show()` 弹出的 **Python 测试进程窗口**（标题因此是 `python`）。它与安装版共用同一套页面代码，所以你看到了一个没有侧栏的独立人物页。
 - 现已修改测试：所有页面测试窗口在 `show()` 前设置 `Qt.WA_DontShowOnScreen`（不出现在桌面上）；赞助弹窗测试使用隐藏的测试子类；离屏/隐藏方式不影响断言。当前已确认没有遗留的 python 窗口或进程。安装版正常运行时只有一个主窗口，点击赞助时才另开一个模态赞助窗口。
 
 ### v1.8.0 验证（历史）
@@ -1012,7 +1012,7 @@
 
 ### 验证
 - 新增 `build\_test_sponsor.py`（离线）：确认两张收款码素材存在且可加载；人物页的赞助按钮为粉色爱心 +「自愿赞助」，页面位置 `(32,813)`、尺寸 `150×34`，位于人员记录卡底部左侧；用 `QTest` 真实点击按钮打开 `SponsorDialog`，核对标题、三行文案、支付宝 / 微信支付标题、两张收款码贴图（另有 1 个爱心贴图）、英文翻译；并保存 `build\character_sponsor_zh.png`、`build\sponsor_dialog_zh.png`、`build\character_sponsor_en.png`、`build\sponsor_dialog_en.png`。输出 `SPONSOR DIALOG TEST OK`。
-- 安装版 v1.7.0 验证（含一次已清理的测试事故）：启动日志 `2026-12-29 00:27:12,407 INFO === 启动 v1.7.0 pid=15456 ===`；侧栏 `v1.7.0 · 非官方社区工具`；安装目录 680 文件，`_internal\assets\sponsor\alipay_qr.png`、`wechat_qr.png` 均存在。验证时游戏已退出，我们临时启动本机假遥测服务让安装版进入人物页；该服务显示了 `sponsor-test` / `123,456 aUEC` 等虚构数据，**不是游戏遥测或产品数据**。这个测试方式不该用于你实际运行的安装版，造成困扰，抱歉。该服务已停止，脚本已删除，端口 2942 无监听；v1.8.0 / v1.8.1 不再使用。在该次验证中，点击「自愿赞助」成功打开 `自愿赞助·星寻者·星枢` 窗口，无障碍树显示「支付宝收款码」「微信支付收款码」两张图片与全部中文文案；点「关闭」后窗口消失。停止假遥测后应用回到等待窗口，未留下模拟数据。安装版窗口截图：[sponsor_dialog_live_v170.png](docs/screenshots/sponsor_dialog_live_v170.png)。
+- 安装版 v1.7.0 验证（含一次已清理的测试事故）：启动日志 `2026-12-29 00:27:12,407 INFO === 启动 v1.7.0 pid=15456 ===`；侧栏 `v1.7.0 · 非官方社区工具`；安装目录 680 文件，`_internal\assets\sponsor\alipay_qr.png`、`wechat_qr.png` 均存在。验证时游戏已退出，我们临时启动本机假遥测服务让安装版进入人物页；该服务显示了 `sponsor-test` / `123,456 aUEC` 等虚构数据，**不是游戏遥测或产品数据**。这个测试方式不该用于你实际运行的安装版，造成困扰，抱歉。该服务已停止，脚本已删除，端口 2942 无监听；v1.8.0 / v1.8.1 不再使用。在该次验证中，点击「自愿赞助」成功打开 `自愿赞助·星巡者·星枢` 窗口，无障碍树显示「支付宝收款码」「微信支付收款码」两张图片与全部中文文案；点「关闭」后窗口消失。停止假遥测后应用回到等待窗口，未留下模拟数据。安装版窗口截图：[sponsor_dialog_live_v170.png](docs/screenshots/sponsor_dialog_live_v170.png)。
 - 其他回归：`python -m py_compile`（根目录全部 `.py`）、`_verify_ui.py`、`build\_verify_i18n.py`、`build\_test_character_live.py`、`build\_test_telemetry_semantics.py`、`build\_test_overlay.py`、`build\_test_overlay_integration.py`、`build\_test_weapon_localization.py` 均通过。
 - 构建（本机 v1.7.0）：主程序 exe **4,034,633 B**，SHA-256 `8ba1c04cb1596b215f889f3f27984f914d0a2de1c06ee0198499dcc2f51df212`；dist 679 文件 / 394.2 MB；`ship_weapon_catalog.json` 89,062 B，SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`；payload **172,614,088 B**，SHA-256 `d5addcdf6cc660ee1494629d9aafc551f70f72fdef088fbdee160c09977b50b3`；安装向导 **1,968,229 B**，SHA-256 `356de03ccba5d2a3e499b5314da6505f009f4bbc976ef63a91e92950fa0669c9`，构建目录 989 文件 / 189.7 MB；静默安装 `INSTALL_OK`，注册表 `DisplayVersion=1.7.0`、`EstimatedSize=403647` KB，安装副本 exe 哈希与 dist 一致。
 - 本地归档 `StarHelm-v1.7.0-installer-win64.zip`：**183,616,543 B（175.1 MB）**，SHA-256 `d5dc961a417e586bd629996bfa4e2c9f3a777f0367102512dac52c1826c3e274`；`release\SHA256SUMS-v1.7.0.txt` 已生成。
@@ -1134,8 +1134,8 @@
 - GitHub 仓库：<https://github.com/ar-adai/sc-starhelm>
 - 发布页：<https://github.com/ar-adai/sc-starhelm/releases>
 - 当前最新已发布：**v1.9.0（2026-12-30）**；<https://github.com/ar-adai/sc-starhelm/releases/tag/v1.9.0>。
-- 当前发布物：`StarHelm-v1.9.0-installer-win64.zip`（184,519,748 B / 176.0 MB，SHA-256 `40c96cfea2950868f04fc34bb955840a6871c3002e4210678dded9076ebe21bd`；解压后运行 `星寻者·星枢安装向导.exe`，内含 OCR 助手与离线语言包）。本地归档位于 `release\StarHelm-v1.9.0-installer-win64.zip`，同目录有 `release\SHA256SUMS-v1.9.0.txt` 与 `release\update-manifest.json`。GitHub Release 已上传同名安装包、校验文件与更新清单。
-- 此前公开版本 v1.5.1 发布物：`StarHelm-v1.5.1-installer-win64.zip`（183,269,501 B / 174.8 MB，SHA-256 `90eb940faa81a43f1d37dd0382d57f91f077ead4396503bfad1f2284e975c550`；解压后运行 `星寻者·星枢安装向导.exe`，内含 OCR 助手与离线语言包）。本地归档位于 `release\StarHelm-v1.5.1-installer-win64.zip`。
+- 当前发布物：`StarHelm-v1.9.0-installer-win64.zip`（183,782,215 B / 175.3 MB，SHA-256 `8251eb70f6fb958dc4c9321f92317b297f58e0fc4b6268afb3f557fdd784fd0b`；解压后运行 `星巡者·星枢安装向导.exe`，内含 OCR 助手与离线语言包）。本地归档位于 `release\StarHelm-v1.9.0-installer-win64.zip`，同目录有 `release\SHA256SUMS-v1.9.0.txt` 与 `release\update-manifest.json`。GitHub Release 已上传同名安装包、校验文件与更新清单。
+- 此前公开版本 v1.5.1 发布物：`StarHelm-v1.5.1-installer-win64.zip`（183,269,501 B / 174.8 MB，SHA-256 `90eb940faa81a43f1d37dd0382d57f91f077ead4396503bfad1f2284e975c550`；解压后运行 `星巡者·星枢安装向导.exe`，内含 OCR 助手与离线语言包）。本地归档位于 `release\StarHelm-v1.5.1-installer-win64.zip`。
 - **v1.8.1（本机构建，已被 v1.8.2 取代，未上传）**：本地归档 `release\StarHelm-v1.8.1-installer-win64.zip`（183,619,092 B / 175.1 MB，SHA-256 `77b73c092d6887544480e650e0be857ccb9fc885fc81a565ce22f8390e1cfc91`），同目录有 `release\SHA256SUMS-v1.8.1.txt`。保留作本地历史记录，不发布。
 - **v1.8.0（本机构建，已被后续版本取代，未上传）**：本地归档 `release\StarHelm-v1.8.0-installer-win64.zip`（183,619,609 B / 175.1 MB，SHA-256 `109cb44272b1e4ea4c1646e8ebe92d0d02db79565b011320ac982c3bd29076d2`），同目录有 `release\SHA256SUMS-v1.8.0.txt`。保留作本地历史记录，不发布。
 - **v1.7.0（本机构建，已被后续版本取代，未上传）**：本地归档 `release\StarHelm-v1.7.0-installer-win64.zip`（183,616,543 B / 175.1 MB，SHA-256 `d5dc961a417e586bd629996bfa4e2c9f3a777f0367102512dac52c1826c3e274`），同目录有 `release\SHA256SUMS-v1.7.0.txt`。保留作本地历史记录，不发布。
@@ -1147,7 +1147,7 @@
 ### v1.8.2 构建与安装记录（2026-12-29 同版本修订后，本机；已发布到 GitHub）
 - 主程序：`python -m PyInstaller --noconfirm starhelm.spec` → exe **4,029,208 B**，SHA-256 `e175b322085cec66b06710959350bcd2194c6ce44d786f4f5034879473399b6c`；dist 679 文件 / 394.2 MB；`_internal\ocr\ocr_worker\ocr_worker.exe` 存在；`_internal\assets\ship_weapon_catalog.json` 89,062 B，SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`；两张赞助收款码仍在。
 - payload：`installer\payload.zip` 679 文件 / 164.6 MB，**172,608,226 B**，SHA-256 `7ab88f374e94ee48d4e49a6bd9349d94bfdbc7326b565aaf7c383454936e46de`，zip 完整性检查通过。
-- 安装向导：`installer\dist_setup\星寻者·星枢安装向导` 989 文件 / 189.7 MB；`星寻者·星枢安装向导.exe` **1,968,221 B**，SHA-256 `1f7a56776f88a978a9a380ffe5865d10f260f410ef766e34199a8d50452c9394`。
+- 安装向导：`installer\dist_setup\星巡者·星枢安装向导` 989 文件 / 189.7 MB；`星巡者·星枢安装向导.exe` **1,968,221 B**，SHA-256 `1f7a56776f88a978a9a380ffe5865d10f260f410ef766e34199a8d50452c9394`。
 - 静默安装 `python installer\setup.py --silent` → `INSTALL_OK`；注册表 `DisplayVersion=1.8.2`、`EstimatedSize=403642` KB；安装目录 680 文件；安装副本 exe 哈希与 dist 一致；启动日志 `2026-12-29 01:30:22,181 INFO === 启动 v1.8.2 pid=24248 ===`。
 - 安装版实测（游戏未运行、无任何模拟遥测）：离线人物页无障碍树中只有一个 `Cockpit.Sidebar.SponsorButton`「自愿赞助」，人员记录卡内没有赞助按钮；离线系统页侧栏入口仍在；窗口截图见 [offline_character_sidebar_only_v182.png](docs/screenshots/offline_character_sidebar_only_v182.png) 与 [offline_system_sidebar_sponsor_v182.png](docs/screenshots/offline_system_sidebar_sponsor_v182.png)。无假遥测服务。
 - 覆盖安装保留当前用户配置（`language=None`、`theme=极光`、`voice=False`、`overlay_enabled=False`）。
@@ -1157,7 +1157,7 @@
 ### v1.8.1 构建与安装记录（2026-12-29，本机；已被 v1.8.2 取代，未上传）
 - 主程序：`python -m PyInstaller --noconfirm starhelm.spec` → exe **4,037,902 B**，SHA-256 `450fea83a030af12211f09e5bde1a12f910e5182f355f4e826f860e86a67e3c4`；dist 679 文件 / 394.2 MB；`_internal\ocr\ocr_worker\ocr_worker.exe` 存在；`_internal\assets\ship_weapon_catalog.json` 89,062 B，SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`；两张赞助收款码仍在。
 - payload：`installer\payload.zip` 679 文件 / 164.6 MB，**172,616,219 B**，SHA-256 `e3db64485e57d38ecd1d820b40c077dfa5abe92d9b9d05b3d9e83cc93d41ad3d`，zip 完整性检查通过。
-- 安装向导：`installer\dist_setup\星寻者·星枢安装向导` 989 文件 / 189.7 MB；`星寻者·星枢安装向导.exe` **1,968,229 B**，SHA-256 `c57d109c020d6ca9c5622a5c69a05f1e7ec210a58f0f3653a426b46a5732ba78`。
+- 安装向导：`installer\dist_setup\星巡者·星枢安装向导` 989 文件 / 189.7 MB；`星巡者·星枢安装向导.exe` **1,968,229 B**，SHA-256 `c57d109c020d6ca9c5622a5c69a05f1e7ec210a58f0f3653a426b46a5732ba78`。
 - 静默安装 `python installer\setup.py --silent` → `INSTALL_OK`；注册表 `DisplayVersion=1.8.1`、`EstimatedSize=403651` KB；安装目录 680 文件；安装副本 exe 哈希与 dist 一致；启动日志 `2026-12-29 00:44:17,288 INFO === 启动 v1.8.1 pid=24148 ===`。
 - 安装版实测（游戏未运行、无任何模拟遥测）：等待窗口显示 v1.8.1 与三个离线页面按钮；进入离线系统页后侧栏 `SponsorButton`「自愿赞助」、`v1.8.1 · 非官方社区工具` 与顶栏「等待窗口」均在无障碍树中；点击侧栏赞助成功打开收款码窗口（支付宝/微信支付及文案完整），关闭后返回。全程没有启动假遥测服务。
 - 覆盖安装保留当前用户配置（`overlay_enabled=False` 仍是用户此前自行关闭悬浮窗的状态）。
@@ -1166,7 +1166,7 @@
 ### v1.8.0 构建与安装记录（2026-12-29，本机；已被后续版本取代，未上传）
 - 主程序：`python -m PyInstaller --noconfirm starhelm.spec` → exe **4,037,384 B**，SHA-256 `f6c62d0fd1e5cf100e6fcd0d65ae563d58d4754d53b349601ef3834879f928dc`；dist 679 文件 / 394.2 MB；`_internal\ocr\ocr_worker\ocr_worker.exe` 存在；`_internal\assets\ship_weapon_catalog.json` 89,062 B，SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`；赞助收款码两张仍在。
 - payload：`installer\payload.zip` 679 文件 / 164.6 MB，**172,616,552 B**，SHA-256 `64a0e279c3ae65dba11d0c3cea15182dddd73ef37e005b2ffb7b25eb3506ebb7`，zip 完整性检查通过。
-- 安装向导：`installer\dist_setup\星寻者·星枢安装向导` 989 文件 / 189.7 MB；`星寻者·星枢安装向导.exe` **1,968,229 B**，SHA-256 `d920db77a2172623f032aa3d45148630bad4181c3ec64d07efa9134943e0c228`。
+- 安装向导：`installer\dist_setup\星巡者·星枢安装向导` 989 文件 / 189.7 MB；`星巡者·星枢安装向导.exe` **1,968,229 B**，SHA-256 `d920db77a2172623f032aa3d45148630bad4181c3ec64d07efa9134943e0c228`。
 - 静默安装 `python installer\setup.py --silent` → `INSTALL_OK`；注册表 `DisplayVersion=1.8.0`、`EstimatedSize=403650` KB；安装目录 680 文件；安装副本 exe 哈希与 dist 一致；启动日志 `2026-12-29 00:37:43,472 INFO === 启动 v1.8.0 pid=24852 ===`；安装版侧栏 `v1.8.0 · 非官方社区工具`。
 - 安装版实测（游戏未运行、完全无遥测）：等待窗口显示 v1.8.0 与「人物 / 赞助」「设置」「全部页面」三个按钮；点击「人物 / 赞助」进入离线人物页（顶栏「等待窗口」、所有实时值为占位、底部「自愿赞助」可用）；点击「自愿赞助」打开收款码窗口，关闭后点顶栏「等待窗口」返回；再点「设置」进入离线设置页，最后返回等待窗口。没有使用或生成模拟遥测数据。窗口约 `562×442`。
 - 覆盖安装保留当前用户配置（`overlay_enabled=False` 仍是用户此前自行关闭悬浮窗的状态）。应用当前停在等待窗口，游戏未运行。
@@ -1175,7 +1175,7 @@
 ### v1.7.0 构建与安装记录（2026-12-29，本机；已被后续版本取代，未上传）
 - 主程序：`python -m PyInstaller --noconfirm starhelm.spec` → exe **4,034,633 B**，SHA-256 `8ba1c04cb1596b215f889f3f27984f914d0a2de1c06ee0198499dcc2f51df212`；dist 679 文件 / 394.2 MB；`_internal\ocr\ocr_worker\ocr_worker.exe` 存在；`_internal\assets\ship_weapon_catalog.json` 89,062 B，SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`；`_internal\assets\sponsor\alipay_qr.png` 161,363 B、`wechat_qr.png` 158,508 B 均存在。
 - payload：`installer\payload.zip` 679 文件 / 164.6 MB，**172,614,088 B**，SHA-256 `d5addcdf6cc660ee1494629d9aafc551f70f72fdef088fbdee160c09977b50b3`，zip 完整性检查通过。
-- 安装向导：`installer\dist_setup\星寻者·星枢安装向导` 989 文件 / 189.7 MB；`星寻者·星枢安装向导.exe` **1,968,229 B**，SHA-256 `356de03ccba5d2a3e499b5314da6505f009f4bbc976ef63a91e92950fa0669c9`。
+- 安装向导：`installer\dist_setup\星巡者·星枢安装向导` 989 文件 / 189.7 MB；`星巡者·星枢安装向导.exe` **1,968,229 B**，SHA-256 `356de03ccba5d2a3e499b5314da6505f009f4bbc976ef63a91e92950fa0669c9`。
 - 静默安装 `python installer\setup.py --silent` → `INSTALL_OK`；注册表 `DisplayVersion=1.7.0`、`EstimatedSize=403647` KB；安装目录 680 文件；安装副本 exe 哈希与 dist 一致；启动日志 `2026-12-29 00:27:12,407 INFO === 启动 v1.7.0 pid=15456 ===`；安装版侧栏 `v1.7.0 · 非官方社区工具`。
 - 安装版验证时游戏已退出，临时使用本机假遥测服务进入人物页（仅用于 UI 验证，测试后已停止并删除脚本，应用回到等待窗口）：通过无障碍树点击 `自愿赞助` 打开窗口，确认中文文案、「支付宝收款码」「微信支付收款码」两张图片和「关闭」按钮。该服务显示的 `sponsor-test` / `123,456 aUEC` 是测试数据，不是游戏数据；它不该接到用户实际运行的安装版上，是已清理的测试事故。v1.8.0 / v1.8.1 不再使用假遥测。
 - 覆盖安装未重置用户配置。当前 `%LOCALAPPDATA%\StarHelm\config.json` 中 `language=None`、`theme=极光`、`voice=False`、`overlay_enabled=False`（用户此前已自行关闭悬浮窗）、`overlay_corner=bottom_left`、`overlay_margin_x=4`、`overlay_margin_y=426`、`overlay_items=[speed, hydrogen, quantum, hull, shield, location]`；本版本保持现状，没有改回启用。
@@ -1184,7 +1184,7 @@
 ### v1.6.1 构建与安装记录（2026-12-29，本机；已被 v1.7.0 取代，未上传）
 - 主程序：`python -m PyInstaller --noconfirm starhelm.spec` → exe **4,028,131 B**，SHA-256 `18a170b61348732b9adf1795b45816edb19493209514f9e65c17d9713fa9a094`；dist 677 文件 / 393.9 MB；`_internal\ocr\ocr_worker\ocr_worker.exe` 存在；`_internal\assets\ship_weapon_catalog.json` 89,062 B，SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`（与源码一致）。
 - payload：`installer\payload.zip` 677 文件 / 164.3 MB，**172,289,999 B**，SHA-256 `e740e9a9728530c611bf803a4ea69d160a85c0177122c6729b9d4967180338bc`，zip 完整性检查通过。
-- 安装向导：`installer\dist_setup\星寻者·星枢安装向导` 989 文件 / 189.4 MB；`星寻者·星枢安装向导.exe` **1,968,229 B**，SHA-256 `00a602da483aefccfb0fd77b0b9d8487c16e6de2beab5a5fec7eed729abda032`。
+- 安装向导：`installer\dist_setup\星巡者·星枢安装向导` 989 文件 / 189.4 MB；`星巡者·星枢安装向导.exe` **1,968,229 B**，SHA-256 `00a602da483aefccfb0fd77b0b9d8487c16e6de2beab5a5fec7eed729abda032`。
 - 静默安装 `python installer\setup.py --silent` → `INSTALL_OK`；注册表 `DisplayVersion=1.6.1`、`EstimatedSize=403327` KB；安装目录 678 文件；安装副本 exe 哈希与 dist 一致；启动日志 `2026-12-29 00:03:23,824 INFO === 启动 v1.6.1 pid=22028 ===`；安装版侧栏显示 `v1.6.1 · 非官方社区工具`；实时遥测 20 帧/秒；安装版无障碍树确认飞船页、扫描页与 10 个官方动作按钮存在。
 - 安装版实时画面：飞船页「加力余量 95.4% / 加力未启用 / 加力输出 0.0%」「对抗措施 诱饵弹 60 · 噪声场 30」；扫描页「当前操作模式：量子导航」「官方动作列表：已加载 191 项；本页可用 10/10 项」。应用窗口恢复为 `1312×875 @ (-1669,107)`（第二屏）；游戏保持运行。
 - 用户配置保留：`language=None`（跟随系统中文）、`theme=极光`、`voice=False`、`overlay_enabled=True`、`overlay_corner=bottom_left`、`overlay_margin_x=4`、`overlay_margin_y=426`、`overlay_items=[speed, hydrogen, quantum, hull, shield, location]`；悬浮窗 `StarHelm Overlay` 可见，位置 `(4,443,200,211)`、样式 `0x80800a8`。覆盖安装只替换程序，不改 `%LOCALAPPDATA%\StarHelm` 下的设置。
@@ -1193,7 +1193,7 @@
 ### v1.6.0 构建与安装记录（2026-12-28，本机；已被 v1.6.1 取代，未上传）
 - 主程序：`python -m PyInstaller --noconfirm starhelm.spec` → exe **4,020,589 B**，SHA-256 `16320f988b3bb0c0e464cae1ff8eb799af46de701c11f5548f01d427aa80c087`；dist 677 文件 / 393.9 MB；`_internal\ocr\ocr_worker\ocr_worker.exe` 存在；`_internal\assets\ship_weapon_catalog.json` 89,062 B，SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`（与源码一致）。
 - payload：`installer\payload.zip` 677 文件 / 164.3 MB，**172,281,494 B**，SHA-256 `25e73f796db800eed4531a4580a10ee0e83ed97315fc2810d89b7ec4fbe6ffc3`，zip 完整性检查通过。
-- 安装向导：`installer\dist_setup\星寻者·星枢安装向导` 989 文件 / 189.4 MB；`星寻者·星枢安装向导.exe` **1,968,229 B**，SHA-256 `90b3a21cf434a66bb7d546acdff6f6436bca2f85a0324207cdb9bb26f046c679`。
+- 安装向导：`installer\dist_setup\星巡者·星枢安装向导` 989 文件 / 189.4 MB；`星巡者·星枢安装向导.exe` **1,968,229 B**，SHA-256 `90b3a21cf434a66bb7d546acdff6f6436bca2f85a0324207cdb9bb26f046c679`。
 - 静默安装 `python installer\setup.py --silent` → `INSTALL_OK`；注册表 `DisplayVersion=1.6.0`、`EstimatedSize=403317` KB；安装目录 678 文件；安装副本 exe 哈希与 dist 一致；启动日志 `2026-12-28 23:41:59,155 INFO === 启动 v1.6.0 pid=19396 ===`；安装版侧栏显示 `v1.6.0 · 非官方社区工具`；安装版无障碍树可见人物页 OCR 按钮、自动复选框与状态行。
 - 安装版 OCR 助手验证：对 9% 裁剪图输出 OCR 行 `100%`、`药物浓`、`9%`，`parse_drug_ocr_result` 返回 `{'text': '9%', 'pct': 9.0, 'score': 0.664}`。
 - 安装时保持用户配置不变：`language=None`（跟随系统中文）、`theme=极光`、`voice=False`、`overlay_enabled=True`、`overlay_corner=bottom_left`、`overlay_margin_x=4`、`overlay_margin_y=426`、`overlay_items=[speed, hydrogen, quantum, hull, shield, location]`；悬浮窗窗口仍为 `(4,443,256,654)`、样式 `0x80800a8`（置顶/分层/鼠标穿透）、可见。覆盖安装只替换程序，不改 `%LOCALAPPDATA%\StarHelm` 下的设置。
@@ -1214,9 +1214,9 @@
 ### 从源码运行 / 构建（面向开发者）
 - 运行环境：Windows 10/11 x64、Python 3.13、PySide6 6.11.x、grpcio 1.86.x、protobuf 7.x（见 `requirements.txt`）。
 - 源码运行：`pip install -r requirements.txt` → `python app.py`。仓库 `gen/` 已包含生成的遥测协议代码。
-- OCR：源码运行时若没有 `build/ocr_worker/dist/ocr_worker/ocr_worker.exe`，扫描 OCR 不可用，其余功能正常；发行安装包已内置 OCR 助手（约 233 MB，因此不重复提交到 Git 仓库）。OCR 自检：`星寻者·星枢.exe --ocr-test 图片 --ocr-out 结果.json --ocr-roi x0,y0,x1,y1`。
+- OCR：源码运行时若没有 `build/ocr_worker/dist/ocr_worker/ocr_worker.exe`，扫描 OCR 不可用，其余功能正常；发行安装包已内置 OCR 助手（约 233 MB，因此不重复提交到 Git 仓库）。OCR 自检：`星巡者·星枢.exe --ocr-test 图片 --ocr-out 结果.json --ocr-roi x0,y0,x1,y1`。
 - 主程序打包：`python -m PyInstaller starhelm.spec`（需 `pyinstaller==6.15.0`）。
-- 安装向导：先把 `dist\星寻者·星枢` 打成 `installer\payload.zip`，再在 `installer` 目录运行 PyInstaller 构建 `星寻者星枢安装向导.spec`。
+- 安装向导：先把 `dist\星巡者·星枢` 打成 `installer\payload.zip`，再在 `installer` 目录运行 PyInstaller 构建 `星巡者星枢安装向导.spec`。
 - 舰载武器目录：`python tools\build_weapon_catalog.py --fetch` 从公开载具 API 刷新 `build\_weapon_audit` 缓存并重新生成 `assets/ship_weapon_catalog.json`（构建期联网；运行时离线）。
 - 人物体征/星图跃迁专项回归：`python build\_test_character_live.py`。v1.8.2 同版本修订后不再需要药物 OCR 截图或本机 OCR 助手；测试在隐藏窗口中用合成帧检查人物页没有药物 OCR 控件/属性/方法、药物浓度只显示遥测等级，以及星图跃迁跟踪，不访问真实桌面或遥测。
 - 官方遥测语义/扫描动作专项回归：`python build\_test_telemetry_semantics.py`（离线；不触发真实游戏动作、不访问真实遥测）。覆盖加力 `reserves`/`output`、对抗措施 DECOY/NOISE 汇总、`operator_mode` 未上报语义、扫描页官方动作按钮与回执。

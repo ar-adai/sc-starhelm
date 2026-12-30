@@ -1,4 +1,4 @@
-# StarHelm (星寻者·星枢) v1.9.0
+# StarHelm (星巡者·星枢) v1.9.0
 
 An unofficial live telemetry cockpit for *Star Citizen* on Windows. It is a pure Qt
 desktop application that reads the client's local telemetry service on
@@ -59,8 +59,8 @@ Contact information: QQ group: 1136648128/oopz: 203931
 ## Installation
 
 1. Download the latest `StarHelm-v*-installer-win64.zip` from Releases and extract it.
-2. Run `星寻者·星枢安装向导.exe` and follow the installer.
-3. The default install path is `%LOCALAPPDATA%\Programs\星寻者·星枢`.
+2. Run `星巡者·星枢安装向导.exe` and follow the installer.
+3. The default install path is `%LOCALAPPDATA%\Programs\星巡者·星枢`.
 
 Requirements: Windows 10/11 x64, *Star Citizen* LIVE, and Game Telemetry enabled.
 The installer contains the prebuilt OCR helper and the English language catalog.
@@ -201,7 +201,7 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 - Installed v1.8.2 check (game not running, no mock telemetry): startup log `2026-12-29 01:30:22,181 INFO === 启动 v1.8.2 pid=24248 ===`; on the offline Character page the accessibility tree contained exactly one sponsor entry, `Cockpit.Sidebar.SponsorButton` 「自愿赞助」, plus `v1.8.2 · 非官方社区工具`; no sponsor button appeared in the Personnel Records card. The sidebar entry was still present on the offline Systems page. No fake telemetry service was used.
 - Build (local v1.8.2): executable **4,029,208 B**, SHA-256 `e175b322085cec66b06710959350bcd2194c6ce44d786f4f5034879473399b6c`; dist 679 files / 394.2 MB; bundled `ocr_worker.exe` present; `ship_weapon_catalog.json` 89,062 B, SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`; both sponsor QR images present.
 - Payload `installer\payload.zip`: 679 files / 164.6 MB, **172,608,226 B**, SHA-256 `7ab88f374e94ee48d4e49a6bd9349d94bfdbc7326b565aaf7c383454936e46de`; zip integrity check passed.
-- Installer folder: 989 files / 189.7 MB; `星寻者·星枢安装向导.exe` **1,968,221 B**, SHA-256 `1f7a56776f88a978a9a380ffe5865d10f260f410ef766e34199a8d50452c9394`. Silent install `INSTALL_OK`; `DisplayVersion=1.8.2`, `EstimatedSize=403642` KB; installed folder 680 files; installed executable hash matches dist.
+- Installer folder: 989 files / 189.7 MB; `星巡者·星枢安装向导.exe` **1,968,221 B**, SHA-256 `1f7a56776f88a978a9a380ffe5865d10f260f410ef766e34199a8d50452c9394`. Silent install `INSTALL_OK`; `DisplayVersion=1.8.2`, `EstimatedSize=403642` KB; installed folder 680 files; installed executable hash matches dist.
 - Local archive `release\StarHelm-v1.8.2-installer-win64.zip`: **183,610,095 B (175.1 MB)**, SHA-256 `cdf573c8e68fb80bdd671f2d262486f469f6c64463fff90626fad462150906e0`; `release\SHA256SUMS-v1.8.2.txt` written.
 - The cover install preserved the user's settings: `language=None`, `theme=极光`, `voice=False`, `overlay_enabled=False` (the user's earlier choice to turn off the overlay).
 
@@ -244,10 +244,10 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
   - on the offline Systems page, `w.cockpit.sidebar.btn_sponsor` is visible, has a non-null icon and the text 「自愿赞助」; a `QTest` click opens `SponsorDialog` (hidden test subclass), which opens and closes successfully;
   - geometry is `(13,834,150,34)` at 1440×900 and `(13,654,150,34)` at 1180×720, fully inside the sidebar; English label is `Voluntary Support`; output `OFFLINE PAGES TEST OK`.
 - Regressions actually run and passed for v1.8.1: `python -m py_compile` (all root `.py` files), `build\_test_offline_pages.py`, `build\_test_sponsor.py`, `build\_verify_i18n.py`, `_verify_ui.py`, `build\_test_character_live.py`, `build\_test_telemetry_semantics.py` and `build\_test_weapon_localization.py`. Overlay logic was not changed in this patch; its v1.8.0 regression had passed.
-- Installed v1.8.1 check (game not running, **no mock telemetry**): startup log `2026-12-29 00:44:17,288 INFO === 启动 v1.8.1 pid=24148 ===`; the waiting window showed v1.8.1 and the three offline-page buttons; on the offline Systems page the accessibility tree contained `Cockpit.Sidebar.SponsorButton` 「自愿赞助」, `v1.8.1 · 非官方社区工具` and the top-bar 「等待窗口」; clicking the sidebar entry opened 「自愿赞助 · 星寻者·星枢」, with both Alipay/WeChat Pay QR images and all text verified; Close returned to the offline page; finally the top-bar button returned the app to the waiting window. No mock telemetry service was started.
+- Installed v1.8.1 check (game not running, **no mock telemetry**): startup log `2026-12-29 00:44:17,288 INFO === 启动 v1.8.1 pid=24148 ===`; the waiting window showed v1.8.1 and the three offline-page buttons; on the offline Systems page the accessibility tree contained `Cockpit.Sidebar.SponsorButton` 「自愿赞助」, `v1.8.1 · 非官方社区工具` and the top-bar 「等待窗口」; clicking the sidebar entry opened 「自愿赞助 · 星巡者·星枢」, with both Alipay/WeChat Pay QR images and all text verified; Close returned to the offline page; finally the top-bar button returned the app to the waiting window. No mock telemetry service was started.
 - Build (local v1.8.1): executable **4,037,902 B**, SHA-256 `450fea83a030af12211f09e5bde1a12f910e5182f355f4e826f860e86a67e3c4`; dist 679 files / 394.2 MB; bundled `ocr_worker.exe` present; `ship_weapon_catalog.json` 89,062 B, SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`; both sponsor QR images present.
 - Payload `installer\payload.zip`: 679 files / 164.6 MB, **172,616,219 B**, SHA-256 `e3db64485e57d38ecd1d820b40c077dfa5abe92d9b9d05b3d9e83cc93d41ad3d`; zip integrity check passed.
-- Installer folder: 989 files / 189.7 MB; `星寻者·星枢安装向导.exe` **1,968,229 B**, SHA-256 `c57d109c020d6ca9c5622a5c69a05f1e7ec210a58f0f3653a426b46a5732ba78`. Silent install `INSTALL_OK`; `DisplayVersion=1.8.1`, `EstimatedSize=403651` KB; installed folder 680 files; installed executable hash matches dist.
+- Installer folder: 989 files / 189.7 MB; `星巡者·星枢安装向导.exe` **1,968,229 B**, SHA-256 `c57d109c020d6ca9c5622a5c69a05f1e7ec210a58f0f3653a426b46a5732ba78`. Silent install `INSTALL_OK`; `DisplayVersion=1.8.1`, `EstimatedSize=403651` KB; installed folder 680 files; installed executable hash matches dist.
 - Local archive `release\StarHelm-v1.8.1-installer-win64.zip`: **183,619,092 B (175.1 MB)**, SHA-256 `77b73c092d6887544480e650e0be857ccb9fc885fc81a565ce22f8390e1cfc91`; `release\SHA256SUMS-v1.8.1.txt` written.
 - The cover install preserved the user's settings: `language=None`, `theme=极光`, `voice=False`, `overlay_enabled=False` (the user's earlier choice to turn off the overlay).
 
@@ -310,7 +310,7 @@ over the old version; your settings under `%LOCALAPPDATA%\StarHelm` are kept.
 ### Verification
 
 - New offline `build\_test_sponsor.py`: checks both QR assets exist and load; the Character-page button has the pink heart icon and 「自愿赞助」 text at page position `(32,813)`, size `150×34`, inside the bottom-left of the Personnel Records card; QTest clicks it and opens `SponsorDialog`, asserts the title, all three notice lines, Alipay/WeChat labels, two QR pixmaps plus the heart icon, and the English translation; saves `character_sponsor_zh.png`, `sponsor_dialog_zh.png`, `character_sponsor_en.png`, `sponsor_dialog_en.png`. Output: `SPONSOR DIALOG TEST OK`.
-- Installed v1.7.0 (including a cleaned-up test-data incident): startup log `2026-12-29 00:27:12,407 INFO === 启动 v1.7.0 pid=15456 ===`; sidebar `v1.7.0 · 非官方社区工具`; installed folder 680 files; both `_internal\assets\sponsor\alipay_qr.png` and `wechat_qr.png` present. The game had exited, so a temporary local mock telemetry service was started to let the installed app enter the Character page. It displayed fabricated values `sponsor-test` / `123,456 aUEC` — **not game telemetry or product data** — in the user's actual installed app. That test method was wrong and caused confusion; we apologize. The service has been stopped, its script deleted, and port 2942 is not listening; v1.8.0 / v1.8.1 no longer use mock telemetry. During that verification, clicking **自愿赞助** opened the `自愿赞助·星寻者·星枢` window; the accessibility tree showed both 「支付宝收款码」/「微信支付收款码」 image elements and all Chinese text; Close dismissed it. After stopping the mock service the app returned to the waiting window. Installed-window screenshot: [sponsor_dialog_live_v170.png](docs/screenshots/sponsor_dialog_live_v170.png).
+- Installed v1.7.0 (including a cleaned-up test-data incident): startup log `2026-12-29 00:27:12,407 INFO === 启动 v1.7.0 pid=15456 ===`; sidebar `v1.7.0 · 非官方社区工具`; installed folder 680 files; both `_internal\assets\sponsor\alipay_qr.png` and `wechat_qr.png` present. The game had exited, so a temporary local mock telemetry service was started to let the installed app enter the Character page. It displayed fabricated values `sponsor-test` / `123,456 aUEC` — **not game telemetry or product data** — in the user's actual installed app. That test method was wrong and caused confusion; we apologize. The service has been stopped, its script deleted, and port 2942 is not listening; v1.8.0 / v1.8.1 no longer use mock telemetry. During that verification, clicking **自愿赞助** opened the `自愿赞助·星巡者·星枢` window; the accessibility tree showed both 「支付宝收款码」/「微信支付收款码」 image elements and all Chinese text; Close dismissed it. After stopping the mock service the app returned to the waiting window. Installed-window screenshot: [sponsor_dialog_live_v170.png](docs/screenshots/sponsor_dialog_live_v170.png).
 - Other regressions: `python -m py_compile` (all root `.py`), `_verify_ui.py`, `build\_verify_i18n.py`, `build\_test_character_live.py`, `build\_test_telemetry_semantics.py`, `build\_test_overlay.py`, `build\_test_overlay_integration.py`, `build\_test_weapon_localization.py` all pass.
 - Build (local v1.7.0): executable **4,034,633 B**, SHA-256 `8ba1c04cb1596b215f889f3f27984f914d0a2de1c06ee0198499dcc2f51df212`; dist 679 files / 394.2 MB; catalog 89,062 B, SHA-256 `13b011e1795810351d18492220825749dff832a5245b3e50abce4ff79832936a`; payload **172,614,088 B**, SHA-256 `d5addcdf6cc660ee1494629d9aafc551f70f72fdef088fbdee160c09977b50b3`; installer **1,968,229 B**, SHA-256 `356de03ccba5d2a3e499b5314da6505f009f4bbc976ef63a91e92950fa0669c9`, build folder 989 files / 189.7 MB; silent install `INSTALL_OK`, `DisplayVersion=1.7.0`, `EstimatedSize=403647` KB; installed executable hash matches dist.
 - Local archive `StarHelm-v1.7.0-installer-win64.zip`: **183,616,543 B (175.1 MB)**, SHA-256 `d5dc961a417e586bd629996bfa4e2c9f3a777f0367102512dac52c1826c3e274`; `release\SHA256SUMS-v1.7.0.txt` written.
@@ -809,8 +809,8 @@ The English column is the official English line from `global.ini`; where the off
 - `pip install -r requirements.txt`, then `python app.py`.
 - Release build: `python -m PyInstaller starhelm.spec`. Build the OCR helper separately
   (`requirements-ocr.txt`, `ocr_worker.spec`); the release installer contains the prebuilt helper.
-- Installer build: zip `dist\星寻者·星枢` into `installer\payload.zip`, then build
-  `installer\星寻者星枢安装向导.spec` with PyInstaller.
+- Installer build: zip `dist\星巡者·星枢` into `installer\payload.zip`, then build
+  `installer\星巡者星枢安装向导.spec` with PyInstaller.
 - Character vitals / star-map tracking regression: `python build\_test_character_live.py`. Since the
   v1.8.2 same-version revision it needs no drug screenshot or OCR helper; it uses hidden widgets and
   synthetic frames to check that the Character page has no drug-OCR controls, attributes or methods,
@@ -841,7 +841,7 @@ The English column is the official English line from `global.ini`; where the off
 - SCMDB (<https://scmdb.net>) for mining/ore data and blueprints (with the author's written permission,
   as stated by the project author).
 - Publicly exported player-community star-map data for the interactive map.
-- The curved shield visuals and interpolation follow the community "星寻者" reference implementation
+- The curved shield visuals and interpolation follow the community "星巡者" reference implementation
   (matched verbatim, including its colour interpolation and arc-scale thresholds). Per the reference's
   provenance note, that implementation was itself developed from CIG's in-game curved shield.
 - Community data for ship speeds, fuel capacities and mining equipment/UEX purchase caches.

@@ -39,7 +39,7 @@ FONT_EN = "Bahnschrift"
 FONT_MONO = "Consolas"
 
 VERSION = "1.9.0"
-APP_NAME = "星寻者·星枢"
+APP_NAME = "星巡者·星枢"
 APP_SUB = "星际公民 · 实时遥测驾驶舱"
 
 # ---------------------------------------------------------------------------
@@ -148,7 +148,7 @@ def mix(c1, c2, t: float) -> QColor:
 
 
 def shield_arc_color(pct: float) -> QColor:
-    """护盾弧段色：与星寻者 core.shield_visual 原文逐字一致的插值 + round 取整。
+    """护盾弧段色：与星巡者 core.shield_visual 原文逐字一致的插值 + round 取整。
 
     红 #E83828 → 橙 #F39800（t<0.5），橙 → 米白 #F5EFE0（t>=0.5）。
     自检基准：(1)→#E83A27 (10)→#EA4B20 (50)→#F39800 (100)→#F5EFE0。

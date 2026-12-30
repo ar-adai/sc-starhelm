@@ -6,7 +6,7 @@
  },
  "strings": {
   " · 已填入，请核对": "· Already filled in, please check",
-  "# 星寻者·星枢遥测推荐配置 —— 放到 StarCitizen/LIVE/user.cfg（按需自行添加，本程序不修改游戏文件）\nserver.game.telemetry.enabled = 1\nserver.game.telemetry.stream.interval.ms = 50\nserver.game.telemetry.debug.displayinfo = 1\nserver.game.telemetry.trigger.actions.enabled = 1\n# 口令留空由游戏自动生成并写入 attributes.xml；也可手动设定（最长 128 位 ASCII）\n# server.game.telemetry.passphrase = MySecret123\n": "# Recommended configuration for Star Seeker·Star Hub telemetry - put it in StarCitizen/LIVE/user.cfg (add it as needed, this program does not modify the game files)\nserver.game.telemetry.enabled = 1\nserver.game.telemetry.stream.interval.ms = 50\nserver.game.telemetry.debug.displayinfo = 1\nserver.game.telemetry.trigger.actions.enabled = 1\n# Leave the password blank and the game will automatically generate it and write it to attributes.xml; it can also be set manually (up to 128-bit ASCII)\n# server.game.telemetry.passphrase = MySecret123",
+  "# 星巡者·星枢遥测推荐配置 —— 放到 StarCitizen/LIVE/user.cfg（按需自行添加，本程序不修改游戏文件）\nserver.game.telemetry.enabled = 1\nserver.game.telemetry.stream.interval.ms = 50\nserver.game.telemetry.debug.displayinfo = 1\nserver.game.telemetry.trigger.actions.enabled = 1\n# 口令留空由游戏自动生成并写入 attributes.xml；也可手动设定（最长 128 位 ASCII）\n# server.game.telemetry.passphrase = MySecret123\n": "# Recommended configuration for Star Seeker·Star Hub telemetry - put it in StarCitizen/LIVE/user.cfg (add it as needed, this program does not modify the game files)\nserver.game.telemetry.enabled = 1\nserver.game.telemetry.stream.interval.ms = 50\nserver.game.telemetry.debug.displayinfo = 1\nserver.game.telemetry.trigger.actions.enabled = 1\n# Leave the password blank and the game will automatically generate it and write it to attributes.xml; it can also be set manually (up to 128-bit ASCII)\n# server.game.telemetry.passphrase = MySecret123",
   "#RRGGBB，留空 = 使用主题默认强调色": "#RRGGBB, leave blank = use theme default accent color",
   "(?:物品类型|商品类型|类型|种类)[：:]\\s*([^\\n\\\\]+)": "(?:Item type|Product type|Type|Type)[::]\\s*([^\\n\\\\]+)",
   "1. 进入游戏：Options → Comms, FOIP, VR & Head Tracking → 滚到最下方。\n2. 将 Game Telemetry 设为 Yes；可选开启 Game Telemetry Actions（允许本程序触发表情）与\n    Game Telemetry Debug Info（每帧附带性能与网络统计）。\n3. 口令为空时游戏会自动生成并保存到 profile；点击 Game Telemetry Passphrase 可复制。\n4. 也可以把以下配置写入 StarCitizen/LIVE/user.cfg（本程序不会修改游戏文件）：\n     server.game.telemetry.enabled = 1\n     server.game.telemetry.stream.interval.ms = 50\n     server.game.telemetry.debug.displayinfo = 1\n     server.game.telemetry.trigger.actions.enabled = 1": "1. Enter the game: Options → Comms, FOIP, VR & Head Tracking → Scroll to the bottom.\n2. Set Game Telemetry to Yes; optionally enable Game Telemetry Actions (allow this program to trigger emoticons) and\n    Game Telemetry Debug Info (performance and network statistics included with each frame).\n3. When the password is empty, the game will be automatically generated and saved to profile; click Game Telemetry Passphrase to copy.\n4. You can also write the following configuration into StarCitizen/LIVE/user.cfg (this program will not modify the game files):\n     server.game.telemetry.enabled = 1\n     server.game.telemetry.stream.interval.ms = 50\n     server.game.telemetry.debug.displayinfo = 1\n     server.game.telemetry.trigger.actions.enabled = 1",
@@ -451,10 +451,10 @@
   "无需遥测，可直接打开页面：": "No telemetry needed — open a page directly:",
   "星图": "Star Map",
   "星图坐标来自玩家社区公开导出的数据（284 节点/3 星系，仅作相对位置示意，非连续实时定位）。官方遥测只给层级地点与量子目标，故「我」/起点定位到已收录节点；剩余距离/ETA 为遥测原值。": "The star map coordinates come from publicly exported player-community data (284 nodes/3 galaxies, only relative position indication, non-continuous real-time positioning). The official telemetry only gives the level location and quantum target, so \"I\"/starting point is positioned to the included node; the remaining distance/ETA is the original telemetry value.",
-  "星寻者·星枢": "StarHelm",
-  "星寻者·星枢 · 实时遥测驾驶舱": "StarHelm · Live Telemetry Cockpit",
-  "星寻者·星枢 · 星际公民 · 实时遥测驾驶舱": "StarHelm · Star Citizen · Live Telemetry Cockpit",
-  "星寻者·星枢 · 等待遥测数据": "StarHelm · Waiting for Telemetry",
+  "星巡者·星枢": "StarHelm",
+  "星巡者·星枢 · 实时遥测驾驶舱": "StarHelm · Live Telemetry Cockpit",
+  "星巡者·星枢 · 星际公民 · 实时遥测驾驶舱": "StarHelm · Star Citizen · Live Telemetry Cockpit",
+  "星巡者·星枢 · 等待遥测数据": "StarHelm · Waiting for Telemetry",
   "星际公民 · 实时遥测驾驶舱": "Star Citizen · Live Telemetry Cockpit",
   "是": "Yes",
   "显存 已用 / 预算": "Video memory used / budget",
@@ -737,7 +737,7 @@
   "语音提示": "Voice Prompts",
   "语音提示已关闭，点击开启": "Voice prompts are off. Click to turn on.",
   "语音提示已开启，点击关闭": "Voice prompts are on. Click to turn off.",
-  "语音提示测试。星寻者·星枢，实时遥测驾驶舱。": "Voice prompt test. StarHelm, live telemetry cockpit.",
+  "语音提示测试。星巡者·星枢，实时遥测驾驶舱。": "Voice prompt test. StarHelm, live telemetry cockpit.",
   "诱饵弹": "Decoy",
   "请先截屏、识别最新游戏截图或选择截图文件，再框选区域。": "Please take a screenshot first, identify the latest game screenshot or select the screenshot file, and then select the area.",
   "请启动星际公民并开启 Game Telemetry（设置页有步骤说明）。": "Please start Star Citizen and turn on Game Telemetry (steps are provided on the settings page).",
@@ -1206,9 +1206,9 @@
  },
  "patterns": [
   {
-   "regex": "^(.+?)\\ (.+?)\\ ——\\ 星际公民实时遥测驾驶舱（非官方社区工具）。\\\n数据来源：星际公民客户端本机遥测服务（gRPC，127\\.0\\.0\\.1:2942，SDK\\ 5\\.0\\ 协议\\ sc\\.game\\.telemetry\\.v1）。\\\n本程序只读本机回环端口，不读取游戏内存、不注入、不修改游戏文件、不上传任何数据。\\\n界面为纯\\ Qt\\ 自绘；舰影图鉴与星图坐标来自本地已收录资源，未收录的舰船不显示舰影。\\\n扫描页矿脉档案来自\\ SCMDB（scmdb\\.net，已获作者书面授权），为离线参考数据，非实时扫描结果。\\\n感谢社区参考：玩家社区公开导出的数据（面板信息架构）、星寻者（弧形护盾视觉）、SCMDB（采矿数据）。$",
+   "regex": "^(.+?)\\ (.+?)\\ ——\\ 星际公民实时遥测驾驶舱（非官方社区工具）。\\\n数据来源：星际公民客户端本机遥测服务（gRPC，127\\.0\\.0\\.1:2942，SDK\\ 5\\.0\\ 协议\\ sc\\.game\\.telemetry\\.v1）。\\\n本程序只读本机回环端口，不读取游戏内存、不注入、不修改游戏文件、不上传任何数据。\\\n界面为纯\\ Qt\\ 自绘；舰影图鉴与星图坐标来自本地已收录资源，未收录的舰船不显示舰影。\\\n扫描页矿脉档案来自\\ SCMDB（scmdb\\.net，已获作者书面授权），为离线参考数据，非实时扫描结果。\\\n感谢社区参考：玩家社区公开导出的数据（面板信息架构）、星巡者（弧形护盾视觉）、SCMDB（采矿数据）。$",
    "replace": "{0} {1} - Star Citizen Live Telemetry Cockpit (unofficial community tool).\nData source: Star Citizen Client Native Telemetry Service (gRPC, 127.0.0.1:2942, SDK 5.0 protocol sc.game.telemetry.v1).\nThis program only reads the local loopback port, does not read game memory, does not inject, does not modify game files, and does not upload any data.\nThe interface is pure Qt self-drawing; ship shadow illustrations and star map coordinates come from local collected resources, and ships that are not included will not display ship shadows.\nThe scanned page vein file comes from SCMDB (scmdb.net, with written authorization from the author), which is offline reference data and is not a real-time scan result.\nThanks to the community for reference: publicly exported player-community data (panel information architecture), StarSeeker (curved shield vision), SCMDB (mining data).",
-   "src": "{0} {1} —— 星际公民实时遥测驾驶舱（非官方社区工具）。\n数据来源：星际公民客户端本机遥测服务（gRPC，127.0.0.1:2942，SDK 5.0 协议 sc.game.telemetry.v1）。\n本程序只读本机回环端口，不读取游戏内存、不注入、不修改游戏文件、不上传任何数据。\n界面为纯 Qt 自绘；舰影图鉴与星图坐标来自本地已收录资源，未收录的舰船不显示舰影。\n扫描页矿脉档案来自 SCMDB（scmdb.net，已获作者书面授权），为离线参考数据，非实时扫描结果。\n感谢社区参考：玩家社区公开导出的数据（面板信息架构）、星寻者（弧形护盾视觉）、SCMDB（采矿数据）。"
+   "src": "{0} {1} —— 星际公民实时遥测驾驶舱（非官方社区工具）。\n数据来源：星际公民客户端本机遥测服务（gRPC，127.0.0.1:2942，SDK 5.0 协议 sc.game.telemetry.v1）。\n本程序只读本机回环端口，不读取游戏内存、不注入、不修改游戏文件、不上传任何数据。\n界面为纯 Qt 自绘；舰影图鉴与星图坐标来自本地已收录资源，未收录的舰船不显示舰影。\n扫描页矿脉档案来自 SCMDB（scmdb.net，已获作者书面授权），为离线参考数据，非实时扫描结果。\n感谢社区参考：玩家社区公开导出的数据（面板信息架构）、星巡者（弧形护盾视觉）、SCMDB（采矿数据）。"
   },
   {
    "regex": "^矿头：<b>(.+?)</b>　模块：(.+?)<br>有效抗性：(.+?)%　所需功率：(.+?)　可用功率：(.+?)　差额：(.+?)<br><span\\ style='color:\\#7C99A8'>模型：required\\ =\\ mass\\ ×\\ 0\\.2\\ ÷\\ \\(1\\ −\\ 有效抗性\\)，社区拟合值，不是\\ CIG\\ 官方保证；实际还受命中、充能、版本影响。</span>$",

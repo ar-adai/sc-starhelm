@@ -914,7 +914,7 @@ class VoicePage(QWidget):
                          "volume": cfg["voice_volume"],
                          "command": cfg["voice_command"]})
         if key is None:
-            voice.test(i18n.tr("语音提示测试。星寻者·星枢，实时遥测驾驶舱。"))
+            voice.test(i18n.tr("语音提示测试。星巡者·星枢，实时遥测驾驶舱。"))
         else:
             tpl = self.ed_texts[key].text().strip() or i18n.tr(alert_engine.DEFAULT_TEXTS[key])
             try:

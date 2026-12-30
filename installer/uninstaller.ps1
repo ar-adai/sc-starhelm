@@ -1,4 +1,4 @@
-# 星寻者·星枢 卸载程序模板（安装时由安装向导以 UTF-8 BOM 写入安装目录，并登记到“已安装的应用”）
+# 星巡者·星枢 卸载程序模板（安装时由安装向导以 UTF-8 BOM 写入安装目录，并登记到“已安装的应用”）
 param([switch]$Quiet)
 
 $ErrorActionPreference = 'Stop'
@@ -7,14 +7,14 @@ Add-Type -AssemblyName System.Drawing
 
 $install = $PSScriptRoot
 $configDir = Join-Path $env:LOCALAPPDATA 'StarHelm'
-$appName = '星寻者·星枢'
+$appName = '星巡者·星枢'
 $regKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\SCStarHelm'
 
 function Remove-AppShortcuts {
     $links = @(
-        (Join-Path ([Environment]::GetFolderPath('Desktop')) "星寻者·星枢.lnk"),
-        (Join-Path ([Environment]::GetFolderPath('Programs')) "星寻者·星枢.lnk"),
-        (Join-Path ([Environment]::GetFolderPath('Programs')) "星寻者·星枢\星寻者·星枢.lnk"),
+        (Join-Path ([Environment]::GetFolderPath('Desktop')) "星巡者·星枢.lnk"),
+        (Join-Path ([Environment]::GetFolderPath('Programs')) "星巡者·星枢.lnk"),
+        (Join-Path ([Environment]::GetFolderPath('Programs')) "星巡者·星枢\星巡者·星枢.lnk"),
         (Join-Path ([Environment]::GetFolderPath('Desktop')) "星枢.lnk"),
         (Join-Path ([Environment]::GetFolderPath('Programs')) "星枢.lnk")
     )
@@ -23,7 +23,7 @@ function Remove-AppShortcuts {
             try { Remove-Item -LiteralPath $l -Force } catch {}
         }
     }
-    $folder = Join-Path ([Environment]::GetFolderPath('Programs')) '星寻者·星枢'
+    $folder = Join-Path ([Environment]::GetFolderPath('Programs')) '星巡者·星枢'
     if (Test-Path -LiteralPath $folder) {
         try {
             $rest = Get-ChildItem -LiteralPath $folder -Force
@@ -43,7 +43,7 @@ function Stop-RunningApp {
 if (-not $Quiet) {
     # 自绘确认对话框
     $form = New-Object System.Windows.Forms.Form
-    $form.Text = '卸载 星寻者·星枢'
+    $form.Text = '卸载 星巡者·星枢'
     $form.ClientSize = New-Object System.Drawing.Size(460, 236)
     $form.StartPosition = 'CenterScreen'
     $form.FormBorderStyle = 'FixedDialog'
@@ -54,7 +54,7 @@ if (-not $Quiet) {
     $form.Font = New-Object System.Drawing.Font('Microsoft YaHei UI', 9.5)
 
     $title = New-Object System.Windows.Forms.Label
-    $title.Text = '卸载 星寻者·星枢'
+    $title.Text = '卸载 星巡者·星枢'
     $title.Font = New-Object System.Drawing.Font('Microsoft YaHei UI', 15, [System.Drawing.FontStyle]::Bold)
     $title.ForeColor = [System.Drawing.Color]::FromArgb(245, 239, 224)
     $title.Location = New-Object System.Drawing.Point(24, 20)
@@ -62,7 +62,7 @@ if (-not $Quiet) {
     $form.Controls.Add($title)
 
     $body = New-Object System.Windows.Forms.Label
-    $body.Text = "将从本机移除《星寻者·星枢 —— 星际公民实时遥测驾驶舱》及其快捷方式。`n`n安装位置：$install`n`n确定要继续吗？"
+    $body.Text = "将从本机移除《星巡者·星枢 —— 星际公民实时遥测驾驶舱》及其快捷方式。`n`n安装位置：$install`n`n确定要继续吗？"
     $body.Location = New-Object System.Drawing.Point(24, 64)
     $body.Size = New-Object System.Drawing.Size(412, 78)
     $body.ForeColor = [System.Drawing.Color]::FromArgb(159, 187, 201)
@@ -126,8 +126,8 @@ for ($i = 0; $i -lt 8; $i++) {
 
 if (-not $Quiet) {
     if ($left) {
-        [System.Windows.Forms.MessageBox]::Show("部分文件未能删除（可能仍在被占用）。`n请重启后再运行卸载，或手动删除：`n$install", '卸载 星寻者·星枢', 'OK', 'Warning') | Out-Null
+        [System.Windows.Forms.MessageBox]::Show("部分文件未能删除（可能仍在被占用）。`n请重启后再运行卸载，或手动删除：`n$install", '卸载 星巡者·星枢', 'OK', 'Warning') | Out-Null
     } else {
-        [System.Windows.Forms.MessageBox]::Show('星寻者·星枢已从本机卸载。', '卸载 星寻者·星枢', 'OK', 'Information') | Out-Null
+        [System.Windows.Forms.MessageBox]::Show('星巡者·星枢已从本机卸载。', '卸载 星巡者·星枢', 'OK', 'Information') | Out-Null
     }
 }
