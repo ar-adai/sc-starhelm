@@ -76,6 +76,7 @@ exe = EXE(
     codesign_identity=None,
     entitlements_file=None,
     icon="assets/app_icon.ico",
+    version="assets/windows/starhelm_version.txt",
 )
 
 coll = COLLECT(

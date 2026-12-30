@@ -11,6 +11,8 @@ from __future__ import annotations
 import json
 import os
 import sys
+import tempfile
+import threading
 import time
 from pathlib import Path
 
@@ -19,11 +21,12 @@ if getattr(sys, "frozen", False):
     # 打包后 gen/ 位于 _internal/gen
     pass
 
-from PySide6.QtCore import Qt, QObject, Signal, QTimer, QSize, QRectF, QPointF
+from PySide6.QtCore import Qt, QObject, Signal, QTimer, QSize, QRectF, QPointF, QUrl
 from PySide6.QtGui import (QIcon, QPixmap, QPainter, QColor, QPen, QBrush, QFont, QLinearGradient,
-                           QFontMetricsF)
+                           QFontMetricsF, QDesktopServices)
 from PySide6.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
-                               QStackedWidget, QPushButton, QLabel, QSystemTrayIcon, QMenu)
+                               QStackedWidget, QPushButton, QLabel, QSystemTrayIcon, QMenu,
+                               QMessageBox, QProgressDialog)
 
 sys.path.insert(0, str(_BASE))
 import core  # noqa: E402
@@ -34,12 +37,17 @@ from theme import (BG0, BG0_D, BG1, BG2, BG3, LINE, LINE_HI, CYAN, CYAN_B, GOLD,
                    TEXT, MUTED, DIM, alpha, font)  # noqa: E402
 import log  # noqa: E402
 import voice  # noqa: E402
+import voice_commands  # noqa: E402
+import ship_actions  # noqa: E402
+import updater  # noqa: E402
 import alert_engine  # noqa: E402
+import custom_alerts  # noqa: E402
 from pages import ShipPage  # noqa: E402
 from pages2 import (CharacterPage, SystemsPage, StarmapPage, EmotesPage, SettingsPage,
                     StandbyContent, ScanPage)  # noqa: E402
 from voice_page import VoicePage  # noqa: E402
 from overlay import OverlayWindow, OverlayPage  # noqa: E402
+from ship_buttons_page import ShipButtonsPage  # noqa: E402
 from sponsor import SponsorButton  # noqa: E402
 
 CONFIG_PATH = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "StarHelm" / "config.json"
@@ -103,6 +111,7 @@ NAV_ITEMS = [
     ("emotes", "表情"),
     ("voice", "语音"),
     ("overlay", "悬浮窗"),
+    ("ship_buttons", "飞船按钮"),
     ("settings", "设置"),
 ]
 
@@ -403,6 +412,12 @@ class FrameRelay(QObject):
     action_result = Signal(object)
 
 
+class UpdateBridge(QObject):
+    checked = Signal(object, str, bool)
+    progress = Signal(int)
+    download_done = Signal(object)
+
+
 class Cockpit(QWidget):
     """驾驶舱主界面（左侧导航 + 顶栏 + 页面栈）。"""
 
@@ -435,6 +450,7 @@ class Cockpit(QWidget):
         self.pages["emotes"] = EmotesPage(core.EMOTE_ACTIONS, core.EMOTE_ZH)
         self.pages["voice"] = VoicePage()
         self.pages["overlay"] = OverlayPage()
+        self.pages["ship_buttons"] = ShipButtonsPage()
         self.pages["settings"] = SettingsPage(T.VERSION)
         for k, w in self.pages.items():
             self.stack.addWidget(w)
@@ -500,6 +516,13 @@ class MainWindow(QMainWindow):
         self.setStyleSheet("QMainWindow{background:#07131D;}")
 
         self._alerts = alert_engine.AlertEngine(self.cfg.get("voice_texts") or {})
+        self._custom_alerts = custom_alerts.CustomAlertEngine(self.cfg.get("custom_alerts") or [])
+        self._voice_cmd_sig = None
+        self._voice_lookup = {}
+        self._voice_cmd_cfg = voice_commands.check_config(self.cfg)[0]
+        self.voice_recognizer = voice_commands.VoiceRecognizer(self)
+        self.voice_recognizer.phrase.connect(self._on_voice_phrase)
+        self.voice_recognizer.status.connect(self._on_voice_status)
         self._apply_prefs()
         self._prev_conn = False
         self._conn_lost_alerts = 0
@@ -544,17 +567,35 @@ class MainWindow(QMainWindow):
         self.cockpit.pages["overlay"].drag_requested.connect(self._on_overlay_drag_requested)
         self.overlay.position_changed.connect(self._on_overlay_position_changed)
         self.overlay.drag_mode_changed.connect(self._on_overlay_drag_mode_changed)
+        self.cockpit.pages["ship_buttons"].load(self.cfg)
+        self.cockpit.pages["ship_buttons"].changed.connect(self._on_ship_buttons_changed)
+        self.cockpit.pages["ship"].set_visible_buttons(
+            self.cfg["ship_buttons"] if "ship_buttons" in self.cfg else None)
         self.cockpit.pages["settings"].load(self.cfg)
         self.cockpit.pages["settings"].reconnect.connect(self._on_reconnect)
         self.cockpit.pages["settings"].appearance.connect(self._on_appearance_changed)
         self.cockpit.pages["settings"].language.connect(self._on_language_changed)
+        self._update_bridge = UpdateBridge(self)
+        self._update_info = None
+        self._update_check_thread = None
+        self._update_download_thread = None
+        self._update_cancel = None
+        self._update_progress_dialog = None
+        self._update_bridge.checked.connect(self._on_update_checked)
+        self._update_bridge.progress.connect(self._on_update_progress)
+        self._update_bridge.download_done.connect(self._on_update_download_done)
+        self.cockpit.pages["settings"].check_update.connect(
+            lambda: self._check_updates(manual=True))
+        self.cockpit.pages["settings"].open_release.connect(self._open_update_release)
         self.cockpit.pages["voice"].load(self.cfg)
         self.cockpit.pages["voice"].changed.connect(self._on_voice_changed)
+        self._apply_voice_command_prefs(force=True)
         self.cockpit.topbar.voice_toggled.connect(self._on_topbar_voice_toggled)
         self.cockpit.topbar.back_to_wait.connect(self._show_standby)
         self.cockpit.sidebar.sponsor_clicked.connect(self._open_sponsor)
         self.cockpit.pages["emotes"].emote.connect(self._on_emote)
         self.cockpit.pages["scan"].action.connect(self._on_scan_action)
+        self.cockpit.pages["ship"].action.connect(self._on_ship_action)
         self._apply_prefs()
         # 构造时直接传入文字的 QLabel/QPushButton/QCheckBox 不走 setText 钩子，这里补一次源文案登记与翻译。
         i18n.apply_tree(self)
@@ -575,6 +616,8 @@ class MainWindow(QMainWindow):
         self._tray.setContextMenu(menu)
         self._tray.activated.connect(lambda r: self._bring_front() if r == QSystemTrayIcon.Trigger else None)
         self._tray.show()
+
+        QTimer.singleShot(3500, self._auto_check_updates)
 
     # -- 遥测线程 -----------------------------------------------------------
     def _start_telemetry(self):
@@ -602,6 +645,7 @@ class MainWindow(QMainWindow):
         self.cockpit.pages["character"].update_frame(None)
         self.cockpit.pages["starmap"].update_frame(None)
         self.cockpit.pages["scan"].update_frame(None)
+        self.cockpit.pages["ship"].set_actions(None)
         self._show_standby()
         if not self.telemetry.is_alive():
             self.telemetry.start()
@@ -640,10 +684,12 @@ class MainWindow(QMainWindow):
             "backend": self.cfg.get("voice_backend") or "sapi",
             "voice": self.cfg.get("voice_name") or "",
             "rate": self.cfg.get("voice_rate", 1),
+            "pitch": self.cfg.get("voice_pitch", 0),
             "volume": self.cfg.get("voice_volume", 100),
             "command": self.cfg.get("voice_command") or "",
         })
         self._alerts.set_texts(self.cfg.get("voice_texts") or {})
+        self._custom_alerts.set_rules(self.cfg.get("custom_alerts") or [])
         if hasattr(self, "cockpit"):
             try:
                 self.cockpit.topbar.set_voice_enabled(on)
@@ -654,11 +700,116 @@ class MainWindow(QMainWindow):
             except Exception:
                 pass
 
+    # -- 离线语音指令 -------------------------------------------------------
+    def _voice_command_status(self, text: str, ok: bool = True):
+        try:
+            page = self.cockpit.pages.get("voice")
+            if page is not None:
+                page.set_command_status(text, ok)
+        except Exception:
+            pass
+
+    def _apply_voice_command_prefs(self, force: bool = False):
+        """Apply recognition mode/wake/aliases; restart only when they changed."""
+        cfg, errors = voice_commands.check_config(self.cfg)
+        self._voice_cmd_cfg = cfg
+        self._voice_lookup = voice_commands.lookup_for_aliases(cfg["aliases"])
+        if errors:
+            self._voice_cmd_sig = None
+            self.voice_recognizer.stop()
+            self._voice_command_status(errors[0], False)
+            return
+        aliases_sig = tuple(sorted((k, tuple(v)) for k, v in cfg["aliases"].items()))
+        sig = (cfg["cmd_mode"], cfg["cmd_trigger"], cfg["cmd_wake"],
+               cfg["cmd_threshold"], aliases_sig, i18n.get_language())
+        if not force and sig == self._voice_cmd_sig:
+            return
+        self._voice_cmd_sig = sig
+        if cfg["cmd_mode"] == "off":
+            self.voice_recognizer.stop()
+            self._voice_command_status(i18n.tr("语音指令已关闭"), True)
+            return
+        words = voice_commands.grammar_phrases(self._voice_lookup, cfg["cmd_trigger"], cfg["cmd_wake"])
+        if not words:
+            self.voice_recognizer.stop()
+            self._voice_command_status(i18n.tr("没有可用的语音指令"), False)
+            return
+        self._voice_command_status(i18n.tr("正在启动离线语音识别…"), True)
+        self.voice_recognizer.start(words)
+
+    def _on_voice_status(self, text: str, ok: bool):
+        self._voice_command_status(text, ok)
+
+    def _on_voice_phrase(self, heard: str, score: float):
+        cfg = self._voice_cmd_cfg or {}
+        if cfg.get("cmd_mode") == "off":
+            return
+        try:
+            conf = float(score) * 100.0
+        except (TypeError, ValueError):
+            conf = 0.0
+        threshold = int(cfg.get("cmd_threshold") or voice_commands.DEFAULT_THRESHOLD)
+        if conf < threshold:
+            self._voice_command_status(i18n.pick(
+                f"听到“{heard}”，置信度 {conf:.0f}% 低于门槛 {threshold}%，未执行",
+                f"Heard '{heard}' at {conf:.0f}%, below the {threshold}% threshold; not executed"), False)
+            return
+        key = voice_commands.match_heard(
+            heard, self._voice_lookup, cfg.get("cmd_trigger") or "wake",
+            cfg.get("cmd_wake") or voice_commands.DEFAULT_WAKE)
+        if not key:
+            self._voice_command_status(i18n.pick(
+                f"听到“{heard}”，未匹配到完整口令（未执行）",
+                f"Heard '{heard}', no complete command matched (not executed)"), False)
+            return
+        cmd = voice_commands.COMMAND_BY_KEY.get(key)
+        if cmd is None:
+            return
+        label = i18n.tr(cmd.label)
+        if cmd.kind == "report":
+            if not self._data_live or self._last_frame is None:
+                line = i18n.pick("尚未收到实时遥测，无法汇报", "No live telemetry yet; cannot report")
+                self._voice_command_status(f"{label}：{line}", False)
+            else:
+                answer = voice_commands.report(key, self._last_frame)
+                self._voice_command_status(f"{label}：{answer}", True)
+                voice.speak(answer, "cmd_" + key, cooldown=0.8, force=True)
+            return
+        if cfg.get("cmd_mode") == "drill":
+            line = i18n.pick(f"演练：{label}（未发送到游戏）", f"Drill: {label} (not sent)")
+            self._voice_command_status(line, True)
+            voice.speak(line, "drill_" + key, cooldown=0.3, force=True)
+            return
+        if not self._data_live or self._last_frame is None:
+            self._voice_command_status(i18n.pick("尚未收到实时遥测，未执行", "No live telemetry; not executed"), False)
+            return
+        ship_page = self.cockpit.pages["ship"]
+        res = ship_actions.resolve(cmd.op, self._last_frame,
+                                   getattr(ship_page, "_available_actions", None), cmd.target)
+        if not res.get("ok"):
+            line = f"{label}：{res.get('reason') or i18n.tr('不可用')}"
+            self._voice_command_status(line, False)
+            voice.speak(line, "cmd_fail_" + key, cooldown=1.0, force=True)
+            return
+        if res.get("noop"):
+            line = f"{label}：{res.get('reason')}"
+            self._voice_command_status(line, True)
+            voice.speak(line, "cmd_noop_" + key, cooldown=1.0, force=True)
+            return
+        action_name = str(res.get("action") or "")
+        line = i18n.pick(f"语音指令：{label} → {action_name}", f"Voice command: {label} → {action_name}")
+        self._voice_command_status(line, True)
+        voice.speak(i18n.pick(f"正在执行{res.get('label') or label}",
+                              f"Executing {res.get('label') or label}"), "cmd_" + key,
+                    cooldown=0.5, force=True)
+        self._on_ship_action(action_name, 0)
+
     def _on_voice_changed(self, cfg: dict):
         self.cfg.update(cfg or {})
         save_config(self.cfg)
         voice.reset_debounce()
         self._apply_voice_prefs()
+        self._apply_voice_command_prefs(force=True)
 
     def _on_topbar_voice_toggled(self, on: bool):
         """顶栏快捷开关：立即保存并生效，同时勾选语音页的总开关。"""
@@ -679,6 +830,13 @@ class MainWindow(QMainWindow):
         else:
             self.overlay.clear()
         self._sync_overlay_status()
+
+    def _on_ship_buttons_changed(self, cfg: dict):
+        """Ship Buttons page: persist the chosen controls and rebuild the Ship card."""
+        chosen = list(ship_actions.sanitize_button_list((cfg or {}).get("ship_buttons")))
+        self.cfg["ship_buttons"] = chosen
+        save_config(self.cfg)
+        self.cockpit.pages["ship"].set_visible_buttons(chosen)
 
     def _sync_overlay_status(self):
         """同步悬浮窗页顶部状态，解释未显示的原因。"""
@@ -749,6 +907,14 @@ class MainWindow(QMainWindow):
             self.cockpit.pages["voice"].retranslate_defaults()
         except Exception:
             pass
+        try:
+            self.cockpit.pages["ship_buttons"].refresh_language()
+        except Exception:
+            pass
+        try:
+            self._apply_voice_command_prefs(force=True)
+        except Exception:
+            pass
         if hasattr(self, "cockpit"):
             self.cockpit.topbar.set_voice_enabled(bool(self.cfg.get("voice", True)))
             if getattr(self, "_offline_pages", False):
@@ -804,6 +970,7 @@ class MainWindow(QMainWindow):
         # 旧连接的动作列表不能沿用：重新连接后由 ListTriggerableActions 重新上报。
         self.cockpit.pages["scan"].set_actions(None)
         self.cockpit.pages["emotes"].set_actions([])
+        self.cockpit.pages["ship"].set_actions(None)
         self._show_standby()
         self.telemetry.reconfigure(host=self.cfg.get("host") or "127.0.0.1",
                                    port=int(self.cfg.get("port") or 2942),
@@ -814,6 +981,7 @@ class MainWindow(QMainWindow):
     def _on_actions(self, acts: list):
         self.cockpit.pages["emotes"].set_actions(acts)
         self.cockpit.pages["scan"].set_actions(acts)
+        self.cockpit.pages["ship"].set_actions(acts)
 
     # -- 遥测回调（主线程）--------------------------------------------------
     def _on_frame(self, d: dict):
@@ -855,6 +1023,8 @@ class MainWindow(QMainWindow):
         """真实遥测告警状态机：误报过滤 + 可自定义文案。关闭语音也更新状态，避免开启时突发播报。"""
         try:
             for key, text, cooldown in self._alerts.update(d):
+                voice.speak(text, key, cooldown=cooldown)
+            for key, text, cooldown in self._custom_alerts.update(d):
                 voice.speak(text, key, cooldown=cooldown)
         except Exception as ex:  # noqa: BLE001
             log.get_logger().error("语音告警处理失败: %s", ex)
@@ -913,6 +1083,10 @@ class MainWindow(QMainWindow):
         self._qt_active = False
         self._qt_return_page = None
         self._offline_pages = False
+        try:
+            self._custom_alerts.reset()
+        except Exception:
+            pass
         if hasattr(self, "cockpit"):
             self.cockpit.topbar.set_offline(False)
         if hasattr(self, "overlay"):
@@ -995,6 +1169,9 @@ class MainWindow(QMainWindow):
     def _on_scan_action(self, name: str, hold_ms: int = 0):
         self._trigger_game_action(name, int(hold_ms or 0), "scan")
 
+    def _on_ship_action(self, name: str, hold_ms: int = 0):
+        self._trigger_game_action(name, int(hold_ms or 0), "ship")
+
     def _trigger_game_action(self, name: str, hold_ms: int, source: str):
         import threading
 
@@ -1013,9 +1190,235 @@ class MainWindow(QMainWindow):
         if res.get("source") == "scan":
             self.cockpit.pages["scan"].show_action_result(
                 res.get("name", ""), res.get("text", ""), bool(res.get("ok")))
+        elif res.get("source") == "ship":
+            self.cockpit.pages["ship"].show_action_result(
+                res.get("name", ""), res.get("text", ""), bool(res.get("ok")))
         else:
             self.cockpit.pages["emotes"].show_result(res.get("name", ""), res.get("text", ""),
                                                      bool(res.get("ok")))
+
+    # -- 客户端更新 ---------------------------------------------------------
+    def _auto_check_updates(self):
+        if os.environ.get("STARHELM_DISABLE_UPDATE_CHECK"):
+            return
+        if not self.cfg.get("update_check_on_start", True):
+            return
+        # Hidden/automated windows (tests, screenshot rigs) must not pop dialogs.
+        if self.testAttribute(Qt.WA_DontShowOnScreen) or not self.isVisible():
+            return
+        if self._update_check_thread is not None and self._update_check_thread.is_alive():
+            return
+        self._check_updates(manual=False)
+
+    def _check_updates(self, manual: bool = False):
+        page = self.cockpit.pages.get("settings")
+        if page is None:
+            return
+        if self._update_check_thread is not None and self._update_check_thread.is_alive():
+            if manual:
+                page.set_update_status(i18n.tr("正在检查更新，请稍候…"), T.GOLD)
+            return
+        page.btn_check_update.setEnabled(False)
+        page.set_update_status(i18n.tr("正在检查更新…"), T.CYAN_B)
+        cfg = dict(self.cfg)
+
+        def work():
+            try:
+                info, err = updater.check_for_update(cfg)
+            except Exception as ex:  # noqa: BLE001
+                info, err = None, str(ex)
+            self._update_bridge.checked.emit(info, err or "", manual)
+
+        t = threading.Thread(target=work, daemon=True, name="starhelm-update-check")
+        self._update_check_thread = t
+        t.start()
+
+    def _on_update_checked(self, info, error: str, manual: bool = False):
+        page = self.cockpit.pages.get("settings")
+        self._update_check_thread = None
+        if page is None:
+            return
+        page.btn_check_update.setEnabled(True)
+        if error or not isinstance(info, updater.UpdateInfo) or not info.version:
+            page.set_update_status(i18n.pick(
+                f"检查失败：{error or '无法连接更新服务器'}", f"Update check failed: {error}"), T.ORANGE)
+            if manual:
+                QMessageBox.warning(
+                    self, i18n.tr("检查更新"),
+                    i18n.pick(
+                        "无法检查更新。\n\n请检查网络，或尝试稍后重试。\n"
+                        "如果 GitHub 无法访问，发布页仍可手动下载并核对 SHA-256：\n"
+                        f"{updater.GITHUB_RELEASES}\n\n详情：{error}",
+                        "Could not check for updates.\n\n"
+                        f"{error}\n{updater.GITHUB_RELEASES}"))
+            return
+        self._update_info = info
+        page.set_update_info(info)
+        if updater.is_newer(info.version, T.VERSION):
+            page.set_update_status(i18n.pick(
+                f"发现新版本 v{info.version}（来源：{info.source}）",
+                f"New version v{info.version} available (source: {info.source})"), T.GOLD)
+            if manual or (self.isVisible() and not self.testAttribute(Qt.WA_DontShowOnScreen)
+                          and self.cfg.get("update_skipped_version") != info.version):
+                self._prompt_update(info)
+        else:
+            page.set_update_status(i18n.pick(
+                f"已是最新版本 v{T.VERSION}（来源：{info.source}）",
+                f"Up to date: v{T.VERSION} (source: {info.source})"), T.GREEN)
+            if manual:
+                QMessageBox.information(
+                    self, i18n.tr("检查更新"),
+                    i18n.pick(f"当前已是最新版本 v{T.VERSION}。\n检查来源：{info.source}",
+                              f"You are running the latest version, v{T.VERSION}.\nSource: {info.source}"))
+
+    def _prompt_update(self, info):
+        links = updater.manual_download_urls(info, self.cfg)
+        notes = (info.notes or "").strip()
+        if len(notes) > 1800:
+            notes = notes[:1800] + "\n…"
+        box = QMessageBox(self)
+        box.setIcon(QMessageBox.Information)
+        box.setWindowTitle(i18n.tr("发现新版本"))
+        box.setText(i18n.pick(
+            f"发现新版本 v{info.version}（当前 v{T.VERSION}）。",
+            f"StarHelm v{info.version} is available (current v{T.VERSION})."))
+        box.setInformativeText(i18n.pick(
+            f"来源：{info.source}\n\n下载并安装会通过 GitHub 或镜像下载安装包，"
+            "校验 SHA-256 后打开安装向导；安装前本程序会退出。\n"
+            "GitHub 无法访问时可直接点「复制镜像链接」。\n\n" + notes,
+            f"Source: {info.source}\n\nDownload & install fetches the installer from "
+            "GitHub or a configured mirror, verifies SHA-256, then opens the installer. "
+            "This app exits before installation.\n\n" + notes))
+        btn_install = box.addButton(i18n.tr("下载并安装"), QMessageBox.AcceptRole)
+        btn_mirror = box.addButton(i18n.tr("复制镜像链接"), QMessageBox.ActionRole)
+        btn_mirror.setEnabled(bool(links))
+        btn_page = box.addButton(i18n.tr("打开发布页"), QMessageBox.ActionRole)
+        btn_later = box.addButton(i18n.tr("稍后提醒"), QMessageBox.RejectRole)
+        btn_skip = box.addButton(i18n.tr("跳过此版本"), QMessageBox.DestructiveRole)
+        box.setDefaultButton(btn_install)
+        box.exec()
+        clicked = box.clickedButton()
+        if clicked is btn_install:
+            self._start_update_download(info)
+        elif clicked is btn_mirror:
+            mirrors = links[1:] if len(links) > 1 else links
+            if mirrors:
+                QApplication.clipboard().setText(mirrors[0])
+                self.cockpit.pages["settings"].set_update_status(i18n.pick(
+                    "镜像链接已复制到剪贴板；可在浏览器中打开并手动核对 SHA-256。",
+                    "Mirror link copied. Open it in a browser and verify SHA-256 manually."), T.GREEN)
+        elif clicked is btn_page:
+            QDesktopServices.openUrl(QUrl(updater.release_page(info)))
+        elif clicked is btn_skip:
+            self.cfg["update_skipped_version"] = info.version
+            save_config(self.cfg)
+            self.cockpit.pages["settings"].set_update_status(i18n.pick(
+                f"已跳过 v{info.version}，可在设置页随时手动检查更新。",
+                f"Version v{info.version} skipped; check again from Settings anytime."), T.MUTED)
+        elif clicked is btn_later:
+            pass
+
+    def _start_update_download(self, info):
+        if self._update_download_thread is not None and self._update_download_thread.is_alive():
+            return
+        asset = updater.installer_asset(info)
+        if not asset:
+            QMessageBox.warning(self, i18n.tr("下载更新"),
+                                i18n.tr("该发布没有可用的安装包，请打开发布页手动下载。"))
+            return
+        cancel = threading.Event()
+        self._update_cancel = cancel
+        dlg = QProgressDialog(i18n.pick(
+            f"正在下载 v{info.version} 安装包…", f"Downloading v{info.version} installer…"),
+            i18n.tr("取消"), 0, 100, self)
+        dlg.setWindowTitle(i18n.tr("下载更新"))
+        dlg.setWindowModality(Qt.WindowModal)
+        dlg.setMinimumDuration(0)
+        dlg.setAutoClose(False)
+        dlg.setAutoReset(False)
+        dlg.setValue(0)
+        dlg.canceled.connect(cancel.set)
+        dlg.show()
+        self._update_progress_dialog = dlg
+        self.cockpit.pages["settings"].set_update_status(i18n.pick(
+            f"正在下载 v{info.version}…", f"Downloading v{info.version}…"), T.CYAN_B)
+        cfg = dict(self.cfg)
+        target_dir = Path(tempfile.gettempdir()) / "StarHelmUpdates"
+
+        def work():
+            try:
+                res = updater.download_update(
+                    info, cfg, target_dir,
+                    lambda value: self._update_bridge.progress.emit(int(value)), cancel)
+            except Exception as ex:  # noqa: BLE001
+                res = {"ok": False, "error": f"{type(ex).__name__}: {ex}"}
+            self._update_bridge.download_done.emit(res)
+
+        t = threading.Thread(target=work, daemon=True, name="starhelm-update-download")
+        self._update_download_thread = t
+        t.start()
+
+    def _on_update_progress(self, value: int):
+        dlg = self._update_progress_dialog
+        if dlg is not None:
+            try:
+                dlg.setValue(int(value))
+            except Exception:
+                pass
+
+    def _on_update_download_done(self, result: dict):
+        dlg = self._update_progress_dialog
+        self._update_progress_dialog = None
+        if dlg is not None:
+            dlg.close()
+            dlg.deleteLater()
+        self._update_cancel = None
+        self._update_download_thread = None
+        page = self.cockpit.pages["settings"]
+        if not isinstance(result, dict) or not result.get("ok"):
+            error = (result or {}).get("error") or i18n.tr("下载失败")
+            page.set_update_status(i18n.pick(f"下载失败：{error}", f"Download failed: {error}"), T.ORANGE)
+            QMessageBox.warning(
+                self, i18n.tr("下载更新"),
+                i18n.pick(
+                    f"更新包下载失败：\n{error}\n\n"
+                    "可以重试，或在更新弹窗使用「复制镜像链接」手动下载并核对 SHA-256。",
+                    f"Update download failed:\n{error}\n\nRetry, or use 'Copy mirror link' to download manually."))
+            return
+        page.set_update_status(i18n.pick(
+            f"v{self._update_info.version if self._update_info else ''} 安装包已下载并通过 SHA-256 校验。",
+            "Installer downloaded and SHA-256 verified."), T.GREEN)
+        box = QMessageBox(self)
+        box.setIcon(QMessageBox.Question)
+        box.setWindowTitle(i18n.tr("准备安装更新"))
+        box.setText(i18n.tr("安装包已下载并通过 SHA-256 校验，是否现在启动安装向导？"))
+        box.setInformativeText(i18n.tr(
+            "本程序将退出以便安装向导替换程序文件。用户配置不会被自动重置；"
+            "安装向导会打开，你可以在其中确认安装位置并完成安装。"))
+        btn = box.addButton(i18n.tr("退出并启动安装向导"), QMessageBox.AcceptRole)
+        box.addButton(i18n.tr("取消"), QMessageBox.RejectRole)
+        box.exec()
+        if box.clickedButton() is btn:
+            self._launch_update_installer(str(result.get("path") or ""))
+
+    def _launch_update_installer(self, zip_path: str):
+        try:
+            workdir = tempfile.mkdtemp(prefix="starhelm-update-")
+            exe = updater.extract_installer(zip_path, workdir)
+            updater.launch_installer(exe)
+        except Exception as ex:  # noqa: BLE001
+            self.cockpit.pages["settings"].set_update_status(
+                i18n.pick(f"启动安装向导失败：{ex}", f"Could not start installer: {ex}"), T.ORANGE)
+            QMessageBox.critical(self, i18n.tr("安装更新"),
+                                 i18n.pick(f"无法启动安装向导：{ex}", f"Could not start the installer: {ex}"))
+            return
+        self.cockpit.pages["settings"].set_update_status(
+            i18n.tr("已启动安装向导，本程序即将退出。"), T.GREEN)
+        QTimer.singleShot(700, self.close)
+        QTimer.singleShot(1800, QApplication.instance().quit)
+
+    def _open_update_release(self):
+        QDesktopServices.openUrl(QUrl(updater.release_page(self._update_info)))
 
     def _bring_front(self):
         self.showNormal()
@@ -1023,6 +1426,11 @@ class MainWindow(QMainWindow):
         self.activateWindow()
 
     def closeEvent(self, e):
+        try:
+            if self._update_cancel is not None:
+                self._update_cancel.set()
+        except Exception:
+            pass
         try:
             self.telemetry.stop()
             self._tray.hide()
@@ -1035,6 +1443,10 @@ class MainWindow(QMainWindow):
             pass
         try:
             voice.shutdown()
+        except Exception:
+            pass
+        try:
+            self.voice_recognizer.stop()
         except Exception:
             pass
         super().closeEvent(e)

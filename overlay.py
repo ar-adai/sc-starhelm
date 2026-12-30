@@ -15,11 +15,13 @@ from __future__ import annotations
 import ctypes
 import math
 import sys
+import time
 
 from PySide6.QtCore import Qt, QPoint, QPointF, QRect, QRectF, QSize, QTimer, Signal
 from PySide6.QtGui import QColor, QFontMetricsF, QGuiApplication, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QFrame, QGridLayout, QHBoxLayout, QLabel,
-                               QPushButton, QScrollArea, QSizePolicy, QSpinBox, QVBoxLayout, QWidget)
+                               QLineEdit, QPushButton, QScrollArea, QSizePolicy, QSpinBox,
+                               QVBoxLayout, QWidget)
 
 import i18n
 import core
@@ -31,31 +33,593 @@ from theme import font
 # ---------------------------------------------------------------------------
 # 可选项目与默认值
 # ---------------------------------------------------------------------------
-OVERLAY_ITEMS = (
-    ("health", "生命"),
-    ("oxygen", "血氧"),
-    ("hunger", "食物"),
-    ("thirst", "水分"),
-    ("drug", "药物浓度"),
-    ("heart_rate", "心率"),
-    ("body_temp", "体温"),
-    ("speed", "航速"),
-    ("hydrogen", "氢燃料"),
-    ("quantum", "量子燃料"),
-    ("boost", "加力余量"),
-    ("gforce", "过载 G"),
-    ("hull", "船体"),
-    ("shield", "护盾"),
-    ("location", "当前位置"),
-    ("jurisdiction", "司法管辖"),
+_GROUP_ORDER = (
+    "人物体征", "人物环境", "角色位置", "合约", "舰船", "飞行仪表", "飞行状态",
+    "电源系统", "IFCS", "护盾与告警", "武器与对抗", "量子航行", "游戏与性能",
+    "事件与力反馈",
 )
+
+# Every row is (key, label, group, getter).  The getter is responsible for
+# returning formatted text (or (text, tone)) only when that exact field was
+# actually reported.  No getter invents a zero for an absent optional field.
+_ITEM_SPECS = []
+
+
+def _def(key: str, label: str, group: str, getter):
+    _ITEM_SPECS.append((key, label, group, getter))
+
+
+def _dig(d, path: str):
+    cur = d
+    for part in path.split("."):
+        if not isinstance(cur, dict):
+            return None
+        cur = cur.get(part)
+    return cur
+
+
+def _path_getter(path: str, formatter, tone: str = "text"):
+    def get(d):
+        try:
+            value = _dig(d, path)
+        except Exception:
+            return None
+        if value is None or value == "":
+            return None
+        try:
+            text = formatter(value)
+        except (TypeError, ValueError, OverflowError):
+            return None
+        if text is None or text == "":
+            return None
+        return str(text), tone
+    return get
+
+
+def _num(path: str, digits: int = 1, suffix: str = "", prefix: str = "", tone: str = "text"):
+    def fmt(v):
+        return f"{prefix}{float(v):.{digits}f}{suffix}"
+    return _path_getter(path, fmt, tone)
+
+
+def _int(path: str, suffix: str = "", tone: str = "text"):
+    return _path_getter(path, lambda v: f"{int(v)}{suffix}", tone)
+
+
+def _text(path: str, suffix: str = "", tone: str = "text"):
+    return _path_getter(path, lambda v: f"{v}{suffix}", tone)
+
+
+def _flag(path: str, on: str = "是", off: str = "否", tone: str = "text"):
+    return _path_getter(path, lambda v: on if v else off, tone)
+
+
+def _pct(path: str, digits: int = 1):
+    def get(d):
+        try:
+            value = _dig(d, path)
+        except Exception:
+            return None
+        if value is None:
+            return None
+        try:
+            return _pct1(value), _pct_tone(value)
+        except (TypeError, ValueError):
+            return None
+    return get
+
+
+def _fmt_text(value, digits: int = 1, suffix: str = "") -> str | None:
+    if value is None or value == "":
+        return None
+    try:
+        return f"{float(value):.{digits}f}{suffix}"
+    except (TypeError, ValueError):
+        return str(value) + suffix
+
+
+def _gauge_or_none(d, path: str):
+    return _dig(d, path)
+
+
+def _vital_getter(field: str):
+    def get(d):
+        actor = d.get("actor") or {}
+        vit = actor.get("vitals") or {}
+        reported = actor.get("reported") or {}
+        present = vit.get("gauge_present") or {}
+        if not reported.get("vitals", True) or not present.get(field, True):
+            return None
+        pct = _gauge_pct(vit.get(field))
+        if pct is None:
+            return None
+        pct_n = core.gauge_floor(vit.get(field))
+        return _pct_int(pct_n if pct_n is not None else pct), _pct_tone(pct)
+    return get
+
+
+def _instrument_getter(key: str, formatter, tone="text"):
+    def get(d):
+        v = d.get("vehicle") or {}
+        fl = v.get("flight") or {}
+        if not v or fl.get("instruments_reported") is False:
+            return None
+        ins = fl.get("instruments") or {}
+        value = ins.get(key)
+        if value is None:
+            return None
+        try:
+            text = formatter(ins, value)
+        except (TypeError, ValueError, KeyError):
+            return None
+        return (text, tone) if text is not None else None
+    return get
+
+
+def _arr_getter(path: str, index: int, formatter, tone: str = "text"):
+    def get(d):
+        arr = _dig(d, path)
+        if not isinstance(arr, (list, tuple)) or len(arr) <= index:
+            return None
+        try:
+            text = formatter(arr[index])
+        except (TypeError, ValueError):
+            return None
+        return (text, tone) if text is not None else None
+    return get
+
+
+def _dict_getter(path: str, key: str, formatter=None):
+    def get(d):
+        obj = _dig(d, path)
+        if not isinstance(obj, dict) or key not in obj or obj[key] is None:
+            return None
+        value = obj[key]
+        return formatter(value) if formatter else value
+    return get
+
+
+def _ifcs_getter(label: str):
+    def get(d):
+        item = _dig(d, f"vehicle.flight.settings.{label}")
+        if not isinstance(item, dict):
+            return None
+        if item.get("active"):
+            return i18n.pick("启用中", "Active"), "good"
+        if item.get("enabled"):
+            return i18n.pick("待命", "Standby"), "muted"
+        return i18n.pick("关闭", "Off"), "text"
+    return get
+
+
+def _ann_getter(label: str):
+    def get(d):
+        value = _dig(d, f"vehicle.annunciators.{label}")
+        if value is None or value == "—":
+            return None
+        if value == "正常":
+            tone = "good"
+        elif value == "关机":
+            tone = "muted"
+        elif value in ("轻微闪烁", "轻微常亮"):
+            tone = "gold"
+        else:
+            tone = "bad"
+        return i18n.tr(value), tone
+    return get
+
+
+def _contract_details(d):
+    tr = _dig(d, "actor.state.tracked_contract") or {}
+    return tr.get("details") if isinstance(tr, dict) else None
+
+
+def _contract_getter(field: str):
+    def get(d):
+        det = _contract_details(d)
+        if not isinstance(det, dict):
+            return None
+        if field == "progress":
+            return f"{int(det.get('completed') or 0)} / {int(det.get('total') or 0)}", "text"
+        if field == "ends":
+            ends = det.get("ends_at")
+            if not ends:
+                return None
+            rem = max(0, int(float(ends) / 1000 - time.time()))
+            hh, mm, ss = rem // 3600, rem % 3600 // 60, rem % 60
+            text = (f"{hh}:{mm:02d}:{ss:02d}" if hh else f"{mm}:{ss:02d}")
+            return text, ("warn" if rem < 300 else "cyan")
+        value = det.get(field)
+        if value is None or value == "":
+            return None
+        return str(value), "text"
+    return get
+
+
+def _event_getter(d):
+    evs = d.get("events") or []
+    if not evs:
+        return None
+    return i18n.tr(str(evs[-1])), "gold"
+
+
+def _ff_axes_getter(axis: str, component: str, quantity: str):
+    def get(d):
+        item = _dig(d, f"force_feedback.{axis}.{component}.{quantity}")
+        if item is None:
+            return None
+        return f"{float(item):.3f}", "text"
+    return get
+
+
+def _weapon_getter(index: int):
+    def get(d):
+        ws = ((d.get("weapons") or {}).get("weapons") or [])
+        if len(ws) <= index:
+            return None
+        w = ws[index] or {}
+        name = w.get("display") or w.get("name") or "—"
+        state = (i18n.pick("就绪", "Ready") if w.get("ready")
+                 else (i18n.pick("通电", "Powered") if w.get("powered")
+                       else i18n.pick("离线", "Offline")))
+        tone = "good" if w.get("ready") else ("muted" if w.get("powered") else "warn")
+        return f"{name} · {i18n.tr(state)}", tone
+    return get
+
+
+def _fmt_heading(_ins, value):
+    return f"{float(value):.0f}°"
+
+
+def _fmt_altitude(_ins, value):
+    return f"{float(value):.0f} m"
+
+
+def _fmt_meters(_ins, value):
+    return f"{float(value):.1f} m"
+
+
+def _fmt_speed(_ins, value):
+    return i18n.pick(f"{float(value):.1f} 米/秒", f"{float(value):.1f} m/s")
+
+
+def _fmt_kmh(_ins, value):
+    return f"{float(value):.1f} m/s"
+
+
+def _fmt_density(_ins, value):
+    return f"{float(value):.4f} kg/m³"
+
+
+def _fmt_boost(_ins, value):
+    return f"{float(value):.1f}%"
+
+
+def _fmt_gforce(_ins, value):
+    return f"{float(value):.2f} g"
+
+
+def _fmt_gforce_max(_ins, value):
+    return f"{float(value):.2f} g"
+
+
+def _fmt_air(_ins, value):
+    return f"{float(value):.4f} kg/m³"
+
+
+def _build_specs():
+    # ---- person vitals ----
+    for key, label in (
+        ("health", "生命"), ("oxygen", "血氧"), ("hunger", "食物"),
+        ("thirst", "水分"), ("body_temp", "体温"),
+    ):
+        _def(key, label, "人物体征", _vital_getter(key))
+
+    def drug_get(d):
+        actor = d.get("actor") or {}
+        vit = actor.get("vitals") or {}
+        if not (actor.get("reported") or {}).get("vitals", True):
+            return None
+        drug = vit.get("intoxication")
+        if drug is None:
+            return None
+        try:
+            level = max(0, min(3, int(drug)))
+        except (TypeError, ValueError):
+            return None
+        tone = "text" if level == 0 else ("gold" if level == 1 else ("warn" if level == 2 else "bad"))
+        return i18n.pick(f"{level} 级", f"Level {level}"), tone
+    _def("drug", "药物浓度", "人物体征", drug_get)
+
+    def heart_get(d):
+        actor = d.get("actor") or {}
+        vit = actor.get("vitals") or {}
+        if not (actor.get("reported") or {}).get("vitals", True):
+            return None
+        hr = vit.get("heart_rate_raw")
+        if hr is None:
+            hr = vit.get("heart_rate")
+        if hr is None:
+            return None
+        try:
+            n = int(float(hr))
+        except (TypeError, ValueError):
+            return None
+        return i18n.pick(f"{n} 次/分钟", f"{n} bpm"), "text"
+    _def("heart_rate", "心率", "人物体征", heart_get)
+    _def("gravity", "重力", "人物体征",
+         _num("actor.vitals.gravity", 2, " G"))
+    _def("pressure", "气压", "人物体征", lambda d: (
+        f"{core.pressure_hpa(_dig(d, 'actor.vitals.pressure_raw'))} HPA"
+        if _dig(d, "actor.vitals.pressure_raw") is not None
+        and core.pressure_hpa(_dig(d, "actor.vitals.pressure_raw")) is not None
+        else None))
+
+    # ---- environment / role / location ----
+    _def("ext_temp", "外部温度", "人物环境",
+         _num("actor.environment.external_temp", 1, " °C"))
+    _def("radiation", "环境辐射", "人物环境",
+         _num("actor.environment.radiation", 3))
+    _def("breathable", "可呼吸大气", "人物环境",
+         _flag("actor.environment.breathable", i18n.pick("是", "Yes"), i18n.pick("否", "No")))
+    _def("player_name", "玩家", "角色位置",
+         _text("actor.state.player_name"))
+    _def("uec", "信用点", "角色位置", lambda d: (
+        f"{int(float(_dig(d, 'actor.state.uec'))):,} aUEC"
+        if _dig(d, "actor.state.uec") is not None else None))
+    _def("locomotion", "移动状态", "角色位置",
+         _text("actor.state.locomotion"))
+    _def("crew_role", "机组角色", "角色位置",
+         _text("actor.state.crew_role"))
+    _def("seat", "座位", "角色位置",
+         _text("actor.state.seat"))
+    _def("operator_mode", "操作模式", "角色位置",
+         _text("actor.state.operator_mode"))
+    _def("crime_stat", "犯罪等级", "角色位置",
+         _int("actor.state.crime_stat"))
+
+    def location_get(d):
+        path = _dig(d, "actor.state.location.path")
+        if not isinstance(path, (list, tuple)) or not path:
+            return None
+        return " / ".join(str(x) for x in path if x), "text"
+    _def("location", "当前位置", "角色位置", location_get)
+    _def("jurisdiction", "司法管辖", "角色位置",
+         _text("actor.state.location.jurisdiction"))
+    _def("armistice", "停火区", "角色位置",
+         _flag("actor.state.location.armistice", i18n.pick("是", "Yes"), i18n.pick("否", "No")))
+
+    # ---- tracked contract ----
+    _def("contract_title", "合约标题", "合约",
+         _contract_getter("title"))
+    _def("contract_giver", "合约发布方", "合约",
+         _contract_getter("giver"))
+    _def("contract_objective", "当前目标", "合约",
+         _contract_getter("objective"))
+    _def("contract_progress", "合约进度", "合约",
+         _contract_getter("progress"))
+    _def("contract_ends", "合约剩余时间", "合约",
+         _contract_getter("ends"))
+    _def("contract_id", "合约编号", "合约",
+         _contract_getter("id"))
+
+    # ---- ship identity ----
+    _def("ship_name", "舰船名称", "舰船",
+         _text("vehicle.name"))
+    _def("ship_class", "舰船型号", "舰船",
+         _text("vehicle.class_name"))
+    _def("ship_manufacturer", "制造商", "舰船",
+         _text("vehicle.manufacturer"))
+    _def("vehicle_type", "载具类型", "舰船",
+         _text("vehicle.type"))
+    _def("ship_lights", "外部灯光", "舰船",
+         _flag("vehicle.lights", i18n.pick("已开", "On"), i18n.pick("已关", "Off")))
+    _def("hull", "船体", "舰船", _pct("vehicle.health"))
+    _def("doors_open", "舱门", "舰船",
+         _text("vehicle.doors.open"))
+    _def("doors_lock", "门锁", "舰船",
+         _text("vehicle.doors.lock"))
+    _def("master_mode", "主模式", "舰船",
+         _text("vehicle.master_mode.mode"))
+    _def("master_spooled", "主模式就绪", "舰船",
+         _flag("vehicle.master_mode.spooled", i18n.pick("是", "Yes"), i18n.pick("否", "No")))
+    _def("shield", "护盾", "护盾与告警", _pct("vehicle.shields.level"))
+
+    # ---- flight instruments / state ----
+    _def("speed", "航速", "飞行仪表",
+         _instrument_getter("speed", _fmt_speed, "cyan"))
+    _def("hydrogen", "氢燃料", "飞行仪表",
+         _instrument_getter("hydrogen_fuel", lambda _i, v: _pct1(v),
+                            "text"))
+    _def("quantum", "量子燃料", "飞行仪表",
+         _instrument_getter("quantum_fuel", lambda _i, v: _pct1(v), "text"))
+    _def("boost", "加力余量", "飞行仪表", _instrument_getter(
+        "boost", lambda _i, v: f"{float((v or {}).get('reserves')):.1f}%"
+        if (v or {}).get("reserves") is not None else None, "text"))
+    _def("boost_output", "加力输出", "飞行仪表", _instrument_getter(
+        "boost", lambda _i, v: f"{float((v or {}).get('output')):.1f}%"
+        if (v or {}).get("output") is not None else None, "cyan"))
+    _def("gforce", "过载 G", "飞行仪表", _instrument_getter(
+        "g_meter", lambda _i, v: _fmt_gforce(_i, (v or {}).get("current"))
+        if (v or {}).get("current") is not None else None, "text"))
+    _def("gforce_max", "过载量程", "飞行仪表", _instrument_getter(
+        "g_meter", lambda _i, v: _fmt_gforce_max(_i, (v or {}).get("max"))
+        if (v or {}).get("max") is not None else None, "muted"))
+    _def("heading", "航向", "飞行仪表",
+         _instrument_getter("heading", _fmt_heading, "text"))
+    _def("altitude", "海拔", "飞行仪表",
+         _instrument_getter("altitude", _fmt_altitude, "text"))
+    _def("radar_altitude", "雷达离地", "飞行仪表",
+         _instrument_getter("radar_altitude", _fmt_meters, "text"))
+    _def("vertical_speed", "垂直速度", "飞行仪表",
+         _instrument_getter("vertical_speed", _fmt_speed, "text"))
+    _def("air_density", "大气密度", "飞行仪表",
+         _instrument_getter("air_density", _fmt_density, "text"))
+    _def("gear", "起落架", "飞行状态",
+         _text("vehicle.flight.state.gear"))
+    _def("vtol", "VTOL", "飞行状态",
+         _text("vehicle.flight.state.vtol"))
+    _def("transformation", "舰体变形", "飞行状态",
+         _text("vehicle.flight.state.transformation"))
+    _def("landed", "着陆状态", "飞行状态",
+         _flag("vehicle.flight.state.landed", i18n.pick("已着陆", "Landed"),
+               i18n.pick("未着陆", "Airborne")))
+
+    # ---- power ----
+    for key, label, path in (
+        ("power_reactor", "反应堆供电", "powerplants"),
+        ("power_engines", "主引擎供电", "engines"),
+        ("power_weapons", "武器供电", "weapons"),
+        ("power_coolers", "冷却供电", "coolers"),
+        ("power_life_support", "生命维持供电", "life_support"),
+        ("power_gravity", "重力发生器供电", "gravity_generators"),
+        ("power_sensors", "传感器供电", "sensors"),
+        ("power_shield_gen", "护盾发生器供电", "shield_generators"),
+        ("power_shield_emit", "护盾发射器供电", "shield_emitters"),
+    ):
+        _def(key, label, "电源系统", _flag(
+            f"vehicle.power.{path}", i18n.pick("在线", "Online"),
+            i18n.pick("离线", "Offline")))
+
+    # ---- IFCS ----
+    for key, label in (
+        ("ifcs_coupled", "耦合模式"), ("ifcs_esp", "ESP 瞄准辅助"),
+        ("ifcs_gravity", "重力补偿"), ("ifcs_g_safe", "G-Safe"),
+        ("ifcs_cruise", "巡航控制"), ("ifcs_speed_limiter", "限速器"),
+        ("ifcs_proximity", "近距辅助"), ("ifcs_proximity_landing", "着陆近距辅助"),
+        ("ifcs_stability", "稳定辅助"), ("ifcs_core", "IFCS 核心"),
+        ("ifcs_wind", "风阻补偿"), ("ifcs_command", "指令姿态"),
+    ):
+        _def(key, label, "IFCS", _ifcs_getter(label))
+
+    # ---- shield faces and annunciators ----
+    for i in range(4):
+        _def(f"shield_face_{i + 1}", f"护盾面 {i + 1}", "护盾与告警",
+             _arr_getter("vehicle.shields.faces", i, lambda v: _pct1(v)))
+    for key, label in (
+        ("pwr", "动力告警"), ("wpn", "武器告警"), ("thr", "推进告警"),
+        ("shld", "护盾告警"), ("cool", "冷却告警"), ("qdrv", "量子告警"),
+        ("radr", "雷达告警"), ("prox", "近距告警"), ("hit", "受击告警"),
+        ("misl", "导弹告警"),
+    ):
+        _def(f"ann_{key}", label, "护盾与告警", _ann_getter(label))
+
+    # ---- weapons ----
+    _def("wpn_preset", "武器预设", "武器与对抗",
+         _text("weapons.preset_name"))
+    _def("wpn_ready", "武器就绪数", "武器与对抗", lambda d: _count_weapons(d, "ready"))
+    _def("wpn_powered", "武器通电数", "武器与对抗", lambda d: _count_weapons(d, "powered"))
+    _def("wpn_ws", "万向节锁定", "武器与对抗",
+         _flag("weapons.settings.gimbals_locked", i18n.pick("已锁", "Locked"),
+               i18n.pick("未锁", "Free")))
+    _def("wpn_stagger", "交错射击", "武器与对抗",
+         _flag("weapons.settings.staggered_fire", i18n.pick("已开", "On"),
+               i18n.pick("已关", "Off")))
+    _def("wpn_decoy", "诱饵弹", "武器与对抗", lambda d: _cm_amount(d, "诱饵弹"))
+    _def("wpn_noise", "噪声场", "武器与对抗", lambda d: _cm_amount(d, "噪声场"))
+    for i in range(8):
+        _def(f"weapon_{i + 1}", f"武器 {i + 1}", "武器与对抗", _weapon_getter(i))
+    _def("turret_light", "炮塔增亮", "武器与对抗",
+         _flag("turret.light_amplification"))
+
+    # ---- quantum ----
+    _def("qt_state", "量子状态", "量子航行",
+         _text("vehicle.quantum_travel.state"))
+    _def("qt_spool", "跃迁准备", "量子航行",
+         _num("vehicle.quantum_travel.spool", 1, "%"))
+    _def("qt_calibration", "校准进度", "量子航行",
+         _num("vehicle.quantum_travel.calibration", 1, "%"))
+    _def("qt_destination", "量子目标", "量子航行",
+         _text("vehicle.quantum_travel.destination"))
+    _def("qt_eta", "预计到达", "量子航行",
+         _num("vehicle.quantum_travel.eta", 1, " 秒"))
+    _def("qt_distance", "剩余距离", "量子航行",
+         _num("vehicle.quantum_travel.distance", 0, " m"))
+
+    # ---- debug / network / game ----
+    _def("seq", "遥测序号", "游戏与性能",
+         _int("header.seq"))
+    _def("game_time", "游戏时间", "游戏与性能",
+         _text("header.game_time"))
+    _def("game_state", "游戏状态", "游戏与性能",
+         _text("game.state"))
+    _def("game_menu", "菜单打开", "游戏与性能",
+         _flag("game.menu_open", i18n.pick("是", "Yes"), i18n.pick("否", "No")))
+    _def("game_mode", "游戏模式", "游戏与性能",
+         _text("game.mode"))
+    _def("debug_fps", "游戏帧率", "游戏与性能",
+         _num("game.debug.fps", 1, " fps"))
+    _def("debug_frame_ms", "帧耗时", "游戏与性能",
+         _num("game.debug.frame_ms", 2, " ms"))
+    _def("debug_main_ms", "主线程耗时", "游戏与性能",
+         _num("game.debug.main_ms", 2, " ms"))
+    _def("debug_render_ms", "渲染线程耗时", "游戏与性能",
+         _num("game.debug.render_ms", 2, " ms"))
+    _def("debug_gpu_ms", "GPU 耗时", "游戏与性能",
+         _num("game.debug.gpu_ms", 1, " ms"))
+    _def("debug_vram", "显存", "游戏与性能", lambda d: (
+        f"{int((_dig(d, 'game.debug.vram') or {}).get('used', 0))} / "
+        f"{int((_dig(d, 'game.debug.vram') or {}).get('budget', 0))} MB"
+        if _dig(d, "game.debug.vram") else None))
+    _def("debug_ping", "网络延迟", "游戏与性能",
+         _num("game.debug.net.ping", 1, " ms"))
+    _def("debug_loss", "丢包率", "游戏与性能",
+         _num("game.debug.net.loss", 2, "%"))
+    _def("debug_in", "入站流量", "游戏与性能",
+         _num("game.debug.net.in_kbps", 1, " kbps"))
+    _def("debug_out", "出站流量", "游戏与性能",
+         _num("game.debug.net.out_kbps", 1, " kbps"))
+    _def("debug_server_fps", "服务器帧率", "游戏与性能",
+         _num("game.debug.server.fps", 1, " fps"))
+    _def("debug_server_min", "服务器最小帧时", "游戏与性能",
+         _num("game.debug.server.min_ms", 1, " ms"))
+    _def("debug_server_max", "服务器最大帧时", "游戏与性能",
+         _num("game.debug.server.max_ms", 1, " ms"))
+    _def("debug_hitch", "服务器卡顿次数", "游戏与性能",
+         _int("game.debug.server.hitch"))
+    _def("debug_shard", "分片", "游戏与性能", lambda d:
+         _dig(d, "game.debug.shard_name") or _dig(d, "game.debug.shard_id") or None)
+    _def("debug_universe", "宇宙时间", "游戏与性能",
+         _text("game.debug.universe_time"))
+    _def("events_latest", "最近事件", "事件与力反馈", _event_getter)
+    for axis, label in (("angular", "角反馈"), ("linear", "线反馈")):
+        for comp in ("x", "y", "z"):
+            for quantity, qlabel, qkey in (("resistance", "阻力", "res"),
+                                           ("damping", "阻尼", "damp")):
+                _def(f"ff_{axis}_{comp}_{qkey}", f"{label} {comp.upper()} {qlabel}",
+                     "事件与力反馈", _ff_axes_getter(axis, comp, quantity))
+    _def("ff_gunfire", "开火反馈", "事件与力反馈",
+         _num("force_feedback.gunfire", 3))
+    _def("ff_stick_shaker", "摇杆震动", "事件与力反馈",
+         _num("force_feedback.stick_shaker", 3))
+
+
+def _count_weapons(d, flag):
+    ws = ((d.get("weapons") or {}).get("weapons") or [])
+    if not ws:
+        return None
+    n = sum(1 for w in ws if w.get(flag))
+    return f"{n} / {len(ws)}", "good" if n else "muted"
+
+
+def _cm_amount(d, label):
+    cms = ((d.get("weapons") or {}).get("countermeasures") or [])
+    if not cms:
+        return None
+    total = sum(int(c.get("amount") or 0) for c in cms if c.get("type") == label)
+    return str(total), "warn" if total <= 3 else "text"
+
+
+_build_specs()
+
+OVERLAY_ITEMS = tuple((key, label) for key, label, _group, _getter in _ITEM_SPECS)
 ITEM_LABELS = dict(OVERLAY_ITEMS)
 ITEM_KEYS = tuple(k for k, _ in OVERLAY_ITEMS)
-ITEM_GROUPS = (
-    ("人物状态", ("health", "oxygen", "hunger", "thirst", "drug", "heart_rate", "body_temp")),
-    ("载具状态", ("speed", "hydrogen", "quantum", "boost", "gforce", "hull", "shield")),
-    ("位置与管辖", ("location", "jurisdiction")),
+ITEM_GROUPS = tuple(
+    (group, tuple(key for key, _label, g, _getter in _ITEM_SPECS if g == group))
+    for group in _GROUP_ORDER
 )
+_ITEM_GETTERS = {key: getter for key, _label, _group, getter in _ITEM_SPECS}
 CORNERS = (
     ("top_left", "左上"),
     ("top_right", "右上"),
@@ -170,143 +734,34 @@ def _fmt_whole(value) -> str | None:
 
 
 def build_rows(d: dict | None, selected: list[str] | tuple[str, ...] | None = None) -> list[tuple]:
-    """返回 [(中文源标签, 已格式化值, 语义色键)]；缺数据的项目不会出现在结果里。"""
+    """Return [(source label, formatted value, semantic tone)].
+
+    Only fields actually reported by the current real telemetry frame appear;
+    selecting an item never synthesises a zero or placeholder value.
+    """
     d = d if isinstance(d, dict) else {}
-    actor = d.get("actor") or {}
-    vitals = actor.get("vitals") or {}
-    state = actor.get("state") or {}
-    vehicle = d.get("vehicle") or {}
-    instr = ((vehicle.get("flight") or {}).get("instruments") or {}) if vehicle else {}
-    loc = state.get("location") or {}
     sel = set(selected) if selected is not None else set(ITEM_KEYS)
-    actor_reported = actor.get("reported") or {}
-    vitals_reported = bool(actor_reported.get("vitals", True))
-    gauge_present = vitals.get("gauge_present") or {}
-    instruments_reported = bool((vehicle.get("flight") or {}).get("instruments_reported", True)) \
-        if vehicle else False
-
     found: dict[str, tuple[str, str]] = {}
-
-    def put(key: str, value, tone: str = "text"):
-        if value is None:
-            return
-        text = str(value)
+    for key in ITEM_KEYS:
+        if key not in sel:
+            continue
+        getter = _ITEM_GETTERS.get(key)
+        if getter is None:
+            continue
+        try:
+            out = getter(d)
+        except Exception:  # noqa: BLE001 - one malformed field must not blank the overlay
+            continue
+        if out is None:
+            continue
+        if isinstance(out, tuple):
+            text, tone = out[0], (out[1] if len(out) > 1 else "text")
+        else:
+            text, tone = out, "text"
+        text = str(text) if text is not None else ""
         if not text:
-            return
-        found[key] = (text, tone)
-
-    # 人物体征：均直接取当前帧的原始归一化遥测；不推算、不补造。
-    if "health" in sel:
-        hp = _gauge_pct(vitals.get("health"))
-        if vitals_reported and gauge_present.get("health", True):
-            hp_n = core.gauge_floor(vitals.get("health"))
-            put("health", _pct_int(hp_n if hp_n is not None else hp), _pct_tone(hp))
-    if "oxygen" in sel:
-        ox = _gauge_pct(vitals.get("oxygen"))
-        if vitals_reported and gauge_present.get("oxygen", True):
-            ox_n = core.gauge_floor(vitals.get("oxygen"))
-            put("oxygen", _pct_int(ox_n if ox_n is not None else ox), _pct_tone(ox))
-    if "hunger" in sel:
-        p = _gauge_pct(vitals.get("hunger"))
-        if vitals_reported and gauge_present.get("hunger", True):
-            p_n = core.gauge_floor(vitals.get("hunger"))
-            put("hunger", _pct_int(p_n if p_n is not None else p), _pct_tone(p))
-    if "thirst" in sel:
-        p = _gauge_pct(vitals.get("thirst"))
-        if vitals_reported and gauge_present.get("thirst", True):
-            p_n = core.gauge_floor(vitals.get("thirst"))
-            put("thirst", _pct_int(p_n if p_n is not None else p), _pct_tone(p))
-    if "heart_rate" in sel:
-        hr = vitals.get("heart_rate_raw")
-        if hr is None:
-            hr = vitals.get("heart_rate")
-        if vitals_reported and hr is not None:
-            try:
-                hrv = int(float(hr))
-                put("heart_rate", i18n.pick(f"{hrv} 次/分钟", f"{hrv} bpm"))
-            except (TypeError, ValueError):
-                pass
-    if "body_temp" in sel:
-        bt = vitals.get("body_temperature_raw")
-        if bt is None:
-            bt = (vitals.get("body_temperature") or {}).get("current")
-        if vitals_reported and gauge_present.get("body_temperature", True) and bt is not None:
-            try:
-                bt_text = _fmt_whole(bt)
-                if bt_text is not None:
-                    put("body_temp", i18n.pick(f"{bt_text} 摄氏度", f"{bt_text} °C"))
-            except (TypeError, ValueError, OverflowError):
-                pass
-    if "drug" in sel:
-        drug = vitals.get("intoxication")
-        if vitals_reported and drug is not None:
-            try:
-                level = max(0, min(3, int(drug)))
-                put("drug", i18n.pick(f"{level} 级", f"Level {level}"),
-                    "text" if level == 0 else
-                    ("gold" if level == 1 else ("warn" if level == 2 else "bad")))
-            except (TypeError, ValueError):
-                pass
-
-    # 载具：只使用已上报的字段；量子燃料/过载 G/护盾等缺字段时自动跳过。
-    if instr and instruments_reported:
-        if "speed" in sel:
-            speed = instr.get("speed")
-            if speed is not None:
-                try:
-                    put("speed", i18n.pick(f"{float(speed):.1f} 米/秒", f"{float(speed):.1f} m/s"),
-                        "cyan")
-                except (TypeError, ValueError):
-                    pass
-        if "hydrogen" in sel:
-            hpct = instr.get("hydrogen_fuel")
-            put("hydrogen", _pct1(hpct), _pct_tone(hpct))
-        if "quantum" in sel:
-            qpct = instr.get("quantum_fuel")
-            put("quantum", _pct1(qpct), _pct_tone(qpct))
-        if "boost" in sel:
-            boost = instr.get("boost") or {}
-            # 游戏 HUD 的「加力」是剩余加力燃料 reserves；output 只是当前推力输出。
-            reserves = boost.get("reserves")
-            if reserves is not None:
-                try:
-                    tone = ("bad" if boost.get("critical")
-                            else ("gold" if boost.get("engaged") else "text"))
-                    put("boost", _pct1(reserves), tone)
-                except Exception:  # noqa: BLE001 - 遥测字段异常时跳过该项
-                    pass
-        if "gforce" in sel:
-            gm = instr.get("g_meter") or {}
-            cur = gm.get("current")
-            if cur is not None:
-                try:
-                    cur_f = float(cur)
-                    max_f = float(gm.get("max")) if gm.get("max") is not None else None
-                    if max_f and cur_f > max_f * 0.85:
-                        tone = "bad"
-                    elif max_f and cur_f > max_f * 0.6:
-                        tone = "warn"
-                    else:
-                        tone = "text"
-                    put("gforce", f"{cur_f:.2f} g", tone)
-                except (TypeError, ValueError):
-                    pass
-    if "hull" in sel:
-        hull = vehicle.get("health") if vehicle else None
-        put("hull", _pct1(hull), _pct_tone(hull))
-    if "shield" in sel:
-        shield = (vehicle.get("shields") or {}).get("level") if vehicle else None
-        put("shield", _pct1(shield), _pct_tone(shield))
-
-    # 位置与管辖：只显示遥测已上报的层级地点/管辖；没上报就不显示。
-    if "location" in sel:
-        path = loc.get("path") or []
-        if isinstance(path, (list, tuple)):
-            place = " / ".join(str(x) for x in path[-2:] if x)
-            put("location", place)
-    if "jurisdiction" in sel:
-        put("jurisdiction", loc.get("jurisdiction"))
-
+            continue
+        found[key] = (text, tone or "text")
     return [(ITEM_LABELS[k], found[k][0], found[k][1]) for k in ITEM_KEYS if k in found]
 
 
@@ -805,7 +1260,10 @@ class OverlayWindow(QWidget):
         max_w = max(100, rect.width() - self._margin_x - 8) if rect.isValid() else 400
         max_h = max(100, rect.height() - self._margin_y - 8) if rect.isValid() else 400
         best = None
-        max_cols = max(1, min(4, len(rows)))
+        # With the complete telemetry catalogue selected, a small font may still
+        # need several narrow columns on a 1080p display.  Allow up to 8 and pick
+        # the smallest column count that fits both width and height.
+        max_cols = max(1, min(8, len(rows)))
         for cols in range(1, max_cols + 1):
             m = self._measure(rows, cols)
             m["screen_max_w"] = max_w
@@ -1010,24 +1468,74 @@ class OverlayPage(QWidget):
         card.body.addWidget(self.lb_tip)
         root.addWidget(card)
 
-        # ---- 显示项目 ----
-        card2 = Panel("显示项目", "")
+        # ---- 显示项目：完整遥测目录，可搜索、逐项选择、全选/清空 ----
+        card2 = Panel("显示项目", i18n.pick(
+            f"共 {len(OVERLAY_ITEMS)} 项 · 由你决定",
+            f"{len(OVERLAY_ITEMS)} fields · your choice"))
+        search_row = QHBoxLayout()
+        search_row.setSpacing(8)
+        self.ed_search = QLineEdit()
+        self.ed_search.setPlaceholderText("搜索项目（例如：护盾、燃料、网络、合约）")
+        self.ed_search.setStyleSheet(
+            f"QLineEdit{{background:{T.BG0.name()};border:1px solid {T.LINE.name()};"
+            f"border-radius:8px;color:{T.TEXT.name()};padding:6px 10px;font-size:13px;}}"
+            f"QLineEdit:focus{{border-color:{T.CYAN_B.name()};}}")
+        self.ed_search.textChanged.connect(self._apply_filter)
+        search_row.addWidget(self.ed_search, 1)
+        self.btn_select_all = QPushButton("全选当前")
+        self.btn_clear_all = QPushButton("清空当前")
+        for b in (self.btn_select_all, self.btn_clear_all):
+            b.setCursor(Qt.PointingHandCursor)
+            b.setStyleSheet(btn_css)
+        self.btn_select_all.clicked.connect(lambda: self._toggle_visible(True))
+        self.btn_clear_all.clicked.connect(lambda: self._toggle_visible(False))
+        search_row.addWidget(self.btn_select_all)
+        search_row.addWidget(self.btn_clear_all)
+        card2.body.addLayout(search_row)
+        hint = QLabel(
+            "这里列出官方遥测帧里全部可显示的字段（含人物、舰船、合约、武器、电源、IFCS、"
+            "量子、调试性能与力反馈）。没有上报的字段自动跳过，不会补造 0；你可以只保留关心的项目。")
+        hint.setFont(font(11.0))
+        hint.setWordWrap(True)
+        hint.setStyleSheet(f"color:{T.DIM.name()};")
+        card2.body.addWidget(hint)
+
         grid = QGridLayout()
         grid.setHorizontalSpacing(28)
-        grid.setVerticalSpacing(2)
-        for ci, (group_title, keys) in enumerate(ITEM_GROUPS):
+        grid.setVerticalSpacing(8)
+        cols = [QVBoxLayout(), QVBoxLayout()]
+        cols[0].setSpacing(8)
+        cols[1].setSpacing(8)
+        weights = [0, 0]
+        self._filter_groups = []
+        for group_title, keys in ITEM_GROUPS:
+            group_box = QWidget()
+            gl = QVBoxLayout(group_box)
+            gl.setContentsMargins(0, 0, 0, 0)
+            gl.setSpacing(1)
             hdr = QLabel(group_title)
             hdr.setFont(font(12.5, 600))
             hdr.setStyleSheet(f"color:{T.CYAN_B.name()}; padding-bottom:2px;")
-            grid.addWidget(hdr, 0, ci)
-            for ri, key in enumerate(keys, start=1):
+            gl.addWidget(hdr)
+            group_checks = []
+            for key in keys:
                 chk = OverlayCheckBox(ITEM_LABELS[key], box_size=18)
                 chk.setFont(font(13.0, 500))
                 chk.setChecked(key in DEFAULT_ITEMS)
-                grid.addWidget(chk, ri, ci)
+                gl.addWidget(chk)
                 self.checks[key] = chk
-        for ci in range(len(ITEM_GROUPS)):
-            grid.setColumnStretch(ci, 1)
+                group_checks.append((key, chk))
+            gl.addStretch(1)
+            ci = 0 if weights[0] <= weights[1] else 1
+            cols[ci].addWidget(group_box)
+            weights[ci] += len(keys) + 1
+            self._filter_groups.append((group_box, group_title, group_checks))
+        cols[0].addStretch(1)
+        cols[1].addStretch(1)
+        grid.addLayout(cols[0], 0, 0)
+        grid.addLayout(cols[1], 0, 1)
+        grid.setColumnStretch(0, 1)
+        grid.setColumnStretch(1, 1)
         card2.body.addLayout(grid)
         root.addWidget(card2)
 
@@ -1133,6 +1641,24 @@ class OverlayPage(QWidget):
         actions.addStretch(1)
         actions.addWidget(self.msg)
         outer.addWidget(action_bar)
+
+    def _apply_filter(self, text: str):
+        query = (text or "").strip().lower()
+        for group_box, group_title, group_checks in getattr(self, "_filter_groups", []):
+            any_visible = False
+            for key, chk in group_checks:
+                label = i18n.tr(ITEM_LABELS[key]).lower()
+                group = i18n.tr(group_title).lower()
+                hit = (not query) or query in label or query in group or query in key.lower()
+                chk.setVisible(hit)
+                any_visible = any_visible or hit
+            group_box.setVisible(any_visible)
+
+    def _toggle_visible(self, checked: bool):
+        for _group_box, _title, group_checks in getattr(self, "_filter_groups", []):
+            for _key, chk in group_checks:
+                if not chk.isHidden():
+                    chk.setChecked(bool(checked))
 
     def set_overlay_status(self, enabled: bool, visible: bool, count: int, live: bool,
                            draggable: bool = False):

@@ -28,6 +28,7 @@ ENUM = {
     "deployment": {0: "未指定", 1: "已收起", 2: "展开中", 3: "已展开", 4: "收起中"},
     "door_open": {0: "未知", 1: "开启", 2: "已关闭"},
     "door_lock": {0: "未知", 1: "未锁", 2: "已锁"},
+    "gear": {0: "未知", 1: "已收起", 2: "展开中", 3: "已展开", 4: "收起中"},
     "annunciator": {0: "—", 1: "正常", 2: "关机", 3: "轻微闪烁", 4: "轻微常亮",
                     5: "严重闪烁", 6: "严重常亮"},
     "qt_state": {0: "未指定", 1: "关闭", 2: "待机", 3: "校准中", 4: "跃迁中", 5: "冷却中"},
@@ -593,6 +594,7 @@ def normalize(resp):
             } if has(d, "server") else None,
             "shard_id": d.shard_id if has(d, "shard_id") else None,
             "shard_name": d.shard_name if has(d, "shard_name") else None,
+            "universe_time": d.universe_time_unix_ms if d.universe_time_unix_ms else None,
         }
     out["game"] = {
         "state": ENUM["game_state"].get(g.state, "未知"),
@@ -632,7 +634,8 @@ def normalize(resp):
                     }
                     _contract_cache["revision"] = rev
                     _contract_cache["details"] = details
-                elif _contract_cache["details"] is not None:
+                elif (_contract_cache["details"] is not None
+                      and _contract_cache.get("revision") == rev):
                     # 详情只在 revision 首帧（或稍后一帧）出现；其余帧沿用缓存。
                     details = _contract_cache["details"]
                 contract = {"revision": rev, "details": details,
@@ -693,8 +696,10 @@ def normalize(resp):
             fs, fi = f.state, f.instruments
             settings = {}
             for k, label in ENUM["ifcs"].items():
-                av = getattr(f.settings, k, None)
-                if av is not None:
+                # Message fields have presence: an absent Availability must stay
+                # unknown, never become a false "disabled" switch.
+                if has(f.settings, k):
+                    av = getattr(f.settings, k)
                     settings[label] = {"enabled": av.enabled, "active": av.active}
             flight = {
                 "instruments_reported": has(f, "instruments"),
@@ -725,6 +730,8 @@ def normalize(resp):
                     "heading": _r(fi.heading, 1),
                 },
                 "settings": settings,
+                "light_amplification": (bool(f.settings.flight_light_amplification)
+                                        if has(f, "settings") else None),
             }
         ann = None
         if has(st, "annunciators"):
@@ -777,12 +784,22 @@ def normalize(resp):
             "quantum_travel": qt,
         }
 
-    w = resp.weapons
-    if w is not None:
+    if has(resp, "weapons"):
+        w = resp.weapons
+        ws = w.settings if has(w, "settings") else None
         out["weapons"] = {
             "preset_index": w.preset_index, "preset_name": w.preset_name,
-            "gimbals_locked": w.settings.gimbals_locked,
-            "staggered_fire": w.settings.staggered_fire,
+            "gimbals_locked": ws.gimbals_locked if ws is not None else None,
+            "staggered_fire": ws.staggered_fire if ws is not None else None,
+            "settings": {
+                "gimbals_locked": ws.gimbals_locked,
+                "staggered_fire": ws.staggered_fire,
+                "precision_lines": ws.precision_lines,
+                "use_single_pips": ws.use_single_pips,
+                "use_lag_pips": ws.use_lag_pips,
+                "use_fading_pips": ws.use_fading_pips,
+                "magnified_ui": ws.magnified_ui,
+            } if ws is not None else None,
             "weapons": [
                 {"name": x.name, "display": localization.weapon_name(x.name, ship_class=ship_class),
                  "powered": x.is_powered, "ready": x.ready_to_fire,
@@ -791,11 +808,21 @@ def normalize(resp):
             "countermeasures": countermeasure_totals(w.countermeasures),
         }
     out["events"] = [ENUM["event"].get(e.type, "未知事件") for e in resp.events.events]
-    if resp.turret is not None:
+    if has(resp, "turret"):
         out["turret"] = {"light_amplification": resp.turret.light_amplification}
-    ff = resp.force_feedback
-    if ff is not None:
-        out["force_feedback"] = {"gunfire": _r(ff.gunfire, 3), "stick_shaker": _r(ff.stick_shaker, 3)}
+    if has(resp, "force_feedback"):
+        ff = resp.force_feedback
+        def _axis(ax):
+            return {"resistance": _r(ax.resistance, 3), "damping": _r(ax.damping, 3)}
+
+        def _axes(ax):
+            return {name: _axis(getattr(ax, name)) for name in ("x", "y", "z")}
+
+        out["force_feedback"] = {
+            "angular": _axes(ff.angular) if has(ff, "angular") else None,
+            "linear": _axes(ff.linear) if has(ff, "linear") else None,
+            "gunfire": _r(ff.gunfire, 3), "stick_shaker": _r(ff.stick_shaker, 3),
+        }
     return out
 
 

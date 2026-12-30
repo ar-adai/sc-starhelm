@@ -132,11 +132,20 @@ class ContractPanel(QWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
         self._det = None
+        self._revision = None
+        self._cached = False
         self.setMinimumHeight(238)
         T.register_repaint(self)
 
-    def set_contract(self, det):
-        self._det = det
+    def set_contract(self, contract):
+        """Accept either ActorContract {revision, details, cached} or bare details."""
+        if isinstance(contract, dict) and ("details" in contract or "revision" in contract):
+            self._det = contract.get("details")
+            self._revision = contract.get("revision")
+            self._cached = bool(contract.get("cached"))
+        else:
+            self._det = contract
+            self._revision, self._cached = None, False
         self.update()
 
     def paintEvent(self, e):
@@ -149,8 +158,15 @@ class ContractPanel(QWidget):
         det = self._det
         if not det:
             draw_text(p, QRectF(x, y + 34, w - 32, 26), "未追踪合约", font(15, 600), T.TEXT)
-            draw_text(p, QRectF(x, y + 66, w - 32, 40), "游戏当前未上报合约详情",
-                      font(12.5), T.DIM, elide=False)
+            _paint_wrapped(
+                p, x, y + 66, w - 32,
+                i18n.pick(
+                    "请在游戏内追踪一条合约。官方遥测只上报当前追踪的那一条，"
+                    "不会提供未追踪合约、完整任务说明或奖励。",
+                    "Track a contract in-game. Official telemetry only reports that one "
+                    "tracked contract; it does not provide untracked contracts, full "
+                    "descriptions or rewards."),
+                font(12.5), T.DIM, 19, 3)
             p.end()
             return
         ends = det.get("ends_at")
@@ -160,24 +176,31 @@ class ContractPanel(QWidget):
             rtxt = (f"剩余 {hh}:{mm:02d}:{ss:02d}" if hh else f"剩余 {mm}:{ss:02d}")
             draw_text(p, QRectF(w - 176, y, 160, 20), rtxt, font(12.5, 600, digit=True),
                       T.ORANGE if rem < 300 else T.CYAN_B, Qt.AlignRight | Qt.AlignVCenter)
-        title = det.get("title") or "未命名合约"
+        title = det.get("title") or i18n.tr("未命名合约")
         # 合约卡放在左列并占满人员记录上方空间后，按实际高度给标题/目标更多行，
         # 底部说明也折行；避免长合约文字只显示一行或被横向裁掉。
         if h >= 330:
-            max_title, max_giver, max_obj, max_note = 3, 2, 3, 4
+            max_title, max_giver, max_obj, max_note = 3, 2, 4, 3
         elif h >= 270:
-            max_title, max_giver, max_obj, max_note = 2, 2, 2, 2
+            max_title, max_giver, max_obj, max_note = 2, 2, 3, 2
         else:
-            max_title, max_giver, max_obj, max_note = 2, 1, 1, 1
+            max_title, max_giver, max_obj, max_note = 2, 1, 2, 1
         ty = y + 26
         ty += _paint_wrapped(p, x, ty, w - 32, title, font(15.0, 700), T.GOLD, 21, max_title) * 21 + 6
-        ty += _paint_wrapped(p, x, ty, w - 32, f"发行方：{det.get('giver') or '—'}",
+        ty += _paint_wrapped(p, x, ty, w - 32, i18n.pick(
+            f"发行方：{det.get('giver') or '—'}", f"Giver: {det.get('giver') or '—'}"),
                              font(12.5), T.MUTED, 20, max_giver) * 20 + 4
-        ty += _paint_wrapped(p, x, ty, w - 32, "目标：" + str(det.get("objective") or "—"),
-                             font(12.5), T.TEXT, 20, max_obj) * 20 + 8
+        objective = str(det.get("objective") or "").strip()
+        obj_line = (i18n.pick("当前目标：", "Current objective: ") + objective) if objective else \
+            i18n.pick("当前目标：游戏尚未上报可见目标（可能尚未开始或当前不可见）",
+                      "Current objective: no visible objective reported yet "
+                      "(it may not have started or may be hidden)")
+        ty += _paint_wrapped(p, x, ty, w - 32, obj_line,
+                             font(12.5), T.TEXT if objective else T.MUTED, 20, max_obj) * 20 + 8
         ty_after = ty
         done, total = int(det.get("completed") or 0), int(det.get("total") or 0)
-        draw_text(p, QRectF(x, ty_after, w - 32, 20), f"进度 {done}/{total}", font(12.5, 600),
+        draw_text(p, QRectF(x, ty_after, w - 32, 20), i18n.pick(
+            f"进度 {done}/{total}", f"Progress {done}/{total}"), font(12.5, 600),
                   T.GREEN if total and done >= total else T.TEXT)
         segs = max(1, min(total, 12))
         bw = (w - 32 - (segs - 1) * 4) / segs
@@ -187,9 +210,24 @@ class ContractPanel(QWidget):
             p.setPen(Qt.NoPen)
             p.setBrush(T.GREEN if fill else T.TRACK)
             p.drawRoundedRect(rr, 3, 3)
-        _paint_wrapped(p, x, ty_after + 48, w - 32,
-                       "倒计时与进度来自游戏遥测 tracked_contract 字段（详情只在修订帧上报，已做本机缓存）。",
+        # Be explicit about the protocol boundary: this is everything the game
+        # sends for the tracked contract, not a truncated UI view.
+        footer = i18n.pick(
+            "官方协议只提供以上字段，不含完整说明、奖励或其它合约。",
+            "The protocol only provides the fields above: no full description, rewards or other contracts.")
+        cid = str(det.get("id") or "").strip()
+        rev = self._revision
+        meta = i18n.pick(f"合约编号：{cid or '未提供'}",
+                         f"Contract ID: {cid or 'not provided'}")
+        if rev is not None:
+            meta += i18n.pick(f" · 遥测修订 r{rev}", f" · telemetry revision r{rev}")
+            if self._cached:
+                meta += i18n.pick("（沿用同修订缓存）", " (same-revision cache)")
+        _paint_wrapped(p, x, ty_after + 48, w - 32, footer,
                        font(11), T.DIM, 15, max_note)
+        if h >= 330:
+            draw_text(p, QRectF(x, h - 23, w - 32, 15), meta,
+                      font(10.0, 500, digit=True), T.DIM)
         p.end()
 
 
@@ -797,7 +835,7 @@ class CharacterPage(QWidget):
         st = a.get("state") or {}
         env = a.get("environment") or {}
         self.board.set_data(vit, st, env)
-        self.contract.set_contract((st.get("tracked_contract") or {}).get("details"))
+        self.contract.set_contract(st.get("tracked_contract"))
         self.records.add_events(d.get("events"))
         self.crime.set_crime(st.get("crime_stat"))
 
@@ -1426,6 +1464,8 @@ class SettingsPage(QWidget):
     reconnect = Signal(dict)
     appearance = Signal(str, str)
     language = Signal(str)
+    check_update = Signal()
+    open_release = Signal()
 
     def __init__(self, version: str, parent=None):
         super().__init__(parent)
@@ -1608,6 +1648,54 @@ class SettingsPage(QWidget):
         card_lang.body.addLayout(lg)
         root.addWidget(card_lang)
 
+        # ---- 客户端更新 ----
+        card_update = Panel("版本与更新", i18n.pick(f"当前 v{version}", f"Current v{version}"))
+        self.lb_update = QLabel(
+            "检查 GitHub Release；GitHub 无法访问时会自动尝试配置的镜像清单。"
+            "发现新版本后客户端会弹窗，确认后下载并校验 SHA-256，再启动安装向导。")
+        self.lb_update.setFont(font(12.5))
+        self.lb_update.setWordWrap(True)
+        self.lb_update.setStyleSheet(f"color:{T.MUTED.name()}; line-height:145%;")
+        card_update.body.addWidget(self.lb_update)
+        ur = QHBoxLayout()
+        ur.setSpacing(10)
+        self.btn_check_update = QPushButton("检查更新")
+        self.btn_check_update.setCursor(Qt.PointingHandCursor)
+        self.btn_check_update.setFont(font(12.5, 600))
+        self.btn_check_update.setStyleSheet(
+            "QPushButton{background:#1B9BB5;border:none;border-radius:8px;color:#04121A;"
+            "padding:0 20px;height:34px;} QPushButton:hover{background:#59DFFF;}"
+            "QPushButton:disabled{background:#173342;color:#4D6B7A;}")
+        self.btn_check_update.clicked.connect(self.check_update.emit)
+        ur.addWidget(self.btn_check_update)
+        self.btn_open_release = QPushButton("打开发布页")
+        self.btn_open_release.setCursor(Qt.PointingHandCursor)
+        self.btn_open_release.setFont(font(12.5, 500))
+        self.btn_open_release.setStyleSheet(
+            f"QPushButton{{background:transparent;border:1px solid {T.LINE_HI.name()};"
+            f"border-radius:8px;color:{T.MUTED.name()};padding:0 16px;height:34px;}}"
+            f"QPushButton:hover{{color:{T.TEXT.name()};border-color:{T.CYAN_B.name()};}}")
+        self.btn_open_release.clicked.connect(self.open_release.emit)
+        self.btn_open_release.setEnabled(False)
+        self.btn_open_release.setToolTip("检查到新版本后可打开发布页手动下载。")
+        ur.addWidget(self.btn_open_release)
+        ur.addStretch(1)
+        card_update.body.addLayout(ur)
+        self.lb_update_status = QLabel("尚未检查更新")
+        self.lb_update_status.setFont(font(12.0, 500))
+        self.lb_update_status.setWordWrap(True)
+        self.lb_update_status.setStyleSheet(f"color:{T.DIM.name()};")
+        card_update.body.addWidget(self.lb_update_status)
+        manual = QLabel(
+            "无法访问 GitHub？更新弹窗里的「复制镜像链接」可把安装包镜像地址复制到浏览器；"
+            "也可以在配置文件的 update_mirrors 中填写自己的镜像前缀。"
+            "自动安装只接受能通过 SHA-256 校验的安装包，校验缺失时会明确拒绝，不会静默执行。")
+        manual.setFont(font(11.0))
+        manual.setWordWrap(True)
+        manual.setStyleSheet(f"color:{T.DIM.name()};")
+        card_update.body.addWidget(manual)
+        root.addWidget(card_update)
+
         card2 = Panel("在游戏里开启遥测", "")
         steps = QLabel(
             "1. 进入游戏：Options → Comms, FOIP, VR & Head Tracking → 滚到最下方。\n"
@@ -1720,6 +1808,16 @@ class SettingsPage(QWidget):
         self.save_msg.setText("已应用，正在重连…")
         self.reconnect.emit(cfg)
         QTimer.singleShot(2600, lambda: self.save_msg.setText(""))
+
+    def set_update_status(self, text: str, color: QColor | None = None):
+        self.lb_update_status.setText(str(text or ""))
+        self.lb_update_status.setStyleSheet(
+            f"color:{(color or T.DIM).name()};")
+
+    def set_update_info(self, info):
+        """Enable the release-page button once a newer release is known."""
+        self._last_update_info = info
+        self.btn_open_release.setEnabled(bool(info))
 
     def _open_logs(self):
         try:

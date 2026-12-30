@@ -1,4 +1,4 @@
-# 星寻者·星枢 v1.8.2
+# 星寻者·星枢 v1.9.0
 
 星际公民 · 实时遥测驾驶舱（非官方社区工具）。纯 Qt 自绘桌面端，读取《星际公民》客户端在本机回环端口
 `127.0.0.1:2942` 提供的官方遥测服务（gRPC，SDK 5.0 协议 `sc.game.telemetry.v1`）。
@@ -7,13 +7,14 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
-- **当前版本**：v1.8.2（2026-12-29，**已发布**；[GitHub Release](https://github.com/ar-adai/sc-starhelm/releases/tag/v1.8.2)）
+- **当前版本**：v1.9.0（2026-12-30，**已发布**；[GitHub Release](https://github.com/ar-adai/sc-starhelm/releases/tag/v1.9.0)）
 - **GitHub 仓库**：<https://github.com/ar-adai/sc-starhelm>
 - **下载最新安装包**：<https://github.com/ar-adai/sc-starhelm/releases/latest>
 - 联系方式：QQ群：1136648128 / oopz:203931
 网盘下载方式：通过网盘分享的文件：StarHelm-v1.8.2-installer-win64.zip
 链接: https://pan.baidu.com/s/1C-tNxIs8b8MpYOy7lN7pTg?pwd=p57s 提取码: p57s
 
+- **v1.9.0 新功能与修复（2026-12-30）**：飞船页重排——最小窗口下系统状态 7 行全部可见（含雷达）；氢/量子燃料名称与 SCU 读数移到表盘下方；按用户“还原原来布局”的反馈，**顶部仪表带恢复旧版整行比例（表组 47.5% / 加力 13% / 过载 13% / 方向 26.5%，方向在最右端并按要求向左延伸一点）**，不再压缩在左侧留空白。移除重复的「余量」卡，船体血量移入舰船识别卡底部；**右列按旧版布局竖排「飞船控制」+「武备与对抗措施」，整列与舰船识别同高**，飞船控制改为带指示灯的按钮（默认 **门锁 / 舱门 / 呼叫空管 / 外部灯光 / 起落架 / 扫描脉冲**），灯随官方遥测状态亮灭：游戏内手动开关也会同步，呼叫空管/扫描脉冲等瞬时动作点击后短暂亮起；底排恢复旧版三张卡（告警灯/高度/位置）。侧栏「悬浮窗」与「设置」之间新增 **「飞船按钮」** 页，可从 **45 项**官方动作候选中勾选显示内容；按钮仍受 `ListTriggerableActions`、就座与状态校验约束。状态语义已对照官方 `sc-stardeck-plugin` 的 State Toggle：IFCS 亮灯按 `Availability.enabled` 而不是 `active`，万向节按钮亮=自由/未锁，补齐全电源、灯光增强和 6 个武器界面开关。人物页修复合约 revision 缓存并展示协议全部字段。语音页新增 Windows 本机离线识别、演练/实飞、42 条指令/191 个内置说法与自定义说法；**内置告警扩展到 22 项**，并支持 **「＋ 新增告警 / 播报文字」**：玩家可自选监测的遥测项目、条件、阈值、冷却时间与播报文字，可启用/暂停、编辑、删除、试听（自定义告警行与下方内置告警列对齐：名称 | 可直接编辑的播报文字 | 试听）；新增音调、自定义 TTS 命令真实测试、“填入模板”、打开系统语音设置、刷新音色及「如何添加/切换音色？」说明。悬浮窗扩展到 **148 项全量遥测字段**，可搜索/全选/清空。设置页新增「检查更新」，GitHub API 不可用时回退镜像清单，自动安装强制 SHA-256 校验；详见 [docs/updates.md](docs/updates.md)。社区与官方遥测生态调研见 [docs/research/sc-telemetry-community-2026-12-30.md](docs/research/sc-telemetry-community-2026-12-30.md)。**安全软件提示：当前 EXE 未做数字签名，无法保证 360/SmartScreen 不提示；已加入 Windows 版本资源、签名/发布门禁脚本，详见 [docs/security-and-signing.md](docs/security-and-signing.md)。**
 - **v1.8.2 修复（2026-12-29，本机构建，尚未上传）**：按你圈出的位置，**移除了人物页「人员记录」卡内的赞助入口**；现在只保留左侧导航栏底部常驻的 **「❤ 自愿赞助」** 入口，所有页面（包括离线系统页）可见，点击打开支付宝 / 微信收款码窗口。v1.8.1 曾错误保留 v1.7.0 的卡内旧入口，本版已改正；人物页不再有任何赞助按钮。详见第二十七节。**同版本修订（版本号保持 v1.8.2）**：按用户选择，已完全移除人物页顶部的药物浓度 OCR 控件（按钮、自动复选框、状态行）；药物浓度只显示官方遥测 0–3 级。
 - **v1.8.1 修复（本机构建，已被 v1.8.2 取代；未发布）**：左侧导航栏底部新增常驻 **「❤ 自愿赞助」** 入口，所有页面（包括离线系统页）均可看到并点击。该版本当时还错误保留了人物页人员记录卡底部的旧入口，v1.8.2 已将其移除。赞助完全自愿，不联网、不参与支付、不锁定功能。另清理测试痕迹：v1.7.0 安装版验证时临时接入的假遥测服务显示过 `sponsor-test`、`123,456 aUEC`，那是测试数据，不是游戏数据；该服务已停止并删除，v1.8.0 / v1.8.1 安装版验证没有使用任何模拟遥测，也不再恢复。详见第二十七节。
 - **v1.8.0 新增（本机构建，已被后续版本取代；未发布）**：等待遥测的窗口新增 **「人物 / 赞助」「设置」「全部页面」** 三个按钮——**不需要遥测**就能直接进入相应页面；离线页面的实时数值一律显示「— / 未上报」占位，不伪造遥测。进入离线页面后，顶栏出现「等待窗口」按钮可随时返回；真实遥测到达后会自动切回正常驾驶舱并隐藏该按钮。「人物 / 赞助」进入人物页后可离线查看；赞助入口位于左侧栏底部。详见第二十七节。同时修正源码测试弹窗：之前源码测试进程弹出的独立人物页（标题为 `python`）不是应用功能，现已改为不显示到桌面（`WA_DontShowOnScreen`）。
@@ -127,11 +128,11 @@
 - **扫描 OCR（v1.2.1）**：官方 SDK 5.0 遥测与 Game.log 仍不提供扫描目标/成分/质量/抗性/当前矿头/采矿读数。扫描页现在用随程序附带的 RapidOCR（本机离线，`ocr_worker` 助手）读取屏幕截屏或游戏截图（游戏内截图键通常保存到 `StarCitizen\LIVE\screenshots`）；截屏功能对独占全屏可能无效，此时用游戏截图。识别是机器 OCR，可能读错数字/小数点/中文矿物名，**所有字段必须在对话框核对/校正后才用于矿头建议**。OCR 不使用/上传网络；不读取游戏内存。`operator_mode` 仅作模式提示且并非每次上报。
 - **药物浓度 OCR（v1.6.0 引入，v1.8.2 同版本修订已完全移除）**：人物页不再显示 OCR 百分比、读取按钮或自动读取。现在只有扫描页使用随包的 RapidOCR `ocr_worker` 读取扫描面板，截图只在本机处理、不上传；药物浓度只显示官方遥测 `intoxication_level` 0–3 级。本机 OCR 不读取游戏内存、不联网。
 - **服务器/分片**：分片 ID 与名称来自 `GameDebugInfo.shard_id/shard_name`（名称游戏可能不上报）；分片区域由 ID 推断（Google Cloud 区域命名，如 `pub_euw1b` → europe-west1-b），不是官方字段。官方状态来自公开状态页 `https://status.robertsspaceindustries.com/` 的 `index.json`（Cachet，非 RSI 正式 API），显示抓取时间；它只代表平台/PU/AC 总体状态，不代表当前分片负载或人数。
-- **追踪合约**：`tracked_contract.details` 协议规定每个 revision 只发送一次，后续帧只带 revision；v1.2.1 客户端缓存最后一次 details，字段整体缺席（不再追踪）时清除。
+- **追踪合约**：`tracked_contract.details` 协议规定每个 revision 只发送一次，后续帧只带 revision；客户端只在**同一 revision** 内复用缓存，字段整体缺席（不再追踪）时清除。2026-12-30 工作区批次还修正了“新 revision 先到、详情后到”时误用旧合约的问题，并展示协议提供的全部字段。
 
 ### 自定义置顶悬浮窗（v1.4.0）
 - **入口**：左侧导航「悬浮窗」。默认关闭；启用并保存后，只有收到真实遥测帧时才显示。回到待机窗口、断流超时、重连或退回主菜单时自动隐藏。
-- **显示项目（16 项）**：人物状态——生命、血氧、食物、水分、药物浓度、心率、体温；载具状态——航速、氢燃料、量子燃料、加力余量、过载 G、船体、护盾；位置与管辖——当前位置、司法管辖。项目可任意勾选，顺序固定。
+- **显示项目（v1.4.0 为 16 项；2026-12-30 工作区批次扩展为 148 项全量遥测字段）**：早期版本包括生命、血氧、食物、水分、药物浓度、心率、体温、航速、氢/量子燃料、加力、过载 G、船体、护盾、位置与司法管辖；现在还可选择角色环境、追踪合约、舰船细节、电源、IFCS、护盾面、告警灯、量子、武器/反制、炮塔、游戏性能/网络、事件和力反馈等。项目可逐项勾选，支持按名称搜索、全选/清空当前可见项；顺序固定。
 - **外观**：可放在主屏幕的左上 / 右上 / 左下 / 右下，自定义水平 / 垂直边距（0–1000 px）、字号（9–24 px）与整窗不透明度（35–100%）。项目很多或字号较大时会自动排成两列或更多列，避免超出屏幕。
 - **鼠标穿透与置顶**：Windows 上窗口标志使用 `FramelessWindowHint | WindowStaysOnTopHint | Tool | WindowDoesNotAcceptFocus`，并设置 `WA_TranslucentBackground / WA_ShowWithoutActivating`；默认通过 `WA_TransparentForMouseEvents` 与 Win32 `WS_EX_TRANSPARENT | WS_EX_LAYERED | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW | WS_EX_TOPMOST` 保证鼠标穿透、置顶、不抢焦点。每 1.5 秒重新确认置顶与扩展样式，始终使用 `SWP_NOACTIVATE`。游戏中鼠标点击会穿透到游戏。
 - **不可交互（锁定状态）**：悬浮窗采用纯 `QPainter` 自绘，不含任何按钮、菜单或其他可交互子控件；锁定状态下不能在屏幕上点击、拖动或关闭它，所有设置只能在本程序的「悬浮窗」页调整。v1.5.0 的临时拖动模式下允许鼠标拖动，松开后立即重新锁定。
@@ -1132,8 +1133,8 @@
 ### 仓库与下载
 - GitHub 仓库：<https://github.com/ar-adai/sc-starhelm>
 - 发布页：<https://github.com/ar-adai/sc-starhelm/releases>
-- 当前最新已发布：**v1.8.2（2026-12-29）**；<https://github.com/ar-adai/sc-starhelm/releases/tag/v1.8.2>。
-- 当前发布物：`StarHelm-v1.8.2-installer-win64.zip`（183,610,095 B / 175.1 MB，SHA-256 `cdf573c8e68fb80bdd671f2d262486f469f6c64463fff90626fad462150906e0`；解压后运行 `星寻者·星枢安装向导.exe`，内含 OCR 助手与离线语言包）。本地归档位于 `release\StarHelm-v1.8.2-installer-win64.zip`，同目录有 `release\SHA256SUMS-v1.8.2.txt`。GitHub Release 已上传同名安装包与校验文件。
+- 当前最新已发布：**v1.9.0（2026-12-30）**；<https://github.com/ar-adai/sc-starhelm/releases/tag/v1.9.0>。
+- 当前发布物：`StarHelm-v1.9.0-installer-win64.zip`（184,519,748 B / 176.0 MB，SHA-256 `40c96cfea2950868f04fc34bb955840a6871c3002e4210678dded9076ebe21bd`；解压后运行 `星寻者·星枢安装向导.exe`，内含 OCR 助手与离线语言包）。本地归档位于 `release\StarHelm-v1.9.0-installer-win64.zip`，同目录有 `release\SHA256SUMS-v1.9.0.txt` 与 `release\update-manifest.json`。GitHub Release 已上传同名安装包、校验文件与更新清单。
 - 此前公开版本 v1.5.1 发布物：`StarHelm-v1.5.1-installer-win64.zip`（183,269,501 B / 174.8 MB，SHA-256 `90eb940faa81a43f1d37dd0382d57f91f077ead4396503bfad1f2284e975c550`；解压后运行 `星寻者·星枢安装向导.exe`，内含 OCR 助手与离线语言包）。本地归档位于 `release\StarHelm-v1.5.1-installer-win64.zip`。
 - **v1.8.1（本机构建，已被 v1.8.2 取代，未上传）**：本地归档 `release\StarHelm-v1.8.1-installer-win64.zip`（183,619,092 B / 175.1 MB，SHA-256 `77b73c092d6887544480e650e0be857ccb9fc885fc81a565ce22f8390e1cfc91`），同目录有 `release\SHA256SUMS-v1.8.1.txt`。保留作本地历史记录，不发布。
 - **v1.8.0（本机构建，已被后续版本取代，未上传）**：本地归档 `release\StarHelm-v1.8.0-installer-win64.zip`（183,619,609 B / 175.1 MB，SHA-256 `109cb44272b1e4ea4c1646e8ebe92d0d02db79565b011320ac982c3bd29076d2`），同目录有 `release\SHA256SUMS-v1.8.0.txt`。保留作本地历史记录，不发布。

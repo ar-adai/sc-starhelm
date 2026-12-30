@@ -27,6 +27,12 @@ DEFAULT_TEXTS = {
     "fuel_hydrogen": "氢燃料不足，剩余{pct}%",
     "fuel_quantum": "量子燃料不足，剩余{pct}%",
     "health_low": "生命体征危急，生命值{health}%",
+    "hull_low": "船体受损，剩余{health}%",
+    "near_alert": "接近警报",
+    "gear_warning": "着陆前检查起落架",
+    "decoy_low": "诱饵弹不足，剩余{count}枚",
+    "noise_low": "噪声弹不足，剩余{count}枚",
+    "landed": "已着陆",
     "actor_downed": "角色倒地",
     "actor_dead": "角色死亡",
     "actor_respawn": "角色重生",
@@ -47,6 +53,12 @@ EVENTS = [
     ("fuel_hydrogen", "氢燃料不足", "遥测连续确认低于 20% 后；可用 {pct}"),
     ("fuel_quantum", "量子燃料不足", "遥测连续确认低于 20% 后；可用 {pct}"),
     ("health_low", "生命体征危急", "生命值跌破 30% 时；可用 {health} {pct}"),
+    ("hull_low", "船体受损", "船体耐久跌破 40% 时；回充至 50% 以上后重新武装；可用 {health} {pct}"),
+    ("near_alert", "接近警报", "近距告警灯亮起时；不使用自身武器/目标推测"),
+    ("gear_warning", "着陆前检查起落架", "已收起起落架、低空且正在下降时提醒；可用 {radar_altitude}"),
+    ("decoy_low", "诱饵弹不足", "诱饵弹余量 ≤ 3 枚时；可用 {count}"),
+    ("noise_low", "噪声弹不足", "噪声场余量 ≤ 1 枚时；可用 {count}"),
+    ("landed", "已着陆", "遥测从“未着陆”变为“已着陆”时"),
     ("actor_downed", "角色倒地", "遥测事件：倒地"),
     ("actor_dead", "角色死亡", "遥测事件：角色死亡"),
     ("actor_respawn", "角色重生", "遥测事件：重生"),
@@ -104,6 +116,11 @@ class AlertEngine:
         self._fuel_low_samples = {"hydrogen": 0, "quantum": 0}
         self._last_vehicle_key = None
         self._health_low = False
+        self._hull_low = False
+        self._near_on = False
+        self._gear_warning = False
+        self._cm_low = {"decoy_low": False, "noise_low": False}
+        self._prev_landed = None
 
     def set_texts(self, texts: dict | None):
         self.texts = dict(DEFAULT_TEXTS)
@@ -149,6 +166,7 @@ class AlertEngine:
         level = None if level is None else float(level)
         qt = (v.get("quantum_travel") or {}) if v else {}
         qst = qt.get("state") if qt else None
+        st = ((v.get("flight") or {}).get("state") or {}) if v else {}
         # 量子校准/跃迁/冷却期间护盾会被游戏关闭：这不是受击。
         quantum_off = qst in ("校准中", "跃迁中", "冷却中")
         try:
@@ -165,6 +183,7 @@ class AlertEngine:
                 self._fuel_low_since[k] = None
                 self._fuel_low_samples[k] = 0
             self._last_vehicle_key = vehicle_key
+            self._prev_landed = None
 
         # ---------------- 护盾 ----------------
         hit_name = ann.get("受击") or "正常"
@@ -245,6 +264,11 @@ class AlertEngine:
         if missile_in and not self._misl_was_on:
             out.append(self._ev("missile_incoming", 8.0))
         self._misl_was_on = missile_in
+        near_name = ann.get("近距") or "正常"
+        near_on = near_name in _HIT_ON
+        if near_on and not self._near_on:
+            out.append(self._ev("near_alert", 8.0))
+        self._near_on = near_on
 
         # ---------------- 量子跃迁 ----------------
         dest = qt.get("destination") or self._qt_dest or "目的地"
@@ -321,6 +345,54 @@ class AlertEngine:
                 self._health_low = False
             elif low:
                 self._health_low = True
+        # ---------------- 船体 / 起落架 / 反制措施 / 着陆 ----------------
+        hull = v.get("health") if v else None
+        if hull is not None:
+            try:
+                hull = float(hull)
+            except (TypeError, ValueError):
+                hull = None
+        if hull is None:
+            self._hull_low = False
+        else:
+            if hull < 40.0 and not self._hull_low:
+                out.append(self._ev("hull_low", 20.0, health=round(hull, 1), pct=round(hull, 1)))
+            if hull >= 50.0:
+                self._hull_low = False
+            elif hull < 40.0:
+                self._hull_low = True
+        gear = st.get("gear")
+        landed = st.get("landed")
+        radar_alt = ins.get("radar_altitude")
+        vs = ins.get("vertical_speed")
+        speed = ins.get("speed")
+        gear_warn = bool(v) and gear == "已收起" and landed is False \
+            and radar_alt is not None and 0 < radar_alt < 80 \
+            and vs is not None and vs < -0.5 \
+            and speed is not None and speed < 65
+        if gear_warn and not self._gear_warning:
+            out.append(self._ev("gear_warning", 12.0,
+                                radar_altitude=round(radar_alt, 1)))
+        self._gear_warning = gear_warn
+        cms = (f.get("weapons") or {}).get("countermeasures") or []
+        totals = {}
+        for c in cms:
+            totals[c.get("type")] = totals.get(c.get("type"), 0) + int(c.get("amount") or 0)
+        for key, kind, low_limit in (
+                ("decoy_low", "诱饵弹", 3), ("noise_low", "噪声场", 1)):
+            count = totals.get(kind)
+            if count is None:
+                self._cm_low[key] = False
+                continue
+            if not self._cm_low.get(key) and count <= low_limit:
+                out.append(self._ev(key, 15.0, count=count))
+                self._cm_low[key] = True
+            elif self._cm_low.get(key) and count >= low_limit + 2:
+                self._cm_low[key] = False
+        if landed is not None:
+            if self._prev_landed is False and landed is True:
+                out.append(self._ev("landed", 5.0))
+            self._prev_landed = bool(landed)
         # ---------------- 离散角色事件 ----------------
         evmap = {"倒地": "actor_downed", "角色死亡": "actor_dead", "重生": "actor_respawn"}
         for ev in (f.get("events") or []):

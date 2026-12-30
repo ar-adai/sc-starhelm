@@ -3,16 +3,18 @@
 from __future__ import annotations
 
 import math
+import time
 
-from PySide6.QtCore import Qt, QRectF, QPointF, QSize
-from PySide6.QtGui import QPainter, QColor, QPen, QBrush, QPolygonF, QFontMetricsF
+from PySide6.QtCore import Qt, QRectF, QPointF, QSize, Signal, QTimer
+from PySide6.QtGui import QPainter, QColor, QPen, QBrush, QPolygonF, QFontMetricsF, QRadialGradient
 from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QGridLayout, QLabel,
-                               QSizePolicy, QFrame, QScrollArea)
+                               QSizePolicy, QFrame, QScrollArea, QPushButton)
 
 import theme as T
 import i18n
 import core
 import localization
+import ship_actions
 from theme import (BG0, BG1, BG2, BG3, LINE, LINE_HI, CYAN, CYAN_B, GOLD, ORANGE, RED, CREAM,
                    PURPLE, PINK, GREEN, TEXT, MUTED, DIM, alpha, mix, font, draw_text,
                    paint_card, paint_chip, paint_led, paint_bar, paint_metric_row, paint_title)
@@ -632,71 +634,186 @@ class _GaugeFrame(QWidget):
         p.end()
 
 
-class ShipPage(QWidget):
-    """社区 MFD 风格『飞船综合监控』：左列系统状态 · 中央舰影护盾圈 · 右列航速与余量 · 底部卡片。"""
+class _HullBar(QWidget):
+    """Compact hull bar placed at the bottom of the centre ship card."""
 
     def __init__(self, parent=None):
         super().__init__(parent)
+        self._pct = None
+        self.setFixedHeight(42)
+        self.setToolTip("船体耐久来自官方 vehicle.state.health；未上报时不显示百分比。")
+        T.register_repaint(self)
+
+    def set_value(self, pct):
+        try:
+            self._pct = None if pct is None else max(0.0, min(100.0, float(pct)))
+        except (TypeError, ValueError):
+            self._pct = None
+        self.update()
+
+    def paintEvent(self, e):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing, True)
+        w, h = self.width(), self.height()
+        paint_card(p, QRectF(0.5, 0.5, w - 1, h - 1), 10, alpha(BG2, 210))
+        draw_text(p, QRectF(12, 0, 56, h), "船体", font(12.0, 600), MUTED)
+        bx = 64.0
+        bw = max(30.0, w - bx - 78.0)
+        col = T.level_color(self._pct) if self._pct is not None else DIM
+        paint_bar(p, bx, h / 2.0 - 5.0, bw, 10.0, self._pct, col, segments=10)
+        draw_text(p, QRectF(w - 72, 0, 62, h),
+                  f"{self._pct:.0f}%" if self._pct is not None else "—",
+                  font(15.0, 700, digit=True), col if self._pct is not None else DIM,
+                  Qt.AlignRight | Qt.AlignVCenter)
+        p.end()
+
+
+class _ShipControlButton(QPushButton):
+    """Annunciator-style ship control: dark when inactive, lit when telemetry says on."""
+
+    def __init__(self, label: str, parent=None):
+        super().__init__(label, parent)
+        self._lit = False
+        self._tone = CYAN_B
+        self._momentary = False
+        self.setCursor(Qt.PointingHandCursor)
+        self.setFixedHeight(30)
+        self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
+        self.setFont(font(11.8, 600))
+        T.register_repaint(self)
+
+    def set_lamp(self, lit: bool, tone: QColor | None = None, momentary: bool = False):
+        lit = bool(lit)
+        tone = tone or CYAN_B
+        if lit == self._lit and tone == self._tone and momentary == self._momentary:
+            return
+        self._lit, self._tone, self._momentary = lit, tone, momentary
+        self.update()
+
+    def paintEvent(self, e):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing, True)
+        p.setRenderHint(QPainter.TextAntialiasing, True)
+        w, h = self.width(), self.height()
+        enabled = self.isEnabled()
+        hover = enabled and self.underMouse()
+        accent = self._tone
+        if self._lit:
+            bg = alpha(accent, 54 if enabled else 28)
+            border = accent if enabled else alpha(accent, 145)
+            fg = QColor("#F4FAFF") if enabled else alpha(accent, 220)
+        elif hover:
+            bg, border, fg = alpha(CYAN, 22), alpha(CYAN_B, 180), TEXT
+        else:
+            bg = BG1 if enabled else alpha(BG1, 170)
+            border = LINE_HI if enabled else LINE
+            fg = MUTED if enabled else DIM
+        p.setPen(QPen(border, 1.2 if self._lit else 1.0))
+        p.setBrush(bg)
+        p.drawRoundedRect(QRectF(0.5, 0.5, w - 1.0, h - 1.0), 6.0, 6.0)
+        led_col = accent if self._lit else (DIM if not enabled else alpha(MUTED, 190))
+        cx, cy = 13.0, h / 2.0
+        if self._lit:
+            glow = QRadialGradient(cx, cy, 9.0)
+            glow.setColorAt(0.0, alpha(accent, 135))
+            glow.setColorAt(1.0, alpha(accent, 0))
+            p.setPen(Qt.NoPen)
+            p.setBrush(glow)
+            p.drawEllipse(QPointF(cx, cy), 9.0, 9.0)
+        paint_led(p, cx, cy, 3.5, led_col, on=self._lit)
+        fm = QFontMetricsF(self.font())
+        avail = max(8.0, w - 26.0 - 6.0)
+        shown = fm.elidedText(i18n.tr(self.text()), Qt.ElideRight, avail)
+        p.setFont(self.font())
+        p.setPen(fg)
+        p.drawText(QRectF(25.0, 0.0, avail, float(h)),
+                   int(Qt.AlignLeft | Qt.AlignVCenter), shown)
+        p.end()
+
+
+class ShipPage(QWidget):
+    """社区 MFD 风格『飞船综合监控』：整行仪表带（方向靠右）· 左系统状态 · 中舰影/船体 · 右列飞船控制+武备（与舰船识别同高）。"""
+
+    action = Signal(str, int)
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self._frame = {}
+        self._available_actions = None
+        self._ship_buttons: dict[str, _ShipControlButton] = {}
+        self._visible_ops: tuple[str, ...] = ship_actions.sanitize_button_list(None)
+        self._pending: dict[str, tuple[object, float]] = {}
+        self._flash_until: dict[str, float] = {}
+        self._result_seq = 0
+        self._glow_timer = QTimer(self)
+        self._glow_timer.setSingleShot(True)
+        self._glow_timer.timeout.connect(lambda: self._refresh_ship_buttons())
         root = QVBoxLayout(self)
         root.setContentsMargins(16, 12, 16, 14)
-        root.setSpacing(12)
+        root.setSpacing(10)
 
         # ---- 顶部飞行仪表带（v1.2.1：恢复原版飞船页后把飞行仪表加进来）----
         # 航速大表 / 两只小燃油表 / 推力数字 / 过载 G / 航向带。原飞船页的右侧航速条被
         # 指针大表取代；其余系统状态、IFCS、护盾、武备、告警灯、高度、位置全部保留。
         strip = QHBoxLayout()
-        strip.setSpacing(10)
+        strip.setSpacing(6)
         self.g_speed = AnalogGauge("航速", "m/s", 300, 0, 0, major_div=0, accent=CYAN_B)
-        self.g_speed.setMinimumWidth(200)
         self.g_hydrogen = AnalogGauge("氢燃料", "", 100, 0, 1, major_div=10, accent=GREEN,
                                       zones=[(0.20, 0.40, ORANGE), (0.0, 0.20, RED)],
-                                      icon="fuel", dial_scale=0.80)
+                                      icon="fuel", dial_scale=0.80, title_below=True)
         self.g_quantum = AnalogGauge("量子燃料", "", 100, 0, 1, major_div=10, accent=PURPLE,
                                      zones=[(0.20, 0.40, ORANGE), (0.0, 0.20, RED)],
-                                     icon="quantum", dial_scale=0.80)
+                                     icon="quantum", dial_scale=0.80, title_below=True)
         self.g_thrust = ThrustPanel()
         self.g_panel = GForcePanel()
         self.compass = CompassTape()
+        # 恢复旧版整行仪表带的比例：表组 47.5 / 加力 13 / 过载 13 / 航向 26.5。
+        # （用户要求航向带再向左延伸一点，因此由 24% 调整为 26.5%。）
         for gw in (self.g_speed, self.g_hydrogen, self.g_quantum, self.g_thrust, self.g_panel,
                    self.compass):
-            gw.setMinimumHeight(150)
+            gw.setMinimumHeight(160)
+        # 整行比例布局在最小窗口（页面约 1004 宽）时也要完整放下：允许按比例收窄。
+        for gw in (self.g_speed, self.g_hydrogen, self.g_quantum, self.g_thrust, self.g_panel):
+            gw.setMinimumWidth(110)
+        self.compass.setMinimumWidth(200)
         self._speed_cap = 300.0
         self._speed_class = None
         # 航速 + 氢/量子三只仪表统一放进一个卡片框里（用户要求：航速仪表盘用框框起来）。
         self.gauge_frame = _GaugeFrame()
         gf = QHBoxLayout(self.gauge_frame)
         gf.setContentsMargins(2, 0, 2, 0)
-        gf.setSpacing(1)
+        gf.setSpacing(0)
         gf.addWidget(self.g_speed, 30)
         gf.addWidget(self.g_hydrogen, 18)
         gf.addWidget(self.g_quantum, 18)
-        strip.addWidget(self.gauge_frame, 48)
-        strip.addWidget(self.g_thrust, 14)
-        strip.addWidget(self.g_panel, 14)
-        strip.addWidget(self.compass, 24)
+        strip.addWidget(self.gauge_frame, 95)
+        strip.addWidget(self.g_thrust, 26)
+        strip.addWidget(self.g_panel, 26)
+        strip.addWidget(self.compass, 53)
+        # 顶部仪表带占满整页宽度（原布局），方向/罗盘位于最右端。
         root.addLayout(strip, 0)
 
-        top = QHBoxLayout()
-        top.setSpacing(12)
+        mid = QHBoxLayout()
+        mid.setSpacing(10)
 
         # 左列：系统状态 + 飞行辅助
         left_w = QWidget()
         left = QVBoxLayout(left_w)
         left.setContentsMargins(0, 0, 0, 0)
-        left.setSpacing(12)
-        self.p_status = Panel("系统状态", "", pad=14, title_h=34)
+        left.setSpacing(10)
+        self.p_status = Panel("系统状态", "", pad=10, title_h=28)
         self.status_list = StatusList()
-        self.status_list.setMinimumHeight(196)
+        self.status_list.setMinimumHeight(136)
         self.p_status.body.addWidget(self.status_list, 1)
         left.addWidget(self.p_status, 1)
-        self.p_ifcs = Panel("飞行辅助 · IFCS", "", pad=14, title_h=34)
-        self.ifcs_rows = MetricGrid([], cols=2, row_h=22)
+        self.p_ifcs = Panel("飞行辅助 · IFCS", "", pad=10, title_h=28)
+        self.ifcs_rows = MetricGrid([], cols=2, row_h=21)
         self.p_ifcs.body.addWidget(self.ifcs_rows)
         left.addWidget(self.p_ifcs)
-        top.addWidget(left_w, 3)
+        mid.addWidget(left_w, 3)
 
         # 中央
-        self.p_center = Panel("舰船识别", "")
+        self.p_center = Panel("舰船识别", "", pad=12, title_h=32)
         self.ship_name = QLabel("未接入载具")
         self.ship_name.setFont(font(22, 700))
         self.ship_name.setStyleSheet("color:#DCEBF2;")
@@ -706,52 +823,82 @@ class ShipPage(QWidget):
         self.ship_sub.setStyleSheet("color:#7C99A8;")
         self.p_center.body.addWidget(self.ship_sub)
         self.arcs = ShieldArcs()
+        self.arcs.setMinimumWidth(210)
         self.p_center.body.addWidget(self.arcs, 1)
-        top.addWidget(self.p_center, 5)
+        self.hull_bar = _HullBar()
+        self.p_center.body.addWidget(self.hull_bar)
+        mid.addWidget(self.p_center, 5)
 
         # 右列
         right_w = QWidget()
         right = QVBoxLayout(right_w)
         right.setContentsMargins(0, 0, 0, 0)
-        right.setSpacing(12)
-        self.p_bars = Panel("余量", "", pad=14, title_h=34)
-        # 氢/量子燃料已在顶部仪表显示，加力余量已在顶部「加力余量」面板显示；
-        # 这里只保留未被顶部重复的护盾与船体余量。
-        self.bar_rows = [("护盾", CYAN_B), ("船体", GREEN)]
-        self._bar_host = _BarPanel(self.bar_rows)
-        self.p_bars.body.addWidget(self._bar_host)
-        right.addWidget(self.p_bars)
-
-        self.p_wpn = Panel("武备与对抗措施", "", pad=14, title_h=34)
-        self.wpn_rows = MetricGrid([], cols=1, row_h=24)
+        right.setSpacing(10)
+        self.p_actions = Panel("飞船控制", "官方动作", pad=10, title_h=30, spacing=3)
+        self.actions_host = QWidget()
+        self.actions_host.setStyleSheet("background:transparent;")
+        self.actions_grid = QGridLayout(self.actions_host)
+        self.actions_grid.setContentsMargins(0, 0, 0, 0)
+        self.actions_grid.setHorizontalSpacing(7)
+        self.actions_grid.setVerticalSpacing(5)
+        self.actions_grid.setAlignment(Qt.AlignTop)
+        self.actions_grid.setColumnStretch(0, 1)
+        self.actions_grid.setColumnStretch(1, 1)
+        self.actions_hint = QLabel("在「飞船按钮」页可增删控制")
+        self.actions_hint.setFont(font(10.2))
+        self.actions_hint.setAlignment(Qt.AlignCenter)
+        self.actions_hint.setStyleSheet(f"color:{T.DIM.name()}; background:transparent; padding-top:3px;")
+        self.actions_scroll = QScrollArea()
+        self.actions_scroll.setWidgetResizable(True)
+        self.actions_scroll.setFrameShape(QFrame.NoFrame)
+        self.actions_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.actions_scroll.setStyleSheet(
+            "QScrollArea{background:transparent;border:none;}"
+            "QScrollBar:vertical{background:transparent;width:7px;margin:1px;}"
+            "QScrollBar::handle:vertical{background:#1C3A4A;border-radius:3px;min-height:24px;}"
+            "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}"
+            "QScrollBar::add-page:vertical,QScrollBar::sub-page:vertical{background:transparent;}")
+        self.actions_scroll.setWidget(self.actions_host)
+        self.p_actions.body.addWidget(self.actions_scroll, 1)
+        self.lb_action_result = QLabel("等待官方动作列表")
+        self.lb_action_result.setFont(font(10.5))
+        self.lb_action_result.setFixedHeight(16)
+        self.lb_action_result.setStyleSheet(f"color:{T.DIM.name()};")
+        self.p_actions.body.addWidget(self.lb_action_result)
+        right.addWidget(self.p_actions, 1)
+        # 右列按旧版布局上下叠放：飞船控制 + 武备与对抗措施，整列与舰船识别同高。
+        self.p_wpn = Panel("武备与对抗措施", "", pad=10, title_h=30, spacing=4)
+        self.wpn_rows = MetricGrid([], cols=1, row_h=19)
         self.p_wpn.body.addWidget(self.wpn_rows)
-        right.addWidget(self.p_wpn)
-        top.addWidget(right_w, 4)
+        right.addWidget(self.p_wpn, 0)
+        mid.addWidget(right_w, 4)
+        root.addLayout(mid, 1)
 
-        root.addLayout(top, 1)
-
-        # 底部三张卡：告警灯 / 高度 / 位置与司法管辖
+        # 底部三张卡（旧版布局）：告警灯 / 高度 / 位置与司法管辖
         bottom = QHBoxLayout()
         bottom.setSpacing(12)
-        self.p_alert = Panel("告警灯", "", pad=14, title_h=34)
+        self.p_alert = Panel("告警灯", "", pad=10, title_h=28)
         self.alert_host = _AlertRow()
         self.p_alert.body.addWidget(self.alert_host)
         bottom.addWidget(self.p_alert, 4)
 
-        self.p_alt = Panel("高度", "", pad=14, title_h=34)
-        self.alt_rows = MetricGrid([], cols=1, row_h=28)
+        self.p_alt = Panel("高度", "", pad=10, title_h=28)
+        self.alt_rows = MetricGrid([], cols=1, row_h=24)
         self.p_alt.body.addWidget(self.alt_rows)
         bottom.addWidget(self.p_alt, 3)
 
-        self.p_loc = Panel("位置与司法管辖", "", pad=14, title_h=34)
-        self.loc_rows = MetricGrid([], cols=1, row_h=28)
+        self.p_loc = Panel("位置与司法管辖", "", pad=10, title_h=28)
+        self.loc_rows = MetricGrid([], cols=1, row_h=24)
         self.p_loc.body.addWidget(self.loc_rows)
         bottom.addWidget(self.p_loc, 4)
+
         root.addLayout(bottom, 0)
+        self._rebuild_ship_buttons()
 
     # ------------------------------------------------------------------
     def update_frame(self, d: dict | None):
         d = d or {}
+        self._frame = d
         v = d.get("vehicle") or {}
         actor = d.get("actor") or {}
         fl = v.get("flight") or {}
@@ -886,17 +1033,10 @@ class ShipPage(QWidget):
             self.arcs.set_shields(None, None, has_v)
             self.p_center.set_right("护盾未上报" if has_v else "", DIM)
 
-        # 右列：余量与武备（航速仪表已移到顶部仪表带）
-        if has_v and ins:
-            vals = [
-                ("护盾", sh.get("level") if sh else None, T.shield_arc_color(sh.get("level") or 0) if sh else DIM),
-                ("船体", v.get("health"), T.level_color(v.get("health"))),
-            ]
-        else:
-            vals = [(lb, None, DIM) for lb, _ in self.bar_rows]
-        self._bar_host.set_values(vals)
-        # 油箱容量已由顶部仪表下方的 SCU 读数展示，这里不再重复。
-        self.p_bars.set_right("", DIM)
+        # The former "Reserves" card was removed: shields already have the centre
+        # arc display and hull health now sits in that centre card's bottom slot.
+        self.hull_bar.set_value(v.get("health") if has_v else None)
+        self._refresh_ship_buttons()
 
         # 武备
         w = d.get("weapons") or {}
@@ -973,6 +1113,160 @@ class ShipPage(QWidget):
             ("量子目标", qt.get("destination") or "—", CYAN_B if qt.get("destination") else DIM),
         ]
         self.loc_rows.set_rows(lrows)
+
+    # ------------------------------------------------------------------
+    def visible_buttons(self) -> list[str]:
+        return list(self._visible_ops)
+
+    def set_visible_buttons(self, ops):
+        """Choose which catalogued controls appear in the Ship Controls card."""
+        self._visible_ops = ship_actions.sanitize_button_list(ops)
+        self._pending.clear()
+        self._flash_until.clear()
+        self._rebuild_ship_buttons()
+        self._refresh_ship_buttons()
+
+    def _rebuild_ship_buttons(self):
+        for b in self._ship_buttons.values():
+            self.actions_grid.removeWidget(b)
+            b.setParent(None)
+            b.deleteLater()
+        self._ship_buttons = {}
+        for i, op in enumerate(self._visible_ops):
+            b = _ShipControlButton(ship_actions.op_label(op))
+            b.clicked.connect(lambda _=False, o=op: self._on_ship_button(o))
+            row, col = divmod(i, 2)
+            span = 2 if (i == len(self._visible_ops) - 1 and len(self._visible_ops) % 2 == 1) else 1
+            self.actions_grid.addWidget(b, row, col, 1, span)
+            self._ship_buttons[op] = b
+        self.actions_grid.removeWidget(self.actions_hint)
+        self.actions_grid.addWidget(self.actions_hint, (len(self._visible_ops) + 1) // 2, 0, 1, 2)
+
+    @staticmethod
+    def _button_tone(op: str) -> QColor:
+        return GOLD if op in ("doors_lock", "master_scm", "gimbal") else CYAN_B
+
+    def _pending_lit(self, op: str, target, state: dict) -> bool:
+        if isinstance(target, str):
+            return state.get("detail") == target
+        return bool(target)
+
+    def set_actions(self, actions: list | None):
+        """Receive the game's current official action whitelist (None = not loaded)."""
+        if actions is None:
+            self._available_actions = None
+            self._pending.clear()
+            self._flash_until.clear()
+        else:
+            self._available_actions = {
+                str(a.get("name")) for a in actions
+                if isinstance(a, dict) and a.get("name")
+            }
+        self._refresh_ship_buttons()
+
+    def _refresh_ship_buttons(self):
+        if not hasattr(self, "_ship_buttons"):
+            return
+        now = time.monotonic()
+        # Pending is optimistic feedback only: it ends as soon as telemetry
+        # reports the requested state, or after 2.5 seconds if it never does.
+        for op in list(self._pending):
+            target, until = self._pending[op]
+            state = ship_actions.button_state(op, self._frame)
+            confirmed = (state.get("mode") == "stateful"
+                         and (isinstance(target, str) and state.get("detail") == target
+                              or isinstance(target, bool) and bool(state.get("lit")) == target))
+            if until <= now or confirmed or not self._frame.get("vehicle"):
+                self._pending.pop(op, None)
+        for op in list(self._flash_until):
+            if self._flash_until[op] <= now:
+                self._flash_until.pop(op, None)
+        for op, b in self._ship_buttons.items():
+            res = ship_actions.resolve(op, self._frame, self._available_actions)
+            state = ship_actions.button_state(op, self._frame)
+            label = ship_actions.op_label(op)
+            tone = self._button_tone(op)
+            momentary = state.get("mode") == "momentary"
+            if momentary:
+                lit = self._flash_until.get(op, 0.0) > now
+            elif op in self._pending:
+                lit = self._pending_lit(op, self._pending[op][0], state)
+            else:
+                lit = bool(state.get("lit"))
+            b.setText(label)
+            b.set_lamp(lit, tone, momentary)
+            b.setEnabled(bool(res.get("ok") and not res.get("noop")))
+            state_txt = ship_actions.describe_state(op, self._frame) if state.get("mode") != "momentary" else ""
+            if state_txt and state.get("mode") == "stateful":
+                action_tip = i18n.pick(f"当前：{state_txt}。", f"Current: {state_txt}. ")
+            elif state.get("mode") == "transition":
+                action_tip = i18n.pick(f"正在动作：{state.get('detail')}。", f"Moving: {state.get('detail')}. ")
+            else:
+                action_tip = ""
+            if res.get("action"):
+                tip = action_tip + i18n.pick(
+                    f"官方动作：{res['action']}。点击后由 TriggerGameAction 触发一次。",
+                    f"Official action: {res['action']}. Click to trigger once.")
+            else:
+                tip = action_tip + (res.get("reason") or i18n.tr("不可用"))
+            b.setToolTip(tip)
+        if not self._visible_ops:
+            self.lb_action_result.setText(i18n.tr("尚未选择飞船按钮，请在「飞船按钮」页选择"))
+            self.lb_action_result.setStyleSheet(f"color:{T.MUTED.name()};")
+        elif self._available_actions is None and self._result_seq == 0:
+            self.lb_action_result.setText(i18n.tr("等待官方动作列表"))
+            self.lb_action_result.setStyleSheet(f"color:{T.DIM.name()};")
+        elif self._available_actions is not None and self._result_seq == 0:
+            self.lb_action_result.setText(i18n.pick(
+                f"已加载 {len(self._available_actions)} 项官方动作；按钮仅在状态允许时可用",
+                f"{len(self._available_actions)} official actions loaded; buttons enable only when state allows"))
+            self.lb_action_result.setStyleSheet(f"color:{T.DIM.name()};")
+
+    def _on_ship_button(self, op: str):
+        res = ship_actions.resolve(op, self._frame, self._available_actions)
+        if res.get("ok") and not res.get("noop") and res.get("action"):
+            now = time.monotonic()
+            state = ship_actions.button_state(op, self._frame)
+            if state.get("mode") == "momentary":
+                self._flash_until[op] = now + 1.2
+            elif res.get("target") is not None:
+                self._pending[op] = (res.get("target"), now + 2.5)
+            self._result_seq += 1
+            self.lb_action_result.setText(i18n.pick(
+                f"{res['label']}：正在发送 {res['action']}…",
+                f"{res['label']}: sending {res['action']}…"))
+            self.lb_action_result.setStyleSheet(f"color:{T.MUTED.name()};")
+            self._refresh_ship_buttons()
+            self._glow_timer.start(2700)
+            self.action.emit(str(res["action"]), 0)
+        else:
+            self.show_action_result("", i18n.tr(res.get("reason") or ""), False)
+
+    def show_action_result(self, action_name: str, text: str, ok: bool):
+        self._result_seq += 1
+        seq = self._result_seq
+        label = core.ACTION_ZH.get(action_name, action_name)
+        msg = f"{i18n.tr(label)}：{text}" if label else text
+        self.lb_action_result.setText(msg)
+        self.lb_action_result.setStyleSheet(
+            f"color:{T.GREEN.name() if ok else T.ORANGE.name()};")
+        if not ok:
+            # A rejected action must not leave an optimistic lamp lit.
+            self._pending.clear()
+            self._flash_until.clear()
+            self._refresh_ship_buttons()
+        QTimer.singleShot(3600, lambda: self._clear_action_result(seq))
+
+    def _clear_action_result(self, seq: int):
+        if seq != self._result_seq:
+            return
+        if not self._visible_ops:
+            self.lb_action_result.setText(i18n.tr("尚未选择飞船按钮，请在「飞船按钮」页选择"))
+        elif self._available_actions is None:
+            self.lb_action_result.setText(i18n.tr("等待官方动作列表"))
+        else:
+            self.lb_action_result.setText(i18n.tr("需在游戏内开启 Game Telemetry Actions"))
+        self.lb_action_result.setStyleSheet(f"color:{T.DIM.name()};")
 
 
 class _BarPanel(QWidget):

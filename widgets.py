@@ -25,7 +25,7 @@ class AnalogGauge(QWidget):
     def __init__(self, title: str, unit: str, vmax: float = 100.0, vmin: float = 0.0,
                  decimals: int = 0, zones: list | None = None, major_div: float = 0.0,
                  parent=None, accent: QColor = CYAN_B, note: str = "", icon: str = "",
-                 caption: str = "", dial_scale: float = 1.0):
+                 caption: str = "", dial_scale: float = 1.0, title_below: bool = False):
         super().__init__(parent)
         self.title, self.unit = title, unit
         self.vmin, self.vmax = float(vmin), float(vmax)
@@ -37,6 +37,7 @@ class AnalogGauge(QWidget):
         self.icon = icon          # "" | "fuel" | "quantum"：表盘外沿的小油箱标志
         self.caption = caption    # 保留字段（旧版注记已不再画进表盘）
         self.dial_scale = float(dial_scale)   # 表盘相对控件的视觉比例（燃油表按汽车小表缩小）
+        self.title_below = bool(title_below)   # 名称放到表盘下方，而不是叠在刻度内
         T.register_repaint(self)
         self._raw = None      # 最近一帧真实值（None = 无数据）
         self._shown = None    # 平滑后的显示值
@@ -111,12 +112,14 @@ class AnalogGauge(QWidget):
         p.setRenderHint(QPainter.Antialiasing, True)
         p.setRenderHint(QPainter.TextAntialiasing, True)
         w, h = self.width(), self.height()
-        # 底部留一条表盘外注记带：表格外的 SCM/加力 极速说明不再压在指针/刻度上。
+        # 底部留给表盘外注记；名称移到下方时再为“名称 + 油箱读数”两行留出空间。
         footer_h = 18.0
+        if self.title_below:
+            footer_h = 36.0 if self.icon else 34.0
         cx, cy = w / 2.0, (h - footer_h) / 2.0 + 2.0
         R = ((min(w, h - footer_h)) / 2.0 - 4.0) * self.dial_scale
-        if self.icon:
-            # 燃油表：把表盘适当缩小，为表盘下方的「油箱图标 + SCU 读数」留出空间。
+        if self.icon and not self.title_below:
+            # 旧布局：把表盘适当缩小，为表盘下方的「油箱图标 + SCU 读数」留出空间。
             R = min(R, max(22.0, h - 32.0 - cy))
         A0, SWEEP = 225.0, 270.0
 
@@ -229,17 +232,23 @@ class AnalogGauge(QWidget):
         p.setBrush(QColor("#06121A"))
         p.drawEllipse(QPointF(cx, cy), hub_r * 0.36, hub_r * 0.36)
 
-        # 标题铭牌（叠在指针之上，内收在刻度带内侧，不遮刻度数字）
+        # 标题铭牌（叠在指针之上，内收在刻度带内侧，不遮刻度数字）；
+        # title_below 的表盘不在盘内画名称，稍后画在仪表下方。
         f_title = font(max(10.5, R * 0.108), 600)
         fm_title = QFontMetricsF(f_title)
         t_h = fm_title.height()
         # 标题胶囊宽度按当前界面语言的实际文本测量，否则英文标题会被中文宽度裁掉。
         t_w = max(T.text_w(f_title, self.title) + R * 0.14, R * 0.28)
         t_x, t_y = cx - t_w / 2.0, cy - R * 0.46 - t_h / 2.0
-        p.setPen(QPen(alpha(QColor("#3D6377"), 190), 1.2))
-        p.setBrush(QColor("#0C1F2C"))
-        p.drawRoundedRect(QRectF(t_x, t_y, t_w, t_h + 4), (t_h + 4) / 2.0, (t_h + 4) / 2.0)
-        draw_text(p, QRectF(t_x, t_y + 2, t_w, t_h), self.title, f_title, QColor("#C9DEE9"), Qt.AlignCenter)
+        if not self.title_below:
+            p.setPen(QPen(alpha(QColor("#3D6377"), 190), 1.2))
+            p.setBrush(QColor("#0C1F2C"))
+            p.drawRoundedRect(QRectF(t_x, t_y, t_w, t_h + 4), (t_h + 4) / 2.0, (t_h + 4) / 2.0)
+            draw_text(p, QRectF(t_x, t_y + 2, t_w, t_h), self.title, f_title, QColor("#C9DEE9"), Qt.AlignCenter)
+        else:
+            name_col = self.accent if self.icon else TEXT
+            draw_text(p, QRectF(2, h - footer_h + 1, w - 4, 16), self.title,
+                      font(max(10.0, min(11.0, R * 0.20)), 600), name_col, Qt.AlignCenter)
 
         # 数字读数：燃油表移到表盘外下方（见后面的油箱标志行），表盘内不再压字。
         f_val = None
@@ -411,8 +420,13 @@ class GForcePanel(QWidget):
         T.paint_card(p, QRectF(0.5, 0.5, w - 1, h - 1), 14, BG1)
         cx = w / 2.0
         # 标题
-        draw_text(p, QRectF(12, 8, w - 24, 20), "过载 G", font(13.5, 600, spacing=1.2), MUTED)
-        pk = f"峰值 {self._peak:.2f} g" if self._peak is not None else "峰值 —"
+        compact = w < 118
+        draw_text(p, QRectF(10, 8, w - 20, 20), "过载" if compact else "过载 G",
+                  font(12.5 if compact else 13.5, 600, spacing=1.2), MUTED)
+        if self._peak is not None:
+            pk = f"{self._peak:.2f} g" if compact else f"峰值 {self._peak:.2f} g"
+        else:
+            pk = "—" if compact else "峰值 —"
         draw_text(p, QRectF(12, 8, w - 24, 20), pk, font(11, 600, digit=True),
                   GOLD if self._peak is not None else DIM, Qt.AlignRight | Qt.AlignVCenter)
         has = self._cur is not None
@@ -492,15 +506,16 @@ class ThrustPanel(QWidget):
         w, h = self.width(), self.height()
         T.paint_card(p, QRectF(0.5, 0.5, w - 1, h - 1), 14, BG1)
         # 中文标题“加力余量”；英文沿用官方 Viewer 的 BOOST，避免窄面板叠字。
-        title = i18n.pick("加力余量", "BOOST")
+        compact = w < 118
+        title = i18n.pick("加力" if compact else "加力余量", "BOOST")
         draw_text(p, QRectF(12, 8, w - 24, 20), title, font(13.5, 600, spacing=1.2), MUTED)
         has_res = self._reserves is not None
         if self._critical:
-            col, state = RED, i18n.pick("加力临界", "CRITICAL")
+            col, state = RED, i18n.pick("临界" if compact else "加力临界", "CRITICAL")
         elif self._engaged:
-            col, state = GOLD, i18n.pick("加力启用", "ENGAGED")
+            col, state = GOLD, i18n.pick("启用" if compact else "加力启用", "ENGAGED")
         elif has_res:
-            col, state = TEXT, i18n.pick("加力未启用", "OFF")
+            col, state = TEXT, i18n.pick("未启用" if compact else "加力未启用", "OFF")
         else:
             col, state = DIM, "—"
         draw_text(p, QRectF(12, 27, w - 24, 18), state, font(10.5, 500),
@@ -758,7 +773,7 @@ class CompassTape(QWidget):
                     p.setFont(f_big)
                     p.setPen(QPen(GOLD if d == 0 else TEXT))
                     p.drawText(QRectF(x - 24, tick_top - tape_h * 0.30, 48, tape_h * 0.28), int(Qt.AlignCenter), names[d])
-            elif major:
+            elif major and (w >= 220 or d % 30 == 0):
                 # 边缘处数字会被裁成半截，只在完整可见时才绘制
                 if x - 22 >= 2 and x + 22 <= w - 2:
                     p.setFont(f_small)
