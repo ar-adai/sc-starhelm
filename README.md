@@ -11,8 +11,8 @@
 - **GitHub 仓库**：<https://github.com/ar-adai/sc-starhelm>
 - **下载最新安装包**：<https://github.com/ar-adai/sc-starhelm/releases/latest>
 - 联系方式：QQ群：1136648128 / oopz:203931
-网盘下载方式：通过网盘分享的文件：StarHelm-v1.8.2-installer-win64.zip
-链接: https://pan.baidu.com/s/1C-tNxIs8b8MpYOy7lN7pTg?pwd=p57s 提取码: p57s
+通过网盘分享的文件：星际公民遥测显示
+链接: https://pan.baidu.com/s/1_NTfW64sHHzbZ9fb5zkAFA?pwd=31c3 提取码: 31c3
 
 - **v1.9.2 修复（2026-12-31）**：系统页「游戏时间」由裸 Unix 毫秒时间戳改为本机可读时间（如 `2026-12-31 16:36:01`），并新增「宇宙时间」（游戏内宇宙时钟，如 2991 年）；分片信息只保留由 `shard_id` 前缀推断的区域（如 欧洲西部 europe-west1-b），不再显示与游戏内 shard 编号不一致的「分片 020」；分片名称明确显示「未上报（游戏客户端未发送该字段）」，并说明官方遥测不含在线人数（游戏内 `r_displayinfo` 的 pop./shard 不通过遥测发送）；窗口缩到最小尺寸时系统页改为竖向滚动，卡片不再被压扁导致文字互相遮挡，指标数值过长时自动缩小字号；修复启动待机窗口锁死最大尺寸导致进入驾驶舱后最大化按钮变灰不可用的问题。
 - **v1.9.1 更名维护版（2026-12-30）**：产品中文名由“星寻者·星枢”更正为「星巡者·星枢」（英文标识 StarHelm 不变）；界面标题、安装向导、卸载脚本、快捷方式、默认安装目录（`%LOCALAPPDATA%\Programs\星巡者·星枢`）、i18n、README/发布文档与仓库文件名同步更新。功能与 v1.9.0 相同，无遥测协议变化；因更名重新发布，版本号升至 1.9.1。
