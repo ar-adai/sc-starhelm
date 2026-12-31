@@ -108,7 +108,6 @@ class HoloLoader:
 NAV_ITEMS = [
     ("systems", "系统"),
     ("ship", "飞船"),
-    ("fire", "火控"),
     ("character", "人物"),
     ("starmap", "星图"),
     ("scan", "扫描"),
@@ -475,7 +474,7 @@ class Cockpit(QWidget):
         for k, b in self.sidebar.buttons.items():
             b.setChecked(k == key)
         self.stack.setCurrentWidget(self.pages[key])
-        label = dict(NAV_ITEMS).get(key) or ("量子跃迁" if key == "quantum" else "")
+        label = dict(NAV_ITEMS).get(key) or {"quantum": "量子跃迁", "fire": "火控"}.get(key, "")
         self.topbar.set_page(label)
         self._current = key
 
