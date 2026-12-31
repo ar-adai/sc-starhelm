@@ -1171,7 +1171,13 @@ class ShipPage(QWidget):
         except (TypeError, ValueError):
             code = 0
         state = qt.get("state") or ("—" if not has_v else "")
-        col = {3: T.GOLD, 4: T.CYAN_B, 5: T.MUTED, 2: T.TEXT}.get(code, T.DIM)
+        # 实测（监视器 02:53）：游戏充能期间状态恒报「待机」，只有 calibration/spool
+        # 两个百分比在爬升——游戏不存在独立的「校准中」状态码。
+        charging = code == 2 and ((qt.get("calibration") or 0) > 0.5 or (qt.get("spool") or 0) > 0.5)
+        if charging:
+            state, col = "充能中", T.GOLD
+        else:
+            col = {3: T.GOLD, 4: T.CYAN_B, 5: T.MUTED, 2: T.TEXT}.get(code, T.DIM)
         self.lb_qt_state.setText(i18n.tr(state) if state else "—")
         self.lb_qt_state.setStyleSheet(f"color:{col.name()};")
         dest = (qt.get("destination") or "").strip()
@@ -1191,10 +1197,13 @@ class ShipPage(QWidget):
         in_calib = code == 3
         self.qt_bars.set_values(qt.get("spool") if (in_calib or code == 2) else None,
                                 qt.get("calibration") if (in_calib or code == 2) else None)
-        self.qt_charge.set_state(code if has_v else 0, qt.get("calibration"), qt.get("spool"))
-        # 「量子跃迁」卡只在量子引擎工作期间出现（校准中/跃迁中/冷却中）；
-        # 未开量子引擎（待机/关闭/未上船）整卡隐藏，右列恢复原布局。
-        self.p_qt.setVisible(has_v and code in (3, 4, 5))
+        # 「量子跃迁」卡只在量子引擎工作期间出现：充能中（cal/spool>0，游戏仍报
+        # 待机）/ 校准中 / 跃迁中 / 冷却中；未开量子引擎整卡隐藏，右列恢复原布局。
+        # 先显隐再更新拨盘：首次显示的同帧动画定时器就能启动。
+        self.p_qt.setVisible(has_v and (code in (3, 4, 5) or charging))
+        # 充能进行中把拨盘置为校准模式（金色旋转）；状态码 3 游戏从不发送，仅作兼容
+        self.qt_charge.set_state((3 if charging else code) if has_v else 0,
+                                 qt.get("calibration"), qt.get("spool"))
 
     # ------------------------------------------------------------------
     def visible_buttons(self) -> list[str]:

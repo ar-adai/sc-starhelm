@@ -1217,7 +1217,8 @@
   "中断时剩余": "Remaining at abort",
   "跃迁已被中断，驱动器重新校准后可再次跃迁。": "The jump was aborted; recalibrate the drive to jump again.",
   "目的地 —": "Destination —",
-  "量子燃料 —": "Quantum fuel —"
+  "量子燃料 —": "Quantum fuel —",
+  "充能中": "Charging"
  },
  "patterns": [
   {
