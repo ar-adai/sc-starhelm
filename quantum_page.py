@@ -12,15 +12,23 @@ import math
 import random
 import time
 
-from PySide6.QtCore import QPointF, QRectF, Qt, QTimer
+from PySide6.QtCore import QPointF, QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import QBrush, QColor, QLinearGradient, QPainter, QPen, QRadialGradient
-from PySide6.QtWidgets import QWidget
+from PySide6.QtWidgets import QWidget, QVBoxLayout
 
 import i18n
 from theme import BG0, CYAN, CYAN_B, DIM, GOLD, GREEN, LINE, LINE_HI, MUTED, TEXT, draw_text, font
 
 _DESIGN_W, _DESIGN_H = 1280.0, 800.0
 RED_W = QColor("#F0507F")
+PINK_IF = QColor("#F0507F")
+_INT_DURATION = 2.9          # 中断过场时长（秒）
+
+
+def _ease(x: float) -> float:
+    """smoothstep 缓动。"""
+    x = max(0.0, min(1.0, x))
+    return x * x * (3.0 - 2.0 * x)
 
 _STATE_LABEL = {2: "待机", 3: "校准中", 4: "跃迁中", 5: "冷却中"}
 # 跃迁流程中需要占据整页的两种状态（校准 + 跃迁）
@@ -54,13 +62,24 @@ def _fmt_eta(sec) -> str:
 
 
 class QuantumPage(QWidget):
-    """全页量子跃迁场景。update_frame() 接收整帧；绘制全部自绘。"""
+    """全页量子跃迁场景。update_frame() 接收整帧；绘制全部自绘。
+
+    两种模式：
+    - travel（默认）：跃迁中的全屏 ETA 场景（校准/待机/冷却也在此显示）。
+    - interrupt：量子中断过场（start_interrupt() 触发，动画结束后发 finished）。
+    """
+
+    finished = Signal()          # 中断过场播放完毕
 
     def __init__(self, parent=None):
         super().__init__(parent)
         self._qt: dict = {}
         self._has_vehicle = False
         self._fuel_pct = None
+        self._mode = "travel"
+        self._int_t0 = 0.0
+        self._int_snap: dict = {}
+        self._last_remaining = None
         # 跃迁前记忆（游戏进入跃迁后会清空目的地/ETA）
         self._dest_name = ""
         self._dest_id = ""
@@ -155,6 +174,7 @@ class QuantumPage(QWidget):
             if dist is not None:
                 try:
                     dv = float(dist)
+                    self._last_remaining = dv
                     if total_m and total_m > 0:
                         self._progress = max(0.0, min(1.0, 1.0 - dv / total_m))
                 except (TypeError, ValueError):
@@ -178,6 +198,10 @@ class QuantumPage(QWidget):
         self.update()
 
     def _maybe_anim(self):
+        if self._mode == "interrupt":
+            if self.isVisible() and not self._timer.isActive():
+                self._timer.start()
+            return
         code = 0
         try:
             code = int(self._qt.get("state_code") or 0)
@@ -190,25 +214,148 @@ class QuantumPage(QWidget):
             self._timer.stop()
 
     def _tick(self):
+        self._clock = time.monotonic()
+        if self._mode == "interrupt":
+            # 中断过场必须收尾，不依赖页面可见性（离屏/隐藏环境也要能结束）
+            if time.monotonic() - self._int_t0 >= _INT_DURATION:
+                self._finish_interrupt()
+            else:
+                self.update()
+            return
         if not self.isVisible():
             self._timer.stop()
             return
-        self._clock = time.monotonic()
         self.update()
+    # ------------------------------------------------------- interrupt scene
+    def snapshot(self) -> dict:
+        """捕获中断瞬间信息（目的地/剩余距离/进度/燃料）。"""
+        return {
+            "dest": self._dest_name,
+            "remaining": self._last_remaining,
+            "progress": self._progress,
+            "fuel": self._fuel_pct,
+        }
+
+    def start_interrupt(self, snap: dict | None = None):
+        """进入中断过场模式：播放 2.9s 动画后自动发 finished。"""
+        self._int_snap = dict(snap or {})
+        self._int_t0 = time.monotonic()
+        self._mode = "interrupt"
+        if not self._timer.isActive():
+            self._timer.start()
+        self.update()
+
+    def _finish_interrupt(self):
+        self._mode = "travel"
+        self._int_snap = {}
+        self._maybe_anim()
+        self.finished.emit()
+
+    def _paint_interrupt(self, p, w, h):
+        t = time.monotonic() - self._int_t0
+        u = t / _INT_DURATION
+        fade_out = 1.0 if u < 0.78 else max(0.0, 1.0 - (u - 0.78) / 0.22)
+        rise = min(1.0, t / 0.55)
+        cx, cy = w * 0.5, h * 0.44
+
+        # 收缩的虚线环（0~1.1s 从大到小收拢，随后呼吸脉动）
+        ring_t = min(1.0, t / 1.1)
+        R = min(w, h) * (0.30 - 0.135 * _ease(ring_t)) + (2.5 if t > 1.1 else 0.0)
+        pulse = 1.0 + (0.02 * math.sin(t * 6.0) if t > 1.1 else 0.0)
+        R *= pulse
+        dash_n, rot = 26, t * 1.35
+        pen = QPen(QColor(RED_W), 3.0, Qt.DashLine, Qt.RoundCap)
+        pen.setDashPattern([0.28, 0.16])
+        c = QColor(RED_W)
+        c.setAlphaF(int(255 * fade_out) / 255.0)
+        pen.setColor(c)
+        p.setPen(pen)
+        p.setBrush(Qt.NoBrush)
+        p.drawEllipse(QPointF(cx, cy), R, R)
+        # 内圈反向旋转的细环
+        c2 = QColor(PINK_IF)
+        c2.setAlphaF(0.35 * fade_out)
+        p.setPen(QPen(c2, 1.4, Qt.DashLine))
+        p.drawEllipse(QPointF(cx, cy), R * 0.72, R * 0.72)
+
+        # 标题：量子中断
+        ty = cy - R - 46 + (1.0 - rise) * 26
+        p.setOpacity(fade_out)
+        draw_text(p, QRectF(0, ty, w, 64), i18n.tr("量子中断"),
+                  font(40, 700, spacing=6), RED_W, Qt.AlignHCenter | Qt.AlignVCenter,
+                  elide=False)
+        draw_text(p, QRectF(0, ty + 66, w, 26), "QUANTUM  INTERRUPTED",
+                  font(13, 600, digit=True, spacing=5), QColor(MUTED),
+                  Qt.AlignHCenter | Qt.AlignVCenter, elide=False)
+        # 目的地
+        dest = self._int_snap.get("dest") or ""
+        if dest:
+            draw_text(p, QRectF(0, cy - 34, w, 34), dest, font(19, 650, spacing=1.5),
+                      QColor(TEXT), Qt.AlignHCenter | Qt.AlignVCenter)
+
+        # 中央：中断时剩余距离
+        rem = self._int_snap.get("remaining")
+        draw_text(p, QRectF(0, cy + 6, w, 56), _fmt_dist(rem),
+                  font(40, 700, digit=True), QColor(TEXT), Qt.AlignHCenter | Qt.AlignVCenter,
+                  elide=False)
+        draw_text(p, QRectF(0, cy + 64, w, 24), i18n.tr("中断时剩余"),
+                  font(12.5, 600, spacing=2.5), QColor(MUTED), Qt.AlignHCenter | Qt.AlignVCenter)
+        draw_text(p, QRectF(0, cy + 92, w, 22),
+                  i18n.tr("跃迁已被中断，驱动器重新校准后可再次跃迁。"),
+                  font(12), QColor(DIM), Qt.AlignHCenter | Qt.AlignVCenter)
+        p.setOpacity(1.0)
+
+        # 底部路线条：在断点处分裂（实线已走段 + 虚线断口 + 空心断点）
+        bar_w = min(w * 0.56, 680)
+        x0, x1 = (w - bar_w) / 2, (w + bar_w) / 2
+        y = h * 0.82
+        prog = self._int_snap.get("progress")
+        p.setOpacity(fade_out)
+        p.setPen(QPen(QColor(LINE_HI), 4.0, Qt.SolidLine, Qt.RoundCap))
+        p.drawLine(QPointF(x0, y), QPointF(x1, y))
+        if prog is not None:
+            prog = max(0.0, min(1.0, float(prog)))
+            ax = x0 + (x1 - x0) * prog
+            p.setPen(QPen(QColor(CYAN_B), 4.0, Qt.SolidLine, Qt.RoundCap))
+            p.drawLine(QPointF(x0, y), QPointF(ax, y))
+            # 断口虚线
+            pen_d = QPen(QColor(RED_W), 3.2, Qt.DashLine, Qt.RoundCap)
+            pen_d.setDashPattern([5, 6])
+            p.setPen(pen_d)
+            p.drawLine(QPointF(ax + 9, y), QPointF(x1, y))
+            # 实心已走端 + 空心断点
+            p.setPen(Qt.NoPen)
+            p.setBrush(QColor(CYAN_B))
+            p.drawEllipse(QPointF(ax, y), 6.5, 6.5)
+            p.setBrush(BG0)
+            p.setPen(QPen(QColor(RED_W), 3.0))
+            p.drawEllipse(QPointF(ax, y), 9.5, 9.5)
+            draw_text(p, QRectF(x0, y - 38, bar_w * 0.6, 24),
+                      f"{i18n.tr('中断时剩余')}  {_fmt_dist(rem)}",
+                      font(13, 600, digit=True), QColor(TEXT), Qt.AlignLeft | Qt.AlignVCenter)
+            draw_text(p, QRectF(x1 - bar_w * 0.3, y - 38, bar_w * 0.3, 24),
+                      f"{prog * 100:.0f}%", font(14, 700, digit=True), QColor(RED_W),
+                      Qt.AlignRight | Qt.AlignVCenter)
+        p.setOpacity(1.0)
+        if u >= 1.0:
+            self._finish_interrupt()
 
     # ----------------------------------------------------------------- paint
     def paintEvent(self, e):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing, True)
         w, h = self.width(), self.height()
-        s = min(w / _DESIGN_W, h / _DESIGN_H)
         p.fillRect(self.rect(), BG0)
-        # 背景纵向渐变 + 中心微光
         grad = QLinearGradient(0, 0, 0, h)
         grad.setColorAt(0.0, QColor("#03090F"))
         grad.setColorAt(0.55, BG0)
         grad.setColorAt(1.0, QColor("#04101A"))
         p.fillRect(self.rect(), grad)
+        if self._mode == "interrupt":
+            self._paint_stars(p, w, h, False)
+            self._paint_interrupt(p, w, h)
+            p.end()
+            return
         try:
             code = int(self._qt.get("state_code") or 0)
         except (TypeError, ValueError):
@@ -517,3 +664,154 @@ class QuantumPage(QWidget):
         span = int(-360 * 16 * frac)
         rect = QRectF(cx - R, cy - R, 2 * R, 2 * R)
         p.drawArc(rect, start, span)
+
+
+# ===========================================================================
+# 飞船页内嵌「量子充能」动画（参考 MERIDIAN 的螺旋环充能效果）
+# ===========================================================================
+class QuantumCharge(QWidget):
+    """螺旋环充能动画：校准时高速旋转增亮，待机慢转，冷却/关闭暗淡。"""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self._code = 0
+        self._calib = 0.0
+        self._spool = 0.0
+        self._clock = time.monotonic()
+        rng = random.Random(77)
+        self._rings = [{"off": rng.random() * math.tau, "w": 0.85 + 0.75 * rng.random(),
+                        "acc": rng.random(), "tilt": rng.random() * math.tau}
+                       for _ in range(15)]
+        self._timer = QTimer(self)
+        self._timer.setInterval(33)
+        self._timer.timeout.connect(self._tick)
+
+    def set_state(self, code: int, calib, spool):
+        self._code = code
+        try:
+            self._calib = max(0.0, min(100.0, float(calib or 0.0)))
+            self._spool = max(0.0, min(100.0, float(spool or 0.0)))
+        except (TypeError, ValueError):
+            self._calib = self._spool = 0.0
+        want = self.isVisible() and code in (2, 3, 4, 5)
+        if want and not self._timer.isActive():
+            self._timer.start()
+        elif not want and self._timer.isActive():
+            self._timer.stop()
+        self.update()
+
+    def _tick(self):
+        if not self.isVisible():
+            self._timer.stop()
+            return
+        self._clock = time.monotonic()
+        self.update()
+
+    def paintEvent(self, e):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing, True)
+        w, h = self.width(), self.height()
+        cx, cy = w / 2.0, h / 2.0
+        R = min(w, h) * 0.40
+        t = self._clock
+        calib_mode = self._code == 3
+        if calib_mode:
+            speed, base_a = 1.9, 0.30
+        elif self._code == 4:
+            speed, base_a = 2.6, 0.34
+        elif self._code == 5:
+            speed, base_a = 0.4, 0.10
+        else:
+            speed, base_a = 0.55, 0.14
+        boost = 0.5 + 0.5 * (self._calib / 100.0) if calib_mode else 1.0
+        p.setPen(Qt.NoPen)
+        for i, rg in enumerate(self._rings):
+            ph = t * rg["w"] * speed + rg["off"]
+            squash = math.sin(ph)                       # -1..1：环在水平/垂直间翻转
+            rot = rg["tilt"] + ph * 0.5                 # 平面内旋转
+            rx, ry = R, R * max(0.12, abs(squash))
+            bright = 0.35 + 0.4 * abs(squash) * boost
+            acc = rg["acc"]
+            if acc > 0.86:
+                col = QColor(GOLD if calib_mode else CYAN_B)
+                col.setAlphaF(min(1.0, (0.55 + 0.4 * abs(squash)) * boost * (base_a / 0.14)))
+            elif acc < 0.08:
+                col = QColor(RED_W) if calib_mode else QColor(214, 232, 240)
+                col.setAlphaF(0.5 * boost)
+            else:
+                col = QColor(214, 232, 240)
+                col.setAlphaF(min(1.0, bright * (base_a / 0.14)))
+            p.setPen(QPen(col, 1.25 if acc < 0.86 else 1.7))
+            p.save()
+            p.translate(cx, cy)
+            p.rotate(math.degrees(rot))
+            p.drawEllipse(QPointF(0, 0), rx, ry)
+            p.restore()
+        # 中央亮点（校准时随进度增亮并放大）
+        core_r = R * (0.10 + 0.05 * math.sin(t * 3.0)) * (1.15 if calib_mode else 1.0)
+        g = QRadialGradient(cx, cy, core_r * 3)
+        hot = QColor(GOLD if calib_mode else CYAN_B)
+        hot.setAlphaF(0.9 if calib_mode else 0.55)
+        g.setColorAt(0, hot)
+        g.setColorAt(0.45, QColor(hot.red(), hot.green(), hot.blue(), 90))
+        g.setColorAt(1, QColor(0, 0, 0, 0))
+        p.setBrush(QBrush(g))
+        p.setPen(Qt.NoPen)
+        p.drawEllipse(QPointF(cx, cy), core_r * 3, core_r * 3)
+        p.setBrush(hot)
+        p.drawEllipse(QPointF(cx, cy), core_r * 0.45, core_r * 0.45)
+        p.end()
+
+
+class ChargeBars(QWidget):
+    """SPOOL / CALIBRATION 双进度条（校准阶段显示）。"""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self._spool = None
+        self._calib = None
+        self.setMinimumHeight(44)
+
+    def set_values(self, spool, calib):
+        self._spool = spool
+        self._calib = calib
+        self.update()
+
+    def paintEvent(self, e):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing, True)
+        w, h = self.width(), self.height()
+        rows = []
+        if self._spool is not None:
+            rows.append(("SPOOL", self._spool, QColor(CYAN_B)))
+        if self._calib is not None:
+            rows.append(("CALIBRATION", self._calib, QColor(GOLD)))
+        if not rows:
+            draw_text(p, QRectF(0, 0, w, h), i18n.tr("等待遥测数据"),
+                      font(11.5), QColor(DIM), Qt.AlignVCenter)
+            p.end()
+            return
+        rh = min(20.0, h / len(rows))
+        for i, (label, val, col) in enumerate(rows):
+            try:
+                v = max(0.0, min(100.0, float(val or 0.0)))
+            except (TypeError, ValueError):
+                v = 0.0
+            y = i * rh
+            lw = 78.0
+            draw_text(p, QRectF(0, y, lw, rh), label, font(10.5, 600, digit=True, spacing=1.2),
+                      QColor(MUTED), Qt.AlignLeft | Qt.AlignVCenter)
+            bx0, bx1 = lw + 6, w - 40
+            p.setPen(Qt.NoPen)
+            p.setBrush(QColor(LINE))
+            bg = QColor(LINE)
+            bg.setAlphaF(0.9)
+            p.setBrush(bg)
+            p.drawRoundedRect(QRectF(bx0, y + rh / 2 - 3.5, bx1 - bx0, 7), 3.5, 3.5)
+            if v > 0:
+                p.setBrush(col)
+                p.drawRoundedRect(QRectF(bx0, y + rh / 2 - 3.5, max(4.0, (bx1 - bx0) * v / 100.0), 7),
+                                  3.5, 3.5)
+            draw_text(p, QRectF(w - 38, y, 38, rh), f"{v:.0f}%",
+                      font(11, 700, digit=True), col, Qt.AlignRight | Qt.AlignVCenter)
+        p.end()

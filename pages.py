@@ -878,6 +878,35 @@ class ShipPage(QWidget):
         self.lb_action_result.setStyleSheet(f"color:{T.DIM.name()};")
         self.p_actions.body.addWidget(self.lb_action_result)
         right.addWidget(self.p_actions, 1)
+        # 量子跃迁卡（v1.9.6）：校准/充能阶段在本卡内显示螺旋充能动画；
+        # 真正进入跃迁中时由主窗口状态机自动切到全屏量子跃迁页。
+        self.p_qt = Panel("量子跃迁", "", pad=10, title_h=28)
+        qt_row = QHBoxLayout()
+        qt_row.setSpacing(10)
+        self.qt_charge = QuantumCharge()
+        self.qt_charge.setMinimumSize(118, 118)
+        self.qt_charge.setMaximumSize(118, 118)
+        qt_row.addWidget(self.qt_charge, 0, Qt.AlignVCenter)
+        qt_info = QVBoxLayout()
+        qt_info.setSpacing(2)
+        self.lb_qt_state = QLabel("—")
+        self.lb_qt_state.setFont(font(15, 700, spacing=1.5))
+        self.lb_qt_state.setStyleSheet(f"color:{T.MUTED.name()};")
+        qt_info.addWidget(self.lb_qt_state)
+        self.lb_qt_dest = QLabel("目的地 —")
+        self.lb_qt_dest.setFont(font(12.5, 500))
+        self.lb_qt_dest.setStyleSheet(f"color:{T.TEXT.name()};")
+        self.lb_qt_dest.setWordWrap(False)
+        qt_info.addWidget(self.lb_qt_dest)
+        self.lb_qt_fuel = QLabel("量子燃料 —")
+        self.lb_qt_fuel.setFont(font(12, 600))
+        self.lb_qt_fuel.setStyleSheet(f"color:{T.MUTED.name()};")
+        qt_info.addWidget(self.lb_qt_fuel)
+        self.qt_bars = ChargeBars()
+        qt_info.addWidget(self.qt_bars, 1)
+        qt_row.addLayout(qt_info, 1)
+        self.p_qt.body.addLayout(qt_row)
+        right.addWidget(self.p_qt, 0)
         # 右列按旧版布局上下叠放：飞船控制 + 武备与对抗措施，整列与舰船识别同高。
         self.p_wpn = Panel("武备与对抗措施", "", pad=10, title_h=30, spacing=4)
         self.wpn_rows = MetricGrid([], cols=1, row_h=19)
@@ -1130,6 +1159,39 @@ class ShipPage(QWidget):
             ("量子目标", qt.get("destination") or "—", CYAN_B if qt.get("destination") else DIM),
         ]
         self.loc_rows.set_rows(lrows)
+
+        self._update_qt_card(v, ins)
+
+    def _update_qt_card(self, v: dict, ins: dict):
+        """飞船页「量子跃迁」卡：状态 / 目的地 / 燃料 / SPOOL-CALIBRATION 进度与动画。"""
+        has_v = bool(v)
+        qt = (v.get("quantum_travel") or {}) if has_v else {}
+        try:
+            code = int(qt.get("state_code") or 0)
+        except (TypeError, ValueError):
+            code = 0
+        state = qt.get("state") or ("—" if not has_v else "")
+        col = {3: T.GOLD, 4: T.CYAN_B, 5: T.MUTED, 2: T.TEXT}.get(code, T.DIM)
+        self.lb_qt_state.setText(i18n.tr(state) if state else "—")
+        self.lb_qt_state.setStyleSheet(f"color:{col.name()};")
+        dest = (qt.get("destination") or "").strip()
+        self.lb_qt_dest.setText(("目的地 " + dest) if dest else "目的地 —")
+        self.lb_qt_dest.setToolTip(dest if len(dest) > 24 else "")
+        q_pct = ins.get("quantum_fuel")
+        if q_pct is not None:
+            try:
+                sc = ins.get("fuel_scu") or core.fuel_scu(v.get("class_name") or "", None, q_pct) or {}
+                qcap, qv = sc.get("quantum_capacity"), sc.get("quantum")
+                extra = f"（{float(qv):.2f}/{float(qcap):.2f} SCU）" if (qv is not None and qcap is not None) else ""
+                self.lb_qt_fuel.setText(f"量子燃料 {float(q_pct):.1f}%{extra}")
+            except Exception:
+                self.lb_qt_fuel.setText(f"量子燃料 {float(q_pct):.1f}%")
+        else:
+            self.lb_qt_fuel.setText("量子燃料 —" if has_v else "量子燃料")
+        in_calib = code == 3
+        self.qt_bars.set_values(qt.get("spool") if (in_calib or code == 2) else None,
+                                qt.get("calibration") if (in_calib or code == 2) else None)
+        self.qt_charge.set_state(code if has_v else 0, qt.get("calibration"), qt.get("spool"))
 
     # ------------------------------------------------------------------
     def visible_buttons(self) -> list[str]:
@@ -1389,3 +1451,4 @@ class _AlertRow(QWidget):
             draw_text(p, QRectF(r.x() - 2, y + ch + between, r.width() + 4, label_h), name,
                       font(10.5), MUTED, Qt.AlignCenter)
         p.end()
+from quantum_page import QuantumCharge, ChargeBars  # noqa: E402

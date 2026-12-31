@@ -1212,7 +1212,12 @@
   "等待跃迁": "Ready to jump",
   "等待量子遥测": "Waiting for quantum telemetry",
   "上船并设置量子目的地后，此页自动同步跃迁状态。": "Board a ship and set a quantum destination; this page syncs the jump state automatically.",
-  "在游戏内星图选择目的地后自动同步": "Pick a destination in the in-game starmap to sync"
+  "在游戏内星图选择目的地后自动同步": "Pick a destination in the in-game starmap to sync",
+  "量子中断": "Quantum interrupted",
+  "中断时剩余": "Remaining at abort",
+  "跃迁已被中断，驱动器重新校准后可再次跃迁。": "The jump was aborted; recalibrate the drive to jump again.",
+  "目的地 —": "Destination —",
+  "量子燃料 —": "Quantum fuel —"
  },
  "patterns": [
   {

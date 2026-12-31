@@ -106,7 +106,6 @@ class HoloLoader:
 NAV_ITEMS = [
     ("systems", "系统"),
     ("ship", "飞船"),
-    ("quantum", "量子"),
     ("character", "人物"),
     ("starmap", "星图"),
     ("scan", "扫描"),
@@ -472,7 +471,8 @@ class Cockpit(QWidget):
         for k, b in self.sidebar.buttons.items():
             b.setChecked(k == key)
         self.stack.setCurrentWidget(self.pages[key])
-        self.topbar.set_page(dict(NAV_ITEMS).get(key, ""))
+        label = dict(NAV_ITEMS).get(key) or ("量子跃迁" if key == "quantum" else "")
+        self.topbar.set_page(label)
         self._current = key
 
     def apply_frame(self, d: dict, fps: float, last_age: float = 0.0):
@@ -594,6 +594,8 @@ class MainWindow(QMainWindow):
         self._scene_vehicle = None
         self._qt_active = False
         self._qt_return_page = None
+        self._qt_prev_code = 0
+        self._qt_interrupting = False
 
         # 页面栈：0 = 待机窗口（原有窗口），1 = 驾驶舱
         self.root = QWidget()
@@ -607,6 +609,7 @@ class MainWindow(QMainWindow):
         self.standby.reconnect.connect(self.force_reconnect)
         self.standby.open_page.connect(self._show_offline_pages)
         self.cockpit = Cockpit()
+        self.cockpit.pages["quantum"].finished.connect(self._qt_scene_done)
         self.stack.addWidget(self.standby)
         self.stack.addWidget(self.cockpit)
         rl.addWidget(self.stack)
@@ -1023,6 +1026,8 @@ class MainWindow(QMainWindow):
         self._scene_vehicle = None
         self._qt_active = False
         self._qt_return_page = None
+        self._qt_prev_code = 0
+        self._qt_interrupting = False
         for key in ("ship", "character", "starmap", "scan"):
             self.cockpit.pages[key].update_frame(None)
         # 旧连接的动作列表不能沿用：重新连接后由 ListTriggerableActions 重新上报。
@@ -1092,35 +1097,69 @@ class MainWindow(QMainWindow):
             log.get_logger().error("语音告警处理失败: %s", ex)
 
     def _sync_quantum_page(self, d: dict):
-        """量子跃迁状态机：进入「校准中/跃迁中」时自动切到量子页；结束后送回原页面。
+        """量子跃迁状态机（三段式）：
 
-        玩家跃迁期间可以自由点开其他页面。只有进入校准/跃迁的边沿会自动跳到量子页；
-        流程结束（待机/冷却/关闭）时若玩家仍停在量子页，则回到进入前的页面。
+        - 校准/充能：留在飞船页，由飞船页「量子跃迁」卡显示充能动画，不自动切页；
+        - 进入「跃迁中」边沿：自动切到全屏量子跃迁页（之后玩家可自由切页，不拉回）；
+        - 跃迁结束：正常完成（→冷却中）直接送回原页面；中断（跃迁中 → 直接待机/关闭）
+          先播放「量子中断」过场，动画结束由 _qt_scene_done 送回原页面。
         """
         v = d.get("vehicle") or {}
         qt = v.get("quantum_travel") or {}
         code = qt.get("state_code")
         if code is None:
             code = {"关闭": 1, "待机": 2, "校准中": 3, "跃迁中": 4, "冷却中": 5}.get(qt.get("state"), 0)
-        active = bool(v) and code in (3, 4)
+        try:
+            code = int(code or 0)
+        except (TypeError, ValueError):
+            code = 0
+        prev = self._qt_prev_code
+        self._qt_prev_code = code
+        active = bool(v) and code == 4
+        qp = self.cockpit.pages.get("quantum")
         if active:
             if not self._qt_active:
                 cur = self.cockpit._current
-                self._qt_return_page = cur if cur in self.cockpit.pages else ("ship" if v else "character")
+                if cur not in self.cockpit.pages or cur == "quantum":
+                    cur = "ship" if v else "character"
+                self._qt_return_page = cur
                 self._qt_active = True
-                # 只在进入校准/跃迁的瞬间自动显示量子页；之后玩家切换页面不再拉回/锁定。
-                if cur != "quantum":
+                if self.cockpit._current != "quantum":
                     self.cockpit.show_page("quantum")
         elif self._qt_active:
             self._qt_active = False
-            if self.cockpit._current == "quantum":
-                ret = self._qt_return_page
-                if not v:
-                    ret = "character"
-                if ret not in self.cockpit.pages:
-                    ret = "ship" if v else "character"
-                self.cockpit.show_page(ret)
-            self._qt_return_page = None
+            interrupted = prev == 4 and code in (1, 2)
+            if interrupted and qp is not None:
+                # 中断：捕获断点信息，播放「量子中断」过场后再返回
+                self._qt_interrupting = True
+                qp.start_interrupt(qp.snapshot())
+                if self.cockpit._current != "quantum":
+                    self.cockpit.show_page("quantum")
+                return
+            self._return_from_quantum(v)
+
+    def _return_from_quantum(self, v):
+        if self.cockpit._current == "quantum":
+            ret = self._qt_return_page
+            if not v:
+                ret = "character"
+            if ret not in self.cockpit.pages:
+                ret = "ship" if v else "character"
+            self.cockpit.show_page(ret)
+        self._qt_return_page = None
+        self._qt_interrupting = False
+
+    def _qt_scene_done(self):
+        """「量子中断」过场播放完毕 → 送回进入前的页面。
+
+        中断意味着玩家几秒前还在船上：只要返回页不是「人物」，即使最后一帧
+        恰好没有 vehicle 子帧也按船上处理，避免被兜底到人物页。
+        """
+        if not self._qt_interrupting:
+            return
+        ret = self._qt_return_page or "ship"
+        v = bool((self._last_frame or {}).get("vehicle")) or ret != "character"
+        self._return_from_quantum(v)
 
     def _on_status(self, st: dict):
         self._last_status = dict(st)
