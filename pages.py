@@ -88,9 +88,21 @@ class MetricGrid(QWidget):
             c, r = i % self._cols, i // self._cols
             x = c * colw
             y = r * self._row_h
-            draw_text(p, QRectF(x, y, colw * 0.46, self._row_h), label, f_l, MUTED)
-            draw_text(p, QRectF(x + colw * 0.40, y, colw * 0.58 - 10, self._row_h), str(value),
-                      f_v, color, Qt.AlignRight | Qt.AlignVCenter)
+            lab_w = colw * 0.44 - 4.0
+            val_x = x + colw * 0.44
+            val_w = colw * 0.56 - 8.0
+            draw_text(p, QRectF(x, y, lab_w, self._row_h), label, f_l, MUTED)
+            val_s = str(value)
+            # 窗口缩窄后单元格变窄：数值过长时逐级缩小字号，避免与左侧标签挤在一起或只剩省略号。
+            fv = f_v
+            if QFontMetricsF(fv).horizontalAdvance(i18n.tr(val_s)) > val_w:
+                for sz in (13.0, 12.0, 11.0):
+                    cand = font(sz, 600, digit=True)
+                    fv = cand
+                    if QFontMetricsF(cand).horizontalAdvance(i18n.tr(val_s)) <= val_w:
+                        break
+            draw_text(p, QRectF(val_x, y, val_w, self._row_h), val_s,
+                      fv, color, Qt.AlignRight | Qt.AlignVCenter)
             if r < ((len(self._rows) - 1) // self._cols):
                 p.setPen(QPen(alpha(LINE, 130), 1.0))
                 p.drawLine(QPointF(x, y + self._row_h - 0.5), QPointF(x + colw - 12, y + self._row_h - 0.5))

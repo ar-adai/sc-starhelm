@@ -880,6 +880,17 @@ class CharacterPage(QWidget):
 _RSI_STATUS_URL = "https://status.robertsspaceindustries.com/"
 
 
+def _fmt_ms_time(ms) -> str:
+    """把官方遥测的 Unix 毫秒时间戳格式化为本机时间（读不出来时返回 —）。"""
+    try:
+        v = float(ms)
+        if v <= 0:
+            return "—"
+        return time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(v / 1000.0))
+    except (TypeError, ValueError, OverflowError, OSError):
+        return "—"
+
+
 class _StatusBridge(QObject):
     """后台抓取 RSI 官方状态页 JSON 的线程→UI 信号桥。"""
     done = Signal(object)
@@ -904,12 +915,31 @@ def _rsi_label_kind(st: str, fallback_label="", fallback_kind=""):
 class SystemsPage(QWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
-        root = QHBoxLayout(self)
-        root.setContentsMargins(16, 12, 16, 14)
-        root.setSpacing(12)
+        # 窗口缩到最小高度时页面内容会超过可视高度：放在滚动区里，避免卡片被压扁后文字互相遮挡。
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(0, 0, 0, 0)
+        outer.setSpacing(0)
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.NoFrame)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        scroll.setStyleSheet(
+            "QScrollArea{background:transparent;border:none;}"
+            "QScrollBar:vertical{background:transparent;width:8px;margin:2px 0;}"
+            "QScrollBar::handle:vertical{background:#1C3A4A;border-radius:4px;min-height:28px;}"
+            "QScrollBar::handle:vertical:hover{background:#2A576C;}"
+            "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}"
+            "QScrollBar::add-page:vertical,QScrollBar::sub-page:vertical{background:transparent;}")
+        content = QWidget()
+        content.setStyleSheet("background:transparent;")
+        root = QHBoxLayout(content)
+        root.setContentsMargins(16, 10, 16, 12)
+        root.setSpacing(10)
+        scroll.setWidget(content)
+        outer.addWidget(scroll)
 
         col1 = QVBoxLayout()
-        col1.setSpacing(12)
+        col1.setSpacing(10)
         self.p_conn = Panel("连接", "")
         self.conn_rows = MetricGrid([], cols=1, row_h=32)
         self.p_conn.body.addWidget(self.conn_rows)
@@ -958,7 +988,7 @@ class SystemsPage(QWidget):
         root.addLayout(col1, 4)
 
         col2 = QVBoxLayout()
-        col2.setSpacing(12)
+        col2.setSpacing(10)
         self.p_client = Panel("客户端性能", "Game Telemetry Debug Info")
         self.client_rows = MetricGrid([], cols=1, row_h=30)
         self.p_client.body.addWidget(self.client_rows)
@@ -967,8 +997,8 @@ class SystemsPage(QWidget):
         self.p_server = Panel("服务器与网络", "")
         self.server_rows = MetricGrid([], cols=1, row_h=30)
         self.p_server.body.addWidget(self.server_rows)
-        self.server_note = QLabel("分片区域由分片 ID 推断（Google Cloud 区域命名），非官方字段；"
-                                  "游戏未提供服务器人数。")
+        self.server_note = QLabel("分片区域仅由分片 ID 前缀推断（非官方字段）。官方遥测不包含分片显示名与在线人数；"
+                                  "游戏内调试屏的 pop./shard 不通过遥测发送。")
         self.server_note.setFont(font(11.0))
         self.server_note.setWordWrap(True)
         self.server_note.setStyleSheet("color:#4D6B7A;")
@@ -1100,7 +1130,9 @@ class SystemsPage(QWidget):
         hdr = d.get("header") or {}
         srows = [
             ("帧序号", str(hdr.get("seq", "—")), TEXT),
-            ("游戏时间戳", str(hdr.get("game_time", "—")), MUTED),
+            ("游戏时间", _fmt_ms_time(hdr.get("game_time")), MUTED),
+            ("宇宙时间", _fmt_ms_time(dbg.get("universe_time")) if dbg else "—",
+             MUTED if dbg and dbg.get("universe_time") else DIM),
             ("载具子帧", "有" if d.get("vehicle") else "无", GREEN if d.get("vehicle") else DIM),
             ("人物子帧", "有" if d.get("actor") else "无", GREEN if d.get("actor") else DIM),
             ("武器子帧", "有" if d.get("weapons") else "无", GREEN if d.get("weapons") else DIM),
@@ -1139,15 +1171,15 @@ class SystemsPage(QWidget):
         region_txt = "—"
         region_col = DIM
         if shard:
+            # 只展示区域：分片 ID 第三段（如 020）不是游戏内显示的 shard 编号（游戏里显示的是另一套编号），
+            # 拼接「· 分片 020」会与游戏内调试屏的 shard 不一致，故不再展示。
             region_txt = shard.get("region_label") or "—"
-            if shard.get("shard_no"):
-                region_txt += f" · 分片 {shard['shard_no']}"
             region_col = CYAN_B if shard.get("region") != "未识别" else MUTED
         rrows += [
             ("分片 ID", sid, TEXT if dbg and dbg.get("shard_id") else DIM),
-            ("分片名称", sname if sname else ("未上报（遥测未提供）" if dbg else "—"),
+            ("分片名称", sname if sname else ("未上报（游戏客户端未发送该字段）" if dbg else "—"),
              TEXT if sname else MUTED),
-            ("分片区域（由 ID 推断）", region_txt, region_col),
+            ("分片区域（由 ID 前缀推断）", region_txt, region_col),
         ]
         self.client_rows.set_rows(crows)
         self.server_rows.set_rows(rrows)
