@@ -1,4 +1,4 @@
-# 星巡者·星枢 v1.9.3
+# 星巡者·星枢 v1.9.4
 
 星际公民 · 实时遥测驾驶舱（非官方社区工具）。纯 Qt 自绘桌面端，读取《星际公民》客户端在本机回环端口
 `127.0.0.1:2942` 提供的官方遥测服务（gRPC，SDK 5.0 协议 `sc.game.telemetry.v1`）。
@@ -7,13 +7,14 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
-- **当前版本**：v1.9.3（2026-12-31，**已发布**；[GitHub Release](https://github.com/ar-adai/sc-starhelm/releases/tag/v1.9.3)）
+- **当前版本**：v1.9.4（2026-12-31，**已发布**；[GitHub Release](https://github.com/ar-adai/sc-starhelm/releases/tag/v1.9.4)）
 - **GitHub 仓库**：<https://github.com/ar-adai/sc-starhelm>
 - **下载最新安装包**：<https://github.com/ar-adai/sc-starhelm/releases/latest>
 - 联系方式：QQ群：1136648128 / oopz:203931
 通过网盘分享的文件：星际公民遥测显示
 链接: https://pan.baidu.com/s/1_NTfW64sHHzbZ9fb5zkAFA?pwd=31c3 提取码: 31c3
 
+- **v1.9.4 更新提示修复（2026-12-31）**：设置页「检查更新」的新版本弹窗不再显示整篇 GitHub Release 原文 Markdown（表格、SHA-256 清单、标题符号等）；改为只提炼「本版改动」章节前几条要点（纯文本、限长、省略号收尾），完整说明通过「打开发布页」查看。版本号升为 1.9.4。
 - **v1.9.3 修复（2026-12-31）**：修复卸载入口。注册表 `UninstallString`/`QuietUninstallString` 改由主程序 `星巡者·星枢.exe --uninstall` 启动卸载（不再依赖命令行调用 PowerShell）；开始菜单新增「卸载 星巡者·星枢」快捷方式，安装目录提供可直接双击的 `卸载星巡者·星枢.cmd`（原 `.ps1` 双击会被 Windows 用编辑器打开）；卸载脚本改名为 `uninstall.ps1`，增加置顶确认框、错误弹窗提示、启动时切出安装目录避免自身占用导致删不掉；安装器桌面快捷方式改写到真实桌面目录（注册表 User Shell Folders，中文系统为 `桌面`）。另修复待机页显示条件：角色死亡、舰船损毁、重生加载等「游戏中」没有 actor/vehicle 子帧时不再退回「等待遥测数据」小窗，留在驾驶舱并清空缺失数值；只有启动等待遥测连接与游戏回到主菜单时才显示待机页，数据超时也不再切回待机页。
 - **v1.9.2 修复（2026-12-31）**：系统页「游戏时间」由裸 Unix 毫秒时间戳改为本机可读时间（如 `2026-12-31 16:36:01`），并新增「宇宙时间」（游戏内宇宙时钟，如 2991 年）；分片信息只保留由 `shard_id` 前缀推断的区域（如 欧洲西部 europe-west1-b），不再显示与游戏内 shard 编号不一致的「分片 020」；分片名称明确显示「未上报（游戏客户端未发送该字段）」，并说明官方遥测不含在线人数（游戏内 `r_displayinfo` 的 pop./shard 不通过遥测发送）；窗口缩到最小尺寸时系统页改为竖向滚动，卡片不再被压扁导致文字互相遮挡，指标数值过长时自动缩小字号；修复启动待机窗口锁死最大尺寸导致进入驾驶舱后最大化按钮变灰不可用的问题。
 - **v1.9.1 更名维护版（2026-12-30）**：产品中文名由“星寻者·星枢”更正为「星巡者·星枢」（英文标识 StarHelm 不变）；界面标题、安装向导、卸载脚本、快捷方式、默认安装目录（`%LOCALAPPDATA%\Programs\星巡者·星枢`）、i18n、README/发布文档与仓库文件名同步更新。功能与 v1.9.0 相同，无遥测协议变化；因更名重新发布，版本号升至 1.9.1。
@@ -1136,8 +1137,8 @@
 ### 仓库与下载
 - GitHub 仓库：<https://github.com/ar-adai/sc-starhelm>
 - 发布页：<https://github.com/ar-adai/sc-starhelm/releases>
-- 当前最新已发布：**v1.9.3（2026-12-31）**；<https://github.com/ar-adai/sc-starhelm/releases/tag/v1.9.3>。
-- 当前发布物：`StarHelm-v1.9.3-installer-win64.zip`（183,888,189 B / 175.4 MB，SHA-256 `8511857322b86b179da55bbd51d50d7d4a0039a4773e426e41d38a0978532dac`；解压后运行 `星巡者·星枢安装向导.exe`，内含 OCR 助手与离线语言包）。本地归档位于 `release\StarHelm-v1.9.3-installer-win64.zip`，同目录有 `release\SHA256SUMS-v1.9.3.txt` 与 `release\update-manifest.json`。GitHub Release 已上传同名安装包、校验文件与更新清单。
+- 当前最新已发布：**v1.9.4（2026-12-31）**；<https://github.com/ar-adai/sc-starhelm/releases/tag/v1.9.4>。
+- 当前发布物：`StarHelm-v1.9.4-installer-win64.zip`（183,889,306 B / 175.4 MB，SHA-256 `56e76649835744d3505a3fe9dad814c68edbf94cec04507c80b12217ab459248`；解压后运行 `星巡者·星枢安装向导.exe`，内含 OCR 助手与离线语言包）。本地归档位于 `release\StarHelm-v1.9.4-installer-win64.zip`，同目录有 `release\SHA256SUMS-v1.9.4.txt` 与 `release\update-manifest.json`。GitHub Release 已上传同名安装包、校验文件与更新清单。
 - 此前公开版本 v1.5.1 发布物：`StarHelm-v1.5.1-installer-win64.zip`（183,269,501 B / 174.8 MB，SHA-256 `90eb940faa81a43f1d37dd0382d57f91f077ead4396503bfad1f2284e975c550`；解压后运行 `星巡者·星枢安装向导.exe`，内含 OCR 助手与离线语言包）。本地归档位于 `release\StarHelm-v1.5.1-installer-win64.zip`。
 - **v1.8.1（本机构建，已被 v1.8.2 取代，未上传）**：本地归档 `release\StarHelm-v1.8.1-installer-win64.zip`（183,619,092 B / 175.1 MB，SHA-256 `77b73c092d6887544480e650e0be857ccb9fc885fc81a565ce22f8390e1cfc91`），同目录有 `release\SHA256SUMS-v1.8.1.txt`。保留作本地历史记录，不发布。
 - **v1.8.0（本机构建，已被后续版本取代，未上传）**：本地归档 `release\StarHelm-v1.8.0-installer-win64.zip`（183,619,609 B / 175.1 MB，SHA-256 `109cb44272b1e4ea4c1646e8ebe92d0d02db79565b011320ac982c3bd29076d2`），同目录有 `release\SHA256SUMS-v1.8.0.txt`。保留作本地历史记录，不发布。

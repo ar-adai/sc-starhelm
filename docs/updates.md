@@ -56,8 +56,8 @@ python tools\make_update_manifest.py `
 
 ## 当前核对（2026-12-31）
 
-- 公开最新 Release 为 `v1.9.3`。
-- 该 Release 已上传 `StarHelm-v1.9.3-installer-win64.zip`、`SHA256SUMS-v1.9.3.txt` 与 `update-manifest.json`，
+- 公开最新 Release 为 `v1.9.4`。
+- 该 Release 已上传 `StarHelm-v1.9.4-installer-win64.zip`、`SHA256SUMS-v1.9.4.txt` 与 `update-manifest.json`，
   GitHub API 直连与镜像清单回退均可使用。
 - GitHub API 返回安装包资产带有 `digest: sha256:...`，客户端可直接使用。
 

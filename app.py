@@ -501,6 +501,60 @@ class Cockpit(QWidget):
 # ---------------------------------------------------------------------------
 # 主窗口
 # ---------------------------------------------------------------------------
+def _release_notes_brief(notes: str, max_items: int = 4, max_len: int = 460,
+                         item_chars: int = 96) -> str:
+    """把 GitHub Release 的 Markdown 正文压成几行纯文本摘要，用于更新提示弹窗。
+
+    只保留要点条目，去掉标题符号、代码块、表格、链接语法与多余空行；
+    完整说明仍通过「打开发布页」查看，避免弹窗显示整页原始 Markdown。
+    """
+    import re
+
+    text = str(notes or "")
+    if not text.strip():
+        return ""
+    text = re.sub(r"```.*?```", "", text, flags=re.S)
+
+    def _clean(raw: str) -> str:
+        s = raw.strip()
+        s = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", s)
+        s = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", s)
+        s = s.replace("**", "").replace("__", "").replace("`", "")
+        s = re.sub(r"^\s*(?:[-*]|\d+\.)\s+", "• ", s)
+        return re.sub(r"\s+", " ", s).strip()
+
+    # 优先只取「本版改动 / 修复内容」章节里的要点，避免抓到下载表格和 SHA-256 清单。
+    blocks = re.split(r"(?m)^##\s+", text)
+    chosen = []
+    for blk in blocks[1:]:
+        title = blk.splitlines()[0].strip() if blk.splitlines() else ""
+        if re.search(r"(改动|更新|修复|Changed|Fixed|What.?s new|Highlights)", title) and \
+                not re.search(r"(下载|验证|限制|已知|Download|Verif|Limit|Known)", title):
+            chosen = [ln for ln in blk.splitlines()[1:] if ln.strip().startswith(("-", "*"))]
+            if chosen:
+                break
+    if not chosen:
+        chosen = [ln for ln in text.splitlines() if ln.strip().startswith(("-", "*"))]
+    picked = []
+    for raw in chosen:
+        s = _clean(raw)
+        if not s.startswith("• ") or len(s) < 4:
+            continue
+        if re.search(r"[0-9a-fA-F]{32,}", s) or "SHA-256" in s or "payload.zip" in s:
+            continue
+        if len(s) > item_chars:
+            s = s[:item_chars].rstrip("，。；;,. ") + "…"
+        picked.append(s)
+        if len(picked) >= max_items:
+            break
+    out = "\n".join(picked)
+    if len(chosen) > len(picked) and picked:
+        out += "\n…"
+    if len(out) > max_len:
+        out = out[:max_len].rstrip() + "…"
+    return out
+
+
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
@@ -1285,22 +1339,31 @@ class MainWindow(QMainWindow):
 
     def _prompt_update(self, info):
         links = updater.manual_download_urls(info, self.cfg)
-        notes = (info.notes or "").strip()
-        if len(notes) > 1800:
-            notes = notes[:1800] + "\n…"
+        brief = _release_notes_brief(info.notes)
+        if brief:
+            body = i18n.pick(
+                f"来源：{info.source}\n\n更新要点：\n{brief}\n\n"
+                "点「下载并安装」会下载安装包、校验 SHA-256 后启动安装向导（安装前本程序退出）。\n"
+                "GitHub 无法访问时可点「复制镜像链接」；完整说明点「打开发布页」。",
+                f"Source: {info.source}\n\nHighlights:\n{brief}\n\n"
+                "Download & install fetches the installer, verifies SHA-256, then opens the installer "
+                "(this app exits first). Use Copy mirror link if GitHub is unreachable, "
+                "or Open release page for the full notes.")
+        else:
+            body = i18n.pick(
+                f"来源：{info.source}\n\n下载并安装会通过 GitHub 或镜像下载安装包，"
+                "校验 SHA-256 后打开安装向导；安装前本程序会退出。\n"
+                "完整说明请点「打开发布页」。",
+                f"Source: {info.source}\n\nDownload & install fetches the installer from GitHub or "
+                "a configured mirror, verifies SHA-256, then opens the installer. "
+                "This app exits before installation. See the release page for full notes.")
         box = QMessageBox(self)
         box.setIcon(QMessageBox.Information)
         box.setWindowTitle(i18n.tr("发现新版本"))
         box.setText(i18n.pick(
             f"发现新版本 v{info.version}（当前 v{T.VERSION}）。",
             f"StarHelm v{info.version} is available (current v{T.VERSION})."))
-        box.setInformativeText(i18n.pick(
-            f"来源：{info.source}\n\n下载并安装会通过 GitHub 或镜像下载安装包，"
-            "校验 SHA-256 后打开安装向导；安装前本程序会退出。\n"
-            "GitHub 无法访问时可直接点「复制镜像链接」。\n\n" + notes,
-            f"Source: {info.source}\n\nDownload & install fetches the installer from "
-            "GitHub or a configured mirror, verifies SHA-256, then opens the installer. "
-            "This app exits before installation.\n\n" + notes))
+        box.setInformativeText(body)
         btn_install = box.addButton(i18n.tr("下载并安装"), QMessageBox.AcceptRole)
         btn_mirror = box.addButton(i18n.tr("复制镜像链接"), QMessageBox.ActionRole)
         btn_mirror.setEnabled(bool(links))
