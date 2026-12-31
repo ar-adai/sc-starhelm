@@ -743,6 +743,133 @@ class _ShipControlButton(QPushButton):
         p.end()
 
 
+class BoostReadout(QWidget):
+    """「加力」紧凑读数（无边框，用户样图样式）：∧ 加力 + 分段余量条 + 百分比 + 增益行。"""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self._reserves = None
+        self._output = None
+        self._engaged = False
+        self._critical = False
+        self.setMinimumSize(92, 170)
+        self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+        self.setToolTip(
+            "加力余量（reserves）：剩余加力燃料，即游戏 HUD 的加力条；下方为当前加力推力输出。"
+            "\n字段来自官方遥测 vehicle.state.flight.instruments.boost。")
+        T.register_repaint(self)
+
+    def set_data(self, boost: dict | None):
+        boost = boost or {}
+        self._reserves = None if boost.get("reserves") is None else float(boost["reserves"])
+        self._output = None if boost.get("output") is None else float(boost["output"])
+        self._engaged = bool(boost.get("engaged"))
+        self._critical = bool(boost.get("critical"))
+        self.update()
+
+    def paintEvent(self, e):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing, True)
+        w, h = self.width(), self.height()
+        col = RED if self._critical else (GOLD if self._engaged else CYAN_B)
+        # ∧ 加力（图例样式：小箭头 + 标签）
+        p.setPen(QPen(col, 2.0, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
+        p.drawLine(QPointF(8, 26), QPointF(15, 18))
+        p.drawLine(QPointF(15, 18), QPointF(22, 26))
+        draw_text(p, QRectF(28, 10, w - 34, 20), i18n.pick("加力", "BOOST"),
+                  font(13.5, 650, spacing=1.5), MUTED)
+        val = self._reserves
+        seg_n, seg_w, seg_h, gap = 8, (w - 28) / 8.0, 9.0, 3.0
+        y = 40
+        # 归一化帧的 reserves/output 已是百分比（×100），不再重复换算
+        filled = 0.0 if val is None else max(0.0, min(1.0, val / 100.0))
+        lit = filled * seg_n
+        for i in range(seg_n):
+            on = (i + 1) <= lit
+            f = min(1.0, max(0.0, lit - i))
+            c = QColor(col) if on else QColor(LINE)
+            if 0 < f < 1:
+                c = QColor(LINE)
+            c.setAlphaF(1.0 if on else 0.85)
+            p.setPen(Qt.NoPen)
+            p.setBrush(c)
+            p.drawRoundedRect(QRectF(6 + i * (seg_w + gap), y, seg_w, seg_h), 2.5, 2.5)
+        draw_text(p, QRectF(6, y + 16, w - 12, 30),
+                  f"{val:.1f}%" if val is not None else "—",
+                  font(24, 700, digit=True), col if val is not None else DIM)
+        # 增益（output）行
+        y2 = y + 54
+        draw_text(p, QRectF(6, y2, w - 12, 18), i18n.pick("加力增益", "GAIN"),
+                  font(11.5, 500), MUTED)
+        out = self._output
+        p.setPen(QPen(alpha(LINE, 200), 1))
+        p.drawLine(QPointF(6, y2 + 22), QPointF(w - 6, y2 + 22))
+        draw_text(p, QRectF(6, y2 + 26, w - 12, 20),
+                  f"{out:.1f}%" if out is not None else "—",
+                  font(13.5, 650, digit=True), CYAN_B if out else DIM)
+        p.end()
+
+
+class GForceReadout(QWidget):
+    """「过载」紧凑读数（无边框）：过载 + 当前值 + 峰值 + 分段 G 条（量程随 g_meter.max）。"""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self._cur = None
+        self._peak = None
+        self._max = 2.8
+        self.setMinimumSize(92, 170)
+        self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+        self.setToolTip(
+            "过载（g_meter）：当前 G 值与峰值保持；分段条量程随上报的 g_meter.max 自适应。"
+            "\n字段来自官方遥测 vehicle.state.flight.instruments.g_meter。")
+        T.register_repaint(self)
+
+    def set_data(self, cur, gmax=None):
+        self._cur = None if cur is None else float(cur)
+        if gmax is None:
+            self._max = 2.8
+        else:
+            try:
+                self._max = max(1.0, float(gmax))
+            except (TypeError, ValueError):
+                self._max = 2.8
+        if self._cur is None:
+            self._peak = None
+        else:
+            self._peak = self._cur if self._peak is None else max(self._peak, self._cur)
+        self.update()
+
+    def paintEvent(self, e):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing, True)
+        w, h = self.width(), self.height()
+        col = CYAN_B
+        draw_text(p, QRectF(8, 10, w - 16, 20), i18n.pick("过载", "G-FORCE"),
+                  font(13.5, 650, spacing=1.5), MUTED)
+        draw_text(p, QRectF(6, 34, w - 12, 34),
+                  f"{self._cur:.2f} g" if self._cur is not None else "—",
+                  font(24, 700, digit=True), TEXT if self._cur is not None else DIM)
+        draw_text(p, QRectF(6, 72, w - 12, 18),
+                  (i18n.pick("峰值", "PEAK") + f" {self._peak:.2f} g") if self._peak is not None
+                  else (i18n.pick("峰值", "PEAK") + " —"),
+                  font(11.5, 500, digit=True), MUTED)
+        seg_n, seg_w, seg_h, gap = 8, (w - 28) / 8.0, 9.0, 3.0
+        y = 100
+        filled = 0.0 if self._cur is None else max(0.0, min(1.0, self._cur / self._max))
+        lit = filled * seg_n
+        for i in range(seg_n):
+            on = (i + 1) <= lit
+            c = QColor(GOLD if on else LINE)
+            c.setAlphaF(1.0 if on else 0.85)
+            p.setPen(Qt.NoPen)
+            p.setBrush(c)
+            p.drawRoundedRect(QRectF(6 + i * (seg_w + gap), y, seg_w, seg_h), 2.5, 2.5)
+        draw_text(p, QRectF(6, y + 16, w - 12, 18),
+                  f"0 g — {self._max:.1f} g", font(10.5, 500, digit=True), DIM)
+        p.end()
+
+
 class ShipPage(QWidget):
     """社区 MFD 风格『飞船综合监控』：整行仪表带（方向靠右）· 左系统状态 · 中舰影/船体 · 右列飞船控制+武备（与舰船识别同高）。"""
 
@@ -776,8 +903,8 @@ class ShipPage(QWidget):
         self.g_quantum = AnalogGauge("量子燃料", "", 100, 0, 1, major_div=10, accent=PURPLE,
                                      zones=[(0.20, 0.40, ORANGE), (0.0, 0.20, RED)],
                                      icon="quantum", dial_scale=0.80, title_below=True)
-        self.g_thrust = ThrustPanel()
-        self.g_panel = GForcePanel()
+        self.boost_ro = BoostReadout()
+        self.gforce_ro = GForceReadout()
         self.compass = CompassTape()
         # 恢复旧版整行仪表带的比例：表组 47.5 / 加力 13 / 过载 13 / 航向 26.5。
         # （用户要求航向带再向左延伸一点，因此由 24% 调整为 26.5%。）
@@ -787,7 +914,7 @@ class ShipPage(QWidget):
         self.g_speed.setMaximumWidth(178)
         self.g_hydrogen.setMaximumWidth(128)
         self.g_quantum.setMaximumWidth(128)
-        for gw in (self.g_speed, self.g_hydrogen, self.g_quantum, self.g_thrust, self.g_panel):
+        for gw in (self.g_speed, self.g_hydrogen, self.g_quantum):
             gw.setMinimumWidth(110)
         self.compass.setMinimumWidth(200)
         self._speed_cap = 300.0
@@ -837,14 +964,11 @@ class ShipPage(QWidget):
         # 护盾环左右两侧：左=加力余量，右=过载 G（原顶部两块面板移入本卡）
         center_row = QHBoxLayout()
         center_row.setSpacing(8)
-        self.g_thrust.setMinimumHeight(0)
-        self.g_thrust.setMinimumWidth(116)
-        self.g_panel.setMinimumWidth(116)
-        center_row.addWidget(self.g_thrust, 0)
+        center_row.addWidget(self.boost_ro, 0)
         self.arcs = ShieldArcs()
         self.arcs.setMinimumWidth(210)
         center_row.addWidget(self.arcs, 1)
-        center_row.addWidget(self.g_panel, 0)
+        center_row.addWidget(self.gforce_ro, 0)
         self.p_center.body.addLayout(center_row)
         self.hull_bar = _HullBar()
         self.p_center.body.addWidget(self.hull_bar)
@@ -1006,19 +1130,19 @@ class ShipPage(QWidget):
             self.g_quantum.note = ""
 
             boost = ins.get("boost") or {}
-            self.g_thrust.accent = GOLD if boost.get("engaged") else CYAN_B
-            self.g_thrust.set_value(boost.get("output"), engaged=bool(boost.get("engaged")),
-                                    reserves=boost.get("reserves"), critical=bool(boost.get("critical")))
+            self.boost_ro.set_data(boost)
             gm = ins.get("g_meter") or {}
-            self.g_panel.set_value(gm.get("current"), gm.get("max"))
+            self.gforce_ro.set_data(gm.get("current"), gm.get("max"))
             hdg = ins.get("heading")
             self.compass.set_heading(hdg)
             self.compass.setToolTip(
                 "深空没有行星参考时，游戏遥测不会更新航向（会一直发最后一个值），因此这里不显示假航向；"
                 "接近行星 / 进入大气层后自动恢复实时航向。" if hdg is None else "")
         else:
-            for g in (self.g_speed, self.g_hydrogen, self.g_quantum, self.g_thrust):
+            for g in (self.g_speed, self.g_hydrogen, self.g_quantum):
                 g.set_value(None)
+            self.boost_ro.set_data(None)
+            self.gforce_ro.set_data(None, None)
             self.g_speed.note = ""
             self.g_hydrogen.note = ""
             self.g_quantum.note = ""
@@ -1026,7 +1150,6 @@ class ShipPage(QWidget):
             self.g_quantum.set_fuel_scu(None, None)
             self.g_hydrogen.setToolTip("")
             self.g_quantum.setToolTip("")
-            self.g_panel.set_value(None)
             self.compass.set_heading(None)
             self.compass.setToolTip("")
 

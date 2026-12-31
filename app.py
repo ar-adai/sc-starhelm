@@ -1146,13 +1146,19 @@ class MainWindow(QMainWindow):
             self._qt_active = False
             interrupted = prev == 4 and code in (1, 2)
             if interrupted and qp is not None:
-                # 中断：捕获断点信息，播放「量子中断」过场后再返回
+                # 中断：捕获断点信息，进入「量子中断」常驻界面（恢复时自动切回跃迁场景）
                 self._qt_interrupting = True
                 qp.start_interrupt(qp.snapshot())
                 if self.cockpit._current != "quantum":
                     self.cockpit.show_page("quantum")
                 return
             self._return_from_quantum(v)
+        elif not self._qt_active and self.cockpit._current == "quantum" and qp is not None:
+            # 兜底：量子页停留在「关闭/待机未充能/冷却」且不在中断界面时（已到达目的
+            # 地、遥测重连错过边沿等），立即送回飞船页；跃迁/充能/中断场景不受影响。
+            charging = code == 2 and ((qt.get("calibration") or 0) > 0.5 or (qt.get("spool") or 0) > 0.5)
+            if v and not charging and code in (1, 2, 5) and qp._mode == "travel":
+                self.cockpit.show_page("ship")
 
     def _sync_station_page(self, d: dict):
         """岗位换岗状态机（对齐 MERIDIAN：坐进炮塔仪表跟着换岗）。
