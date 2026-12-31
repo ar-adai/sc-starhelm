@@ -1193,16 +1193,9 @@ class MainWindow(QMainWindow):
         self._qt_interrupting = False
 
     def _qt_scene_done(self):
-        """「量子中断」过场播放完毕 → 送回进入前的页面。
-
-        中断意味着玩家几秒前还在船上：只要返回页不是「人物」，即使最后一帧
-        恰好没有 vehicle 子帧也按船上处理，避免被兜底到人物页。
-        """
-        if not self._qt_interrupting:
-            return
-        ret = self._qt_return_page or "ship"
-        v = bool((self._last_frame or {}).get("vehicle")) or ret != "character"
-        self._return_from_quantum(v)
+        """量子中断界面结束（量子航行恢复）→ 只清标志，留在量子页看实时跃迁场景。"""
+        self._qt_interrupting = False
+        self._qt_return_page = None
 
     def _on_status(self, st: dict):
         self._last_status = dict(st)

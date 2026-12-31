@@ -13,11 +13,12 @@ import random
 import time
 
 from PySide6.QtCore import QPointF, QRectF, Qt, QTimer, Signal
-from PySide6.QtGui import QBrush, QColor, QLinearGradient, QPainter, QPen, QRadialGradient
+from PySide6.QtGui import QBrush, QColor, QLinearGradient, QFontMetricsF, QPainter, QPen, QRadialGradient
 from PySide6.QtWidgets import QWidget, QVBoxLayout
 
 import i18n
-from theme import BG0, CYAN, CYAN_B, DIM, GOLD, GREEN, LINE, LINE_HI, MUTED, TEXT, draw_text, font
+from theme import (BG0, CYAN, CYAN_B, DIM, GOLD, GREEN, LINE, LINE_HI, MUTED, ORANGE, TEXT,
+                   draw_text, font)
 
 _DESIGN_W, _DESIGN_H = 1280.0, 800.0
 RED_W = QColor("#F0507F")
@@ -82,6 +83,7 @@ class QuantumPage(QWidget):
         self._int_t0 = 0.0
         self._int_snap: dict = {}
         self._last_remaining = None
+        self._coupled = None
         # 跃迁前记忆（游戏进入跃迁后会清空目的地/ETA）
         self._dest_name = ""
         self._dest_id = ""
@@ -107,8 +109,12 @@ class QuantumPage(QWidget):
     def update_frame(self, d: dict):
         v = d.get("vehicle") or {}
         self._has_vehicle = bool(v)
-        ins = (v.get("flight") or {}).get("instruments") or {}
+        fl = v.get("flight") or {}
+        ins = fl.get("instruments") or {}
         self._fuel_pct = ins.get("quantum_fuel")
+        _cm = (fl.get("settings") or {}).get("耦合模式")
+        # 归一化帧的 IFCS 值是 {"active":..,"enabled":..} 字典；兼容字符串旧格式
+        self._coupled = bool(_cm.get("active")) if isinstance(_cm, dict) else _cm == "启用中"
         qt = v.get("quantum_travel") or {}
         self._qt = qt
         try:
@@ -196,6 +202,12 @@ class QuantumPage(QWidget):
                     pass
         elif not self._active:
             self._eta_base = None
+        # 中断界面持续显示，直到量子航行恢复：重新点亮跃迁（code 4）或再次充能
+        # （状态仍报待机但 cal/spool 开始爬升）→ 切回跃迁全屏场景。
+        if self._mode == "interrupt" and self._has_vehicle:
+            recover = code == 4 or (code == 2 and ((qt.get("calibration") or 0) > 0.5 or (qt.get("spool") or 0) > 0.5))
+            if recover:
+                self._finish_interrupt()
         self._maybe_anim()
         self.update()
 
@@ -218,11 +230,8 @@ class QuantumPage(QWidget):
     def _tick(self):
         self._clock = time.monotonic()
         if self._mode == "interrupt":
-            # 中断过场必须收尾，不依赖页面可见性（离屏/隐藏环境也要能结束）
-            if time.monotonic() - self._int_t0 >= _INT_DURATION:
-                self._finish_interrupt()
-            else:
-                self.update()
+            # 中断界面持续显示（直到量子航行恢复），定时器只负责动画刷新
+            self.update()
             return
         if not self.isVisible():
             self._timer.stop()
@@ -230,16 +239,17 @@ class QuantumPage(QWidget):
         self.update()
     # ------------------------------------------------------- interrupt scene
     def snapshot(self) -> dict:
-        """捕获中断瞬间信息（目的地/剩余距离/进度/燃料）。"""
+        """捕获中断瞬间信息（目的地/剩余距离/进度/燃料/耦合状态）。"""
         return {
             "dest": self._dest_name,
             "remaining": self._last_remaining,
             "progress": self._progress,
             "fuel": self._fuel_pct,
+            "coupled": self._coupled,
         }
 
     def start_interrupt(self, snap: dict | None = None):
-        """进入中断过场模式：播放 2.9s 动画后自动发 finished。"""
+        """进入中断模式：持续显示直到量子航行恢复（update_frame 检测恢复后退出）。"""
         self._int_snap = dict(snap or {})
         self._int_t0 = time.monotonic()
         self._mode = "interrupt"
@@ -248,99 +258,184 @@ class QuantumPage(QWidget):
         self.update()
 
     def _finish_interrupt(self):
+        """量子航行恢复 → 回到跃迁全屏场景（finished 仅用于清理主窗口标志）。"""
         self._mode = "travel"
         self._int_snap = {}
         self._maybe_anim()
         self.finished.emit()
 
     def _paint_interrupt(self, p, w, h):
+        """量子中断常驻界面（对齐 MERIDIAN QT INTERRUPTED）：
+
+        左侧：QUANTUM 标记 / 目标 / QT INTERRUPTED 大标题 / 剩余距离与虚线进度；
+        右侧：双喇叭线框隧道——中部红色崩塌环 + "//" 断裂标记，两端管口呼吸旋转。
+        持续显示直到量子航行恢复（update_frame 检测到跃迁/充能即切回跃迁场景）。
+        """
         t = time.monotonic() - self._int_t0
-        u = t / _INT_DURATION
-        fade_out = 1.0 if u < 0.78 else max(0.0, 1.0 - (u - 0.78) / 0.22)
-        rise = min(1.0, t / 0.55)
-        cx, cy = w * 0.5, h * 0.44
+        enter = min(1.0, t / 0.55)                     # 入场：0.55s 展开
+        p.setOpacity(enter)
 
-        # 收缩的虚线环（0~1.1s 从大到小收拢，随后呼吸脉动）
-        ring_t = min(1.0, t / 1.1)
-        R = min(w, h) * (0.30 - 0.135 * _ease(ring_t)) + (2.5 if t > 1.1 else 0.0)
-        pulse = 1.0 + (0.02 * math.sin(t * 6.0) if t > 1.1 else 0.0)
-        R *= pulse
-        dash_n, rot = 26, t * 1.35
-        pen = QPen(QColor(RED_W), 3.0, Qt.DashLine, Qt.RoundCap)
-        pen.setDashPattern([0.28, 0.16])
-        c = QColor(RED_W)
-        c.setAlphaF(int(255 * fade_out) / 255.0)
-        pen.setColor(c)
-        p.setPen(pen)
-        p.setBrush(Qt.NoBrush)
-        p.drawEllipse(QPointF(cx, cy), R, R)
-        # 内圈反向旋转的细环
-        c2 = QColor(PINK_IF)
-        c2.setAlphaF(0.35 * fade_out)
-        p.setPen(QPen(c2, 1.4, Qt.DashLine))
-        p.drawEllipse(QPointF(cx, cy), R * 0.72, R * 0.72)
+        snap = self._int_snap
+        # ---- 顶部：量子跃迁标记 + 飞行模式 ----
+        zx = w * 0.045
+        p.setPen(QPen(QColor(RED_W), 3.4, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
+        for dx0, dy0, dx1, dy1 in ((0, 18, 9, 0), (9, 0, 18, 18)):
+            p.drawLine(QPointF(zx + dx0, 40 + dy0), QPointF(zx + dx1, 40 + dy1))
+        draw_text(p, QRectF(zx + 26, 26, 220, 30), i18n.tr("量子跃迁"),
+                  font(17, 650, spacing=3), QColor(TEXT), elide=False)
+        coupled = bool(snap.get("coupled"))
+        draw_text(p, QRectF(w * 0.55, 26, w * 0.41, 30),
+                  "NAV / " + (i18n.tr("耦合") if coupled else i18n.tr("解耦")),
+                  font(14, 600, digit=True, spacing=2.5), QColor(MUTED),
+                  Qt.AlignRight | Qt.AlignVCenter)
 
-        # 标题：量子中断
-        ty = cy - R - 46 + (1.0 - rise) * 26
-        p.setOpacity(fade_out)
-        draw_text(p, QRectF(0, ty, w, 64), i18n.tr("量子中断"),
-                  font(40, 700, spacing=6), RED_W, Qt.AlignHCenter | Qt.AlignVCenter,
-                  elide=False)
-        draw_text(p, QRectF(0, ty + 66, w, 26), "QUANTUM  INTERRUPTED",
-                  font(13, 600, digit=True, spacing=5), QColor(MUTED),
-                  Qt.AlignHCenter | Qt.AlignVCenter, elide=False)
-        # 目的地
-        dest = self._int_snap.get("dest") or ""
-        if dest:
-            draw_text(p, QRectF(0, cy - 34, w, 34), dest, font(19, 650, spacing=1.5),
-                      QColor(TEXT), Qt.AlignHCenter | Qt.AlignVCenter)
+        # ---- 目标行 ----
+        dest = snap.get("dest") or "—"
+        ty = h * 0.18
+        draw_text(p, QRectF(zx, ty, 96, 24), "TARGET", font(13, 600, spacing=2.5), QColor(MUTED))
+        p.setPen(QPen(QColor(MUTED), 1.4))
+        p.drawLine(QPointF(zx + 100, ty + 12), QPointF(zx + 118, ty + 12))
+        draw_text(p, QRectF(zx + 126, ty - 2, w * 0.44, 26), str(dest),
+                  font(14.5, 650), QColor(RED_W))
 
-        # 中央：中断时剩余距离
-        rem = self._int_snap.get("remaining")
-        draw_text(p, QRectF(0, cy + 6, w, 56), _fmt_dist(rem),
-                  font(40, 700, digit=True), QColor(TEXT), Qt.AlignHCenter | Qt.AlignVCenter,
-                  elide=False)
-        draw_text(p, QRectF(0, cy + 64, w, 24), i18n.tr("中断时剩余"),
-                  font(12.5, 600, spacing=2.5), QColor(MUTED), Qt.AlignHCenter | Qt.AlignVCenter)
-        draw_text(p, QRectF(0, cy + 92, w, 22),
-                  i18n.tr("跃迁已被中断，驱动器重新校准后可再次跃迁。"),
-                  font(12), QColor(DIM), Qt.AlignHCenter | Qt.AlignVCenter)
-        p.setOpacity(1.0)
+        # ---- 大标题 QT / INTERRUPTED（按可用宽度自动缩字，不压隧道）----
+        big = h * 0.15
+        _adv = QFontMetricsF(font(big, 700, spacing=0.5)).horizontalAdvance("INTERRUPTED")
+        _maxw = w * 0.52
+        if _adv > _maxw:
+            big = max(40.0, big * _maxw / _adv)
+        draw_text(p, QRectF(zx - 4, ty + 34, w * 0.5, big * 1.05), "QT",
+                  font(big, 700, digit=True, spacing=1.0), QColor(TEXT), elide=False)
+        draw_text(p, QRectF(zx - 4, ty + 34 + big * 1.02, w * 0.62, big * 1.05),
+                  "INTERRUPTED", font(big, 700, spacing=0.5), QColor(TEXT), elide=False)
+        draw_text(p, QRectF(zx, ty + 44 + big * 2.02, 300, 24),
+                  i18n.tr("量子中断"), font(13, 600, spacing=4), QColor(DIM))
 
-        # 底部路线条：在断点处分裂（实线已走段 + 虚线断口 + 空心断点）
-        bar_w = min(w * 0.56, 680)
-        x0, x1 = (w - bar_w) / 2, (w + bar_w) / 2
-        y = h * 0.82
-        prog = self._int_snap.get("progress")
-        p.setOpacity(fade_out)
-        p.setPen(QPen(QColor(LINE_HI), 4.0, Qt.SolidLine, Qt.RoundCap))
+        # ---- 右侧：双喇叭线框隧道（按剩余宽度定尺，不越界不压标题）----
+        tcx, tcy = w * 0.775, h * 0.44
+        R = max(56.0, min(h * 0.185, (w * 0.965 - tcx) / 2.1))
+        self._paint_tunnel(p, tcx, tcy, R, t, enter)
+
+        # ---- 底部：REMAINING + 虚线进度 ----
+        by = h * 0.845
+        rem = snap.get("remaining")
+        draw_text(p, QRectF(zx, by - 44, 150, 26), "REMAINING",
+                  font(13, 600, spacing=2.5), QColor(MUTED))
+        draw_text(p, QRectF(zx + 152, by - 50, w * 0.5, 34), _fmt_dist(rem),
+                  font(24, 700, digit=True), QColor(TEXT))
+        prog = snap.get("progress")
+        draw_text(p, QRectF(w - zx - 130, by - 50, 130, 34),
+                  f"{max(0.0, min(1.0, float(prog or 0.0))) * 100:.0f}%",
+                  font(24, 700, digit=True), QColor(TEXT),
+                  Qt.AlignRight | Qt.AlignVCenter)
+        # 虚线进度线：断点空心圆 + 红色双斜杠
+        x0, x1, y = zx + 6, w - zx - 6, by + 8
+        pen_d = QPen(QColor("#5A6B76"), 2.6, Qt.DashLine, Qt.RoundCap)
+        pen_d.setDashPattern([5, 7])
+        p.setPen(pen_d)
         p.drawLine(QPointF(x0, y), QPointF(x1, y))
+        p.setPen(Qt.NoPen)
+        p.setBrush(QColor("#8FA0AB"))
+        p.drawEllipse(QPointF(x1, y), 5.2, 5.2)
         if prog is not None:
             prog = max(0.0, min(1.0, float(prog)))
-            ax = x0 + (x1 - x0) * prog
-            p.setPen(QPen(QColor(CYAN_B), 4.0, Qt.SolidLine, Qt.RoundCap))
-            p.drawLine(QPointF(x0, y), QPointF(ax, y))
-            # 断口虚线
-            pen_d = QPen(QColor(RED_W), 3.2, Qt.DashLine, Qt.RoundCap)
-            pen_d.setDashPattern([5, 6])
-            p.setPen(pen_d)
-            p.drawLine(QPointF(ax + 9, y), QPointF(x1, y))
-            # 实心已走端 + 空心断点
-            p.setPen(Qt.NoPen)
-            p.setBrush(QColor(CYAN_B))
+            ax = x0 + (x1 - x0) * (1.0 - prog)          # MERIDIAN：0% 在右端
+            p.setPen(QPen(QColor(RED_W), 3.2, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
+            for sgn in (-1, 1):
+                p.drawLine(QPointF(ax + sgn * 4, y - 9), QPointF(ax - sgn * 4, y + 9))
+            p.setBrush(QColor(BG0))
+            p.setPen(QPen(QColor(TEXT), 2.2))
             p.drawEllipse(QPointF(ax, y), 6.5, 6.5)
-            p.setBrush(BG0)
-            p.setPen(QPen(QColor(RED_W), 3.0))
-            p.drawEllipse(QPointF(ax, y), 9.5, 9.5)
-            draw_text(p, QRectF(x0, y - 38, bar_w * 0.6, 24),
-                      f"{i18n.tr('中断时剩余')}  {_fmt_dist(rem)}",
-                      font(13, 600, digit=True), QColor(TEXT), Qt.AlignLeft | Qt.AlignVCenter)
-            draw_text(p, QRectF(x1 - bar_w * 0.3, y - 38, bar_w * 0.3, 24),
-                      f"{prog * 100:.0f}%", font(14, 700, digit=True), QColor(RED_W),
-                      Qt.AlignRight | Qt.AlignVCenter)
         p.setOpacity(1.0)
-        if u >= 1.0:
-            self._finish_interrupt()
+
+    def _paint_tunnel(self, p, cx, cy, R, t, enter):
+        """双喇叭线框隧道：两端管口动画，中部红色崩塌。"""
+        iso = min(1.0, t / 0.7)
+        R *= 0.75 + 0.25 * iso
+        # 外圈刻度环
+        for i in range(48):
+            a = i * math.tau / 48
+            r1, r2 = R * 1.16, R * 1.16 + (7.0 if i % 4 == 0 else 3.5)
+            c = QColor("#6B7C88")
+            c.setAlphaF((0.55 if i % 4 == 0 else 0.3) * iso)
+            p.setPen(QPen(c, 1.5 if i % 4 == 0 else 1.0))
+            p.drawLine(QPointF(cx + math.cos(a) * r1, cy + math.sin(a) * r1),
+                       QPointF(cx + math.cos(a) * r2, cy + math.sin(a) * r2))
+        L = R * 1.05                    # 半管长
+        throat_r = R * 0.16
+        mouth_r = R * 0.92
+        squash = 0.30
+        lat_n, lon_n = 9, 12
+        pts = {}
+        for side in (-1, 1):
+            # 纬线圆（从喉部到管口，指数外扩）
+            for j in range(lat_n + 1):
+                f = j / lat_n
+                off = side * (R * 0.10 + f * L)
+                breathe = 1.0 + 0.02 * math.sin(t * 2.1 + f * 3.0)
+                r = (throat_r + (mouth_r - throat_r) * (f ** 1.75)) * breathe
+                pts[(side, j)] = (off, r)
+                acc = (j % 3 == 2)
+                col = QColor(RED_W) if acc else QColor("#B8C4CC")
+                col.setAlphaF((0.85 if acc else 0.5 + 0.35 * f) * iso)
+                p.setPen(QPen(col, 1.8 if acc else 1.0))
+                p.setBrush(Qt.NoBrush)
+                p.drawEllipse(QPointF(cx + off, cy), r, r * squash)
+            # 经线：连接相邻纬线同角度点（背面暗、正面亮）
+            for k in range(lon_n):
+                a = k * math.tau / lon_n + 0.1 * math.sin(t * 0.8 + side)
+                front = math.sin(a) < 0
+                col = QColor("#E6EDF2") if front else QColor("#4E5C66")
+                col.setAlphaF((0.75 if front else 0.4) * iso)
+                p.setPen(QPen(col, 1.1 if front else 0.9))
+                for j in range(lat_n):
+                    o1, r1 = pts[(side, j)]
+                    o2, r2 = pts[(side, j + 1)]
+                    p.drawLine(QPointF(cx + o1 + r1 * math.cos(a), cy + r1 * squash * math.sin(a)),
+                               QPointF(cx + o2 + r2 * math.cos(a), cy + r2 * squash * math.sin(a)))
+            # 管口动画：白色管口环（旋转虚线 + 呼吸）
+            mouth_pen = QPen(QColor("#DDE5EA"), 2.4, Qt.DashLine, Qt.RoundCap)
+            mouth_pen.setDashPattern([10, 7])
+            mouth_pen.setDashOffset(-t * 26 * side)
+            oM, rM = pts[(side, lat_n)]
+            col = QColor("#DDE5EA")
+            col.setAlphaF(0.9 * iso)
+            mouth_pen.setColor(col)
+            p.setPen(mouth_pen)
+            p.setBrush(Qt.NoBrush)
+            p.drawEllipse(QPointF(cx + oM, cy), rM, rM * squash)
+            # 口部橙色高亮弧（旋转）
+            sweep = (t * 1.4 * side) % math.tau
+            p.setPen(QPen(QColor(ORANGE), 2.6, Qt.SolidLine, Qt.RoundCap))
+            p.drawArc(QRectF(cx + oM - rM, cy - rM * squash, 2 * rM, 2 * rM * squash),
+                      int(math.degrees(sweep) * 16), int(40 * 16))
+        # ---- 中部红色崩塌：两颗红环相向收缩 + 中心辉光 + "//" 断裂标记 ----
+        col_ring = QColor(RED_W)
+        col_ring.setAlphaF(0.9 * iso)
+        gap = R * 0.10 + R * 0.05 * math.sin(t * 3.0)   # 双环间距脉动
+        for sgn in (-1, 1):
+            r = R * 0.30 * (0.9 + 0.1 * math.sin(t * 4.0 + sgn))
+            off = sgn * gap
+            p.setPen(QPen(col_ring, 3.6))
+            p.setBrush(Qt.NoBrush)
+            p.drawEllipse(QPointF(cx + off, cy), r, r * squash)
+        # 中心辉光
+        g = QRadialGradient(cx, cy, R * 0.30)
+        gc = QColor(RED_W)
+        gc.setAlphaF(int(255 * (0.16 + 0.08 * math.sin(t * 3.0)) * iso))
+        g.setColorAt(0, gc)
+        g.setColorAt(1, QColor(0, 0, 0, 0))
+        p.setPen(Qt.NoPen)
+        p.setBrush(QBrush(g))
+        p.drawEllipse(QPointF(cx, cy), R * 0.30, R * 0.30)
+        # "//" 断裂标记（红，脉动）
+        zz = 10 + 2.5 * math.sin(t * 5.0)
+        p.setPen(QPen(QColor(RED_W), 4.0, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
+        for sgn in (-1, 1):
+            x0 = cx + sgn * zz * 0.9
+            p.drawLine(QPointF(x0 + sgn * zz, cy - zz * 1.5), QPointF(x0 - sgn * zz, cy + zz * 1.5))
+
+    # ----------------------------------------------------------------- paint
 
     # ----------------------------------------------------------------- paint
     def paintEvent(self, e):
