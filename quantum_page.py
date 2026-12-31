@@ -13,7 +13,8 @@ import random
 import time
 
 from PySide6.QtCore import QPointF, QRectF, Qt, QTimer, Signal
-from PySide6.QtGui import QBrush, QColor, QLinearGradient, QFontMetricsF, QPainter, QPen, QRadialGradient
+from PySide6.QtGui import (QBrush, QColor, QLinearGradient, QFontMetricsF, QPainter, QPen,
+                           QRadialGradient, QTransform)
 from PySide6.QtWidgets import QWidget, QVBoxLayout
 
 import i18n
@@ -107,8 +108,15 @@ class QuantumPage(QWidget):
                        "v": 0.55 + 0.9 * rng.random(), "c": rng.random()} for _ in range(110)]
 
     def set_holo(self, pixmap):
-        """主窗口同步当前识别到的舰影全息图（飞船页同一来源）。"""
-        self._holo = pixmap
+        """主窗口同步当前识别到的舰影全息图（飞船页同一来源）。
+
+        进度条沿水平方向、终点在右：全息图原生为船头朝上，这里顺时针转 90°
+        让船头对准航线（指向目的地）。
+        """
+        if pixmap is not None and not pixmap.isNull():
+            self._holo = pixmap.transformed(QTransform().rotate(90), Qt.SmoothTransformation)
+        else:
+            self._holo = pixmap
         self.update()
 
     # ------------------------------------------------------------------ data
