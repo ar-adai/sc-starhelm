@@ -744,7 +744,7 @@ class _ShipControlButton(QPushButton):
 
 
 class BoostReadout(QWidget):
-    """「加力」紧凑读数（无边框，用户样图样式）：∧ 加力 + 分段余量条 + 百分比 + 增益行。"""
+    """「加力」紧凑读数（无边框，用户样图样式）：∧ 加力 + 平滑余量条 + 百分比 + 增益行。"""
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -779,21 +779,21 @@ class BoostReadout(QWidget):
         draw_text(p, QRectF(28, 10, w - 34, 20), i18n.pick("加力", "BOOST"),
                   font(13.5, 650, spacing=1.5), MUTED)
         val = self._reserves
-        seg_n, seg_w, seg_h, gap = 8, (w - 28) / 8.0, 9.0, 3.0
+        # 余量条：对齐「量子跃迁」卡 SPOOL 充能条样式——圆角轨道 + 平滑实心填充
+        # （用户 2027-01-01 要求替换原 8 段点条，观感与游戏内加力条一致）。
         y = 40
         # 归一化帧的 reserves/output 已是百分比（×100），不再重复换算
         filled = 0.0 if val is None else max(0.0, min(1.0, val / 100.0))
-        lit = filled * seg_n
-        for i in range(seg_n):
-            on = (i + 1) <= lit
-            f = min(1.0, max(0.0, lit - i))
-            c = QColor(col) if on else QColor(LINE)
-            if 0 < f < 1:
-                c = QColor(LINE)
-            c.setAlphaF(1.0 if on else 0.85)
-            p.setPen(Qt.NoPen)
-            p.setBrush(c)
-            p.drawRoundedRect(QRectF(6 + i * (seg_w + gap), y, seg_w, seg_h), 2.5, 2.5)
+        bh = 8.0
+        bx0, bx1 = 6.0, w - 6.0
+        p.setPen(Qt.NoPen)
+        track = QColor(LINE)
+        track.setAlphaF(0.9)
+        p.setBrush(track)
+        p.drawRoundedRect(QRectF(bx0, y, bx1 - bx0, bh), bh / 2, bh / 2)
+        if filled > 0:
+            p.setBrush(QColor(col))
+            p.drawRoundedRect(QRectF(bx0, y, max(bh, (bx1 - bx0) * filled), bh), bh / 2, bh / 2)
         draw_text(p, QRectF(6, y + 16, w - 12, 30),
                   f"{val:.1f}%" if val is not None else "—",
                   font(24, 700, digit=True), col if val is not None else DIM)
@@ -928,9 +928,18 @@ class ShipPage(QWidget):
         gf.addWidget(self.g_hydrogen, 20)
         gf.addWidget(self.g_quantum, 20)
         strip.addWidget(self.gauge_frame, 0)
-        # 航向带移到原「加力余量 / 过载 G」位置并占满剩余宽度（加力/过载移入舰船识别卡）
+        # 航向带只占仪表右侧一段（用户 2027-01-01 样图框选宽度），不再铺满整行
         strip.addWidget(self.compass, 1)
-        root.addLayout(strip, 0)
+
+        # 右列（飞船控制/量子跃迁/武备）改为从顶部仪表带高度一路通到底部：
+        # 飞船控制卡向上扩展到与航向带同排并加高（用户样图框选大小）。
+        body_col = QHBoxLayout()
+        body_col.setSpacing(10)
+        left_part = QWidget()
+        lp = QVBoxLayout(left_part)
+        lp.setContentsMargins(0, 0, 0, 0)
+        lp.setSpacing(10)
+        lp.addLayout(strip, 0)
 
         mid = QHBoxLayout()
         mid.setSpacing(10)
@@ -1033,11 +1042,6 @@ class ShipPage(QWidget):
         self.lb_qt_dest.setWordWrap(False)
         self.lb_qt_dest.setMinimumWidth(60)
         qt_info.addWidget(self.lb_qt_dest)
-        self.lb_qt_fuel = QLabel("量子燃料 —")
-        self.lb_qt_fuel.setFont(font(12, 600))
-        self.lb_qt_fuel.setStyleSheet(f"color:{T.MUTED.name()};")
-        self.lb_qt_fuel.setMinimumWidth(60)
-        qt_info.addWidget(self.lb_qt_fuel)
         self.qt_bars = ChargeBars()
         qt_info.addWidget(self.qt_bars, 1)
         qt_row.addLayout(qt_info, 1)
@@ -1048,8 +1052,11 @@ class ShipPage(QWidget):
         self.wpn_rows = MetricGrid([], cols=1, row_h=19)
         self.p_wpn.body.addWidget(self.wpn_rows)
         right.addWidget(self.p_wpn, 0)
-        mid.addWidget(right_w, 4)
-        root.addLayout(mid, 1)
+        lp.addLayout(mid, 1)
+        # 外层左:右 ≈ 2:1（样图：航向带+仪表带约 820px，右列约 410px）
+        body_col.addWidget(left_part, 2)
+        body_col.addWidget(right_w, 1)
+        root.addLayout(body_col, 1)
 
         # 底部三张卡（旧版布局）：告警灯 / 高度 / 位置与司法管辖
         bottom = QHBoxLayout()
@@ -1298,7 +1305,7 @@ class ShipPage(QWidget):
         self._update_qt_card(v, ins)
 
     def _update_qt_card(self, v: dict, ins: dict):
-        """飞船页「量子跃迁」卡：状态 / 目的地 / 燃料 / SPOOL-CALIBRATION 进度与动画。"""
+        """飞船页「量子跃迁」卡：状态 / 目的地 / SPOOL-CALIBRATION 进度与动画。"""
         has_v = bool(v)
         qt = (v.get("quantum_travel") or {}) if has_v else {}
         try:
@@ -1318,17 +1325,7 @@ class ShipPage(QWidget):
         dest = (qt.get("destination") or "").strip()
         self.lb_qt_dest.setText(("目的地 " + dest) if dest else "目的地 —")
         self.lb_qt_dest.setToolTip(dest if len(dest) > 24 else "")
-        q_pct = ins.get("quantum_fuel")
-        if q_pct is not None:
-            try:
-                sc = ins.get("fuel_scu") or core.fuel_scu(v.get("class_name") or "", None, q_pct) or {}
-                qcap, qv = sc.get("quantum_capacity"), sc.get("quantum")
-                extra = f"（{float(qv):.2f}/{float(qcap):.2f} SCU）" if (qv is not None and qcap is not None) else ""
-                self.lb_qt_fuel.setText(f"量子燃料 {float(q_pct):.1f}%{extra}")
-            except Exception:
-                self.lb_qt_fuel.setText(f"量子燃料 {float(q_pct):.1f}%")
-        else:
-            self.lb_qt_fuel.setText("量子燃料 —" if has_v else "量子燃料")
+        # 量子燃料行已按用户要求移除（氢/量子燃料表盘仍在顶部仪表带展示）
         in_calib = code == 3
         self.qt_bars.set_values(qt.get("spool") if (in_calib or code == 2) else None,
                                 qt.get("calibration") if (in_calib or code == 2) else None)
