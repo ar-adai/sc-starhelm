@@ -22,7 +22,7 @@ APP_NAME = "星巡者·星枢"
 APP_SUB = "星际公民 · 实时遥测驾驶舱"
 APP_ID = "SCStarHelm"
 APP_EXE = "星巡者·星枢.exe"
-VERSION = "1.9.2"
+VERSION = "1.9.3"
 PUBLISHER = "星巡者·星枢 社区项目"
 
 HERE = Path(__file__).resolve().parent
@@ -56,10 +56,37 @@ def default_install_dir() -> Path:
     return DEFAULT_DIR
 
 
+def _desktop_dir() -> Path:
+    """真实桌面目录：读取注册表 User Shell Folders\\Desktop（中文系统常为“桌面”），
+    不能直接用 %USERPROFILE%\\Desktop（那可能是空壳旧目录）。"""
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER,
+                            r"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders") as k:
+            v, _t = winreg.QueryValueEx(k, "Desktop")
+        if v:
+            p = Path(os.path.expandvars(str(v)))
+            if p.is_dir():
+                return p
+    except Exception:
+        pass
+    try:
+        import ctypes
+        buf = ctypes.create_unicode_buffer(260)
+        # CSIDL_DESKTOPDIRECTORY = 0x10
+        if ctypes.windll.shell32.SHGetFolderPathW(0, 0x10, 0, 0, buf) == 0 and buf.value:
+            p = Path(buf.value)
+            if p.is_dir():
+                return p
+    except Exception:
+        pass
+    return Path(os.environ.get("USERPROFILE", str(Path.home()))) / "Desktop"
+
+
 def _shortcut_paths() -> list[Path]:
     out = []
     try:
-        out.append(Path(os.environ["USERPROFILE"]) / "Desktop" / f"{APP_NAME}.lnk")
+        out.append(_desktop_dir() / f"{APP_NAME}.lnk")
     except Exception:
         pass
     try:
@@ -69,16 +96,18 @@ def _shortcut_paths() -> list[Path]:
     return out
 
 
-def create_shortcut(lnk: Path, target: Path) -> bool:
+def create_shortcut(lnk: Path, target: Path, arguments: str = "") -> bool:
     """用 Windows Script Host 创建 .lnk 快捷方式（不依赖第三方库）。"""
     try:
         _mkdir(lnk.parent)
         icon = target.parent / "_internal" / "assets" / "app_icon.ico"
         icon_arg = f"{icon}," if icon.is_file() else ""
+        args_line = f's.Arguments = "{arguments}"\r\n' if arguments else ""
         vbs = (
             'Set sh = CreateObject("WScript.Shell")\r\n'
             f'Set s = sh.CreateShortcut("{lnk}")\r\n'
             f's.TargetPath = "{target}"\r\n'
+            + args_line +
             f's.WorkingDirectory = "{target.parent}"\r\n'
             f's.IconLocation = "{icon_arg}"\r\n'
             f's.Description = "{APP_NAME} · {APP_SUB}"\r\n'
@@ -103,7 +132,11 @@ def create_shortcut(lnk: Path, target: Path) -> bool:
 
 def register_uninstall(install_dir: Path, uninstall_ps1: Path, size_kb: int) -> bool:
     """写入 HKCU 卸载登记项，使“设置 → 应用”与“程序和功能”可见并可卸载。"""
-    unstr = f'powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "{uninstall_ps1}"'
+    # 用主程序自身作为卸载入口（--uninstall）：不依赖 powershell.exe 命令行的引号/执行策略，
+    # 也避免用户把 .ps1 当程序双击（Windows 默认用编辑器打开 .ps1）。
+    app_exe = install_dir / APP_EXE
+    unstr = f'"{app_exe}" --uninstall'
+    qunstr = f'"{app_exe}" --uninstall --quiet'
     icon = str(install_dir / "_internal" / "assets" / "app_icon.ico")
     ps = f"""
 $k = 'HKCU:{REG_PATH}'
@@ -118,7 +151,7 @@ Set-ItemProperty -Path $k -Name EstimatedSize -Value {int(size_kb)}
 Set-ItemProperty -Path $k -Name NoModify -Value 1 -Type DWord
 Set-ItemProperty -Path $k -Name NoRepair -Value 1 -Type DWord
 Set-ItemProperty -Path $k -Name UninstallString -Value '{unstr}'
-Set-ItemProperty -Path $k -Name QuietUninstallString -Value '{unstr}'
+Set-ItemProperty -Path $k -Name QuietUninstallString -Value '{qunstr}'
 """
     try:
         # 中文经 -Command 命令行会被控制台代码页转码乱码：写 UTF-8 BOM 脚本再 -File 执行
@@ -171,13 +204,20 @@ def do_install(install_dir: Path, folder: bool, desktop: bool, start: bool, prog
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
-        # 写入卸载脚本
-        un = install_dir / "卸载星巡者·星枢.ps1"
+        # 写入卸载脚本（ASCII 文件名，避免批处理/命令行编码问题）与双击可运行的 .cmd 入口
+        un = install_dir / "uninstall.ps1"
         if UNINSTALLER.is_file():
             # Windows PowerShell 5.1 按 ANSI 读取无 BOM 脚本会乱码，必须写 UTF-8 BOM
             un.write_bytes(b"\xef\xbb\xbf" + UNINSTALLER.read_bytes().lstrip(b"\xef\xbb\xbf"))
         else:
             un = None
+        # 给用户一个可直接双击的卸载入口；内容只含 ASCII，中文路径由 %~dp0 展开
+        cmd_text = (
+            "@echo off\r\n"
+            "cd /d \"%TEMP%\"\r\n"
+            "powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"%~dp0uninstall.ps1\" %*\r\n"
+        )
+        (install_dir / f"卸载{APP_NAME}.cmd").write_bytes(cmd_text.encode("ascii"))
 
         target = install_dir / APP_EXE
         if not target.is_file():
@@ -201,6 +241,15 @@ def do_install(install_dir: Path, folder: bool, desktop: bool, start: bool, prog
         size_kb = sum(p.stat().st_size for p in install_dir.rglob("*") if p.is_file()) // 1024
         if un is not None:
             res["reg"] = register_uninstall(install_dir, un, size_kb)
+        # 开始菜单增加“卸载”快捷方式（主程序 --uninstall），不依赖直接双击 .ps1。
+        if res["reg"] and start:
+            try:
+                un_lnk = (Path(os.environ["APPDATA"]) / "Microsoft" / "Windows"
+                          / "Start Menu" / "Programs" / f"卸载 {APP_NAME}.lnk")
+                if create_shortcut(un_lnk, target, "--uninstall"):
+                    res["shortcuts"].append(str(un_lnk))
+            except Exception:
+                pass
         res["ok"] = True
     except Exception as ex:  # noqa: BLE001
         res["err"] = f"{type(ex).__name__}: {ex}"
@@ -210,11 +259,14 @@ def do_install(install_dir: Path, folder: bool, desktop: bool, start: bool, prog
 def run_uninstall(install_dir: Path | None = None):
     if install_dir is None:
         install_dir = DEFAULT_DIR
-    ps1 = install_dir / "卸载星巡者·星枢.ps1"
+    ps1 = install_dir / "uninstall.ps1"
+    if not ps1.is_file():
+        ps1 = install_dir / "卸载星巡者·星枢.ps1"
     if not ps1.is_file() and UNINSTALLER.is_file():
         ps1 = UNINSTALLER
     if ps1.is_file():
-        subprocess.Popen(["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ps1)])
+        subprocess.Popen(["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ps1)],
+                         cwd=os.environ.get("TEMP") or tempfile.gettempdir())
         return
     # 兜底：直接清理登记与快捷方式
     for lnk in _shortcut_paths():
@@ -398,7 +450,7 @@ def main():
         run_uninstall()
         return
     if "--silent" in sys.argv:
-        r = do_install(default_install_dir(), True, True, False)
+        r = do_install(default_install_dir(), True, True, True)
         print("INSTALL_OK" if r["ok"] else "INSTALL_FAIL " + r["err"])
         sys.exit(0 if r["ok"] else 1)
     gui()

@@ -1495,7 +1495,51 @@ def _ocr_selftest(argv):
     return 0 if summary["ok"] else 1
 
 
+def _launch_uninstaller(quiet: bool = False) -> int:
+    """由主程序作为卸载入口（注册表 UninstallString / 开始菜单卸载快捷方式）。
+
+    直接调用安装目录里的 PowerShell 卸载脚本；进程当前目录放在临时目录，
+    避免卸载脚本因工作目录占用安装目录而删不掉自身。
+    """
+    import subprocess
+
+    if getattr(sys, "frozen", False):
+        base = Path(sys.executable).resolve().parent
+    else:
+        base = Path(__file__).resolve().parent / "installer"
+    ps1 = base / "uninstall.ps1"
+    if not ps1.is_file():
+        ps1 = base / "卸载星巡者·星枢.ps1"
+    if not ps1.is_file():
+        msg = f"找不到卸载脚本：\n{base / 'uninstall.ps1'}"
+        try:
+            import ctypes
+            ctypes.windll.user32.MessageBoxW(0, msg, "卸载 星巡者·星枢", 0x10)
+        except Exception:  # noqa: BLE001
+            print(msg)
+        return 1
+    args = ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass",
+            "-WindowStyle", "Hidden", "-File", str(ps1)]
+    if quiet:
+        args.append("-Quiet")
+    # 不把当前目录设为安装目录：Windows 下进程工作目录会占用该目录，导致卸载时无法删除自身。
+    cwd = os.environ.get("TEMP") or tempfile.gettempdir()
+    try:
+        subprocess.Popen(args, cwd=cwd, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    except Exception as ex:  # noqa: BLE001
+        msg = f"启动卸载程序失败：\n{type(ex).__name__}: {ex}"
+        try:
+            import ctypes
+            ctypes.windll.user32.MessageBoxW(0, msg, "卸载 星巡者·星枢", 0x10)
+        except Exception:  # noqa: BLE001
+            print(msg)
+        return 1
+    return 0
+
+
 def main():
+    if "--uninstall" in sys.argv:
+        raise SystemExit(_launch_uninstaller(quiet="--quiet" in sys.argv))
     if "--ocr-test" in sys.argv:
         raise SystemExit(_ocr_selftest(sys.argv))
     log.init(T.VERSION)

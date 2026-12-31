@@ -18,12 +18,12 @@ VSVersionInfo(
         '040904B0',
         [StringStruct('CompanyName', 'StarHelm Community Project'),
          StringStruct('FileDescription', 'StarHelm - Star Citizen Live Telemetry Cockpit'),
-         StringStruct('FileVersion', '1.9.2'),
+         StringStruct('FileVersion', '1.9.3'),
          StringStruct('InternalName', 'StarHelm'),
          StringStruct('LegalCopyright', 'StarHelm Community Project. Unofficial community tool.'),
          StringStruct('OriginalFilename', '星巡者·星枢.exe'),
          StringStruct('ProductName', 'StarHelm'),
-         StringStruct('ProductVersion', '1.9.2')])
+         StringStruct('ProductVersion', '1.9.3')])
     ]),
     VarFileInfo([VarStruct('Translation', [1033, 1200])])
   ]

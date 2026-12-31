@@ -1,7 +1,20 @@
 # 星巡者·星枢 卸载程序模板（安装时由安装向导以 UTF-8 BOM 写入安装目录，并登记到“已安装的应用”）
 param([switch]$Quiet)
 
+trap {
+    $msg = "卸载过程中出错：`n$($_.Exception.Message)"
+    try {
+        Add-Type -AssemblyName System.Windows.Forms
+        [System.Windows.Forms.MessageBox]::Show($msg, '卸载 星巡者·星枢', 'OK', 'Error') | Out-Null
+    } catch {
+        try { Write-Output $msg } catch {}
+    }
+    exit 1
+}
+
 $ErrorActionPreference = 'Stop'
+# 当前目录先移出安装目录：若从安装目录启动，目录被占用会导致自身无法删除。
+try { Set-Location -LiteralPath $env:TEMP } catch {}
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 
@@ -13,9 +26,12 @@ $regKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\SCStarHelm'
 function Remove-AppShortcuts {
     $links = @(
         (Join-Path ([Environment]::GetFolderPath('Desktop')) "星巡者·星枢.lnk"),
+        (Join-Path ([Environment]::GetFolderPath('Desktop')) "星枢.lnk"),
+        (Join-Path $env:USERPROFILE "Desktop\星巡者·星枢.lnk"),
+        (Join-Path $env:USERPROFILE "Desktop\星枢.lnk"),
         (Join-Path ([Environment]::GetFolderPath('Programs')) "星巡者·星枢.lnk"),
         (Join-Path ([Environment]::GetFolderPath('Programs')) "星巡者·星枢\星巡者·星枢.lnk"),
-        (Join-Path ([Environment]::GetFolderPath('Desktop')) "星枢.lnk"),
+        (Join-Path ([Environment]::GetFolderPath('Programs')) "卸载 星巡者·星枢.lnk"),
         (Join-Path ([Environment]::GetFolderPath('Programs')) "星枢.lnk")
     )
     foreach ($l in $links) {
@@ -46,6 +62,8 @@ if (-not $Quiet) {
     $form.Text = '卸载 星巡者·星枢'
     $form.ClientSize = New-Object System.Drawing.Size(460, 236)
     $form.StartPosition = 'CenterScreen'
+    $form.TopMost = $true
+    $form.ShowInTaskbar = $true
     $form.FormBorderStyle = 'FixedDialog'
     $form.MaximizeBox = $false
     $form.MinimizeBox = $false
@@ -96,6 +114,9 @@ if (-not $Quiet) {
 
     $form.AcceptButton = $btnOk
     $form.CancelButton = $btnCancel
+    $form.Add_Shown({
+        try { $form.Activate(); $form.TopMost = $true; $form.BringToFront() } catch {}
+    })
     $res = $form.ShowDialog()
     if ($res -ne [System.Windows.Forms.DialogResult]::OK) { exit 0 }
     $dropConfig = $chk.Checked
