@@ -994,6 +994,7 @@ class MainWindow(QMainWindow):
         self._voice_alerts(prev, d)
         has_data = bool(d.get("vehicle") or d.get("actor"))
         has_vehicle = bool(d.get("vehicle"))
+        game_state = (d.get("game") or {}).get("state") or ""
         if has_data:
             self._has_data = True
             if not self._data_live:
@@ -1009,9 +1010,12 @@ class MainWindow(QMainWindow):
                 self._scene_vehicle = has_vehicle
             self._sync_quantum_page(d)
         elif self._data_live:
-            # 帧仍在但载具与角色数据均消失（如退回主菜单）→ 立即回待机，避免显示过期内容
-            self._data_live = False
-            self._show_standby()
+            # 角色死亡/舰船损毁/重生加载时，遥测可能短暂没有任何 actor/vehicle 子帧，
+            # 但游戏仍处于「游戏中/加载中」——此时必须留在驾驶舱（页面数值按缺失清空），
+            # 只有游戏明确回到主菜单（GAME_STATE_FRONT_END）才允许回到等待遥测窗口。
+            if game_state == "主菜单":
+                self._data_live = False
+                self._show_standby()
         self.cockpit.apply_frame(d, fps, 0.0)
         if self._data_live:
             self.overlay.update_frame(d)
@@ -1150,10 +1154,18 @@ class MainWindow(QMainWindow):
             log.get_logger().error("打开自愿赞助窗口失败: %s", ex)
 
     def _on_tick(self):
-        # 数据流中断超时 → 回到待机窗口（保持原有窗口，不显示过期数据）
+        # 数据流中断超时：不再回到等待遥测小窗（只有启动等待连接 / 游戏回主菜单才显示它）。
+        # 留在驾驶舱并清空过期数值，避免把旧数据当实时数据展示。
         if self._data_live and (time.time() - self._last_frame_ts) > NO_DATA_TIMEOUT:
             self._data_live = False
-            self._show_standby()
+            self._last_frame = None
+            self._frame_times = []
+            if self.stack.currentIndex() == 1:
+                for key in ("ship", "character", "starmap", "scan"):
+                    self.cockpit.pages[key].update_frame(None)
+                self.cockpit.apply_frame({}, 0.0, 0.0)
+            if hasattr(self, "overlay"):
+                self.overlay.clear()
         fps = self._fps()
         if self._last_frame is not None and self._data_live:
             age = time.time() - self._last_frame_ts
