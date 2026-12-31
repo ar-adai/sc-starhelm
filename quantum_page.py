@@ -672,39 +672,30 @@ class QuantumPage(QWidget):
 # 飞船页内嵌「量子充能」动画（参考 MERIDIAN 的螺旋环充能效果）
 # ===========================================================================
 class QuantumCharge(QWidget):
-    """飞船页内嵌「量子充能」拨盘（对齐 MERIDIAN prepDial 的行为）：
-
-    - 校准中（未锁定）：环旋转、径向刻线随进度向内收拢、十字线长出；
-    - SPOOL 与 CALIBRATION 都 ≥99.5%（锁定）：动画完全静止，收拢成静态锁定准星；
-    - 待机/跃迁/冷却/关闭：静态显示（跃迁中会自动切全屏页，此处只是安静回显）。
-    """
+    """螺旋环充能动画：校准时高速旋转增亮，待机慢转，冷却/关闭暗淡。"""
 
     def __init__(self, parent=None):
         super().__init__(parent)
         self._code = 0
         self._calib = 0.0
         self._spool = 0.0
-        self._has_data = False
         self._clock = time.monotonic()
         rng = random.Random(77)
         self._rings = [{"off": rng.random() * math.tau, "w": 0.85 + 0.75 * rng.random(),
                         "acc": rng.random(), "tilt": rng.random() * math.tau}
-                       for _ in range(13)]
+                       for _ in range(15)]
         self._timer = QTimer(self)
         self._timer.setInterval(33)
         self._timer.timeout.connect(self._tick)
 
     def set_state(self, code: int, calib, spool):
         self._code = code
-        self._has_data = code > 0
         try:
             self._calib = max(0.0, min(100.0, float(calib or 0.0)))
             self._spool = max(0.0, min(100.0, float(spool or 0.0)))
         except (TypeError, ValueError):
             self._calib = self._spool = 0.0
-        # 只有「校准中且尚未锁定」才需要动画；锁定后完全静止（对齐 MERIDIAN）
-        locked = min(self._calib, self._spool) >= 99.5
-        want = self.isVisible() and code == 3 and not locked
+        want = self.isVisible() and code in (3, 4, 5)
         if want and not self._timer.isActive():
             self._timer.start()
         elif not want and self._timer.isActive():
@@ -718,7 +709,6 @@ class QuantumCharge(QWidget):
         self._clock = time.monotonic()
         self.update()
 
-    # ---- 绘制 ------------------------------------------------------------
     def paintEvent(self, e):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing, True)
@@ -726,70 +716,52 @@ class QuantumCharge(QWidget):
         cx, cy = w / 2.0, h / 2.0
         R = min(w, h) * 0.40
         t = self._clock
-        code = self._code
-        lock = min(self._calib, self._spool) / 100.0
-        calib_mode = code == 3 and lock < 0.995
-        accent = QColor(GOLD) if (code == 3 or (code == 2 and lock >= 0.995)) else QColor(CYAN_B)
-
+        calib_mode = self._code == 3
         if calib_mode:
-            # ---- 校准中：旋转环 + 向内收拢的径向刻线（对齐 prepDial 的收拢感）----
-            for i, rg in enumerate(self._rings):
-                ph = t * rg["w"] * 1.9 + rg["off"]
-                squash = math.sin(ph)
-                rot = rg["tilt"] + ph * 0.5
-                rx, ry = R, R * max(0.12, abs(squash))
-                acc = rg["acc"]
-                if acc > 0.85:
-                    col = QColor(GOLD)
-                    col.setAlphaF(0.55 + 0.4 * abs(squash))
-                elif acc < 0.08:
-                    col = QColor(RED_W)
-                    col.setAlphaF(0.5)
-                else:
-                    col = QColor(214, 232, 240)
-                    col.setAlphaF(0.22 + 0.38 * abs(squash) * (0.5 + 0.5 * lock))
-                p.setPen(QPen(col, 1.25 if acc < 0.85 else 1.7))
-                p.save()
-                p.translate(cx, cy)
-                p.rotate(math.degrees(rot))
-                p.drawEllipse(QPointF(0, 0), rx, ry)
-                p.restore()
+            speed, base_a = 1.9, 0.30
+        elif self._code == 4:
+            speed, base_a = 2.6, 0.34
+        elif self._code == 5:
+            speed, base_a = 0.4, 0.10
         else:
-            # ---- 静态基底：淡外圈（待机/冷却/关闭/跃迁回显）----
-            base = QColor(LINE_HI) if code in (2, 4) else QColor(LINE)
-            base.setAlphaF(0.55 if code in (2, 4) else 0.4)
-            p.setPen(QPen(base, 1.3))
-            p.setBrush(Qt.NoBrush)
-            p.drawEllipse(QPointF(cx, cy), R, R)
-
-        # ---- MERIDIAN prepDial：4 根径向刻线 + 十字线 + 中心点，随 lock 收拢 ----
-        stage = R * 1.06
-        inner = stage * (0.985 - 0.10 * lock)     # 校准推进时刻线向内收拢
-        outer = stage * (1.115 - 0.155 * lock)
-        p.setPen(QPen(accent if calib_mode or lock >= 0.995 else QColor(MUTED), 2.4, Qt.SolidLine, Qt.RoundCap))
-        for j in range(4):
-            a = j * math.pi / 2
-            p.drawLine(QPointF(cx + math.cos(a) * inner, cy + math.sin(a) * inner),
-                       QPointF(cx + math.cos(a) * outer, cy + math.sin(a) * outer))
-        # 十字线：锁定时长出（MERIDIAN: r = 10 + 16*lock）
-        cr = R * (0.10 + 0.28 * lock)
-        cc = QColor(accent) if lock >= 0.995 else QColor(TEXT)
-        cc.setAlphaF(0.9 if lock >= 0.995 else 0.45)
-        p.setPen(QPen(cc, 1.8))
-        p.drawLine(QPointF(cx - cr, cy), QPointF(cx + cr, cy))
-        p.drawLine(QPointF(cx, cy - cr), QPointF(cx, cy + cr))
-        # 中心：暗底点 + 亮核心（MERIDIAN: dot 10 BG + dot 6 SIGNAL）
+            speed, base_a = 0.55, 0.14
+        boost = 0.5 + 0.5 * (self._calib / 100.0) if calib_mode else 1.0
         p.setPen(Qt.NoPen)
-        p.setBrush(QColor(BG0))
-        p.drawEllipse(QPointF(cx, cy), R * 0.085, R * 0.085)
-        p.setBrush(accent)
-        p.drawEllipse(QPointF(cx, cy), R * (0.045 + 0.02 * lock), R * (0.045 + 0.02 * lock))
-        # 未锁定时保留推进弧（MERIDIAN: radius 22-6*sp，锁定即消失）
-        if code == 3 and lock < 0.995:
-            p.setPen(QPen(QColor(GOLD), 1.65))
-            p.setBrush(Qt.NoBrush)
-            p.drawEllipse(QPointF(cx, cy), R * (0.20 - 0.055 * self._spool / 100.0),
-                          R * (0.20 - 0.055 * self._spool / 100.0))
+        for i, rg in enumerate(self._rings):
+            ph = t * rg["w"] * speed + rg["off"]
+            squash = math.sin(ph)                       # -1..1：环在水平/垂直间翻转
+            rot = rg["tilt"] + ph * 0.5                 # 平面内旋转
+            rx, ry = R, R * max(0.12, abs(squash))
+            bright = 0.35 + 0.4 * abs(squash) * boost
+            acc = rg["acc"]
+            if acc > 0.86:
+                col = QColor(GOLD if calib_mode else CYAN_B)
+                col.setAlphaF(min(1.0, (0.55 + 0.4 * abs(squash)) * boost * (base_a / 0.14)))
+            elif acc < 0.08:
+                col = QColor(RED_W) if calib_mode else QColor(214, 232, 240)
+                col.setAlphaF(0.5 * boost)
+            else:
+                col = QColor(214, 232, 240)
+                col.setAlphaF(min(1.0, bright * (base_a / 0.14)))
+            p.setPen(QPen(col, 1.25 if acc < 0.86 else 1.7))
+            p.save()
+            p.translate(cx, cy)
+            p.rotate(math.degrees(rot))
+            p.drawEllipse(QPointF(0, 0), rx, ry)
+            p.restore()
+        # 中央亮点（校准时随进度增亮并放大）
+        core_r = R * (0.10 + 0.05 * math.sin(t * 3.0)) * (1.15 if calib_mode else 1.0)
+        g = QRadialGradient(cx, cy, core_r * 3)
+        hot = QColor(GOLD if calib_mode else CYAN_B)
+        hot.setAlphaF(0.9 if calib_mode else 0.55)
+        g.setColorAt(0, hot)
+        g.setColorAt(0.45, QColor(hot.red(), hot.green(), hot.blue(), 90))
+        g.setColorAt(1, QColor(0, 0, 0, 0))
+        p.setBrush(QBrush(g))
+        p.setPen(Qt.NoPen)
+        p.drawEllipse(QPointF(cx, cy), core_r * 3, core_r * 3)
+        p.setBrush(hot)
+        p.drawEllipse(QPointF(cx, cy), core_r * 0.45, core_r * 0.45)
         p.end()
 
 

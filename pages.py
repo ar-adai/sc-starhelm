@@ -1192,6 +1192,9 @@ class ShipPage(QWidget):
         self.qt_bars.set_values(qt.get("spool") if (in_calib or code == 2) else None,
                                 qt.get("calibration") if (in_calib or code == 2) else None)
         self.qt_charge.set_state(code if has_v else 0, qt.get("calibration"), qt.get("spool"))
+        # 「量子跃迁」卡只在量子引擎工作期间出现（校准中/跃迁中/冷却中）；
+        # 未开量子引擎（待机/关闭/未上船）整卡隐藏，右列恢复原布局。
+        self.p_qt.setVisible(has_v and code in (3, 4, 5))
 
     # ------------------------------------------------------------------
     def visible_buttons(self) -> list[str]:
