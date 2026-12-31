@@ -43,6 +43,7 @@ import updater  # noqa: E402
 import alert_engine  # noqa: E402
 import custom_alerts  # noqa: E402
 from pages import ShipPage  # noqa: E402
+from quantum_page import QuantumPage  # noqa: E402
 from pages2 import (CharacterPage, SystemsPage, StarmapPage, EmotesPage, SettingsPage,
                     StandbyContent, ScanPage)  # noqa: E402
 from voice_page import VoicePage  # noqa: E402
@@ -105,6 +106,7 @@ class HoloLoader:
 NAV_ITEMS = [
     ("systems", "系统"),
     ("ship", "飞船"),
+    ("quantum", "量子"),
     ("character", "人物"),
     ("starmap", "星图"),
     ("scan", "扫描"),
@@ -443,6 +445,7 @@ class Cockpit(QWidget):
         self.holo = HoloLoader(_BASE)
         self.pages = {}
         self.pages["ship"] = ShipPage()
+        self.pages["quantum"] = QuantumPage()
         self.pages["systems"] = SystemsPage()
         self.pages["character"] = CharacterPage()
         self.pages["starmap"] = StarmapPage()
@@ -484,6 +487,7 @@ class Cockpit(QWidget):
         else:
             self.pages["ship"].arcs.set_ship(None)
         self.pages["ship"].update_frame(d)
+        self.pages["quantum"].update_frame(d)
         self.pages["character"].update_frame(d)
         self.pages["starmap"].update_frame(d)
         self.pages["scan"].update_frame(d)
@@ -1088,28 +1092,28 @@ class MainWindow(QMainWindow):
             log.get_logger().error("语音告警处理失败: %s", ex)
 
     def _sync_quantum_page(self, d: dict):
-        """量子跃迁状态机：进入「跃迁中」时自动切一次星图；此后不再强制锁定页面。
+        """量子跃迁状态机：进入「校准中/跃迁中」时自动切到量子页；结束后送回原页面。
 
-        玩家跃迁期间可以自由点开其他页面（例如飞行/人物/扫描）。只有进入跃迁的那个边沿
-        会自动跳到星图；如果结束时玩家仍停在星图，则回到进入前的页面，否则尊重玩家选择。
+        玩家跃迁期间可以自由点开其他页面。只有进入校准/跃迁的边沿会自动跳到量子页；
+        流程结束（待机/冷却/关闭）时若玩家仍停在量子页，则回到进入前的页面。
         """
         v = d.get("vehicle") or {}
         qt = v.get("quantum_travel") or {}
         code = qt.get("state_code")
         if code is None:
             code = {"关闭": 1, "待机": 2, "校准中": 3, "跃迁中": 4, "冷却中": 5}.get(qt.get("state"), 0)
-        active = bool(v) and code == 4
+        active = bool(v) and code in (3, 4)
         if active:
             if not self._qt_active:
                 cur = self.cockpit._current
                 self._qt_return_page = cur if cur in self.cockpit.pages else ("ship" if v else "character")
                 self._qt_active = True
-                # 只在进入跃迁的瞬间自动显示星图；之后玩家切换页面不再拉回/锁定。
-                if cur != "starmap":
-                    self.cockpit.show_page("starmap")
+                # 只在进入校准/跃迁的瞬间自动显示量子页；之后玩家切换页面不再拉回/锁定。
+                if cur != "quantum":
+                    self.cockpit.show_page("quantum")
         elif self._qt_active:
             self._qt_active = False
-            if self.cockpit._current == "starmap":
+            if self.cockpit._current == "quantum":
                 ret = self._qt_return_page
                 if not v:
                     ret = "character"

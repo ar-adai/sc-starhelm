@@ -1205,7 +1205,14 @@
   "＋ 新增告警 / 播报文字": "+ Add alert / spoken text",
   "分片区域（由 ID 前缀推断）": "Shard region (inferred from ID prefix)",
   "未上报（游戏客户端未发送该字段）": "Not reported (the game client did not send this field)",
-  "分片区域仅由分片 ID 前缀推断（非官方字段）。官方遥测不包含分片显示名与在线人数；游戏内调试屏的 pop./shard 不通过遥测发送。": "The shard region is inferred only from the shard ID prefix (unofficial field). Official telemetry does not include the shard display name or player count; the in-game debug overlay (pop./shard) is not sent over telemetry."
+  "分片区域仅由分片 ID 前缀推断（非官方字段）。官方遥测不包含分片显示名与在线人数；游戏内调试屏的 pop./shard 不通过遥测发送。": "The shard region is inferred only from the shard ID prefix (unofficial field). Official telemetry does not include the shard display name or player count; the in-game debug overlay (pop./shard) is not sent over telemetry.",
+  "剩余": "Remaining",
+  "未设定量子目的地": "No quantum destination set",
+  "已锁定目的地": "Destination locked",
+  "等待跃迁": "Ready to jump",
+  "等待量子遥测": "Waiting for quantum telemetry",
+  "上船并设置量子目的地后，此页自动同步跃迁状态。": "Board a ship and set a quantum destination; this page syncs the jump state automatically.",
+  "在游戏内星图选择目的地后自动同步": "Pick a destination in the in-game starmap to sync"
  },
  "patterns": [
   {
