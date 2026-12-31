@@ -781,10 +781,12 @@ class ShipPage(QWidget):
         self.compass = CompassTape()
         # 恢复旧版整行仪表带的比例：表组 47.5 / 加力 13 / 过载 13 / 航向 26.5。
         # （用户要求航向带再向左延伸一点，因此由 24% 调整为 26.5%。）
-        for gw in (self.g_speed, self.g_hydrogen, self.g_quantum, self.g_thrust, self.g_panel,
-                   self.compass):
+        for gw in (self.g_speed, self.g_hydrogen, self.g_quantum, self.compass):
             gw.setMinimumHeight(160)
-        # 整行比例布局在最小窗口（页面约 1004 宽）时也要完整放下：允许按比例收窄。
+        # 三只表限宽靠拢（表盘直径受行高限制，宽控件只会产生两侧空白）
+        self.g_speed.setMaximumWidth(178)
+        self.g_hydrogen.setMaximumWidth(128)
+        self.g_quantum.setMaximumWidth(128)
         for gw in (self.g_speed, self.g_hydrogen, self.g_quantum, self.g_thrust, self.g_panel):
             gw.setMinimumWidth(110)
         self.compass.setMinimumWidth(200)
@@ -796,13 +798,11 @@ class ShipPage(QWidget):
         gf.setContentsMargins(2, 0, 2, 0)
         gf.setSpacing(0)
         gf.addWidget(self.g_speed, 30)
-        gf.addWidget(self.g_hydrogen, 18)
-        gf.addWidget(self.g_quantum, 18)
-        strip.addWidget(self.gauge_frame, 95)
-        strip.addWidget(self.g_thrust, 26)
-        strip.addWidget(self.g_panel, 26)
-        strip.addWidget(self.compass, 53)
-        # 顶部仪表带占满整页宽度（原布局），方向/罗盘位于最右端。
+        gf.addWidget(self.g_hydrogen, 20)
+        gf.addWidget(self.g_quantum, 20)
+        strip.addWidget(self.gauge_frame, 0)
+        # 航向带移到原「加力余量 / 过载 G」位置并占满剩余宽度（加力/过载移入舰船识别卡）
+        strip.addWidget(self.compass, 1)
         root.addLayout(strip, 0)
 
         mid = QHBoxLayout()
@@ -834,9 +834,18 @@ class ShipPage(QWidget):
         self.ship_sub.setFont(font(12))
         self.ship_sub.setStyleSheet("color:#7C99A8;")
         self.p_center.body.addWidget(self.ship_sub)
+        # 护盾环左右两侧：左=加力余量，右=过载 G（原顶部两块面板移入本卡）
+        center_row = QHBoxLayout()
+        center_row.setSpacing(8)
+        self.g_thrust.setMinimumHeight(0)
+        self.g_thrust.setMinimumWidth(116)
+        self.g_panel.setMinimumWidth(116)
+        center_row.addWidget(self.g_thrust, 0)
         self.arcs = ShieldArcs()
         self.arcs.setMinimumWidth(210)
-        self.p_center.body.addWidget(self.arcs, 1)
+        center_row.addWidget(self.arcs, 1)
+        center_row.addWidget(self.g_panel, 0)
+        self.p_center.body.addLayout(center_row)
         self.hull_bar = _HullBar()
         self.p_center.body.addWidget(self.hull_bar)
         mid.addWidget(self.p_center, 5)
@@ -884,8 +893,9 @@ class ShipPage(QWidget):
         qt_row = QHBoxLayout()
         qt_row.setSpacing(10)
         self.qt_charge = QuantumCharge()
-        self.qt_charge.setMinimumSize(118, 118)
+        self.qt_charge.setMinimumSize(92, 92)
         self.qt_charge.setMaximumSize(118, 118)
+        self.qt_charge.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
         qt_row.addWidget(self.qt_charge, 0, Qt.AlignVCenter)
         qt_info = QVBoxLayout()
         qt_info.setSpacing(2)
@@ -897,10 +907,12 @@ class ShipPage(QWidget):
         self.lb_qt_dest.setFont(font(12.5, 500))
         self.lb_qt_dest.setStyleSheet(f"color:{T.TEXT.name()};")
         self.lb_qt_dest.setWordWrap(False)
+        self.lb_qt_dest.setMinimumWidth(60)
         qt_info.addWidget(self.lb_qt_dest)
         self.lb_qt_fuel = QLabel("量子燃料 —")
         self.lb_qt_fuel.setFont(font(12, 600))
         self.lb_qt_fuel.setStyleSheet(f"color:{T.MUTED.name()};")
+        self.lb_qt_fuel.setMinimumWidth(60)
         qt_info.addWidget(self.lb_qt_fuel)
         self.qt_bars = ChargeBars()
         qt_info.addWidget(self.qt_bars, 1)
@@ -1197,10 +1209,8 @@ class ShipPage(QWidget):
         in_calib = code == 3
         self.qt_bars.set_values(qt.get("spool") if (in_calib or code == 2) else None,
                                 qt.get("calibration") if (in_calib or code == 2) else None)
-        # 「量子跃迁」卡只在量子引擎工作期间出现：充能中（cal/spool>0，游戏仍报
-        # 待机）/ 校准中 / 跃迁中 / 冷却中；未开量子引擎整卡隐藏，右列恢复原布局。
+        # 「量子跃迁」卡常显（用户 2027-01-01 要求不再隐藏）；拨盘只在校准/充能时旋转
         # 先显隐再更新拨盘：首次显示的同帧动画定时器就能启动。
-        self.p_qt.setVisible(has_v and (code in (3, 4, 5) or charging))
         # 充能进行中把拨盘置为校准模式（金色旋转）；状态码 3 游戏从不发送，仅作兼容
         self.qt_charge.set_state((3 if charging else code) if has_v else 0,
                                  qt.get("calibration"), qt.get("spool"))

@@ -813,7 +813,8 @@ class QuantumCharge(QWidget):
             self._spool = max(0.0, min(100.0, float(spool or 0.0)))
         except (TypeError, ValueError):
             self._calib = self._spool = 0.0
-        want = self.isVisible() and code in (3, 4, 5)
+        # 只在充能/校准时旋转（code 3 = 充能中映射）；待机/跃迁/冷却均静止
+        want = self.isVisible() and code == 3
         if want and not self._timer.isActive():
             self._timer.start()
         elif not want and self._timer.isActive():
