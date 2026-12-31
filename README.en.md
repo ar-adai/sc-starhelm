@@ -1,4 +1,4 @@
-# StarHelm (星巡者·星枢) v1.9.4
+# StarHelm (星巡者·星枢) v1.9.5
 
 An unofficial live telemetry cockpit for *Star Citizen* on Windows. It is a pure Qt
 desktop application that reads the client's local telemetry service on
@@ -6,9 +6,10 @@ desktop application that reads the client's local telemetry service on
 
 [简体中文](README.md) · [English](README.en.md)
 
-- **Current version:** v1.9.4 (2026-12-31) — **released**. [GitHub Release](https://github.com/ar-adai/sc-starhelm/releases/tag/v1.9.4)
+- **Current version:** v1.9.5 (2026-12-31) — **released**. [GitHub Release](https://github.com/ar-adai/sc-starhelm/releases/tag/v1.9.5)
 - **Repository:** <https://github.com/ar-adai/sc-starhelm>
 - **Downloads:** <https://github.com/ar-adai/sc-starhelm/releases>
+- **Fixed in v1.9.5 (2026-12-31):** Official telemetry `heading` is the compass bearing over the planet below; in deep space (no planet) the game keeps resending the last value (observed frozen at 152.773°). Deep space is now detected via FLT_MAX altitude/radar_altitude (~3.4e38): heading/radar altitude are normalized to null, the compass shows "No heading data" with an explanatory tooltip instead of a fake frozen bearing, and resumes live heading near a planet/atmosphere. The deep-space radar-altitude readout (340,282,346,638,520,959.01 m) is fixed to —.
 - **Fixed in v1.9.4 (2026-12-31):** The update-available dialog no longer shows the whole raw Markdown release page (tables, SHA-256 lists, heading syntax). It now extracts only the first few highlights from the release's change section as plain text with a length cap; the full notes remain available via "Open release page".
 - **Fixed in v1.9.3 (2026-12-31):** Uninstall entry points. The registry `UninstallString`/`QuietUninstallString` now launch `星巡者·星枢.exe --uninstall` instead of invoking PowerShell from the command line; a Start Menu shortcut **卸载 星巡者·星枢** was added, and a double-clickable `卸载星巡者·星枢.cmd` is placed in the install folder (Windows opens `.ps1` files in an editor when double-clicked). The uninstall script is now `uninstall.ps1` with a top-most confirmation dialog, an error dialog, and it changes its working directory out of the install folder before removing itself. The standby "Waiting for telemetry" window is now only shown while starting up / waiting for telemetry and when the game returns to the main menu (GAME_STATE_FRONT_END); in-game frames without actor/vehicle data (character death, ship destruction, respawn loading) keep the cockpit open with missing values cleared, and data timeouts no longer return to the standby window; desktop shortcut now targets the real shell Desktop folder.
 - **Fixed in v1.9.2 (2026-12-31):** System page — the game clock is now a readable local time (`YYYY-MM-DD HH:MM:SS`) instead of a raw Unix-ms timestamp, and a new Universe time row shows the in-game universe clock (year 2991); shard info now keeps only the region inferred from the `shard_id` prefix (e.g. Europe West / europe-west1-b) and no longer shows the misleading `shard 020` suffix; the Shard Name row clearly states that the game client does not send this field, and the note explains that official telemetry contains no player count (the in-game `r_displayinfo` pop./shard readout is not sent over telemetry); at the minimum window size the Systems page scrolls vertically instead of compressing cards and overlapping text, and metric values auto-shrink their font when too long; fixed the maximise button being greyed out in the cockpit because the standby window had locked its maximum size.

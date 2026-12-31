@@ -970,7 +970,11 @@ class ShipPage(QWidget):
                                     reserves=boost.get("reserves"), critical=bool(boost.get("critical")))
             gm = ins.get("g_meter") or {}
             self.g_panel.set_value(gm.get("current"), gm.get("max"))
-            self.compass.set_heading(ins.get("heading"))
+            hdg = ins.get("heading")
+            self.compass.set_heading(hdg)
+            self.compass.setToolTip(
+                "深空没有行星参考时，游戏遥测不会更新航向（会一直发最后一个值），因此这里不显示假航向；"
+                "接近行星 / 进入大气层后自动恢复实时航向。" if hdg is None else "")
         else:
             for g in (self.g_speed, self.g_hydrogen, self.g_quantum, self.g_thrust):
                 g.set_value(None)
@@ -983,6 +987,7 @@ class ShipPage(QWidget):
             self.g_quantum.setToolTip("")
             self.g_panel.set_value(None)
             self.compass.set_heading(None)
+            self.compass.setToolTip("")
 
         if has_v:
             raw_name = v.get("name_raw") or v.get("name") or ""

@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 import sys
 import threading
@@ -701,6 +702,10 @@ def normalize(resp):
                 if has(f.settings, k):
                     av = getattr(f.settings, k)
                     settings[label] = {"enabled": av.enabled, "active": av.active}
+            raw_radar = float(fi.radar_altitude)
+            radar_ok = math.isfinite(raw_radar) and raw_radar < 1e30   # FLT_MAX = 深空无行星参考
+            raw_alt = float(fi.altitude) if has(fi, "altitude") else None
+            alt_ok = raw_alt is not None and math.isfinite(raw_alt) and raw_alt < 1e30
             flight = {
                 "instruments_reported": has(f, "instruments"),
                 "state": {
@@ -723,11 +728,13 @@ def normalize(resp):
                         "output_raw": float(fi.boost.output),
                         "reserves_raw": float(fi.boost.reserves),
                     },
-                    "altitude": _r(fi.altitude, 1) if has(fi, "altitude") else None,
-                    "radar_altitude": _r(fi.radar_altitude, 1),
+                    "altitude": _r(raw_alt, 1) if alt_ok else None,
+                    "radar_altitude": _r(raw_radar, 1) if radar_ok else None,
                     "vertical_speed": _r(fi.vertical_speed_indicator, 1),
                     "air_density": _r(fi.atmospheric_density, 4),
-                    "heading": _r(fi.heading, 1),
+                    # 官方 heading 是“正下方行星的罗盘方位”，深空没有行星参考时游戏会一直重发最后一个值（冻结）。
+                    # 社区实测：无行星时 altitude/radar_altitude 为 FLT_MAX；此时 heading 视为未上报，界面不显示假航向。
+                    "heading": _r(fi.heading, 1) if radar_ok else None,
                 },
                 "settings": settings,
                 "light_amplification": (bool(f.settings.flight_light_amplification)

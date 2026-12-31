@@ -742,13 +742,23 @@ class CompassTape(QWidget):
         p.setBrush(Qt.NoBrush)
         p.drawRoundedRect(QRectF(0.5, 0.5, w - 1, h - 1), 10, 10)
 
+        if self._shown is None:
+            # 无航向数据（深空无行星参考时游戏不更新航向，或未坐进载具）：不要画一个假的 0°/N 刻度带。
+            draw_text(p, QRectF(w / 2.0 - 70, 6, 140, 26), "— —",
+                      font(max(15.0, h * 0.22), 700, digit=True), DIM, Qt.AlignCenter)
+            draw_text(p, QRectF(8, h * 0.44, w - 16, h * 0.30),
+                      i18n.pick("无航向数据", "No heading data"),
+                      font(max(11.0, h * 0.15), 500), DIM, Qt.AlignCenter)
+            p.end()
+            return
+
         # 顶部读数行（独立于刻度带，避免与方位数字重叠）
-        txt = f"{self._shown:05.1f}°" if self._shown is not None else "— —"
+        txt = f"{self._shown:05.1f}°"
         draw_text(p, QRectF(w / 2.0 - 70, 6, 140, 26), txt,
                   font(max(15.0, h * 0.22), 700, digit=True),
-                  CYAN_B if self._shown is not None else DIM, Qt.AlignCenter)
+                  CYAN_B, Qt.AlignCenter)
 
-        center = self._shown if self._shown is not None else 0.0
+        center = self._shown
         start = int(math.floor((center - span / 2) / 5.0) * 5)
         names = {0: "N", 90: "E", 180: "S", 270: "W"}
         tape_h = h - 34.0
