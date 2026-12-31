@@ -1884,7 +1884,7 @@ class StandbyContent(QWidget):
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setFixedSize(560, 410)
+        self.setFixedSize(600, 410)
         self.setWindowTitle(f"{T.APP_NAME} · 等待遥测数据")
         self._logo = QPixmap(str(ASSETS / "app_icon.png"))
         if self._logo.isNull():
@@ -1911,6 +1911,24 @@ class StandbyContent(QWidget):
         self.btn_open_character.clicked.connect(lambda: self.open_page.emit("character"))
         self.btn_open_settings.clicked.connect(lambda: self.open_page.emit("settings"))
         self.btn_open_all.clicked.connect(lambda: self.open_page.emit(""))
+        # 副屏连接（只读遥测网页，二维码只编码局域网地址与临时令牌）
+        self._ss_url = ""
+        self._qr_matrix = None
+
+    def lan_label(self) -> str:
+        url = self._ss_url or ""
+        try:
+            host = url.split("//", 1)[1].split("/")[0]
+            return host
+        except Exception:
+            return url[:40]
+
+    def set_second_screen(self, url: str):
+        """主窗口把副屏服务地址（含令牌）同步到待机窗口并渲染二维码。"""
+        import pair_qr
+        self._ss_url = url or ""
+        self._qr_matrix = pair_qr.make_matrix(self._ss_url) if self._ss_url else None
+        self.update()
 
     def set_status(self, st: dict, phase: str):
         self._status = dict(st or {})
@@ -1942,6 +1960,35 @@ class StandbyContent(QWidget):
         draw_text(p, QRectF(80, 18, 340, 30), T.APP_NAME, font(22, 700), TEXT)
         draw_text(p, QRectF(80, 48, 400, 18), T.APP_SUB + "  ·  v" + T.VERSION, font(12.5), MUTED)
 
+        # ---- 副屏连接二维码（右侧栏，出现时左侧文字整体收窄）----
+        has_qr = self._qr_matrix is not None
+        text_w = (w - 190) if has_qr else (w - 90)      # 状态标题/说明的可用宽度
+        if has_qr:
+            try:
+                box_x, box_y, box_w = 452, 88, 126
+                p.setPen(QPen(LINE, 1.0))
+                p.setBrush(BG2)
+                p.drawRect(QRectF(box_x - 1, box_y - 1, box_w + 2, box_w + 2))
+                n = len(self._qr_matrix)
+                cell = box_w / n
+                p.setPen(Qt.NoPen)
+                for yy, rowv in enumerate(self._qr_matrix):
+                    for xx, v2 in enumerate(rowv):
+                        if v2:
+                            p.setBrush(QColor("#DCEBF2"))
+                            p.drawRect(QRectF(box_x + xx * cell, box_y + yy * cell,
+                                              cell + 0.5, cell + 0.5))
+                draw_text(p, QRectF(426, box_y + box_w + 8, 164, 18), "副屏连接",
+                          font(11.5, 650), CYAN_B, Qt.AlignCenter)
+                draw_text(p, QRectF(424, box_y + box_w + 27, 168, 16),
+                          self.lan_label(), font(9.8, 500, digit=True), MUTED,
+                          Qt.AlignCenter)
+                draw_text(p, QRectF(422, box_y + box_w + 44, 172, 44),
+                          "手机 / 平板连同一 Wi-Fi 扫码打开只读副屏驾驶舱",
+                          font(9.5), DIM, Qt.AlignCenter)
+            except Exception:
+                pass
+
         st = self._status
         connected = bool(st.get("connected"))
         err = st.get("error") or ""
@@ -1962,8 +2009,8 @@ class StandbyContent(QWidget):
         else:
             head = "正在检测本机遥测服务"
             sub = "正在读取游戏口令并连接 127.0.0.1:2942…"
-        draw_text(p, QRectF(64, 104, w - 90, 36), head, font(17, 600), TEXT)
-        draw_text(p, QRectF(64, 140, w - 90, 44), sub, font(12.5), ORANGE if (err and not connected) else MUTED,
+        draw_text(p, QRectF(64, 104, text_w - 18, 36), head, font(17, 600), TEXT)
+        draw_text(p, QRectF(64, 140, text_w - 18, 44), sub, font(12.5), ORANGE if (err and not connected) else MUTED,
                   elide=False)
 
         # 自检三项
@@ -1974,17 +2021,19 @@ class StandbyContent(QWidget):
             ("服务地址", "127.0.0.1:2942", MUTED),
             ("数据状态", "等待真实数据帧" if not err else "未收到数据", CYAN_B if not err else ORANGE),
         ]
+        row_right = (w - 170) if has_qr else (w - 32)
         for i, (k, v, c) in enumerate(rows):
             y = y0 + i * 28
             p.setPen(QPen(alpha(LINE, 200), 1))
-            p.drawLine(QPointF(32, y - 4), QPointF(w - 32, y - 4))
+            p.drawLine(QPointF(32, y - 4), QPointF(row_right, y - 4))
             draw_text(p, QRectF(32, y, 110, 22), k, font(12.5), DIM)
-            draw_text(p, QRectF(150, y, w - 182, 22), v, font(12.5, 500), c)
+            draw_text(p, QRectF(150, y, row_right - 160, 22), v, font(12.5, 500), c)
 
         # 底部提示
-            draw_text(p, QRectF(32, 292, w - 64, 20),
+            note_w = (w - 190) if has_qr else (w - 64)
+            draw_text(p, QRectF(32, 292, note_w, 20),
                       "未检测到遥测数据前不显示任何仪表数值，也不会生成模拟数据。", font(11.5), DIM)
-            draw_text(p, QRectF(32, 312, w - 64, 20),
+            draw_text(p, QRectF(32, 312, note_w, 20),
                       "请启动星际公民并开启 Game Telemetry（设置页有步骤说明）。", font(11.5), DIM)
             draw_text(p, QRectF(32, 338, w - 64, 20),
                       "无需遥测，可直接打开页面：", font(11.0, 600), CYAN_B)

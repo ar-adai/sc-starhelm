@@ -44,6 +44,8 @@ import alert_engine  # noqa: E402
 import custom_alerts  # noqa: E402
 from pages import ShipPage  # noqa: E402
 from quantum_page import QuantumPage  # noqa: E402
+from fire_page import FireControlPage  # noqa: E402
+from second_screen import SecondScreenServer  # noqa: E402
 from pages2 import (CharacterPage, SystemsPage, StarmapPage, EmotesPage, SettingsPage,
                     StandbyContent, ScanPage)  # noqa: E402
 from voice_page import VoicePage  # noqa: E402
@@ -106,6 +108,7 @@ class HoloLoader:
 NAV_ITEMS = [
     ("systems", "系统"),
     ("ship", "飞船"),
+    ("fire", "火控"),
     ("character", "人物"),
     ("starmap", "星图"),
     ("scan", "扫描"),
@@ -445,6 +448,7 @@ class Cockpit(QWidget):
         self.pages = {}
         self.pages["ship"] = ShipPage()
         self.pages["quantum"] = QuantumPage()
+        self.pages["fire"] = FireControlPage()
         self.pages["systems"] = SystemsPage()
         self.pages["character"] = CharacterPage()
         self.pages["starmap"] = StarmapPage()
@@ -488,6 +492,7 @@ class Cockpit(QWidget):
             self.pages["ship"].arcs.set_ship(None)
         self.pages["ship"].update_frame(d)
         self.pages["quantum"].update_frame(d)
+        self.pages["fire"].update_frame(d)
         self.pages["character"].update_frame(d)
         self.pages["starmap"].update_frame(d)
         self.pages["scan"].update_frame(d)
@@ -496,6 +501,10 @@ class Cockpit(QWidget):
 
     def apply_status(self, st: dict, fps: float):
         self._last_status = st
+        try:
+            self.ss_server.update_frame(self._last_frame, st, fps)
+        except Exception:
+            pass
         self.topbar.set_status(bool(st.get("connected")), st.get("error") or "")
         d = self._last_frame or {}
         self.pages["systems"].update_frame(d, st, fps, self._last_seq,
@@ -610,6 +619,11 @@ class MainWindow(QMainWindow):
         self.standby.open_page.connect(self._show_offline_pages)
         self.cockpit = Cockpit()
         self.cockpit.pages["quantum"].finished.connect(self._qt_scene_done)
+        self._station_active = False
+        self._station_return = None
+        # 副屏连接：本机 HTTP 只读服务 + 二维码（等待遥测窗口展示）
+        self.ss_server = SecondScreenServer()
+        self.standby.set_second_screen(self.ss_server.url() if self.ss_server.running else "")
         self.stack.addWidget(self.standby)
         self.stack.addWidget(self.cockpit)
         rl.addWidget(self.stack)
@@ -1028,6 +1042,8 @@ class MainWindow(QMainWindow):
         self._qt_return_page = None
         self._qt_prev_code = 0
         self._qt_interrupting = False
+        self._station_active = False
+        self._station_return = None
         for key in ("ship", "character", "starmap", "scan"):
             self.cockpit.pages[key].update_frame(None)
         # 旧连接的动作列表不能沿用：重新连接后由 ListTriggerableActions 重新上报。
@@ -1072,6 +1088,8 @@ class MainWindow(QMainWindow):
                     self.cockpit.show_page("ship" if has_vehicle else "character")
                 self._scene_vehicle = has_vehicle
             self._sync_quantum_page(d)
+            self._sync_station_page(d)
+            self.ss_server.update_frame(d, self._last_status, self._fps())
         elif self._data_live:
             # 角色死亡/舰船损毁/重生加载时，遥测可能短暂没有任何 actor/vehicle 子帧，
             # 但游戏仍处于「游戏中/加载中」——此时必须留在驾驶舱（页面数值按缺失清空），
@@ -1137,6 +1155,32 @@ class MainWindow(QMainWindow):
                     self.cockpit.show_page("quantum")
                 return
             self._return_from_quantum(v)
+
+    def _sync_station_page(self, d: dict):
+        """岗位换岗状态机（对齐 MERIDIAN：坐进炮塔仪表跟着换岗）。
+
+        坐进炮塔（operator_mode=4 / 岗位=炮手）时自动切到「火控」页；
+        回到驾驶员（operator_mode=飞行）时送回进入前的页面。跃迁自动跳页
+        优先：量子状态机已切走时本状态机不争抢。
+        """
+        a = (d.get("actor") or {}).get("state") or {}
+        has_v = bool(d.get("vehicle"))
+        in_turret = has_v and (a.get("operator_mode_code") == 4 or a.get("crew_role") == "炮手")
+        if in_turret:
+            if not self._station_active and self.cockpit._current != "quantum":
+                cur = self.cockpit._current
+                self._station_return = cur if (cur in self.cockpit.pages and cur != "fire") else "ship"
+                self._station_active = True
+                if cur != "fire":
+                    self.cockpit.show_page("fire")
+        elif self._station_active:
+            self._station_active = False
+            if self.cockpit._current == "fire":
+                ret = self._station_return or ("ship" if has_v else "character")
+                if ret not in self.cockpit.pages:
+                    ret = "ship" if has_v else "character"
+                self.cockpit.show_page(ret)
+            self._station_return = None
 
     def _return_from_quantum(self, v):
         if self.cockpit._current == "quantum":
@@ -1547,6 +1591,10 @@ class MainWindow(QMainWindow):
         try:
             if self._update_cancel is not None:
                 self._update_cancel.set()
+        except Exception:
+            pass
+        try:
+            self.ss_server.stop()
         except Exception:
             pass
         try:
