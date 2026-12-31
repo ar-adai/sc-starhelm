@@ -485,10 +485,9 @@ class Cockpit(QWidget):
         self._last_age = last_age
         v = d.get("vehicle") or {}
         a = d.get("actor") or {}
-        if v:
-            self.pages["ship"].arcs.set_ship(self.holo.get(v.get("class_name") or ""))
-        else:
-            self.pages["ship"].arcs.set_ship(None)
+        holo = self.holo.get(v.get("class_name") or "") if v else None
+        self.pages["ship"].arcs.set_ship(holo)
+        self.pages["quantum"].set_holo(holo)
         self.pages["ship"].update_frame(d)
         self.pages["quantum"].update_frame(d)
         self.pages["fire"].update_frame(d)

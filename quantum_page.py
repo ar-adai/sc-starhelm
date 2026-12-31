@@ -84,6 +84,7 @@ class QuantumPage(QWidget):
         self._int_snap: dict = {}
         self._last_remaining = None
         self._coupled = None
+        self._holo = None                # 当前舰船全息影（QPixmap，与飞船页同源）
         # 跃迁前记忆（游戏进入跃迁后会清空目的地/ETA）
         self._dest_name = ""
         self._dest_id = ""
@@ -104,6 +105,11 @@ class QuantumPage(QWidget):
                         0.25 + 0.55 * rng.random(), rng.random() * 6.28) for _ in range(170)]
         self._dust = [{"a": rng.random() * math.tau, "r": 0.06 + 0.94 * rng.random(),
                        "v": 0.55 + 0.9 * rng.random(), "c": rng.random()} for _ in range(110)]
+
+    def set_holo(self, pixmap):
+        """主窗口同步当前识别到的舰影全息图（飞船页同一来源）。"""
+        self._holo = pixmap
+        self.update()
 
     # ------------------------------------------------------------------ data
     def update_frame(self, d: dict):
@@ -732,17 +738,34 @@ class QuantumPage(QWidget):
             g.setColorAt(1, c1)
             p.setPen(QPen(c1 if calib else QColor(CYAN_B), 4.6, Qt.SolidLine, Qt.RoundCap))
             p.drawLine(QPointF(x0, y), QPointF(ax, y))
-            # 端点光晕 + 实心点
-            rg = QRadialGradient(ax, y, 16)
+            # 端点：当前舰船全息影（飞船页识别到的同一模型）；无舰影时回退圆点
             hc = QColor(GOLD if calib else CYAN_B)
-            hc.setAlphaF(0.35)
-            rg.setColorAt(0, hc)
-            rg.setColorAt(1, QColor(0, 0, 0, 0))
-            p.setPen(Qt.NoPen)
-            p.setBrush(QBrush(rg))
-            p.drawEllipse(QPointF(ax, y), 16, 16)
-            p.setBrush(QColor(GOLD if calib else CYAN_B))
-            p.drawEllipse(QPointF(ax, y), 6.5, 6.5)
+            pix = self._holo
+            if pix is not None and not pix.isNull():
+                hh = 56.0
+                iw, ih = pix.width(), pix.height()
+                scale = hh / ih if ih else 1.0
+                dw, dh = iw * scale, hh
+                rg = QRadialGradient(ax, y, dh * 0.85)
+                hc.setAlphaF(0.30)
+                rg.setColorAt(0, hc)
+                rg.setColorAt(1, QColor(0, 0, 0, 0))
+                p.setPen(Qt.NoPen)
+                p.setBrush(QBrush(rg))
+                p.drawEllipse(QPointF(ax, y), dh * 0.85, dh * 0.85)
+                p.setOpacity(0.95)
+                p.drawPixmap(QRectF(ax - dw / 2, y - dh / 2, dw, dh).toRect(), pix)
+                p.setOpacity(1.0)
+            else:
+                rg = QRadialGradient(ax, y, 16)
+                hc.setAlphaF(0.35)
+                rg.setColorAt(0, hc)
+                rg.setColorAt(1, QColor(0, 0, 0, 0))
+                p.setPen(Qt.NoPen)
+                p.setBrush(QBrush(rg))
+                p.drawEllipse(QPointF(ax, y), 16, 16)
+                p.setBrush(QColor(GOLD if calib else CYAN_B))
+                p.drawEllipse(QPointF(ax, y), 6.5, 6.5)
             # 起点小点
             p.setBrush(QColor(MUTED))
             p.drawEllipse(QPointF(x0, y), 4.0, 4.0)
