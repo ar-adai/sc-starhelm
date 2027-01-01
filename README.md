@@ -12,7 +12,8 @@
 
 星巡者·星枢是《星际公民》的实时遥测驾驶舱。只读本机 `127.0.0.1:2942` 的官方遥测服务（gRPC，SDK 5.0 协议 `sc.game.telemetry.v1`）；不读游戏内存、不注入代码、不修改游戏文件、不上传数据。
 
-**未收到真实遥测前只显示等待窗口，不臆造、不模拟任何数值。**
+**未收到真实遥测前只显示等待窗口，不臆造、不模拟任何数值。**  
+手机 / 平板 / 第二台显示器连同一 Wi-Fi，扫码即可打开只读副屏驾驶舱。
 
 > **Windows x64 · v1.9.6（已发布）**　[下载安装包](https://github.com/ar-adai/sc-starhelm/releases/latest) · [GitHub Release](https://github.com/ar-adai/sc-starhelm/releases/tag/v1.9.6)
 > QQ群：1136648128 / oopz：203931 · 网盘：[星际公民遥测显示](https://pan.baidu.com/s/1_NTfW64sHHzbZ9fb5zkAFA?pwd=31c3)（提取码 `31c3`）
@@ -44,6 +45,14 @@
 [![扫描页实机画面：官方作业动作、本机 OCR 与矿石蓝图离线查询](docs/screenshots/scan_zh.png)](docs/screenshots/scan_zh.png)
 
 作业模式按钮通过官方 `TriggerGameAction` 触发；扫描面板读数由本机离线 OCR 识别并人工校正；37 种矿石 / 1717 项蓝图离线查询。未读取扫描面板时显示 SCMDB 离线理论档案，明确标注非实时。
+
+## 手机、平板、第二台显示器，扫码就连接
+
+[![v1.9.6 等待遥测窗口右侧的副屏连接二维码](docs/screenshots/standby_second_screen_qr_v196.png)](docs/screenshots/standby_second_screen_qr_v196.png)
+
+[![副屏只读驾驶舱网页：火控、量子跃迁、飞船状态与位置](docs/screenshots/second_screen_web_v196.png)](docs/screenshots/second_screen_web_v196.png)
+
+电脑与手机 / 平板连同一 Wi-Fi，启动程序即可在等待窗口右侧看到二维码，扫码打开只读副屏驾驶舱；浏览器直接输入显示的地址也可以。二维码只编码 `http://<局域网IP>:<端口>/?t=<临时令牌>`，**绝不包含游戏遥测口令**；接口校验令牌，无令牌返回 403，网页只读、不接受任何控制指令。副屏跟随岗位换岗：坐进炮塔时火控区置顶，回到驾驶席恢复飞行概览。局域网传输未加密，请只在可信网络使用。
 
 ## 把想看的字段贴在屏幕角落
 
@@ -101,4 +110,4 @@
 通过网盘分享的文件：星际公民遥测显示  
 链接: https://pan.baidu.com/s/1_NTfW64sHHzbZ9fb5zkAFA?pwd=31c3 提取码: 31c3
 
-*注：以上画面取自 v1.6–v1.8 实机遥测截图；v1.9.6 新增量子三段式、火控换岗页、副屏二维码与飞船页样式定稿，实际界面以最新版为准。*
+*注：驾驶舱画面取自 v1.6–v1.8 实机遥测截图；等待窗口副屏二维码与副屏网页为 v1.9.6 实拍。v1.9.6 还新增量子三段式、火控换岗页与飞船页样式定稿，实际界面以最新版为准。*

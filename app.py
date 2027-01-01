@@ -576,7 +576,7 @@ class MainWindow(QMainWindow):
         localization.preload()
         self.setWindowTitle(f"{T.APP_NAME} · {T.APP_SUB}")
         self.setWindowIcon(QIcon(str(_BASE / "assets" / "app_icon.png")))
-        self.resize(560, 410)   # 启动先显示待机小窗；连上遥测进入驾驶舱时再切 1440×900
+        self.resize(600, 410)   # 启动先显示待机小窗（含右侧副屏二维码）；连上遥测进入驾驶舱时再切 1440×900
         self.setStyleSheet("QMainWindow{background:#07131D;}")
 
         self._alerts = alert_engine.AlertEngine(self.cfg.get("voice_texts") or {})
@@ -627,7 +627,7 @@ class MainWindow(QMainWindow):
         rl.addWidget(self.stack)
         self.setCentralWidget(self.root)
         self.stack.setCurrentIndex(0)
-        self.setMinimumSize(560, 410)
+        self.setMinimumSize(600, 410)
         # 不在待机态锁定最大尺寸：窗口首次显示时若最大尺寸=最小尺寸，Windows 会去掉
         # WS_MAXIMIZEBOX，之后恢复遥测进入驾驶舱也再也无法点最大化（实测按钮变灰）。
         self.setWindowTitle(f"{T.APP_NAME} · 等待遥测数据")
@@ -1236,9 +1236,9 @@ class MainWindow(QMainWindow):
             self._sync_overlay_status()
         self.stack.setCurrentIndex(0)
         self.setWindowTitle(f"{T.APP_NAME} · 等待遥测数据")
-        self.setMinimumSize(560, 410)
+        self.setMinimumSize(600, 410)
         self.setMaximumSize(16777215, 16777215)
-        self.resize(560, 410)
+        self.resize(600, 410)
         st = dict(self._last_status)
         if st.get("connected"):
             st["error"] = ""

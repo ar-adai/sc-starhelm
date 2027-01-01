@@ -13,6 +13,7 @@ How many seconds until you drop out of quantum? Which shield face is weakest? Wh
 StarHelm is a live telemetry cockpit for *Star Citizen* on Windows. It reads only the client's local telemetry service on `127.0.0.1:2942` (gRPC, SDK 5.0, `sc.game.telemetry.v1`). It does not read game memory, inject code, modify game files, or upload data.
 
 Before real telemetry arrives, the app only shows a waiting window: it does not invent or simulate any readings.
+On the same Wi-Fi, your phone, tablet or second monitor can scan the QR code to open a read-only second-screen cockpit.
 
 > **Windows x64 · v1.9.6 (released)**　[Download installer](https://github.com/ar-adai/sc-starhelm/releases/latest) · [GitHub Release](https://github.com/ar-adai/sc-starhelm/releases/tag/v1.9.6)
 > QQ group: 1136648128 / oopz: 203931 · [Baidu Netdisk mirror](https://pan.baidu.com/s/1_NTfW64sHHzbZ9fb5zkAFA?pwd=31c3) (code `31c3`)
@@ -44,6 +45,14 @@ During quantum travel, StarHelm draws origin → destination, an interpolated po
 [![Scan page: official operator actions, local OCR and offline ore-blueprint lookup](docs/screenshots/scan_en.png)](docs/screenshots/scan_en.png)
 
 Operator-mode buttons fire official `TriggerGameAction` commands; scan-panel readings come from local offline OCR with manual correction; 37 ores / 1717 blueprints are searchable offline. Before a scan panel is read, an SCMDB offline theoretical archive is shown and clearly marked as non-live.
+
+## Phone, tablet or second monitor: scan to connect
+
+[![Second-screen pairing QR code in the v1.9.6 waiting window](docs/screenshots/standby_second_screen_qr_v196.png)](docs/screenshots/standby_second_screen_qr_v196.png)
+
+[![Read-only second-screen cockpit: fire control, quantum, ship state and location](docs/screenshots/second_screen_web_v196.png)](docs/screenshots/second_screen_web_v196.png)
+
+With your PC and phone / tablet on the same Wi-Fi, a QR code appears on the right side of the waiting window as soon as StarHelm starts — scan it to open the read-only second-screen cockpit, or type the displayed address into a browser. The QR code encodes only `http://<LAN-IP>:<port>/?t=<temporary-token>` and **never the telemetry passphrase**; the API checks the token (403 without it) and accepts no control commands. The web view follows station changes: fire control moves to the top in a gunner seat, and flight overview returns when you take the pilot seat. LAN traffic is unencrypted — use only on a trusted network.
 
 ## Pin the fields you care about to a screen corner
 
@@ -101,4 +110,4 @@ Contact information: QQ group: 1136648128 / oopz: 203931
 Baidu Netdisk file: 星际公民遥测显示  
 Link: https://pan.baidu.com/s/1_NTfW64sHHzbZ9fb5zkAFA?pwd=31c3 (code: 31c3)
 
-*Note: screenshots are live telemetry captures from v1.6–v1.8; v1.9.6 adds the three-stage quantum UI, fire-control station page, second-screen QR connection and ship-page refinements — see the latest build for current appearance.*
+*Note: cockpit screenshots are live telemetry captures from v1.6–v1.8; the waiting-window QR code and second-screen web view are v1.9.6 captures. v1.9.6 also adds the three-stage quantum UI, fire-control station page and ship-page refinements — see the latest build for current appearance.*

@@ -1983,9 +1983,10 @@ class StandbyContent(QWidget):
                 draw_text(p, QRectF(424, box_y + box_w + 27, 168, 16),
                           self.lan_label(), font(9.8, 500, digit=True), MUTED,
                           Qt.AlignCenter)
-                draw_text(p, QRectF(422, box_y + box_w + 44, 172, 44),
-                          "手机 / 平板连同一 Wi-Fi 扫码打开只读副屏驾驶舱",
-                          font(9.5), DIM, Qt.AlignCenter)
+                draw_text(p, QRectF(410, box_y + box_w + 42, 188, 16),
+                          "手机 / 平板连同一 Wi-Fi", font(9.5), DIM, Qt.AlignCenter)
+                draw_text(p, QRectF(410, box_y + box_w + 58, 188, 16),
+                          "扫码打开只读副屏驾驶舱", font(9.5), DIM, Qt.AlignCenter)
             except Exception:
                 pass
 
