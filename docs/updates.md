@@ -54,10 +54,10 @@ python tools\make_update_manifest.py `
 它们不属于本项目，传输可用性不由本项目保证；镜像看到的是对公开 Release 文件的请求。涉及组织网络策略时，
 可以把它改为自建 GitHub 反向代理前缀，或使用 `update_manifest_url` 指向自己可信的静态清单。
 
-## 当前核对（2026-12-31）
+## 当前核对（2027-01-01）
 
-- 公开最新 Release 为 `v1.9.5`。
-- 该 Release 已上传 `StarHelm-v1.9.5-installer-win64.zip`、`SHA256SUMS-v1.9.5.txt` 与 `update-manifest.json`，
+- 公开最新 Release 为 `v1.9.6`。
+- 该 Release 已上传 `StarHelm-v1.9.6-installer-win64.zip`、`SHA256SUMS-v1.9.6.txt` 与 `update-manifest.json`，
   GitHub API 直连与镜像清单回退均可使用。
 - GitHub API 返回安装包资产带有 `digest: sha256:...`，客户端可直接使用。
 

@@ -17,6 +17,8 @@ release/
 installer/payload.zip
 installer/build_setup/
 installer/dist_setup/
+installer/build_setup_v*/
+installer/dist_setup_v*/
 
 # Local logs, temporary configs, OCR caches and sample frames
 *.log

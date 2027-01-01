@@ -22,7 +22,7 @@ APP_NAME = "星巡者·星枢"
 APP_SUB = "星际公民 · 实时遥测驾驶舱"
 APP_ID = "SCStarHelm"
 APP_EXE = "星巡者·星枢.exe"
-VERSION = "1.9.5"
+VERSION = "1.9.6"
 PUBLISHER = "星巡者·星枢 社区项目"
 
 HERE = Path(__file__).resolve().parent
